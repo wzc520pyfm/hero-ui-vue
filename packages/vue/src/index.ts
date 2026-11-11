@@ -294,3 +294,15 @@ export {
   SheetFooter,
 } from "./sheet";
 export type { SheetBackdropVariant, SheetPlacement, SheetSnapPoint } from "./sheet";
+
+export {
+  Popover,
+  PopoverRoot,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverDialog,
+  PopoverHeading,
+  PopoverArrow,
+} from "./popover";
+
+export { Tooltip, TooltipRoot, TooltipTrigger, TooltipContent, TooltipArrow } from "./tooltip";

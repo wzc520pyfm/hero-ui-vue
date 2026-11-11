@@ -6,10 +6,14 @@ export {
   overlayContentContextKey,
   overlayRootContextKey,
   provideOverlayContent,
+  provideOverlayForceTrigger,
+  provideOverlayPressClose,
   provideOverlayRoot,
   useBackdropController,
   useOverlayClose,
   useOverlayContent,
+  useOverlayForceTrigger,
+  useOverlayPressClose,
   useOverlayRoot,
   type OverlayController,
 } from "./context";
@@ -18,3 +22,5 @@ export { lockBodyScroll } from "./scroll-lock";
 export { useFocusTrap } from "./focus-trap";
 export { OverlayFrame } from "./OverlayFrame";
 export { overlayDialogRefKey, useOverlayDialogRef } from "./context";
+export { useAnchorPosition, placeAnchoredOverlay } from "./use-anchor-position";
+export type { OverlayPlacement } from "./use-anchor-position";

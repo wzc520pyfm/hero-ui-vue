@@ -12,6 +12,7 @@ import {
   type ToggleButtonGroupSelectionMode,
 } from "../toggle-button/context";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { useOptionalToolbar } from "../toolbar/context";
 import { markDirectChildren } from "../utils/vnode";
 
 export type { ToggleButtonGroupSelectionMode };
@@ -48,8 +49,8 @@ export const ToggleButtonGroupRoot = defineComponent({
       default: false,
     },
     orientation: {
-      type: String as PropType<ToggleButtonGroupOrientation>,
-      default: "horizontal",
+      type: String as PropType<ToggleButtonGroupOrientation | undefined>,
+      default: undefined,
     },
     size: {
       type: String as PropType<ToggleButtonSize>,
@@ -111,11 +112,15 @@ export const ToggleButtonGroupRoot = defineComponent({
       commit(next);
     }
 
+    const toolbar = useOptionalToolbar();
+    const orientation = computed<ToggleButtonGroupOrientation>(
+      () => props.orientation ?? toolbar?.orientation.value ?? "horizontal",
+    );
     const variantSlots = computed(() =>
       toggleButtonGroupVariants({
         fullWidth: props.fullWidth,
         isDetached: props.isDetached,
-        orientation: props.orientation,
+        orientation: orientation.value,
       }),
     );
 

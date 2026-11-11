@@ -1,4 +1,5 @@
 import { computed, defineComponent, h, useAttrs, type PropType } from "vue";
+import { useOptionalToolbar } from "../toolbar/context";
 import { BehaviorElement } from "@hero-ui-vue/behavior";
 import { separatorVariants, type SeparatorVariants } from "@heroui/styles";
 import { normalizeClass, omitClass } from "../utils/class-name";
@@ -11,8 +12,8 @@ export const Separator = defineComponent({
   inheritAttrs: false,
   props: {
     orientation: {
-      type: String as PropType<SeparatorOrientation>,
-      default: "horizontal",
+      type: String as PropType<SeparatorOrientation | undefined>,
+      default: undefined,
     },
     variant: {
       type: String as PropType<SeparatorVariant>,
@@ -29,9 +30,15 @@ export const Separator = defineComponent({
   },
   setup(props) {
     const attrs = useAttrs();
+    const toolbar = useOptionalToolbar();
+    const orientation = computed<SeparatorOrientation>(() => {
+      if (props.orientation) return props.orientation;
+      if (toolbar) return toolbar.orientation.value === "horizontal" ? "vertical" : "horizontal";
+      return "horizontal";
+    });
     const className = computed(() =>
       separatorVariants({
-        orientation: props.orientation,
+        orientation: orientation.value,
         variant: props.variant,
         class: normalizeClass(attrs.class),
       }),
@@ -44,9 +51,9 @@ export const Separator = defineComponent({
         as: props.as,
         class: className.value,
         "data-slot": "separator",
-        "data-orientation": props.orientation,
+        "data-orientation": orientation.value,
         role: decorative ? "presentation" : "separator",
-        "aria-orientation": decorative ? undefined : props.orientation,
+        "aria-orientation": decorative ? undefined : orientation.value,
         "aria-hidden": decorative ? "true" : undefined,
       });
     };

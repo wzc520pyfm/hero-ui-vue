@@ -1,0 +1,88 @@
+# Hero UI Vue
+
+Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/styles`](https://www.npmjs.com/package/@heroui/styles)（BEM 类与 `buttonVariants` 等 variant 函数），行为层当前由 [Reka UI](https://reka-ui.com/) 作为**内部实现**驱动，并预留日后替换为 [`vue-aria`](https://github.com/wzc520pyfm/vue-aria) 的接口。
+
+> 本仓库保持 **private**。不要发布 npm，也不要改仓库可见性。
+
+## 本轮范围
+
+已实现公开组件（API 尽量靠近 [Hero UI React v3](https://heroui.com/docs/react/components/button)）：
+
+| 组件 | 说明 |
+| --- | --- |
+| `Button` | `variant` / `size` / `fullWidth` / `isDisabled` / `isPending` / `isIconOnly` / `@press`，作用域插槽暴露交互状态 |
+| `Chip` + `Chip.Label` | `color` / `variant` / `size`；纯文本子节点会自动包进 `Chip.Label` |
+| `Card` 复合组件 | `Card.Header` / `Title` / `Description` / `Content` / `Footer`，`variant` 控制层级 |
+| `Skeleton` | `animationType`: `shimmer` \| `pulse` \| `none` |
+
+**刻意不做**：Select、Menu、Popover、Date Picker，以及 overlays / collections / dates。
+
+社区移植（[rysinal/hero-ui-vue](https://github.com/rysinal/hero-ui-vue)、[heroui-vue/heroui-vue](https://github.com/heroui-vue/heroui-vue)）仅作参考，不是本仓基线。
+
+## 架构（类似 shadcn-ui）
+
+```
+apps/playground          可部署的演示（Vite）
+packages/vue             公开组件 API（不把 Reka 类型/props 当成稳定合约）
+packages/behavior        无样式行为层：composables + data-* 约定 + 可替换适配器
+                         └── adapters/reka   当前实现（Reka Primitive，内部）
+```
+
+三层职责：
+
+1. **样式层**：只使用官方 `@heroui/styles`。不要另起一套“长得像 Hero UI”的样式包。公开组件通过 `buttonVariants`、`chipVariants`、`cardVariants`、`skeletonVariants` 生成 BEM 类。
+2. **公开组件 API**：贴近 Hero UI React，方便从 React 迁移，也方便以后只换行为层、不改调用方。
+3. **无样式行为层**：负责指针/键盘 press、hover、focus-visible 等，并把状态映射成 Hero UI CSS 认识的 `data-*`。Reka 只出现在 `packages/behavior/src/adapters/reka`，**不是**对外稳定合约。
+
+### 可替换行为层接口
+
+公开组件只依赖 `@hero-ui-vue/behavior` 的稳定入口：
+
+- `usePress` / `useHover` / `useFocusVisible` / `useSelectable` / `usePresenceState` / `useInvalid` / `usePlacement`
+- `toHeroDataAttrs(state)` — 把布尔状态编译成只在为真时出现的 `data-*`
+- `BehaviorElement` — 渲染宿主元素的适配器组件（当前实现用 Reka `Primitive`，调用方不要依赖 Reka 的 `asChild` / `data-state`）
+- `behaviorAdapter.name`（当前为 `"reka"`）
+
+日后接入 `vue-aria` 时，在 `packages/behavior` 增加 `adapters/vue-aria` 并实现同一套 composable 签名即可，无需改 Button / Chip / Card / Skeleton 的公开 API。本 MVP **不依赖**尚未发布的 vue-aria 包，也不等待其 PR。
+
+## `data-*` 约定
+
+Hero UI 官方样式同时识别伪类（`:hover`、`:active`、`:focus-visible`、`:disabled`）和 RAC 风格的数据属性。行为层在状态为真时输出值为 `"true"` 的属性（`data-slot`、`data-placement` 除外，它们是字符串）：
+
+| 属性 | 本轮谁会发出 | 说明 |
+| --- | --- | --- |
+| `data-slot` | Button / Chip / Chip.Label / Card 各槽 / Skeleton | 槽名，例如 `button`、`card-title` |
+| `data-pressed` | Button | 指针或空格/回车按下期间 |
+| `data-hovered` | Button | 指针悬停 |
+| `data-focused` | Button | 元素聚焦 |
+| `data-focus-visible` | Button | 键盘（或非指针）聚焦，驱动 focus ring |
+| `data-disabled` | Button（`isDisabled`） | 同时设置 `disabled` 与 `aria-disabled` |
+| `data-pending` | Button（`isPending`） | 同时设置 `aria-busy`；不锁死 `disabled`，避免丢失焦点 |
+| `data-selected` | 辅助函数已支持 | 本轮四个组件用不到，不伪造 |
+| `data-entering` / `data-exiting` | `usePresenceState` 已支持 | 留给后续 overlay 动画 |
+| `data-placement` | `usePlacement` 已支持 | 留给后续 Popover / Tooltip |
+| `data-invalid` | `useInvalid` 已支持 | 留给后续表单控件 |
+
+不要为了“看起来齐”而在 Button 上写空的 `data-selected` / `data-placement`。官方选择器认的是存在且（多为）`="true"`。
+
+## 本地开发
+
+```bash
+pnpm install
+pnpm test
+pnpm dev
+```
+
+Playground 默认 http://localhost:5173。构建：
+
+```bash
+pnpm build
+```
+
+## 演示站点
+
+Playground 部署在 Vercel 上。GitHub 仓库必须保持私有。若开启了 Vercel Authentication，需要用有权限的 Vercel/GitHub 账号打开，或由仓库成员生成分享链接。
+
+## 许可证
+
+本仓库源码为 MIT。依赖 `@heroui/styles` 为 Apache-2.0，`reka-ui` 为 MIT，详见 [NOTICE](./NOTICE)。

@@ -1,0 +1,176 @@
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import {
+  Button,
+  Card,
+  Chip,
+  Skeleton,
+  type ButtonSlotState,
+} from "@hero-ui-vue/vue";
+
+const isDark = ref(false);
+const pending = ref(false);
+const lastPress = ref("尚未按下");
+const liveState = ref<ButtonSlotState>({
+  isPressed: false,
+  isHovered: false,
+  isFocused: false,
+  isFocusVisible: false,
+  isDisabled: false,
+  isPending: false,
+});
+
+const activeAttrs = computed(() => {
+  const s = liveState.value;
+  const attrs = ["data-slot=button"];
+  if (s.isPressed) attrs.push('data-pressed="true"');
+  if (s.isHovered) attrs.push('data-hovered="true"');
+  if (s.isFocused) attrs.push('data-focused="true"');
+  if (s.isFocusVisible) attrs.push('data-focus-visible="true"');
+  if (s.isDisabled) attrs.push('data-disabled="true"');
+  if (s.isPending) attrs.push('data-pending="true"');
+  return attrs.join("  ");
+});
+
+function track(state: ButtonSlotState) {
+  liveState.value = state;
+  return "";
+}
+
+const cardVariants = ["default", "secondary", "tertiary", "transparent"] as const;
+
+function toggleTheme() {
+  isDark.value = !isDark.value;
+  document.documentElement.classList.toggle("dark", isDark.value);
+}
+
+async function onUploadPress() {
+  pending.value = true;
+  await new Promise((resolve) => setTimeout(resolve, 1400));
+  pending.value = false;
+}
+</script>
+
+<template>
+  <div class="min-h-dvh bg-background text-foreground">
+    <header class="border-b border-border">
+      <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4">
+        <div>
+          <p class="text-xs font-medium tracking-wide text-muted uppercase">Hero UI Vue MVP</p>
+          <h1 class="text-lg font-semibold">Playground</h1>
+        </div>
+        <Button variant="tertiary" size="sm" @press="toggleTheme">
+          {{ isDark ? "浅色" : "深色" }}
+        </Button>
+      </div>
+    </header>
+
+    <main class="mx-auto flex max-w-5xl flex-col gap-10 px-6 py-8">
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Button</h2>
+          <p class="text-sm text-muted">
+            官方 <code>buttonVariants</code> + 行为层发出的
+            <code>data-pressed</code> / <code>data-hovered</code> /
+            <code>data-focus-visible</code> 等属性。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <Button>Primary</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="tertiary">Tertiary</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="danger">Danger</Button>
+          <Button variant="danger-soft">Danger Soft</Button>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <Button size="sm">Small</Button>
+          <Button size="md">Medium</Button>
+          <Button size="lg">Large</Button>
+          <Button is-icon-only aria-label="添加" variant="secondary">+</Button>
+          <Button is-disabled>Disabled</Button>
+          <Button :is-pending="pending" @press="onUploadPress">
+            {{ pending ? "上传中…" : "开始上传" }}
+          </Button>
+        </div>
+        <Button v-slot="state" @press="lastPress = new Date().toLocaleTimeString()">
+          {{ track(state) }}
+          按我查看状态
+        </Button>
+        <p class="text-sm text-muted">最近一次 @press：{{ lastPress }}</p>
+        <pre class="overflow-x-auto rounded-xl bg-surface-secondary p-3 text-xs">{{ activeAttrs }}</pre>
+      </section>
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Chip</h2>
+          <p class="text-sm text-muted">纯文本会自动包进 <code>Chip.Label</code>（<code>data-slot="chip-label"</code>）。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <Chip>Default</Chip>
+          <Chip color="accent">Accent</Chip>
+          <Chip color="success" variant="primary">
+            <Chip.Label>Active</Chip.Label>
+          </Chip>
+          <Chip color="warning" variant="soft" size="sm">Pending</Chip>
+          <Chip color="danger" variant="tertiary">Deprecated</Chip>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Card</h2>
+          <p class="text-sm text-muted">复合组件：Header / Title / Description / Content / Footer。</p>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <Card v-for="variant in cardVariants" :key="variant" :variant="variant">
+            <Card.Header>
+              <Card.Title>variant = {{ variant }}</Card.Title>
+              <Card.Description>语义层级由官方 cardVariants 解释，而不是自造背景色。</Card.Description>
+            </Card.Header>
+            <Card.Content>
+              行为层只负责 <code>data-slot</code>。这一轮 Card 没有 press/overlay 状态。
+            </Card.Content>
+            <Card.Footer>
+              <Button size="sm" variant="secondary">操作</Button>
+            </Card.Footer>
+          </Card>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Skeleton</h2>
+          <p class="text-sm text-muted"><code>animationType</code>：shimmer / pulse / none。</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-3">
+          <div class="space-y-2">
+            <p class="text-xs text-muted">Shimmer</p>
+            <div class="space-y-3 rounded-xl p-4 shadow-panel">
+              <Skeleton class="h-20 rounded-lg" />
+              <Skeleton class="h-3 w-3/5 rounded-lg" />
+              <Skeleton class="h-3 w-4/5 rounded-lg" />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <p class="text-xs text-muted">Pulse</p>
+            <div class="space-y-3 rounded-xl p-4 shadow-panel">
+              <Skeleton animation-type="pulse" class="h-20 rounded-lg" />
+              <Skeleton animation-type="pulse" class="h-3 w-3/5 rounded-lg" />
+              <Skeleton animation-type="pulse" class="h-3 w-4/5 rounded-lg" />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <p class="text-xs text-muted">None</p>
+            <div class="space-y-3 rounded-xl p-4 shadow-panel">
+              <Skeleton animation-type="none" class="h-20 rounded-lg" />
+              <Skeleton animation-type="none" class="h-3 w-3/5 rounded-lg" />
+              <Skeleton animation-type="none" class="h-3 w-4/5 rounded-lg" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</template>

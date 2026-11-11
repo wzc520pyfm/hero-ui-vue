@@ -1,0 +1,13 @@
+hero-ui-vue
+Copyright (c) 2026 wzc520pyfm
+
+This repository is independently implemented Vue 3 + TypeScript code. It
+depends on third-party packages (it does not vendor their source):
+
+- @heroui/styles (Apache License 2.0), Copyright HeroUI / heroui-inc
+  https://github.com/heroui-inc/heroui
+- reka-ui (MIT License), Copyright Unovue
+  https://github.com/unovue/reka-ui
+
+See each package's LICENSE file in node_modules (or its upstream repository)
+for the full license text.

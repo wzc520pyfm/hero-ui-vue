@@ -1,0 +1,17 @@
+{
+  "name": "@hero-ui-vue/vue",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@hero-ui-vue/behavior": "workspace:*",
+    "@heroui/styles": "^3.2.7"
+  }
+}

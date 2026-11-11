@@ -81,7 +81,9 @@ pnpm build
 
 ## 演示站点
 
-Playground 部署在 Vercel 上。GitHub 仓库必须保持私有。若开启了 Vercel Authentication，需要用有权限的 Vercel/GitHub 账号打开，或由仓库成员生成分享链接。
+Playground：https://hero-ui-vue.vercel.app
+
+GitHub 仓库保持 **private**。生产域名 `hero-ui-vue.vercel.app` 当前可直接打开。同项目的 `*.vercel.app` 预览别名启用了 Vercel Authentication，需用有权限的 Vercel 账号（wzc520pyfm）登录后访问。不要为了分享演示而把 GitHub 仓库改成 public。
 
 ## 许可证
 

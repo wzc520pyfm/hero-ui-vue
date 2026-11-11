@@ -32,6 +32,12 @@ import {
   SearchField,
   NumberField,
   InputOTP,
+  Checkbox,
+  CheckboxGroup,
+  Radio,
+  RadioGroup,
+  Switch,
+  SwitchGroup,
   type ButtonSlotState,
 } from "@hero-ui-vue/vue";
 
@@ -47,6 +53,9 @@ const username = ref("");
 const search = ref("");
 const quantity = ref<number | undefined>(2);
 const otp = ref("");
+const toppings = ref<string[]>(["cheese"]);
+const plan = ref("free");
+const notifications = ref(true);
 const liveState = ref<ButtonSlotState>({
   isPressed: false,
   isHovered: false,
@@ -450,6 +459,53 @@ async function onUploadPress() {
               <InputOTP.Slot :index="3" />
             </InputOTP.Group>
           </InputOTP>
+        </div>
+      </section>
+
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Choice controls</h2>
+        </div>
+        <div class="flex max-w-md flex-col gap-4">
+          <CheckboxGroup v-model="toppings" name="toppings">
+            <Label>Toppings</Label>
+            <Checkbox value="cheese">
+              <Checkbox.Content>
+                <Checkbox.Control><Checkbox.Indicator /></Checkbox.Control>
+                Cheese
+              </Checkbox.Content>
+            </Checkbox>
+            <Checkbox value="tomato">
+              <Checkbox.Content>
+                <Checkbox.Control><Checkbox.Indicator /></Checkbox.Control>
+                Tomato
+              </Checkbox.Content>
+            </Checkbox>
+          </CheckboxGroup>
+          <RadioGroup v-model="plan" name="plan">
+            <Label>Plan</Label>
+            <Radio value="free">
+              <Radio.Content>
+                <Radio.Control><Radio.Indicator /></Radio.Control>
+                Free
+              </Radio.Content>
+            </Radio>
+            <Radio value="pro">
+              <Radio.Content>
+                <Radio.Control><Radio.Indicator /></Radio.Control>
+                Pro
+              </Radio.Content>
+            </Radio>
+          </RadioGroup>
+          <SwitchGroup>
+            <Switch v-model:is-selected="notifications" name="notifications">
+              <Switch.Content>
+                <Switch.Control><Switch.Thumb /></Switch.Control>
+                Notifications
+              </Switch.Content>
+            </Switch>
+          </SwitchGroup>
         </div>
       </section>
 

@@ -141,3 +141,21 @@ export {
   REGEXP_ONLY_DIGITS_AND_CHARS,
 } from "./input-otp";
 export type { InputOTPVariant } from "./input-otp";
+
+export { Checkbox } from "./checkbox";
+export type { CheckboxFieldRenderProps, CheckboxVariant } from "./checkbox";
+
+export { CheckboxGroup } from "./checkbox-group";
+export type { CheckboxGroupSlotState } from "./checkbox-group";
+
+export { Radio } from "./radio";
+export type { RadioFieldRenderProps } from "./radio";
+
+export { RadioGroup } from "./radio-group";
+export type { RadioGroupOrientation, RadioGroupSlotState, RadioGroupVariant } from "./radio-group";
+
+export { Switch } from "./switch";
+export type { SwitchFieldRenderProps, SwitchSize } from "./switch";
+
+export { SwitchGroup } from "./switch-group";
+export type { SwitchGroupOrientation } from "./switch-group";

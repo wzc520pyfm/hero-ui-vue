@@ -179,3 +179,15 @@ export type {
   DisclosureGroupSlotState,
   UseDisclosureGroupNavigationProps,
 } from "./disclosure-group";
+
+export {
+  Accordion,
+  AccordionBody,
+  AccordionHeading,
+  AccordionIndicator,
+  AccordionItem,
+  AccordionPanel,
+  AccordionRoot,
+  AccordionTrigger,
+} from "./accordion";
+export type { AccordionItemSlotState, AccordionSlotState, AccordionVariant } from "./accordion";

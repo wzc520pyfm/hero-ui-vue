@@ -44,54 +44,7 @@ HeroUI's theming system is built on top of [Tailwind CSS v4](https://tailwindcss
 <html class="dark" data-theme="dark">
 ```
 
-**Switch themes programmatically with [next-themes](https://github.com/pacocoursey/next-themes) (For Next.js):**
-
-First, wrap your app with `ThemeProvider`:
-
-```tsx
-// app/providers.tsx
-"use client";
-
-
-export function Providers({ children }: { children: React.ReactNode }) {
-  return (
-    <ThemeProvider attribute="class" defaultTheme="light">
-      {children}
-    </ThemeProvider>
-  );
-}
-```
-
-```tsx
-// app/layout.tsx
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <body class="bg-background text-foreground">
-        <Providers>{children}</Providers>
-      </body>
-    </html>
-  );
-}
-```
-
-Then use `useTheme` to toggle between themes:
-
-```tsx
-"use client";
-
-
-export function ThemeSwitch() {
-  const { theme, setTheme } = useTheme();
-
-  return (
-    <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-      Toggle {theme === "dark" ? "Light" : "Dark"} Mode
-    </button>
-  );
-}
-```
+**Switch themes programmatically:** Official `useTheme` and `next-themes` are React/Next.js APIs and have not been ported — `@hero-ui-vue/vue` does not export a theme hook. Toggle the `dark` / `light` class and `data-theme` on `<html>` yourself. See [Dark Mode](/vue/getting-started/dark-mode) for a Vue example.
 
 **Override colors:**
 
@@ -109,7 +62,7 @@ export function ThemeSwitch() {
 
 > **Note**: See [Colors](/vue/getting-started/colors) for the complete color palette and visual reference.
 
-> **Dark mode**: For a complete setup guide with `next-themes` and HeroUI's `useTheme` hook, see [Dark Mode](/vue/getting-started/dark-mode).
+> **Dark mode**: For a complete Vue setup (apply the `dark` class and `data-theme`; `useTheme` is not ported), see [Dark Mode](/vue/getting-started/dark-mode).
 
 **Create your own theme:**
 

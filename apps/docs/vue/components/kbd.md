@@ -129,7 +129,9 @@ The Kbd component uses these CSS classes ([View source styles](https://github.co
 | `children`  | `React.ReactNode` | -       | The symbol or text to display (e.g., ⌘, ⌥, ⇧)                                                                                          |
 | `className` | `string` | -       | Custom CSS classes                                                                                                                       |
 
-### Kbd.Key
+### Kbd.Content
+
+This port implements `Kbd.Content` only (official source and examples also use `Content`). There is no `Kbd.Key` export.
 
 | Prop        | Type              | Default | Description                        |
 | ----------- | ----------------- | ------- | ---------------------------------- |

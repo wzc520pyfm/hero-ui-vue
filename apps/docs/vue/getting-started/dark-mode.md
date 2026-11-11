@@ -8,7 +8,7 @@ Adapted from the official [Hero UI React v3 getting started guides](https://hero
 :::
 
 ::: tip
-Hero UI dark mode is CSS-driven. In Vue, toggle the `dark` class and `data-theme="dark"` on `<html>`. Official `useTheme` from `@heroui/react` and `next-themes` are React/Next.js APIs; this page shows the same CSS contract plus a Vue example. This docs site also syncs VitePress's `.dark` class to `data-theme`.
+Hero UI dark mode is CSS-driven. In Vue, toggle the `dark` class and `data-theme="dark"` on `<html>`. Official `useTheme` from `@heroui/react` and `next-themes` are React/Next.js APIs and have not been ported — `@hero-ui-vue/vue` does not export `useTheme`. This page shows the same CSS contract plus a Vue example. This docs site also syncs VitePress's `.dark` class to `data-theme`.
 :::
 
 
@@ -32,7 +32,7 @@ HeroUI's built-in light and dark themes respond to both `.light` / `.dark` class
 
 ## Vue example
 
-Toggle the official CSS contract (`class="dark"` and `data-theme`) on `document.documentElement`. VitePress already applies `.dark`; this docs site also writes `data-theme`.
+Toggle the official CSS contract (`class="dark"` and `data-theme`) on `document.documentElement`. VitePress already applies `.dark`; this docs site also writes `data-theme`. Persist the user's choice yourself (for example in `localStorage`) — there is no `useTheme` hook to import.
 
 ```vue
 <script setup lang="ts">
@@ -70,196 +70,17 @@ onMounted(() => {
 ```
 
 
-## Next.js with next-themes
-
-Use [next-themes](https://github.com/pacocoursey/next-themes) when you need theme persistence, system preference support, and no flash before hydration in a Next.js app.
-
-### Install next-themes
-
-**npm**
-
-```bash
-    npm i next-themes
-    ```
-
-**pnpm**
-
-```bash
-    pnpm add next-themes
-    ```
-
-**yarn**
-
-```bash
-    yarn add next-themes
-    ```
-
-**bun**
-
-```bash
-    bun add next-themes
-    ```
-
-
-### App Router
-
-Create a client provider for `next-themes`.
-
-```tsx
-// app/providers.tsx
-"use client";
-
-
-export function Providers({children}: {children: React.ReactNode}) {
-  return (
-    <NextThemesProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-    >
-      {children}
-    </NextThemesProvider>
-  );
-}
-```
-
-Wrap your app with the provider from the root layout. Add `suppressHydrationWarning` to `<html>` because `next-themes` updates that element before hydration.
-
-```tsx
-// app/layout.tsx
-
-
-export default function RootLayout({children}: {children: React.ReactNode}) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <body class="bg-background text-foreground">
-        <Providers>{children}</Providers>
-      </body>
-    </html>
-  );
-}
-```
-
-### Theme switcher
-
-Use `useTheme` from `next-themes` inside a client component. Delay rendering until mount because the active theme is not known during SSR.
-
-```tsx
-// app/components/theme-switcher.tsx
-"use client";
-
-
-export function ThemeSwitcher() {
-  const [mounted, setMounted] = useState(false);
-  const {resolvedTheme, setTheme, theme} = useTheme();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
-
-  const activeTheme = theme === "system" ? resolvedTheme : theme;
-
-  return (
-    <div class="flex items-center gap-2">
-      <Button
-        variant={activeTheme === "light" ? "primary" : "secondary"}
-        @press={() => setTheme("light")}
-      >
-        Light
-      </Button>
-      <Button
-        variant={activeTheme === "dark" ? "primary" : "secondary"}
-        @press={() => setTheme("dark")}
-      >
-        Dark
-      </Button>
-      <Button variant={theme === "system" ? "primary" : "secondary"} @press={() => setTheme("system")}>
-        System
-      </Button>
-    </div>
-  );
-}
-```
-
-### Pages Router
-
-For `pages/`, wrap your application in `pages/_app.tsx`.
-
-```tsx
-// pages/_app.tsx
-
-
-export default function App({Component, pageProps}: AppProps) {
-  return (
-    <NextThemesProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-    >
-      <Component {...pageProps} />
-    </NextThemesProvider>
-  );
-}
-```
-
 ## Using custom theme names
 
-The `attribute="class"` setup works well for the built-in `light` and `dark` themes. If your custom theme CSS is written with `data-theme` selectors, configure `next-themes` to write `data-theme` instead.
+Built-in `light` and `dark` themes respond to both the class and `data-theme`. If your custom theme CSS is written with `data-theme` selectors, set that attribute on `<html>`. When the custom theme is dark, also keep the `dark` class in sync. See [Theming](/vue/getting-started/theming) for defining custom theme CSS.
 
-```tsx
-<NextThemesProvider
-  attribute="data-theme"
-  defaultTheme="system"
-  enableSystem
-  themes={["light", "dark", "ocean", "ocean-dark"]}
->
-  {children}
-</NextThemesProvider>
+```html
+<html data-theme="ocean">
+  <body class="bg-background text-foreground">
+    <!-- Your app -->
+  </body>
+</html>
 ```
-
-When you pass a custom `themes` list, include `"light"` and `"dark"` if you still want the built-in themes available.
-
-## React with useTheme
-
-Use HeroUI's `useTheme` hook when you are building a plain React app, such as Vite or Create React App, and do not need `next-themes`.
-
-The hook is exported from `@hero-ui-vue/vue`. It stores the selected theme in `localStorage`, resolves `"system"` from the user's OS preference, and applies both the class and `data-theme` attribute to `<html>`.
-
-```tsx
-// src/components/theme-switcher.tsx
-
-export function ThemeSwitcher() {
-  const {resolvedTheme, setTheme, theme} = useTheme("system");
-
-  return (
-    <div class="flex items-center gap-2">
-      <Button
-        variant={resolvedTheme === "light" ? "primary" : "secondary"}
-        @press={() => setTheme("light")}
-      >
-        Light
-      </Button>
-      <Button
-        variant={resolvedTheme === "dark" ? "primary" : "secondary"}
-        @press={() => setTheme("dark")}
-      >
-        Dark
-      </Button>
-      <Button variant={theme === "system" ? "primary" : "secondary"} @press={() => setTheme("system")}>
-        System
-      </Button>
-    </div>
-  );
-}
-```
-
-::: warning
-Use one theme controller per app. In Next.js, prefer `next-themes` and its `useTheme` hook. In plain React apps, use `useTheme` from `@hero-ui-vue/vue`.
-:::
 
 
 ## Styling for both themes
@@ -281,4 +102,3 @@ Use the `dark:` variant for one-off changes that only apply in dark mode:
   Custom dark-mode adjustment
 </div>
 ```
-

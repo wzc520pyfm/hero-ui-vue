@@ -8,7 +8,9 @@
   "license": "MIT",
   "scripts": {
     "dev": "pnpm --filter @hero-ui-vue/playground dev",
-    "build": "pnpm --filter @hero-ui-vue/playground build",
+    "docs:dev": "pnpm --filter @hero-ui-vue/docs dev",
+    "docs:build": "pnpm --filter @hero-ui-vue/docs build",
+    "build": "pnpm --filter @hero-ui-vue/playground build && pnpm --filter @hero-ui-vue/docs build && node scripts/copy-docs.mjs",
     "preview": "pnpm --filter @hero-ui-vue/playground preview",
     "test": "vitest run",
     "test:watch": "vitest"

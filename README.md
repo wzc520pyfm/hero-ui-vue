@@ -37,7 +37,8 @@ Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/sty
 ## 架构（类似 shadcn-ui）
 
 ```
-apps/playground          可部署的演示（Vite）
+apps/playground          可部署的演示（Vite），站点根路径 /
+apps/docs                中英双语文档站（VitePress），部署在同一 Vercel 项目的 /docs/
 packages/vue             公开组件 API（不把 Reka 类型/props 当成稳定合约）
 packages/behavior        无样式行为层：composables + data-* 约定 + 可替换适配器
                          └── adapters/reka   当前实现（Reka Primitive，内部）
@@ -88,18 +89,29 @@ pnpm test
 pnpm dev
 ```
 
-Playground 默认 http://localhost:5173。构建：
+Playground 默认 http://localhost:5173。文档站：
+
+```bash
+pnpm docs:dev
+```
+
+文档开发服务器默认 http://localhost:5173/docs/（若端口被占用会顺延）。构建 playground 与文档，并把文档拷到 `apps/playground/dist/docs`：
 
 ```bash
 pnpm build
 ```
 
-## 演示站点
+只构建文档：`pnpm docs:build`（输出在 `apps/docs/.vitepress/dist`）。
 
-Playground：https://hero-ui-vue.vercel.app
+## 演示与文档站点
 
-GitHub 仓库保持 **private**。生产域名 `hero-ui-vue.vercel.app` 当前可直接打开。同项目的 `*.vercel.app` 预览别名启用了 Vercel Authentication，需用有权限的 Vercel 账号（wzc520pyfm）登录后访问。不要为了分享演示而把 GitHub 仓库改成 public。
+两者部署在**同一个**已有 Vercel 项目 `hero-ui-vue`（`prj_YXeaeO8NKbGYNG38nPq3pR0fAOAf`，团队 `wzc520pyfms-projects`）上，没有新开付费方案：
+
+- Playground（站点根路径）：https://hero-ui-vue.vercel.app
+- 文档（`/docs/`）：https://hero-ui-vue.vercel.app/docs/ ，英文 `/docs/vue/...`，中文 `/docs/zh/vue/...`
+
+GitHub 仓库保持 **private**。生产域名 `hero-ui-vue.vercel.app` 当前可直接打开，不要收紧其保护。同项目的 `*.vercel.app` 预览别名启用了 Vercel Authentication，需用有权限的 Vercel 账号（wzc520pyfm）登录后访问。不要为了分享演示而把 GitHub 仓库改成 public。文档站要等本 PR 合入 `main` 后才会出现在生产域名上。
 
 ## 许可证
 
-本仓库源码为 MIT。依赖 `@heroui/styles` 为 Apache-2.0，`reka-ui` 为 MIT，详见 [NOTICE](./NOTICE)。
+本仓库源码为 MIT。依赖 `@heroui/styles` 为 Apache-2.0，`reka-ui` 为 MIT。`apps/docs` 对照官方 Hero UI React 文档结构改写（Apache-2.0），详见 [NOTICE](./NOTICE)。

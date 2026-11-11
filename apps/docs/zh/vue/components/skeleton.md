@@ -1,0 +1,223 @@
+---
+title: Skeleton 骨架屏
+description: Skeleton 用于展示加载状态，并预览组件的预期形状。
+---
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/skeleton) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
+| `className` | `class` |
+| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
+
+
+## 用法
+
+```tsx
+```
+
+<Demo name="skeleton/Basic" />
+
+
+## 示例
+
+### 文本内容
+
+<Demo name="skeleton/TextContent" />
+
+
+### 用户资料
+
+<Demo name="skeleton/UserProfile" />
+
+
+### 列表项
+
+<Demo name="skeleton/List" />
+
+
+### 网格
+
+<Demo name="skeleton/Grid" />
+
+
+### 单次闪烁
+
+同步的 shimmer 效果会一次性扫过所有骨架元素。在父容器上应用 `skeleton--shimmer` 类，并将子骨架的 `animationType` 设为 `"none"`。
+
+<Demo name="skeleton/SingleShimmer" />
+
+### 动画类型
+
+<Demo name="skeleton/AnimationTypes" />
+
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="skeleton/CustomStyles" />
+
+
+### 全局 CSS
+
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  /* Base skeleton styles */
+  .skeleton {
+    @apply bg-surface-secondary/50; /* Change base background */
+  }
+
+  /* Shimmer animation gradient */
+  .skeleton--shimmer:before {
+    @apply viasurface; /* Change shimmer gradient color */
+  }
+
+  /* Pulse animation */
+  .skeleton--pulse {
+    @apply animate-pulse opacity-75; /* Customize pulse animation */
+  }
+
+  /* No animation variant */
+  .skeleton--none {
+    @apply opacity-50; /* Style for static skeleton */
+  }
+}
+```
+
+### 全局动画配置
+
+可在全局 CSS 中通过 `--skeleton-animation` 变量为所有 Skeleton 组件设置默认动画类型：
+
+```css
+/* 全局 CSS 文件 */
+:root {
+  /* 可选值：shimmer、pulse、none */
+  --skeleton-animation: pulse;
+}
+
+/* 也可为浅色/深色主题设置不同值 */
+.light, [data-theme="light"] {
+  --skeleton-animation: shimmer;
+}
+
+.dark, [data-theme="dark"] {
+  --skeleton-animation: pulse;
+}
+```
+
+在单个组件上指定 `animationType` 属性会覆盖此全局设置。
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+
+### 全局动画配置
+
+你可以通过在应用中定义 `--skeleton-animation` CSS 变量，为所有 Skeleton 设置默认动画类型：
+
+```css
+/* In your global CSS file */
+:root {
+  /* Possible values: shimmer, pulse, none */
+  --skeleton-animation: pulse;
+}
+
+/* You can also set different values for light/dark themes */
+.light, [data-theme="light"] {
+  --skeleton-animation: shimmer;
+}
+
+.dark, [data-theme="dark"] {
+  --skeleton-animation: pulse;
+}
+```
+
+在单个组件上指定 `animationType` 时，会覆盖上述全局设置。
+
+
+
+### CSS 类
+
+Skeleton 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/skeleton.css)）：
+
+#### 基础类
+`.skeleton` - 包含背景与圆角等基础骨架样式
+
+#### 动画变体类
+- `.skeleton--shimmer` - 添加带渐变效果的闪烁动画（默认）
+- `.skeleton--pulse` - 使用 Tailwind 的 `animate-pulse` 添加脉冲动画
+- `.skeleton--none` - 无动画的静态骨架
+
+### 动画
+
+Skeleton 支持三种动画类型，视觉效果各不相同：
+
+#### 闪烁动画
+
+闪烁效果会在骨架元素上移动渐变：
+
+```css
+.skeleton--shimmer:before {
+  @apply animate-skeleton via-surface-3 absolute inset-0 -translate-x-full
+         bg-gradient-to-r from-transparent to-transparent content-[''];
+}
+```
+
+闪烁动画在主题中通过以下方式定义：
+
+```css
+@theme inline {
+  --animate-skeleton: skeleton 2s linear infinite;
+
+  @keyframes skeleton {
+    100% {
+      transform: translateX(200%);
+    }
+  }
+}
+```
+
+#### 脉冲动画
+
+脉冲动画使用 Tailwind 内置的 `animate-pulse` 工具类：
+
+```css
+.skeleton--pulse {
+  @apply animate-pulse;
+}
+```
+
+#### 无动画
+
+用于不需要任何动画的静态骨架：
+
+```css
+.skeleton--none {
+  /* No animation styles applied */
+}
+```
+
+## API 参考
+
+### Skeleton
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `animationType` | `"shimmer" \| "pulse" \| "none"` | `"shimmer"` 或 CSS 变量 | Skeleton 的动画类型；也可通过 `--skeleton-animation` CSS 变量进行全局配置 |
+| `className` | `string` | - | 额外的 CSS 类名 |
+
+## 相关组件
+

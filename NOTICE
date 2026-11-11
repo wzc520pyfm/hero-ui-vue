@@ -9,5 +9,18 @@ depends on third-party packages (it does not vendor their source):
 - reka-ui (MIT License), Copyright Unovue
   https://github.com/unovue/reka-ui
 
+Documentation under apps/docs adapts the structure, section headings, API
+tables, styling references, and examples of the official Hero UI React v3
+documentation (Apache License 2.0), Copyright HeroUI / heroui-inc
+https://github.com/heroui-inc/heroui
+https://heroui.com/docs/react/components
+The pages have been rewritten in Vue. Official source links are included
+on each docs page.
+
+Keyboard symbol maps used by Kbd.Abbr follow the official Hero UI kbd
+constants (Apache License 2.0). Default SVG paths for Hero UI status /
+close / external-link icons used by Alert, CloseButton, and Link likewise
+follow official Hero UI assets (Apache License 2.0).
+
 See each package's LICENSE file in node_modules (or its upstream repository)
-for the full license text.
+for the full license text. This repository itself is licensed under MIT.

@@ -1,6 +1,6 @@
 {
   "framework": "vite",
   "installCommand": "pnpm install",
-  "buildCommand": "pnpm --filter @hero-ui-vue/playground build",
+  "buildCommand": "pnpm build",
   "outputDirectory": "apps/playground/dist"
 }

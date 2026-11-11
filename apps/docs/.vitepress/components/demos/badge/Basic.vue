@@ -1,0 +1,11 @@
+<script setup lang="ts">
+import { Badge } from "@hero-ui-vue/vue";
+</script>
+<template>
+  <Badge>
+    <Badge.Anchor>
+      <div class="h-10 w-10 rounded-medium bg-default" />
+    </Badge.Anchor>
+    <Badge.Label>5</Badge.Label>
+  </Badge>
+</template>

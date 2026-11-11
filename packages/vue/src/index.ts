@@ -492,3 +492,21 @@ export {
 export type { TimeValue } from "./time-field";
 
 export type { DateSegment, DateSegmentType, Granularity, HourCycle, DateInputGroupVariant } from "./date-input-group";
+
+export {
+  DatePicker,
+  DatePickerRoot,
+  DatePickerTrigger,
+  DatePickerTriggerIndicator,
+  DatePickerPopover,
+} from "./date-picker";
+
+export {
+  DateRangePicker,
+  DateRangePickerRoot,
+  DateRangePickerTrigger,
+  DateRangePickerTriggerIndicator,
+  DateRangePickerPopover,
+  DateRangePickerRangeSeparator,
+} from "./date-range-picker";
+export type { DateRangePickerValue } from "./date-range-picker";

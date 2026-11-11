@@ -5,7 +5,7 @@ import {
   type DateValue,
   type DayOfWeek,
 } from "@internationalized/date";
-import { computed, defineComponent, h, provide, ref, type PropType } from "vue";
+import { computed, defineComponent, h, inject, provide, ref, type PropType } from "vue";
 import { useControllableValue } from "../field/use-controllable";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
@@ -45,6 +45,7 @@ import {
   type VisibleDuration,
 } from "../calendar-core/use-calendar-view";
 import type { CalendarSelectionMode } from "../calendar-core/utils";
+import { datePickerBindingKey } from "../date-picker/binding";
 
 export type CalendarValue = DateValue | DateValue[] | null;
 
@@ -96,18 +97,28 @@ const CalendarRoot = defineComponent({
     "year-picker-open-change": (_value: boolean) => true,
   },
   setup(props, { attrs, emit, slots }) {
-    const locale = computed(() => props.locale || defaultLocale());
+    const picker = inject(datePickerBindingKey, null);
+    const locale = computed(() => props.locale || picker?.locale.value || defaultLocale());
     const duration = computed(() => resolveDuration(props.visibleDuration));
-    const bounds = computed(() => resolveMinMax(props.minValue, props.maxValue));
+    const minValue = computed(() => props.minValue ?? picker?.minValue.value);
+    const maxValue = computed(() => props.maxValue ?? picker?.maxValue.value);
+    const bounds = computed(() => resolveMinMax(minValue.value, maxValue.value));
+    const isDisabled = computed(() => props.isDisabled || (picker?.isDisabled.value ?? false));
+    const isReadOnly = computed(() => props.isReadOnly || (picker?.isReadOnly.value ?? false));
 
     const valueState = useControllableValue<CalendarValue>({
-      modelValue: () => props.modelValue,
+      modelValue: () =>
+        props.modelValue !== undefined ? props.modelValue : picker ? picker.dateValue.value : undefined,
       value: () => props.value,
       defaultValue: () => props.defaultValue,
       fallback: null,
       onChange: (value) => {
         emit("update:modelValue", value);
         emit("change", value);
+        if (picker && props.selectionMode !== "multiple") {
+          picker.setDateValue(asSingleDate(value));
+          picker.closeOnComplete();
+        }
       },
     });
 
@@ -199,7 +210,7 @@ const CalendarRoot = defineComponent({
     }
 
     function selectDate(date: CalendarDate) {
-      if (props.isReadOnly || props.isDisabled) return;
+      if (isReadOnly.value || isDisabled.value) return;
       if (props.isDateUnavailable?.(date)) return;
       if (date.compare(bounds.value.min) < 0 || date.compare(bounds.value.max) > 0) return;
       if (props.selectionMode === "multiple") {
@@ -252,10 +263,10 @@ const CalendarRoot = defineComponent({
       weeksInMonth: computed(() => props.weeksInMonth),
       minValue: computed(() => bounds.value.min),
       maxValue: computed(() => bounds.value.max),
-      isDisabled: computed(() => props.isDisabled),
-      isReadOnly: computed(() => props.isReadOnly),
+      isDisabled,
+      isReadOnly,
       isInvalid: computed(() => props.isInvalid),
-      isDateUnavailable: (date) => !!props.isDateUnavailable?.(date),
+      isDateUnavailable: (date) => !!(props.isDateUnavailable?.(date) || picker?.isDateUnavailable?.(date)),
       isDateDisabled: (date) =>
         date.compare(bounds.value.min) < 0 || date.compare(bounds.value.max) > 0,
       isSelected: (date) => containsDate(valueState.current.value, date),
@@ -281,9 +292,9 @@ const CalendarRoot = defineComponent({
           ...omitClass(attrs as Record<string, unknown>),
           class: calendarSlots.base({ class: normalizeClass(attrs.class) }),
           "data-slot": "calendar",
-          "data-disabled": props.isDisabled ? "true" : undefined,
+          "data-disabled": isDisabled.value ? "true" : undefined,
           "data-invalid": props.isInvalid ? "true" : undefined,
-          "data-readonly": props.isReadOnly ? "true" : undefined,
+          "data-readonly": isReadOnly.value ? "true" : undefined,
           "data-open": yearPickerState.current.value ? "true" : undefined,
           role: "application",
           onKeydown,

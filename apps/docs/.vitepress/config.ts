@@ -66,6 +66,18 @@ const enSidebar: DefaultTheme.Sidebar = [
     ],
   },
   {
+    text: "Overlays",
+    items: [
+      { text: "AlertDialog", link: "/vue/components/alert-dialog" },
+      { text: "Drawer", link: "/vue/components/drawer" },
+      { text: "Modal", link: "/vue/components/modal" },
+      { text: "Popover", link: "/vue/components/popover" },
+      { text: "Sheet", link: "/vue/components/sheet" },
+      { text: "Toast", link: "/vue/components/toast" },
+      { text: "Tooltip", link: "/vue/components/tooltip" },
+    ],
+  },
+  {
     text: "Typography",
     items: [
       { text: "Kbd", link: "/vue/components/kbd" },
@@ -169,6 +181,18 @@ const zhSidebar: DefaultTheme.Sidebar = [
       { text: "Tabs", link: "/zh/vue/components/tabs" },
       { text: "Breadcrumbs", link: "/zh/vue/components/breadcrumbs" },
       { text: "Pagination", link: "/zh/vue/components/pagination" },
+    ],
+  },
+  {
+    text: "浮层",
+    items: [
+      { text: "AlertDialog", link: "/zh/vue/components/alert-dialog" },
+      { text: "Drawer", link: "/zh/vue/components/drawer" },
+      { text: "Modal", link: "/zh/vue/components/modal" },
+      { text: "Popover", link: "/zh/vue/components/popover" },
+      { text: "Sheet", link: "/zh/vue/components/sheet" },
+      { text: "Toast", link: "/zh/vue/components/toast" },
+      { text: "Tooltip", link: "/zh/vue/components/tooltip" },
     ],
   },
   {

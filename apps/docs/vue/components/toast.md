@@ -1,0 +1,242 @@
+---
+title: Toast
+description: Display temporary notifications and messages to users with automatic dismissal and customizable placement
+---
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/toast) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `toast()` / `toast.success` / `toast.info` / `toast.warning` / `toast.danger` | same; `toast.info` maps to the `accent` variant |
+| `toast.promise` / `toast.update` / `toast.close` / `toast.clear` / `toast.pauseAll` / `toast.resumeAll` | same |
+| `ToastQueue` | same (no React Aria runtime) |
+| `Toast.Provider` `queue` / `placement` / `gap` / `maxVisibleToasts` / `hotkey` / `isExpanded` | same |
+| Provider `children({ toast })` | scoped slot `{ toast, isLoading }` |
+| `actionProps.onPress` | same (`onPress` on the action button, or `@press` in a custom render) |
+| `className` | `class` |
+
+Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
+
+## Usage
+
+```tsx
+import { toast, Toast } from "@hero-ui-vue/vue";
+```
+
+<Demo name="toast/Default" />
+
+## Anatomy
+
+```tsx
+import { Toast } from "@hero-ui-vue/vue";
+
+export default () => (
+  <Toast.Provider>
+    <Toast>
+      <Toast.Indicator />
+      <Toast.Content>
+        <Toast.Title />
+        <Toast.Description />
+      </Toast.Content>
+      <Toast.ActionButton />
+      <Toast.CloseButton />
+    </Toast>
+  </Toast.Provider>
+)
+```
+
+The default `toast()` helper writes to the shared `toastQueue`. Mount a single `<Toast.Provider />` at the application root (this documentation site does that in the VitePress layout). Demos that need a private stack pass their own `ToastQueue` to `queue`.
+
+## Examples
+
+### Variants
+
+<Demo name="toast/Variants" />
+
+### Placements
+
+<Demo name="toast/Placements" />
+
+### Expanded Stack
+
+<Demo name="toast/Expanded" />
+
+### Simple Toasts
+
+<Demo name="toast/Simple" />
+
+### Custom Indicators
+
+<Demo name="toast/CustomIndicator" />
+
+### Custom Toast Rendering
+
+<Demo name="toast/CustomToast" />
+
+### Promise & Loading
+
+<Demo name="toast/Promise" />
+
+### Callbacks
+
+<Demo name="toast/Callbacks" />
+
+### Custom Queues
+
+<Demo name="toast/CustomQueue" />
+
+### Setup
+
+Add a provider once at the root of your app:
+
+```tsx
+import { Toast } from "@hero-ui-vue/vue";
+
+export default {
+  setup() {
+    return () => (
+      <>
+        <Toast.Provider />
+        {/* app */}
+      </>
+    );
+  },
+};
+```
+
+Then call `toast()` from anywhere. For isolated stacks (different placements or limits), construct a `ToastQueue` and pass it to a dedicated provider.
+
+## Customization
+
+### Tailwind CSS
+
+<Demo name="toast/CustomStyles" />
+
+### Global CSS
+
+```css
+@layer components {
+  .toast {
+    @apply rounded-xl;
+  }
+  .toast__title {
+    @apply font-semibold;
+  }
+}
+```
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+
+### CSS Classes
+
+The Toast component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/toast.css)):
+
+#### Base Classes
+
+- `.toast`, `.toast-region`
+- `.toast__content`, `.toast__indicator`, `.toast__title`, `.toast__description`
+- `.toast__action`, `.toast__close-button`
+
+#### Variant Classes
+
+- `.toast--default`, `.toast--accent`, `.toast--success`, `.toast--warning`, `.toast--danger`
+
+### Interactive States
+
+- Frontmost: `[data-frontmost]`
+- Index: `[data-index]`
+- Placement: `[data-placement="*"]`
+- Entering / exiting: `[data-entering]`, `[data-exiting]`
+- Expanded: `[data-expanded]`
+- Hidden: `[data-hidden]` (beyond `maxVisibleToasts`)
+
+## API Reference
+
+### Toast.Provider
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placement` | `"top start" \| "top" \| "top end" \| "bottom start" \| "bottom" \| "bottom end"` | `"bottom"` | Region placement |
+| `gap` | `number` | `12` | Gap between toasts in pixels |
+| `isExpanded` | `boolean` | `false` | Force the expanded stack layout (does not pause timers) |
+| `maxVisibleToasts` | `number` | `3` | Maximum visible toasts |
+| `hotkey` | `string[]` | `["altKey", "KeyT"]` | Focuses the region (`Alt+T`). Pass `[]` to disable |
+| `scaleFactor` | `number` | `0.05` | Scale of stacked toasts |
+| `width` | `number \| string` | `460` | Toast width |
+| `queue` | `ToastQueue` | the default `toastQueue` | Custom queue |
+| default slot | `{ toast, isLoading }` | default layout | Custom render |
+
+Hovering or focusing the region pauses auto-dismiss timers.
+
+### Toast
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `toast` | `QueuedToast` | required | Queue item |
+| `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | Visual variant |
+| `placement` / `scaleFactor` | inherited | - | Usually inherited from Provider |
+
+Content, Indicator, Title, Description, ActionButton, and CloseButton accept `class` and the default slot. Indicator falls back to the variant icon. `indicator: null` hides the indicator; `isLoading` shows a `Spinner`.
+
+### ToastQueue
+
+A `ToastQueue` stores state outside the component tree so you can trigger toasts from anywhere.
+
+#### Constructor Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `exitDuration` | `number` | `300` | How long a closing toast stays mounted |
+| `maxVisibleToasts` | `number` | `3` | Visual limit |
+| `wrapUpdate` | `(fn: () => void) => void` | - | Wrap state updates |
+
+#### Methods
+
+`add`, `update`, `close`, `pauseAll`, `resumeAll`, `clear`, `subscribe`. `update` returns `false` when the key no longer exists; omitting `timeout` keeps the current countdown.
+
+### toast Function
+
+```tsx
+import { toast } from "@hero-ui-vue/vue";
+
+toast("Event has been created");
+toast.success("File saved");
+toast.info("New update available"); // accent
+toast.warning("Please check your settings");
+toast.danger("Something went wrong");
+
+const eventId = toast("Event has been created", {
+  description: "Your event has been scheduled for tomorrow",
+  timeout: 5000,
+  onClose: () => {},
+  actionProps: { children: "View", onPress: () => toast.close(eventId) },
+});
+
+toast.update(eventId, "Updated title", { timeout: 4000 });
+toast.promise(upload(), {
+  loading: "Uploading...",
+  success: (data) => `Uploaded ${data.name}`,
+  error: (err) => err.message,
+});
+```
+
+Default timeout is `4000` ms. `timeout: 0` keeps the toast open. `toast.promise` adds a persistent loading toast, then `update`s it in place and starts the default countdown.
+
+## Accessibility
+
+Each toast implements the [WAI-ARIA alertdialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/), grouped inside a labeled landmark region:
+
+- **Landmark region**: Toasts render in a labeled region; `Alt+T` (configurable via `hotkey`) moves focus to it. Override the label with `aria-label`.
+- **Keyboard**: Tab reaches visible toast controls.
+- **Screen readers**: Each toast uses `role="alertdialog"` with title and description.
+- **Timers**: Auto-dismiss pauses while the stack is hovered or focused.
+
+## Related Components
+
+- [Alert](/vue/components/alert)

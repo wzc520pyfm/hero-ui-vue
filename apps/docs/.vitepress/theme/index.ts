@@ -1,6 +1,7 @@
 import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme";
-import { watch } from "vue";
+import { Toast } from "@hero-ui-vue/vue";
+import { h, watch } from "vue";
 import Demo from "./Demo.vue";
 import "./style.css";
 
@@ -14,6 +15,10 @@ function syncHeroTheme() {
 
 export default {
   extends: DefaultTheme,
+  Layout: () =>
+    h(DefaultTheme.Layout, null, {
+      "layout-bottom": () => h(Toast.Provider),
+    }),
   enhanceApp({ app, router }) {
     app.component("Demo", Demo);
     if (typeof window !== "undefined") {

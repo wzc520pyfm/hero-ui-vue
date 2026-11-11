@@ -34,24 +34,24 @@ import { ErrorMessage } from "@hero-ui-vue/vue";
 ## Anatomy
 
 ```tsx
-import { TagGroup, Tag, Label, Description, ErrorMessage } from "@hero-ui-vue/vue";
+import { TextField, Label, Input, Description, ErrorMessage } from "@hero-ui-vue/vue";
 
-<TagGroup>
+<TextField>
   <Label />
-  <TagGroup.List>
-    <Tag />
-  </TagGroup.List>
+  <Input />
   <Description />
   <ErrorMessage />
-</TagGroup>
+</TextField>
 ```
+
+The official anatomy uses `TagGroup` / `Tag`. Those components are not exported from `@hero-ui-vue/vue` yet, so this page shows the currently implemented Vue composition instead.
 
 ## When to Use
 
 `ErrorMessage` is **not tied to forms**. It's a generic error display component for non-form contexts.
 
 - **Recommended for** non-form components (e.g., `TagGroup`, `Calendar`, collection components)
-- **For form fields**, we recommend using [`FieldError`](/docs/react/components/field-error) instead, which provides form-specific validation features and automatic error handling, following standardized form validation patterns.
+- **For form fields**, we recommend using [`FieldError`](/vue/components/field-error) instead, which provides form-specific validation features and automatic error handling, following standardized form validation patterns.
 
 ## ErrorMessage vs FieldError
 
@@ -60,7 +60,7 @@ import { TagGroup, Tag, Label, Description, ErrorMessage } from "@hero-ui-vue/vu
 | `ErrorMessage` | Non-form components | No | `TagGroup`, `Calendar` |
 | `FieldError` | Form fields (recommended) | Yes | `TextField`, `NumberField`, `Select` |
 
-For form validation, we recommend using `FieldError` as it follows standardized form validation patterns and provides form-specific features. See the [FieldError documentation](/docs/react/components/field-error) and the [Form guide](/docs/react/components/form) for examples and best practices.
+For form validation, we recommend using `FieldError` as it follows standardized form validation patterns and provides form-specific features. See the [FieldError documentation](/vue/components/field-error) and the [Form guide](/vue/components/form) for examples and best practices.
 
 ## Customization
 

@@ -34,24 +34,24 @@ import { ErrorMessage } from "@hero-ui-vue/vue";
 ## 组件结构
 
 ```tsx
-import { TagGroup, Tag, Label, Description, ErrorMessage } from "@hero-ui-vue/vue";
+import { TextField, Label, Input, Description, ErrorMessage } from "@hero-ui-vue/vue";
 
-<TagGroup>
+<TextField>
   <Label />
-  <TagGroup.List>
-    <Tag />
-  </TagGroup.List>
+  <Input />
   <Description />
   <ErrorMessage />
-</TagGroup>
+</TextField>
 ```
+
+官方结构示例使用 `TagGroup` / `Tag`。这两个组件尚未从 `@hero-ui-vue/vue` 导出，因此这里改为当前已实现的 Vue 写法。
 
 ## 何时使用
 
 `ErrorMessage` **不绑定表单**，是用于非表单上下文的通用错误展示组件。
 
 - **推荐用于** 非表单组件（如 `TagGroup`、`Calendar`、集合类组件）
-- **表单字段** 建议使用 [`FieldError`](/docs/react/components/field-error)，它提供表单专用校验特性与自动错误处理，遵循标准化表单校验模式。
+- **表单字段** 建议使用 [`FieldError`](/zh/vue/components/field-error)，它提供表单专用校验特性与自动错误处理，遵循标准化表单校验模式。
 
 ## ErrorMessage 与 FieldError
 
@@ -60,7 +60,7 @@ import { TagGroup, Tag, Label, Description, ErrorMessage } from "@hero-ui-vue/vu
 | `ErrorMessage` | 非表单组件 | 否 | `TagGroup`、`Calendar` |
 | `FieldError` | 表单字段（推荐） | 是 | `TextField`、`NumberField`、`Select` |
 
-表单校验建议使用 `FieldError`，它遵循标准化表单校验模式并提供表单专用特性。参见 [FieldError 文档](/docs/react/components/field-error) 与 [Form 指南](/docs/react/components/form)。
+表单校验建议使用 `FieldError`，它遵循标准化表单校验模式并提供表单专用特性。参见 [FieldError 文档](/zh/vue/components/field-error) 与 [Form 指南](/zh/vue/components/form)。
 
 ## 自定义样式
 

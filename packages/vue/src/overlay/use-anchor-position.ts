@@ -91,7 +91,8 @@ export function useAnchorPosition(options: {
   const stop = watch(
     () => [options.active.value, options.trigger.value, options.floating.value, options.placement.value, options.offset.value] as const,
     () => {
-      requestAnimationFrame(update);
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(update);
+      else update();
     },
     { flush: "post", immediate: true },
   );

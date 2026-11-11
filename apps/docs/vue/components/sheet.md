@@ -1,0 +1,209 @@
+---
+title: Sheet
+description: Swipeable overlay with native scroll snapping, partial positions, and nested sheets
+---
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/sheet) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| Root `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` on Root (not Backdrop) |
+| `onClose` | `@close` |
+| `snapPoints` / `isDetached` / `isDismissable` | same, on Root |
+| `Sheet.Trigger` | DOM-less wrapper; wrap a pressable child such as `Button` |
+| `Sheet.Close` | DOM-less wrapper that composes child `@press` with close |
+| `Sheet.NestedRoot` | same; must be inside a parent Sheet |
+| `onPress` | `@press` |
+| `Button slot="close"` | same |
+| `className` | `class` |
+
+Numeric snap points are treated as px; a trailing `1` / `"1"` / `"100%"` sentinel is dropped. This port uses the first snap as the initial CSS height and a simplified handle-drag dismiss rather than full React Aria sheet physics. Official Gravity UI / Iconify icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
+
+The official Professions Picker demo uses `ListBox`, `Virtualizer`, `EmptyState`, and (in some revisions) `TagGroup`. Those components are not exported yet (later batches), so the live demo is rewritten with `SearchField` and a simple list.
+
+## Usage
+
+```tsx
+import { Sheet } from "@hero-ui-vue/vue";
+```
+
+<Demo name="sheet/Basic" />
+
+## Anatomy
+
+```tsx
+import { Button, Sheet } from "@hero-ui-vue/vue";
+
+export default () => (
+  <Sheet>
+    <Sheet.Trigger>
+      <Button>Open sheet</Button>
+    </Sheet.Trigger>
+    <Sheet.Backdrop>
+      <Sheet.Content>
+        <Sheet.Dialog>
+          <Sheet.Handle />
+          <Sheet.CloseTrigger />
+          <Sheet.Header>
+            <Sheet.Heading>Details</Sheet.Heading>
+          </Sheet.Header>
+          <Sheet.Body>Sheet content</Sheet.Body>
+          <Sheet.Footer>
+            <Sheet.Close>
+              <Button>Done</Button>
+            </Sheet.Close>
+          </Sheet.Footer>
+        </Sheet.Dialog>
+      </Sheet.Content>
+    </Sheet.Backdrop>
+  </Sheet>
+)
+```
+
+`Sheet.Root` is an alias for `Sheet`. `Sheet.Trigger` wraps a pressable child and is placed directly inside the root. Provide a `Sheet.Heading`, `aria-label`, or `aria-labelledby` for the dialog's accessible name. Use `Sheet.Close`, `Sheet.CloseTrigger`, or a button with `slot="close"` for keyboard-accessible dismissal; the handle is decorative to assistive technology.
+
+## Examples
+
+### Placements
+
+<Demo name="sheet/Placements" />
+
+### Snap Points
+
+<Demo name="sheet/SnapPoints" />
+
+### Snap Points (Sequential)
+
+<Demo name="sheet/SnapPointsSequential" />
+
+### Snap Points (Custom Fade)
+
+<Demo name="sheet/SnapPointsCustomFade" />
+
+### Backdrop Variants
+
+<Demo name="sheet/BackdropVariants" />
+
+### Non-Dismissable
+
+<Demo name="sheet/NonDismissable" />
+
+### Scrollable Content
+
+<Demo name="sheet/ScrollableContent" />
+
+### With Form
+
+<Demo name="sheet/WithForm" />
+
+### Detached
+
+<Demo name="sheet/Detached" />
+
+### Controlled State
+
+<Demo name="sheet/Controlled" />
+
+### Handle Only
+
+<Demo name="sheet/HandleOnly" />
+
+### Nested Sheets
+
+<Demo name="sheet/Nested" />
+
+### Professions Picker
+
+Official `ListBox` / `Virtualizer` / `EmptyState` / `TagGroup` usage is deferred. The demo below uses already-exported components.
+
+<Demo name="sheet/ProfessionsPicker" />
+
+## Customization
+
+### Tailwind CSS
+
+<Demo name="sheet/CustomStyles" />
+
+### Global CSS
+
+```css
+@layer components {
+  .sheet__dialog {
+    @apply rounded-t-3xl;
+  }
+}
+```
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+
+### CSS Classes
+
+#### Base Classes
+
+- `.sheet__overlay`, `.sheet__backdrop`, `.sheet__content`, `.sheet__dialog`
+- `.sheet__header`, `.sheet__heading`, `.sheet__body`, `.sheet__footer`
+- `.sheet__handle`, `.sheet__handle-bar`, `.sheet__close-trigger`
+
+#### Backdrop Variants
+
+- `.sheet__backdrop--opaque` (default), `--blur`, `--transparent`
+
+Only the bottom-most sheet in a nested stack dims the page.
+
+#### Placement Variants
+
+- `.sheet__content--bottom` / `.sheet__dialog--bottom` (default), `--top`, `--left`, `--right`
+
+### Interactive States
+
+`[data-dragging]`, `[data-expanded]`, `[data-has-descendants]`, `[data-detached]`, `[data-snap-points]`, `[data-entering]`, `[data-exiting]`, `[data-closed]`, plus close-button hover/focus/disabled states.
+
+### Data Attributes
+
+Rendered parts expose `data-slot`: `sheet-overlay`, `sheet-backdrop`, `sheet-content`, `sheet-dialog`, `sheet-header`, `sheet-heading`, `sheet-body`, `sheet-footer`, `sheet-handle`, `sheet-handle-bar`, and `sheet-close-trigger`. The root, trigger, and close wrappers do not add DOM elements.
+
+## API Reference
+
+### Sheet / Sheet.Root / Sheet.NestedRoot
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `isOpen` / `defaultOpen` | `boolean` | - / `false` | Open state (`v-model:is-open`) |
+| `snapPoints` | `Array<number \| string>` | - | Partial snap positions; trailing full-height sentinels are dropped |
+| `isDetached` | `boolean` | `false` | Inset spacing and rounded corners |
+| `isDismissable` | `boolean` | `true` | Allow backdrop / Escape dismiss |
+| `onClose` / `@close` | `() => void` | - | Called when the sheet closes |
+
+`Sheet.NestedRoot` must be rendered inside a parent Sheet. The parent gets `data-has-descendants` when the nested sheet is open. Nested sheets do not re-lock body scroll.
+
+### Sheet.Trigger / Sheet.Close
+
+DOM-less wrappers. Trigger opens the nearest sheet (including when composed with `Button` inside a parent body). Close composes the child's press handler with close.
+
+### Sheet.Backdrop / Sheet.Content / Sheet.Dialog / parts
+
+Backdrop `variant` is `"opaque" | "blur" | "transparent"`. Content accepts `placement`. Dialog default `role` is `"dialog"`. Header, Heading, Body, Footer, Handle, and CloseTrigger accept `class` and the default slot. Handle renders the default bar when no children are passed. CloseTrigger `@press` runs together with close.
+
+## Sheet and Drawer
+
+Sheet is designed for swipeable, snapping, and nested stacks. Drawer remains available with its existing API and behavior. Adding Sheet does not migrate or deprecate Drawer. This Vue port keeps both public surfaces; Sheet physics are simplified compared with official React Aria gestures.
+
+## Accessibility
+
+- **Accessible name**: Label the dialog with `Sheet.Heading`, `aria-label`, or `aria-labelledby`.
+- **Focus management**: Opening moves focus into the sheet. Closing restores focus to the trigger; closing a nested sheet restores focus within its parent.
+- **Keyboard**: Tab / Shift+Tab move between controls. Escape closes when dismissal is enabled.
+- **Close controls**: `Sheet.Close` and `Sheet.CloseTrigger` stay usable when `isDismissable` is `false`.
+- **Scroll locking**: Page scrolling is locked while the modal is open. Nested sheets do not re-lock.
+- **Drag handle**: The handle is decorative to assistive technology.
+
+## Related Components
+
+- [Drawer](/vue/components/drawer)
+- [Modal](/vue/components/modal)

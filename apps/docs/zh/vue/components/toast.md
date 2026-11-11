@@ -1,0 +1,242 @@
+---
+title: Toast 轻提示
+description: 向用户展示临时通知与消息，支持自动消失与可定制的放置位置。
+---
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/toast) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `toast()` / `toast.success` / `toast.info` / `toast.warning` / `toast.danger` | 同名；`toast.info` 映射为 `accent` 变体 |
+| `toast.promise` / `toast.update` / `toast.close` / `toast.clear` / `toast.pauseAll` / `toast.resumeAll` | 同名 |
+| `ToastQueue` | 同名（不依赖 React Aria 运行时） |
+| `Toast.Provider` 的 `queue` / `placement` / `gap` / `maxVisibleToasts` / `hotkey` / `isExpanded` | 同名 |
+| Provider `children({ toast })` | 作用域插槽 `{ toast, isLoading }` |
+| `actionProps.onPress` | 同名（或在自定义渲染中使用 `@press`） |
+| `className` | `class` |
+
+官方 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
+
+## 用法
+
+```tsx
+import { toast, Toast } from "@hero-ui-vue/vue";
+```
+
+<Demo name="toast/Default" />
+
+## 组件结构
+
+```tsx
+import { Toast } from "@hero-ui-vue/vue";
+
+export default () => (
+  <Toast.Provider>
+    <Toast>
+      <Toast.Indicator />
+      <Toast.Content>
+        <Toast.Title />
+        <Toast.Description />
+      </Toast.Content>
+      <Toast.ActionButton />
+      <Toast.CloseButton />
+    </Toast>
+  </Toast.Provider>
+)
+```
+
+默认的 `toast()` 助手会写入共享的 `toastQueue`。请在应用根节点挂载一个 `<Toast.Provider />`（本站在 VitePress 布局中已挂载）。需要独立堆叠的示例会把自定义 `ToastQueue` 传给 `queue`。
+
+## 示例
+
+### 变体
+
+<Demo name="toast/Variants" />
+
+### 放置位置
+
+<Demo name="toast/Placements" />
+
+### 展开堆叠
+
+<Demo name="toast/Expanded" />
+
+### 简单 Toast
+
+<Demo name="toast/Simple" />
+
+### 自定义指示器
+
+<Demo name="toast/CustomIndicator" />
+
+### 自定义 Toast 渲染
+
+<Demo name="toast/CustomToast" />
+
+### Promise 与加载中
+
+<Demo name="toast/Promise" />
+
+### 回调
+
+<Demo name="toast/Callbacks" />
+
+### 自定义队列
+
+<Demo name="toast/CustomQueue" />
+
+### 配置
+
+在应用根节点添加一次 Provider：
+
+```tsx
+import { Toast } from "@hero-ui-vue/vue";
+
+export default {
+  setup() {
+    return () => (
+      <>
+        <Toast.Provider />
+        {/* app */}
+      </>
+    );
+  },
+};
+```
+
+之后即可在任意位置调用 `toast()`。若需要隔离的堆叠（不同位置或上限），请创建 `ToastQueue` 并传给专用的 Provider。
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="toast/CustomStyles" />
+
+### 全局 CSS
+
+```css
+@layer components {
+  .toast {
+    @apply rounded-xl;
+  }
+  .toast__title {
+    @apply font-semibold;
+  }
+}
+```
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。
+
+### CSS 类
+
+Toast 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/toast.css)）：
+
+#### 基础类
+
+- `.toast`、`.toast-region`
+- `.toast__content`、`.toast__indicator`、`.toast__title`、`.toast__description`
+- `.toast__action`、`.toast__close-button`
+
+#### 变体类
+
+- `.toast--default`、`.toast--accent`、`.toast--success`、`.toast--warning`、`.toast--danger`
+
+### 交互状态
+
+- 最前：`[data-frontmost]`
+- 序号：`[data-index]`
+- 位置：`[data-placement="*"]`
+- 进入 / 退出：`[data-entering]`、`[data-exiting]`
+- 展开：`[data-expanded]`
+- 隐藏：`[data-hidden]`（超出 `maxVisibleToasts`）
+
+## API 参考
+
+### Toast.Provider
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `placement` | `"top start" \| "top" \| "top end" \| "bottom start" \| "bottom" \| "bottom end"` | `"bottom"` | 区域位置 |
+| `gap` | `number` | `12` | Toast 间距（像素） |
+| `isExpanded` | `boolean` | `false` | 强制展开堆叠（不会暂停计时器） |
+| `maxVisibleToasts` | `number` | `3` | 最多可见数量 |
+| `hotkey` | `string[]` | `["altKey", "KeyT"]` | 将焦点移到区域（`Alt+T`）。传 `[]` 可禁用 |
+| `scaleFactor` | `number` | `0.05` | 堆叠缩放 |
+| `width` | `number \| string` | `460` | 宽度 |
+| `queue` | `ToastQueue` | 默认 `toastQueue` | 自定义队列 |
+| 默认插槽 | `{ toast, isLoading }` | 默认布局 | 自定义渲染 |
+
+悬停或聚焦区域时会暂停自动关闭计时器。
+
+### Toast
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `toast` | `QueuedToast` | 必填 | 队列项 |
+| `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | 视觉变体 |
+| `placement` / `scaleFactor` | 继承 | - | 通常由 Provider 继承 |
+
+Content、Indicator、Title、Description、ActionButton 与 CloseButton 接受 `class` 和默认插槽。Indicator 回退为变体图标。`indicator: null` 会隐藏指示器；`isLoading` 显示 `Spinner`。
+
+### ToastQueue
+
+`ToastQueue` 将状态保存在组件树之外，因此可以在应用任意位置触发 Toast。
+
+#### 构造选项
+
+| 选项 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `exitDuration` | `number` | `300` | 关闭动画期间保持挂载的时间 |
+| `maxVisibleToasts` | `number` | `3` | 视觉上限 |
+| `wrapUpdate` | `(fn: () => void) => void` | - | 包裹状态更新 |
+
+#### 方法
+
+`add`、`update`、`close`、`pauseAll`、`resumeAll`、`clear`、`subscribe`。若 key 已不存在，`update` 返回 `false`；省略 `timeout` 会保留当前倒计时。
+
+### toast 函数
+
+```tsx
+import { toast } from "@hero-ui-vue/vue";
+
+toast("Event has been created");
+toast.success("File saved");
+toast.info("New update available"); // accent
+toast.warning("Please check your settings");
+toast.danger("Something went wrong");
+
+const eventId = toast("Event has been created", {
+  description: "Your event has been scheduled for tomorrow",
+  timeout: 5000,
+  onClose: () => {},
+  actionProps: { children: "View", onPress: () => toast.close(eventId) },
+});
+
+toast.update(eventId, "Updated title", { timeout: 4000 });
+toast.promise(upload(), {
+  loading: "Uploading...",
+  success: (data) => `Uploaded ${data.name}`,
+  error: (err) => err.message,
+});
+```
+
+默认超时为 `4000` 毫秒。`timeout: 0` 会保持打开。`toast.promise` 会先添加常驻的 loading toast，settle 后原地 `update` 并开始默认倒计时。
+
+## 无障碍
+
+每条 toast 实现 [WAI-ARIA alertdialog 模式](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)，并放在带标签的地标区域内：
+
+- **地标区域**：Toast 渲染在带标签的区域中；`Alt+T`（可通过 `hotkey` 配置）将焦点移入。可用 `aria-label` 覆盖标签。
+- **键盘**：Tab 可到达可见 toast 的控件。
+- **读屏**：每条 toast 使用 `role="alertdialog"`，并关联标题与描述。
+- **计时器**：悬停或聚焦堆叠时暂停自动关闭。
+
+## 相关组件
+
+- [Alert](/zh/vue/components/alert)

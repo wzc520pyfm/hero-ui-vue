@@ -1,0 +1,260 @@
+---
+title: Modal 模态框
+description: 用于聚焦用户交互与重要内容的对话框遮罩层。
+---
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/modal) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `isOpen` / `onOpenChange` | Root 或 Backdrop 上的 `v-model:is-open` + `@open-change`（同时触发 `openChange`） |
+| `useOverlayState` | 已从 `@hero-ui-vue/vue` 导出 |
+| `state` | 同名（`UseOverlayStateReturn`） |
+| `onPress` | `@press` |
+| `Button slot="close"` | 同名；位于 Root 下、内容区外的 Button 是隐式打开触发器 |
+| Dialog `children({ close })` | Dialog 作用域插槽 `{ close }` |
+| `UNSTABLE_portalContainer` | `portalContainer` |
+| `className` | `class` |
+| `render` | `as` 与额外 DOM 属性（官方 render 回调未移植） |
+
+官方 React 示例中的 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
+
+## 用法
+
+```tsx
+import { Modal } from "@hero-ui-vue/vue";
+```
+
+<Demo name="modal/Default" />
+
+## 组件结构
+
+```tsx
+import { Button, Modal } from "@hero-ui-vue/vue";
+
+export default () => (
+  <Modal>
+    <Button>Open Modal</Button>
+    <Modal.Backdrop>
+      <Modal.Container>
+        <Modal.Dialog>
+          <Modal.CloseTrigger />
+          <Modal.Header>
+            <Modal.Icon />
+            <Modal.Heading />
+          </Modal.Header>
+          <Modal.Body />
+          <Modal.Footer />
+        </Modal.Dialog>
+      </Modal.Container>
+    </Modal.Backdrop>
+  </Modal>
+)
+```
+
+`Modal` 根节点渲染为片段（不产生包裹 DOM），与官方非 DOM 的 trigger root 一致。Backdrop 也可以单独使用并绑定 `v-model:is-open`。
+
+## 示例
+
+### 尺寸
+
+<Demo name="modal/Sizes" />
+
+### 位置
+
+<Demo name="modal/Placements" />
+
+### 滚动行为
+
+<Demo name="modal/ScrollComparison" />
+
+### 受控状态
+
+<Demo name="modal/Controlled" />
+
+### 搭配表单
+
+<Demo name="modal/WithForm" />
+
+### 自定义触发器
+
+<Demo name="modal/CustomTrigger" />
+
+### 遮罩变体
+
+<Demo name="modal/BackdropVariants" />
+
+### 自定义遮罩
+
+<Demo name="modal/CustomBackdrop" />
+
+### 关闭行为
+
+<Demo name="modal/DismissBehavior" />
+
+### 关闭方式
+
+<Demo name="modal/CloseMethods" />
+
+### 自定义动画
+
+<Demo name="modal/CustomAnimations" />
+
+### 自定义 Portal
+
+<Demo name="modal/CustomPortal" />
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="modal/CustomStyles" />
+
+### 全局 CSS
+
+可以使用 `@layer components` 指令自定义 Modal 的类名。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .modal__dialog {
+    @apply rounded-3xl shadow-xl;
+  }
+
+  .modal__header {
+    @apply font-semibold;
+  }
+}
+```
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法，以便变体与状态可复用、易于自定义。
+
+### CSS 类
+
+Modal 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/modal.css)）：
+
+#### 基础类
+
+- `.modal__trigger` - 打开模态框的触发器
+- `.modal__backdrop` - 对话框后的遮罩
+- `.modal__container` - 带位置支持的定位容器
+- `.modal__dialog` - 对话框内容容器
+- `.modal__header` - 标题与图标的头部
+- `.modal__body` - 主体内容
+- `.modal__footer` - 操作区
+- `.modal__close-trigger` - 关闭按钮
+
+#### 遮罩变体
+
+- `.modal__backdrop--opaque` - 不透明遮罩（默认）
+- `.modal__backdrop--blur` - 模糊玻璃遮罩
+- `.modal__backdrop--transparent` - 透明遮罩
+
+#### 滚动变体
+
+- `.modal__container--scroll-outside` - 整个模态框滚动
+- `.modal__dialog--scroll-inside` - 限制高度，仅主体滚动
+- `.modal__body--scroll-inside` - 仅主体可滚动
+- `.modal__body--scroll-outside` - 允许整页滚动
+
+### 交互状态
+
+- 聚焦：触发器、对话框和关闭按钮上的 `:focus-visible` 或 `[data-focus-visible="true"]`
+- 悬停：关闭按钮上的 `:hover` 或 `[data-hovered="true"]`
+- 按下：关闭按钮上的 `:active` 或 `[data-pressed="true"]`
+- 进入：`[data-entering]`
+- 退出：`[data-exiting]`
+- 位置：`[data-placement="*"]`
+
+## API 参考
+
+### Modal
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 触发器与容器 |
+| `state` | `UseOverlayStateReturn` | - | 来自 `useOverlayState()` 的共享状态 |
+| `isOpen` | `boolean` | - | 受控打开状态（`v-model:is-open`） |
+| `defaultOpen` | `boolean` | `false` | 初始打开状态 |
+
+事件：`update:isOpen`、`open-change`、`openChange`。
+
+### Modal.Trigger
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 自定义触发器内容 |
+| `class` | `string` | - | CSS 类名 |
+
+### Modal.Backdrop
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `variant` | `"opaque" \| "blur" \| "transparent"` | `"opaque"` | 遮罩样式 |
+| `isDismissable` | `boolean` | `true` | 点击遮罩是否关闭 |
+| `isKeyboardDismissDisabled` | `boolean` | `false` | 是否禁用 Escape 关闭 |
+| `isOpen` | `boolean` | - | 受控打开状态（`v-model:is-open`）；Backdrop 可单独使用 |
+| `portalContainer` | `HTMLElement` | - | 自定义传送门容器（官方 `UNSTABLE_portalContainer`） |
+| `class` | `string` | - | 遮罩 CSS 类名 |
+
+### Modal.Container
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `placement` | `"auto" \| "center" \| "top" \| "bottom"` | `"auto"` | 对话框位置 |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "cover" \| "full"` | `"md"` | 尺寸 |
+| `scroll` | `"inside" \| "outside"` | `"inside"` | 滚动行为 |
+| `class` | `string` | - | 容器 CSS 类名 |
+
+### Modal.Dialog
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| 默认插槽 | `() => VNode` 或作用域 `{ close }` | - | 内容，或带 `close()` 的作用域插槽 |
+| `class` | `string` | - | CSS 类名 |
+| `role` | `string` | `"dialog"` | ARIA 角色 |
+| `aria-label` / `aria-labelledby` / `aria-describedby` | `string` | - | 无障碍标签 |
+
+存在 Heading 时会自动关联 `aria-labelledby`。
+
+### Modal.Header / Modal.Heading / Modal.Icon / Modal.Body / Modal.Footer / Modal.CloseTrigger
+
+这些部件接受 `class` 与默认插槽。`Icon` 可传入自定义图标子节点。
+
+### useOverlayState Hook
+
+```tsx
+import { useOverlayState } from "@hero-ui-vue/vue";
+
+const state = useOverlayState({
+  defaultOpen: false,
+  onOpenChange: (isOpen) => console.log(isOpen),
+});
+
+state.isOpen;
+state.open();
+state.close();
+state.toggle();
+state.setOpen(true);
+```
+
+## 无障碍
+
+实现 [WAI-ARIA Dialog 模式](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)：
+
+- **焦点陷阱**：焦点锁定在模态框内
+- **键盘**：在启用时 Escape 关闭，Tab 循环焦点
+- **读屏**：正确的 ARIA 属性；`role="dialog"`
+- **滚动锁定**：打开时禁用页面滚动
+
+## 相关组件
+
+- [AlertDialog](/zh/vue/components/alert-dialog)
+- [Drawer](/zh/vue/components/drawer)
+- [Sheet](/zh/vue/components/sheet)

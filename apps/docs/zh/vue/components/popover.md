@@ -1,0 +1,137 @@
+---
+title: Popover 弹出框
+description: 在由按钮或任意自定义元素触发后，于 portal 中展示丰富内容。
+---
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/popover) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `isOpen` / `onOpenChange` | Root 或 Content 上的 `v-model:is-open` + `@open-change` |
+| `Popover.Content` 的 `placement` / `offset` / `shouldFlip` | 同名（默认 `placement` 为 `bottom`，`offset` 为 `8`，`shouldFlip` 为 true） |
+| `onPress` | `@press` |
+| 隐式 Button 触发器 | Root 下、Content 外的 Button 会打开弹出框 |
+| `className` | `class` |
+| `render` | `as` 与额外 DOM 属性（官方 render 回调未移植） |
+
+Popover 是非模态的：不会锁定页面滚动。Escape 与外部指针会关闭它。官方 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
+
+## 用法
+
+```tsx
+import { Popover } from "@hero-ui-vue/vue";
+```
+
+<Demo name="popover/Basic" />
+
+## 组件结构
+
+```tsx
+import { Popover } from "@hero-ui-vue/vue";
+
+export default () => (
+  <Popover>
+    <Popover.Trigger />
+    <Popover.Content>
+      <Popover.Dialog>
+        <Popover.Arrow />
+        <Popover.Heading />
+      </Popover.Dialog>
+    </Popover.Content>
+  </Popover>
+)
+```
+
+## 示例
+
+### 带箭头
+
+<Demo name="popover/WithArrow" />
+
+### 可交互内容
+
+<Demo name="popover/Interactive" />
+
+### 位置
+
+<Demo name="popover/Placement" />
+
+### 渲染函数
+
+官方 `render` 回调未移植。示例改用 `class` 与额外 DOM 属性。
+
+<Demo name="popover/RenderFunction" />
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="popover/CustomStyles" />
+
+### 全局 CSS
+
+```css
+@layer components {
+  .popover {
+    @apply rounded-2xl shadow-lg;
+  }
+  .popover__heading {
+    @apply font-semibold;
+  }
+}
+```
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。
+
+### CSS 类
+
+Popover 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/popover.css)）：
+
+#### 基础类
+
+- `.popover` - 弹出框容器
+- `.popover__dialog` - 对话框内容包裹
+- `.popover__heading` - 标题样式
+- `.popover__trigger` - 触发器样式
+
+### 交互状态
+
+- 进入：`[data-entering]`
+- 退出：`[data-exiting]`
+- 位置：`[data-placement="*"]`
+- 聚焦：`:focus-visible` 或 `[data-focus-visible="true"]`
+
+## API 参考
+
+### Popover
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 触发器与内容 |
+| `isOpen` / `defaultOpen` | `boolean` | - / `false` | 打开状态（`v-model:is-open`） |
+| `state` | `UseOverlayStateReturn` | - | 共享浮层状态 |
+
+### Popover.Content
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"`（及变体） | `"bottom"` | 相对触发器的位置 |
+| `offset` | `number` | `8` | 与触发器的距离 |
+| `shouldFlip` | `boolean` | `true` | 空间不足时翻转 |
+| `portalContainer` | `HTMLElement` | - | 自定义传送门容器 |
+| `class` | `string` | - | CSS 类名 |
+
+### Popover.Dialog / Popover.Trigger / Popover.Arrow / Popover.Heading
+
+这些部件接受 `class` 和默认插槽。Arrow 在没有子节点时渲染官方路径。
+
+## 相关组件
+
+- [Tooltip](/zh/vue/components/tooltip)
+- [Modal](/zh/vue/components/modal)

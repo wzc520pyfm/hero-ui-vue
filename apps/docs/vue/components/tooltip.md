@@ -1,0 +1,152 @@
+---
+title: Tooltip
+description: Displays informative text when users hover over or focus on an element
+---
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/tooltip) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `delay` / `closeDelay` | same (defaults `1500` / `500`, or CSS `--tooltip-delay` / `--tooltip-close-delay`) |
+| `trigger` | `"hover" \| "focus"` (hover also listens to focus for accessibility) |
+| `Tooltip.Content` `placement` / `offset` / `showArrow` | same (default placement `top`, offset `3`, or `7` with `showArrow`) |
+| `isDisabled` | same |
+| `className` | `class` |
+| `render` | `as` plus extra DOM attributes (the official render callback is not ported) |
+
+Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
+
+## Usage
+
+```tsx
+import { Tooltip } from "@hero-ui-vue/vue";
+```
+
+<Demo name="tooltip/Basic" />
+
+## Anatomy
+
+```tsx
+import { Button, Tooltip } from "@hero-ui-vue/vue";
+
+export default () => (
+  <Tooltip>
+    <Tooltip.Trigger>
+      <Button>Hover for tooltip</Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content>
+      <Tooltip.Arrow />
+      Helpful information about this element
+    </Tooltip.Content>
+  </Tooltip>
+)
+```
+
+## Examples
+
+### Placement
+
+<Demo name="tooltip/Placement" />
+
+### With Arrow
+
+<Demo name="tooltip/WithArrow" />
+
+### Custom Triggers
+
+<Demo name="tooltip/CustomTrigger" />
+
+### Render Function
+
+The official `render` callback is not ported. The demo uses `class` and extra DOM attributes instead.
+
+<Demo name="tooltip/RenderFunction" />
+
+## Customization
+
+### Tailwind CSS
+
+<Demo name="tooltip/CustomStyles" />
+
+### Global CSS
+
+```css
+@layer components {
+  .tooltip {
+    @apply rounded-full;
+  }
+}
+```
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+
+### Global Delay Configuration
+
+The default theme sets the opening delay to `1500ms` and the closing delay to `500ms`. Override these CSS variables in your global stylesheet:
+
+```css
+:root {
+  --tooltip-delay: 1500ms;
+  --tooltip-close-delay: 500ms;
+}
+
+.light, [data-theme="light"] {
+  --tooltip-delay: 1200ms;
+}
+
+.dark, [data-theme="dark"] {
+  --tooltip-close-delay: 300ms;
+}
+```
+
+Values support CSS time units such as `ms` and `s`. The `delay` and `closeDelay` props on an individual Tooltip override these global settings.
+
+### CSS Classes
+
+The Tooltip component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tooltip.css)):
+
+#### Base Classes
+
+- `.tooltip` - Base tooltip styles with animations
+- `.tooltip__trigger` - Trigger element styles
+
+### Interactive States
+
+- Entering: `[data-entering]`
+- Exiting: `[data-exiting]`
+- Placement: `[data-placement="*"]`
+
+## API Reference
+
+### Tooltip
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Trigger and content |
+| `delay` | `number` | `1500` or CSS variable | Open delay in milliseconds |
+| `closeDelay` | `number` | `500` or CSS variable | Close delay in milliseconds |
+| `trigger` | `"hover" \| "focus"` | `"hover"` | How the tooltip is triggered |
+| `isDisabled` | `boolean` | `false` | Whether the tooltip is disabled |
+
+### Tooltip.Content
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `showArrow` | `boolean` | `false` | Whether to show the arrow |
+| `offset` | `number` | `3` (`7` with arrow) | Distance from the trigger |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"` (and variants) | `"top"` | Placement |
+| `class` | `string` | - | CSS classes |
+
+### Tooltip.Trigger / Tooltip.Arrow
+
+These parts accept `class` and the default slot.
+
+## Related Components
+
+- [Popover](/vue/components/popover)

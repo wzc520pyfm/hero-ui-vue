@@ -2,15 +2,22 @@
 import { computed, ref } from "vue";
 import {
   Button,
+  ButtonGroup,
   Card,
   Chip,
+  CloseButton,
   Skeleton,
+  ToggleButton,
+  ToggleButtonGroup,
   type ButtonSlotState,
 } from "@hero-ui-vue/vue";
 
 const isDark = ref(false);
 const pending = ref(false);
 const lastPress = ref("尚未按下");
+const closeCount = ref(0);
+const liked = ref(false);
+const formatKeys = ref(new Set<string>(["bold"]));
 const liveState = ref<ButtonSlotState>({
   isPressed: false,
   isHovered: false,
@@ -100,6 +107,78 @@ async function onUploadPress() {
         </Button>
         <p class="text-sm text-muted">最近一次 @press：{{ lastPress }}</p>
         <pre class="overflow-x-auto rounded-xl bg-surface-secondary p-3 text-xs">{{ activeAttrs }}</pre>
+      </section>
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">ButtonGroup</h2>
+          <p class="text-sm text-muted">
+            通过上下文把 <code>variant</code> / <code>size</code> / <code>isDisabled</code> 传给直接子级
+            <code>Button</code>。分隔线放在按钮内部：<code>ButtonGroup.Separator</code>。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <ButtonGroup variant="tertiary">
+            <Button>Previous</Button>
+            <Button>
+              <ButtonGroup.Separator />
+              Next
+            </Button>
+          </ButtonGroup>
+          <ButtonGroup variant="secondary" size="sm">
+            <Button>First</Button>
+            <Button>
+              <ButtonGroup.Separator />
+              Second
+            </Button>
+            <Button>
+              <ButtonGroup.Separator />
+              Third
+            </Button>
+          </ButtonGroup>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">CloseButton</h2>
+          <p class="text-sm text-muted">默认关闭图标；可用插槽替换。<code>onPress</code> 映射为 <code>@press</code>。</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <CloseButton aria-label="关闭演示" @press="closeCount++" />
+          <span class="text-sm text-muted">已点击 {{ closeCount }} 次</span>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">ToggleButton / ToggleButtonGroup</h2>
+          <p class="text-sm text-muted">
+            受控选中态用 <code>v-model:is-selected</code>；组合选择用
+            <code>v-model:selected-keys</code>（官方 <code>Set</code> / <code>onChange</code> /
+            <code>onSelectionChange</code> 的 Vue 写法）。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <ToggleButton v-model:is-selected="liked">
+            {{ liked ? "Liked" : "Like" }}
+          </ToggleButton>
+          <ToggleButton variant="ghost" is-icon-only aria-label="Bookmark">★</ToggleButton>
+        </div>
+        <ToggleButtonGroup v-model:selected-keys="formatKeys" selection-mode="multiple">
+          <ToggleButton id="bold" is-icon-only aria-label="Bold">B</ToggleButton>
+          <ToggleButton id="italic" is-icon-only aria-label="Italic">
+            <ToggleButtonGroup.Separator />
+            I
+          </ToggleButton>
+          <ToggleButton id="underline" is-icon-only aria-label="Underline">
+            <ToggleButtonGroup.Separator />
+            U
+          </ToggleButton>
+        </ToggleButtonGroup>
+        <p class="text-sm text-muted">
+          已选：{{ [...formatKeys].join(", ") || "无" }}
+        </p>
       </section>
 
       <section class="space-y-4">

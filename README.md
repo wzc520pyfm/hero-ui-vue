@@ -10,7 +10,11 @@ Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/sty
 
 | 组件 | 说明 |
 | --- | --- |
-| `Button` | `variant` / `size` / `fullWidth` / `isDisabled` / `isPending` / `isIconOnly` / `@press`，作用域插槽暴露交互状态 |
+| `Button` | `variant` / `size` / `fullWidth` / `isDisabled` / `isPending` / `isIconOnly` / `@press`，作用域插槽暴露交互状态。作为 `ButtonGroup` 的直接子级时会继承组上的 `variant` / `size` / `fullWidth` / `isDisabled`（可用按钮自身 props 覆盖，含 `:is-disabled="false"`） |
+| `ButtonGroup` + `ButtonGroup.Separator` | `variant` / `size` / `orientation` / `fullWidth` / `isDisabled`；分隔线放在按钮内部 |
+| `CloseButton` | `variant` / `isDisabled` / `@press`，默认关闭图标与 `aria-label="Close"` |
+| `ToggleButton` | `variant` / `size` / `isIconOnly` / `isSelected` / `defaultSelected` / `@press` / `v-model:is-selected`（官方 `onChange`） |
+| `ToggleButtonGroup` + `ToggleButtonGroup.Separator` | `selectionMode` / `selectedKeys` / `defaultSelectedKeys` / `disallowEmptySelection` / `orientation` / `size` / `isDetached` / `fullWidth` / `isDisabled` / `v-model:selected-keys` |
 | `Chip` + `Chip.Label` | `color` / `variant` / `size`；纯文本子节点会自动包进 `Chip.Label` |
 | `Card` 复合组件 | `Card.Header` / `Title` / `Description` / `Content` / `Footer`，`variant` 控制层级 |
 | `Skeleton` | `animationType`: `shimmer` \| `pulse` \| `none` |

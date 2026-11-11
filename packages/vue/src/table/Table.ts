@@ -1,6 +1,7 @@
 import {
   computed,
   defineComponent,
+  Fragment,
   h,
   inject,
   onBeforeUnmount,
@@ -36,8 +37,10 @@ import {
   DEFAULT_TABLE_LAYOUT,
   tableColumnContextKey,
   tableContentContextKey,
+  tableResizableContextKey,
   tableRootContextKey,
   tableRowContextKey,
+  tableRowRenderContextKey,
   tableVirtualizerContextKey,
   type SortDescriptor,
   type TableCellRenderProps,
@@ -78,6 +81,39 @@ function itemKey(item: unknown, index: number): Key {
   if (rec.id != null) return rec.id as Key;
   if (rec.key != null) return rec.key as Key;
   return index;
+}
+
+function flattenVNodes(input: unknown): VNode[] {
+  if (input == null || typeof input === "boolean") return [];
+  if (Array.isArray(input)) return input.flatMap((node) => flattenVNodes(node));
+  if (typeof input === "object" && input && "type" in (input as VNode)) {
+    const vnode = input as VNode;
+    if (vnode.type === Fragment) return flattenVNodes(vnode.children);
+    return [vnode];
+  }
+  return [];
+}
+
+function isNamedVNode(vnode: VNode, names: string[]): boolean {
+  const type = vnode.type as { name?: string } | string | undefined;
+  const name = typeof type === "object" ? type?.name : undefined;
+  return Boolean(name && names.includes(name));
+}
+
+function splitRowChildren(input: unknown): { cells: VNode[]; rows: VNode[]; other: VNode[] } {
+  const cells: VNode[] = [];
+  const rows: VNode[] = [];
+  const other: VNode[] = [];
+  for (const vnode of flattenVNodes(input)) {
+    if (isNamedVNode(vnode, ["HeroTableCell"])) cells.push(vnode);
+    else if (isNamedVNode(vnode, ["HeroTableRow", "HeroTableLoadMore", "HeroTableCollection"])) rows.push(vnode);
+    else other.push(vnode);
+  }
+  return { cells, rows, other };
+}
+
+function virtualTag(isVirtualized: boolean, tableTag: string, virtualizedTag = "div") {
+  return isVirtualized ? virtualizedTag : tableTag;
 }
 
 function hasNamedComponent(vnodes: VNode[] | undefined, names: string[]): boolean {
@@ -160,7 +196,7 @@ export const TableContent = defineComponent({
   name: "HeroTableContent",
   inheritAttrs: false,
   props: {
-    as: { type: [String, Object] as PropType<string | object>, default: "table" },
+    as: { type: [String, Object] as PropType<string | object>, default: undefined },
     ariaLabel: { type: String, default: undefined },
     selectionMode: { type: String as PropType<SelectionMode>, default: "none" },
     selectedKeys: {
@@ -177,12 +213,23 @@ export const TableContent = defineComponent({
       type: String as PropType<TableKeyboardNavigationBehavior>,
       default: "tab",
     },
+    treeColumn: { type: [String, Number] as PropType<Key>, default: undefined },
+    expandedKeys: {
+      type: [String, Object, Array] as PropType<Selection | Iterable<Key>>,
+      default: undefined,
+    },
+    defaultExpandedKeys: {
+      type: [String, Object, Array] as PropType<Selection | Iterable<Key>>,
+      default: undefined,
+    },
   },
   emits: {
     "update:selectedKeys": (_value: Selection) => true,
     "selection-change": (_value: Selection) => true,
     "update:sortDescriptor": (_value: SortDescriptor) => true,
     "sort-change": (_value: SortDescriptor) => true,
+    "update:expandedKeys": (_value: Selection) => true,
+    "expanded-change": (_value: Selection) => true,
   },
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
@@ -208,6 +255,21 @@ export const TableContent = defineComponent({
         emit("selection-change", value);
       },
     });
+    const { current: expandedCurrent, set: setExpanded } = useControllableValue<Selection>({
+      modelValue: () =>
+        props.expandedKeys !== undefined ? normalizeSelection(props.expandedKeys) : undefined,
+      value: () =>
+        props.expandedKeys !== undefined ? normalizeSelection(props.expandedKeys) : undefined,
+      defaultValue: () =>
+        props.defaultExpandedKeys !== undefined
+          ? normalizeSelection(props.defaultExpandedKeys)
+          : undefined,
+      fallback: new Set(),
+      onChange: (value) => {
+        emit("update:expandedKeys", value);
+        emit("expanded-change", value);
+      },
+    });
     const { current: sortCurrent, set: setSort } = useControllableValue<SortDescriptor | undefined>({
       modelValue: () => props.sortDescriptor,
       value: () => props.sortDescriptor,
@@ -224,7 +286,17 @@ export const TableContent = defineComponent({
     const selectedKeys = computed(() => selectedCurrent.value);
     const sortDescriptor = computed(() => sortCurrent.value);
     const disabledKeys = computed(() => new Set<Key>());
-    const expandedKeys = computed<Selection>(() => new Set());
+    const expandedKeys = computed(() => expandedCurrent.value);
+    const treeColumn = computed(() => props.treeColumn);
+    const expandableRowIds = computed(() =>
+      rows.value.filter((row) => row.hasChildItems).map((row) => row.id),
+    );
+    function isRowExpanded(id: Key) {
+      return isKeySelected(expandedKeys.value, id, expandableRowIds.value);
+    }
+    function toggleExpanded(id: Key) {
+      setExpanded(toggleKey(expandedKeys.value, id, expandableRowIds.value));
+    }
     const selectableRowIds = computed(() =>
       rows.value.filter((row) => !row.isDisabled).map((row) => row.id),
     );
@@ -275,6 +347,15 @@ export const TableContent = defineComponent({
     function registerRow(row: TableRowRecord) {
       const index = rows.value.findIndex((item) => item.id === row.id);
       if (index >= 0) {
+        const prev = rows.value[index]!;
+        if (
+          prev.isDisabled === row.isDisabled &&
+          prev.level === row.level &&
+          prev.hasChildItems === row.hasChildItems &&
+          prev.parentId === row.parentId
+        ) {
+          return;
+        }
         const next = rows.value.slice();
         next[index] = row;
         rows.value = next;
@@ -306,11 +387,11 @@ export const TableContent = defineComponent({
       toggleRow,
       toggleAll,
       isRowSelected,
-      treeColumn: computed(() => undefined),
+      treeColumn,
       expandedKeys,
-      setExpandedKeys: () => {},
-      isRowExpanded: () => false,
-      toggleExpanded: () => {},
+      setExpandedKeys: setExpanded,
+      isRowExpanded,
+      toggleExpanded,
       columnWidths,
       setColumnWidth: (id, width) => {
         const next = new Map(columnWidths.value);
@@ -373,13 +454,30 @@ export const TableContent = defineComponent({
       }
     }
 
+    const resizable = inject(tableResizableContextKey, null);
+    const isVirtualized = computed(() => virtualizer?.isVirtualized.value ?? false);
+    const tag = computed(() => props.as ?? virtualTag(isVirtualized.value, "table"));
+    const contentStyle = computed<StyleValue>(() => {
+      const extra = (attrs.style as StyleValue | undefined) ?? {};
+      const resolved: Record<string, unknown> = {
+        ...(typeof extra === "object" && extra && !Array.isArray(extra) ? extra : {}),
+      };
+      if (resizable?.isResizable.value || columnWidths.value.size > 0) {
+        resolved.tableLayout = "fixed";
+        resolved.width = resolved.width ?? "100%";
+      }
+      return resolved;
+    });
+
     return () =>
       h(
         BehaviorElement,
         {
           ...omitClass(attrs as Record<string, unknown>),
-          as: props.as,
+          as: tag.value,
+          role: tag.value === "table" ? undefined : "table",
           class: className.value,
+          style: contentStyle.value,
           "data-slot": "table-content",
           "aria-label": props.ariaLabel ?? (attrs["aria-label"] as string | undefined),
           "aria-multiselectable": selectionMode.value === "multiple" ? "true" : undefined,
@@ -394,12 +492,15 @@ export const TableHeader = defineComponent({
   name: "HeroTableHeader",
   inheritAttrs: false,
   props: {
-    as: { type: [String, Object] as PropType<string | object>, default: "thead" },
+    as: { type: [String, Object] as PropType<string | object>, default: undefined },
     columns: { type: Array as PropType<unknown[]>, default: undefined },
   },
   setup(props, { slots }) {
     const attrs = useAttrs();
     const root = useRootSlots();
+    const virtualizer = inject(tableVirtualizerContextKey, null);
+    const isVirtualized = computed(() => virtualizer?.isVirtualized.value ?? false);
+    const tag = computed(() => props.as ?? virtualTag(isVirtualized.value, "thead"));
     const className = computed(() =>
       (root?.slots.value ?? tableVariants()).header({
         class: normalizeClass(attrs.class),
@@ -412,21 +513,22 @@ export const TableHeader = defineComponent({
               slots.default?.({ ...itemRecord(column), index, id: itemKey(column, index) }),
             )
           : slots.default?.();
-      const isVirtual = props.as !== "thead" && props.as !== "tr";
+      const rowTag = tag.value === "thead" ? "tr" : "div";
       const row = h(
-        "tr",
-        { role: isVirtual ? "row" : undefined },
+        rowTag,
+        { role: rowTag === "tr" ? undefined : "row" },
         children,
       );
       return h(
         BehaviorElement,
         {
           ...omitClass(attrs as Record<string, unknown>),
-          as: props.as,
+          as: tag.value,
+          role: tag.value === "thead" ? undefined : "rowgroup",
           class: className.value,
           "data-slot": "table-header",
         },
-        () => (props.as === "tr" ? children : row),
+        () => (tag.value === "tr" ? children : row),
       );
     };
   },
@@ -436,7 +538,7 @@ export const TableColumn = defineComponent({
   name: "HeroTableColumn",
   inheritAttrs: false,
   props: {
-    as: { type: [String, Object] as PropType<string | object>, default: "th" },
+    as: { type: [String, Object] as PropType<string | object>, default: undefined },
     id: { type: [String, Number] as PropType<Key>, default: undefined },
     allowsSorting: { type: Boolean, default: false },
     isRowHeader: { type: Boolean, default: false },
@@ -449,6 +551,10 @@ export const TableColumn = defineComponent({
     const content = useContent();
     const generatedId = useId();
     const columnId = computed(() => props.id ?? generatedId);
+    const virtualizer = inject(tableVirtualizerContextKey, null);
+    const isVirtualized = computed(() => virtualizer?.isVirtualized.value ?? false);
+    const tag = computed(() => props.as ?? virtualTag(isVirtualized.value, "th"));
+    const element = ref<HTMLElement | null>(null);
     const sortDirection = computed(() => {
       const descriptor = content?.sortDescriptor.value;
       if (!descriptor || descriptor.column !== columnId.value) return undefined;
@@ -477,16 +583,15 @@ export const TableColumn = defineComponent({
       allowsSorting,
       sortDirection,
       minWidth: computed(() => props.minWidth),
+      element,
     });
 
-    onMounted(() => {
-      content?.registerColumn({
-        id: columnId.value,
-        allowsSorting: props.allowsSorting,
-        isRowHeader: props.isRowHeader,
-        defaultWidth: props.defaultWidth,
-        minWidth: props.minWidth,
-      });
+    content?.registerColumn({
+      id: columnId.value,
+      allowsSorting: props.allowsSorting,
+      isRowHeader: props.isRowHeader,
+      defaultWidth: props.defaultWidth,
+      minWidth: props.minWidth,
     });
     onBeforeUnmount(() => content?.unregisterColumn(columnId.value));
 
@@ -525,24 +630,34 @@ export const TableColumn = defineComponent({
         allowsSorting: allowsSorting.value,
         isResizing: content?.isResizing.value,
       };
-      return h(
+      const node = h(
         BehaviorElement,
         {
           ...omitClass(attrs as Record<string, unknown>),
           ...hoverProps,
           ...focusProps,
           ...pressProps,
-          as: props.as,
+          as: tag.value,
           class: className.value,
           style: style.value,
-          scope: props.as === "th" ? "col" : undefined,
+          scope: tag.value === "th" ? "col" : undefined,
+          role: tag.value === "th" ? undefined : "columnheader",
           tabindex: allowsSorting.value ? 0 : (attrs.tabindex as number | undefined),
           "data-allows-sorting": allowsSorting.value ? "true" : undefined,
           "data-sort-direction": sortDirection.value,
+          ref: (el: unknown) => {
+            const nodeEl = el as { $el?: HTMLElement } | HTMLElement | null;
+            element.value =
+              nodeEl && typeof nodeEl === "object" && "$el" in nodeEl
+                ? (nodeEl.$el ?? null)
+                : ((nodeEl as HTMLElement | null) ?? null);
+          },
           ...dataAttrs.value,
         },
         () => slots.default?.(renderProps) ?? slots.default?.(),
       );
+      if (isVirtualized.value) return h("div", { role: "presentation" }, node);
+      return node;
     };
   },
 });
@@ -551,7 +666,7 @@ export const TableBody = defineComponent({
   name: "HeroTableBody",
   inheritAttrs: false,
   props: {
-    as: { type: [String, Object] as PropType<string | object>, default: "tbody" },
+    as: { type: [String, Object] as PropType<string | object>, default: undefined },
     items: { type: Array as PropType<unknown[]>, default: undefined },
     renderEmptyState: { type: Function as PropType<() => unknown>, default: undefined },
   },
@@ -559,17 +674,53 @@ export const TableBody = defineComponent({
     const attrs = useAttrs();
     const root = useRootSlots();
     const content = useContent();
+    const virtualizer = inject(tableVirtualizerContextKey, null);
+    const isVirtualized = computed(() => virtualizer?.isVirtualized.value ?? false);
+    const tag = computed(() => props.as ?? virtualTag(isVirtualized.value, "tbody"));
     const className = computed(() =>
       (content?.slots.value ?? root?.slots.value ?? tableVariants()).body({
         class: normalizeClass(attrs.class),
       }),
     );
+    function renderItem(item: unknown, index: number) {
+      return slots.default?.({ ...itemRecord(item), index, id: itemKey(item, index) });
+    }
+    function spacer(height: number) {
+      if (height <= 0) return null;
+      const colSpan = Math.max(content?.columns.value.length ?? 0, 1);
+      if (tag.value === "tbody") {
+        return h("tr", { "aria-hidden": "true", style: { height: `${height}px` } }, [
+          h("td", {
+            colspan: colSpan,
+            style: { height: `${height}px`, padding: 0, border: "none" },
+          }),
+        ]);
+      }
+      return h("div", {
+        role: "presentation",
+        "aria-hidden": "true",
+        style: { height: `${height}px` },
+      });
+    }
     return () => {
       let children: unknown;
-      if (props.items != null) {
-        children = props.items.map((item, index) =>
-          slots.default?.({ ...itemRecord(item), index, id: itemKey(item, index) }),
-        );
+      if (props.items != null && isVirtualized.value && virtualizer) {
+        const rowHeight = virtualizer.layoutOptions.value.rowHeight ?? 48;
+        const scrollTop = virtualizer.scrollTop.value;
+        const viewport = virtualizer.viewportHeight.value || 480;
+        const overscan = 5;
+        const start = Math.max(0, Math.floor(scrollTop / rowHeight) - overscan);
+        const visible = Math.ceil(viewport / rowHeight) + overscan * 2;
+        const end = Math.min(props.items.length, start + visible);
+        const top = start * rowHeight;
+        const bottom = Math.max(0, (props.items.length - end) * rowHeight);
+        children = [
+          spacer(top),
+          ...props.items.slice(start, end).map((item, offset) => renderItem(item, start + offset)),
+          spacer(bottom),
+        ];
+      } else if (props.items != null) {
+        children = props.items.map((item, index) => renderItem(item, index));
       } else {
         children = slots.default?.();
       }
@@ -587,15 +738,16 @@ export const TableBody = defineComponent({
       const colSpan = Math.max(content?.columns.value.length ?? 0, 1);
       const emptyRow =
         empty != null
-          ? h("tr", { "data-slot": "table-row" }, [
-              h("td", { class: (content?.slots.value ?? tableVariants()).cell(), colspan: colSpan }, empty),
+          ? h(tag.value === "tbody" ? "tr" : "div", { "data-slot": "table-row", role: tag.value === "tbody" ? undefined : "row" }, [
+              h(tag.value === "tbody" ? "td" : "div", { class: (content?.slots.value ?? tableVariants()).cell(), colspan: colSpan, role: tag.value === "tbody" ? undefined : "cell" }, empty),
             ])
           : undefined;
       return h(
         BehaviorElement,
         {
           ...omitClass(attrs as Record<string, unknown>),
-          as: props.as,
+          as: tag.value,
+          role: tag.value === "tbody" ? undefined : "rowgroup",
           class: className.value,
           "data-slot": "table-body",
         },
@@ -609,7 +761,7 @@ export const TableRow = defineComponent({
   name: "HeroTableRow",
   inheritAttrs: false,
   props: {
-    as: { type: [String, Object] as PropType<string | object>, default: "tr" },
+    as: { type: [String, Object] as PropType<string | object>, default: undefined },
     id: { type: [String, Number] as PropType<Key>, default: undefined },
     textValue: { type: String, default: undefined },
     isDisabled: { type: Boolean, default: false },
@@ -618,35 +770,54 @@ export const TableRow = defineComponent({
     const attrs = useAttrs();
     const root = useRootSlots();
     const content = useContent();
+    const parentRow = inject(tableRowContextKey, null);
+    const virtualizer = inject(tableVirtualizerContextKey, null);
+    const isVirtualized = computed(() => virtualizer?.isVirtualized.value ?? false);
+    const tag = computed(() => props.as ?? virtualTag(isVirtualized.value, "tr"));
     const generatedId = useId();
     const rowId = computed(() => props.id ?? generatedId);
     const isDisabled = computed(() => props.isDisabled);
     const isSelected = computed(() => content?.isRowSelected(rowId.value) ?? false);
     const isExpanded = computed(() => content?.isRowExpanded(rowId.value) ?? false);
-    const hasChildItems = computed(() => false);
-    const level = computed(() => 1);
+    const hasChildItems = ref(false);
+    const level = computed(() => (parentRow ? parentRow.level.value + 1 : 1));
     const { isHovered, hoverProps } = useHover({ isDisabled });
     const { isFocusVisible, isFocused, focusProps } = useFocusVisible({ isDisabled });
+    let cellCursor = 0;
 
     provide(tableRowContextKey, {
       id: rowId,
       isSelected,
       isDisabled,
       isExpanded,
-      hasChildItems,
+      hasChildItems: computed(() => hasChildItems.value),
       level,
       toggle: () => content?.toggleRow(rowId.value),
       toggleExpanded: () => content?.toggleExpanded(rowId.value),
     });
+    provide(tableRowRenderContextKey, {
+      claimCellIndex: () => cellCursor++,
+      resetCellIndex: () => {
+        cellCursor = 0;
+      },
+      isTreeColumnAt: (index) => {
+        const tree = content?.treeColumn?.value;
+        if (tree == null) return false;
+        return content?.columns.value[index]?.id === tree;
+      },
+      isRowHeaderAt: (index) => content?.columns.value[index]?.isRowHeader ?? false,
+    });
 
-    onMounted(() => {
+    function syncRegistration() {
       content?.registerRow({
         id: rowId.value,
         isDisabled: props.isDisabled,
-        level: 1,
-        hasChildItems: false,
+        parentId: parentRow?.id.value ?? null,
+        level: level.value,
+        hasChildItems: hasChildItems.value,
       });
-    });
+    }
+    onMounted(syncRegistration);
     onBeforeUnmount(() => content?.unregisterRow(rowId.value));
 
     const className = computed(() =>
@@ -688,14 +859,20 @@ export const TableRow = defineComponent({
       }
     }
 
-    return () =>
-      h(
+    return () => {
+      const raw = slots.default?.();
+      const split = splitRowChildren(raw);
+      hasChildItems.value = split.rows.length > 0;
+      syncRegistration();
+      cellCursor = 0;
+      const rowNode = h(
         BehaviorElement,
         {
           ...omitClass(attrs as Record<string, unknown>),
           ...hoverProps,
           ...focusProps,
-          as: props.as,
+          as: tag.value,
+          role: tag.value === "tr" ? undefined : "row",
           class: className.value,
           tabindex: isDisabled.value ? undefined : 0,
           "aria-selected":
@@ -703,6 +880,7 @@ export const TableRow = defineComponent({
               ? isSelected.value
               : undefined,
           "aria-disabled": isDisabled.value ? "true" : undefined,
+          "aria-expanded": hasChildItems.value ? (isExpanded.value ? "true" : "false") : undefined,
           style: {
             ...((typeof attrs.style === "object" && attrs.style) || {}),
             "--table-row-level": level.value,
@@ -711,8 +889,12 @@ export const TableRow = defineComponent({
           onKeydown,
           ...dataAttrs.value,
         },
-        () => slots.default?.(),
+        () => [...split.cells, ...split.other],
       );
+      const visibleChildren = hasChildItems.value && isExpanded.value ? split.rows : [];
+      if (visibleChildren.length) return [rowNode, ...visibleChildren];
+      return rowNode;
+    };
   },
 });
 
@@ -728,11 +910,17 @@ export const TableCell = defineComponent({
     const root = useRootSlots();
     const content = useContent();
     const row = inject(tableRowContextKey, null);
+    const rowRender = inject(tableRowRenderContextKey, null);
+    const virtualizer = inject(tableVirtualizerContextKey, null);
+    const isVirtualized = computed(() => virtualizer?.isVirtualized.value ?? false);
     const { isFocusVisible, isFocused, focusProps } = useFocusVisible();
-    const isTreeColumn = computed(() => false);
+    const cellIndex = ref(0);
+    const isTreeColumn = computed(() => rowRender?.isTreeColumnAt(cellIndex.value) ?? false);
+    const isRowHeader = computed(() => rowRender?.isRowHeaderAt(cellIndex.value) ?? false);
     const tag = computed(() => {
       if (props.as) return props.as;
-      return "td";
+      if (isVirtualized.value) return "div";
+      return isRowHeader.value ? "th" : "td";
     });
     const className = computed(() =>
       (content?.slots.value ?? root?.slots.value ?? tableVariants()).cell({
@@ -748,18 +936,21 @@ export const TableCell = defineComponent({
     );
 
     return () => {
+      cellIndex.value = rowRender?.claimCellIndex() ?? 0;
       const renderProps: TableCellRenderProps = {
         hasChildItems: row?.hasChildItems.value ?? false,
         isDisabled: row?.isDisabled.value ?? false,
         isExpanded: row?.isExpanded.value ?? false,
         isTreeColumn: isTreeColumn.value,
       };
-      return h(
+      const node = h(
         BehaviorElement,
         {
           ...omitClass(attrs as Record<string, unknown>),
           ...focusProps,
           as: tag.value,
+          role: tag.value === "td" || tag.value === "th" ? undefined : (isRowHeader.value ? "rowheader" : "cell"),
+          scope: tag.value === "th" ? "row" : undefined,
           class: className.value,
           tabindex: -1,
           "data-level": row?.level.value,
@@ -768,6 +959,8 @@ export const TableCell = defineComponent({
         },
         () => slots.default?.(renderProps) ?? slots.default?.(),
       );
+      if (isVirtualized.value) return h("div", { role: "presentation" }, node);
+      return node;
     };
   },
 });
@@ -858,6 +1051,234 @@ export const TableSortableColumnHeader = defineComponent({
   },
 });
 
+
+export const TableResizableContainer = defineComponent({
+  name: "HeroTableResizableContainer",
+  inheritAttrs: false,
+  props: {
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
+  },
+  setup(props, { slots }) {
+    const attrs = useAttrs();
+    const root = useRootSlots();
+    provide(tableResizableContextKey, { isResizable: computed(() => true) });
+    const className = computed(() =>
+      (root?.slots.value ?? tableVariants()).resizableContainer({
+        class: normalizeClass(attrs.class),
+      }),
+    );
+    return () =>
+      h(
+        BehaviorElement,
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          as: props.as,
+          class: className.value,
+          "data-slot": "table-resizable-container",
+        },
+        () => slots.default?.(),
+      );
+  },
+});
+
+export const TableColumnResizer = defineComponent({
+  name: "HeroTableColumnResizer",
+  inheritAttrs: false,
+  props: {
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
+  },
+  setup(props) {
+    const attrs = useAttrs();
+    const root = useRootSlots();
+    const content = useContent();
+    const column = inject(tableColumnContextKey, null);
+    const isHovered = ref(false);
+    const isResizingLocal = ref(false);
+    const { isFocusVisible, isFocused, focusProps } = useFocusVisible();
+    const className = computed(() =>
+      (root?.slots.value ?? tableVariants()).columnResizer({
+        class: normalizeClass(attrs.class),
+      }),
+    );
+
+    function startDrag(event: PointerEvent) {
+      if (event.button !== 0 || !column) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const el = column.element.value;
+      const startWidth =
+        content?.columnWidths.value.get(column.id.value) ??
+        el?.getBoundingClientRect().width ??
+        column.minWidth.value ??
+        100;
+      const startX = event.clientX;
+      const minWidth = column.minWidth.value ?? 40;
+      const rootEl = el?.closest("[dir]") as HTMLElement | null;
+      const rtl =
+        (rootEl?.dir || (typeof document !== "undefined" ? document.documentElement.dir : "ltr")) ===
+        "rtl";
+      isResizingLocal.value = true;
+      if (content) content.isResizing.value = true;
+      const target = event.currentTarget as HTMLElement;
+      try {
+        target.setPointerCapture(event.pointerId);
+      } catch {
+        // happy-dom
+      }
+      function onMove(move: PointerEvent) {
+        const delta = rtl ? startX - move.clientX : move.clientX - startX;
+        const next = Math.max(minWidth, Math.round(startWidth + delta));
+        content?.setColumnWidth(column!.id.value, next);
+      }
+      function onUp() {
+        isResizingLocal.value = false;
+        if (content) content.isResizing.value = false;
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+      }
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+    }
+
+    const dataAttrs = computed(() =>
+      toHeroDataAttrs({
+        slot: "table-column-resizer",
+        hovered: isHovered.value,
+        focused: isFocused.value,
+        focusVisible: isFocusVisible.value,
+      }),
+    );
+
+    return () =>
+      h(BehaviorElement, {
+        ...omitClass(attrs as Record<string, unknown>),
+        ...focusProps,
+        as: props.as,
+        role: "separator",
+        "aria-orientation": "vertical",
+        tabindex: 0,
+        class: className.value,
+        "data-resizing": isResizingLocal.value ? "true" : undefined,
+        onPointerdown: startDrag,
+        onPointerenter: () => {
+          isHovered.value = true;
+        },
+        onPointerleave: () => {
+          isHovered.value = false;
+        },
+        ...dataAttrs.value,
+      });
+  },
+});
+
+export const TableLoadMore = defineComponent({
+  name: "HeroTableLoadMore",
+  inheritAttrs: false,
+  props: {
+    as: { type: [String, Object] as PropType<string | object>, default: undefined },
+    isLoading: { type: Boolean, default: false },
+    scrollOffset: { type: Number, default: 0 },
+  },
+  emits: {
+    "load-more": () => true,
+  },
+  setup(props, { emit, slots }) {
+    const attrs = useAttrs();
+    const root = useRootSlots();
+    const content = useContent();
+    const virtualizer = inject(tableVirtualizerContextKey, null);
+    const isVirtualized = computed(() => virtualizer?.isVirtualized.value ?? false);
+    const tag = computed(() => props.as ?? virtualTag(isVirtualized.value, "tr"));
+    const sentinel = ref<HTMLElement | null>(null);
+    const className = computed(() =>
+      (root?.slots.value ?? tableVariants()).loadMore({
+        class: normalizeClass(attrs.class),
+      }),
+    );
+
+    let observer: IntersectionObserver | null = null;
+    function trigger() {
+      if (props.isLoading) return;
+      emit("load-more");
+    }
+    onMounted(() => {
+      const el = sentinel.value;
+      if (!el || typeof IntersectionObserver === "undefined") return;
+      const rootEl =
+        el.closest(
+          "[data-slot='table-resizable-container'], [data-slot='table-scroll-container'], [data-slot='table-content']",
+        ) ?? undefined;
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) trigger();
+        },
+        {
+          root: rootEl instanceof Element ? rootEl : null,
+          rootMargin: `0px 0px ${props.scrollOffset ?? 0}px 0px`,
+          threshold: 0,
+        },
+      );
+      observer.observe(el);
+    });
+    onBeforeUnmount(() => observer?.disconnect());
+
+    return () => {
+      const colSpan = Math.max(content?.columns.value.length ?? 0, 1);
+      const inner =
+        tag.value === "tr"
+          ? h("td", { colspan: colSpan }, slots.default?.())
+          : h("div", { role: "rowheader" }, slots.default?.());
+      return h(
+        BehaviorElement,
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          as: tag.value,
+          role: tag.value === "tr" ? undefined : "row",
+          class: className.value,
+          "data-slot": "table-load-more",
+          "data-loading": props.isLoading ? "true" : undefined,
+          ref: (el: unknown) => {
+            const node = el as { $el?: HTMLElement } | HTMLElement | null;
+            sentinel.value =
+              node && typeof node === "object" && "$el" in node
+                ? (node.$el ?? null)
+                : ((node as HTMLElement | null) ?? null);
+          },
+        },
+        () => inner,
+      );
+    };
+  },
+});
+
+export const TableLoadMoreContent = defineComponent({
+  name: "HeroTableLoadMoreContent",
+  inheritAttrs: false,
+  props: {
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
+  },
+  setup(props, { slots }) {
+    const attrs = useAttrs();
+    const root = useRootSlots();
+    const className = computed(() =>
+      (root?.slots.value ?? tableVariants()).loadMoreContent({
+        class: normalizeClass(attrs.class),
+      }),
+    );
+    return () =>
+      h(
+        BehaviorElement,
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          as: props.as,
+          class: className.value,
+          "data-slot": "table-load-more-content",
+        },
+        () => slots.default?.(),
+      );
+  },
+});
+
 export const Table = Object.assign(TableRoot, {
   Root: TableRoot,
   ScrollContainer: TableScrollContainer,
@@ -870,4 +1291,8 @@ export const Table = Object.assign(TableRoot, {
   Footer: TableFooter,
   Collection: TableCollection,
   SortableColumnHeader: TableSortableColumnHeader,
+  ResizableContainer: TableResizableContainer,
+  ColumnResizer: TableColumnResizer,
+  LoadMore: TableLoadMore,
+  LoadMoreContent: TableLoadMoreContent,
 });

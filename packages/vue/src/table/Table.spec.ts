@@ -10,7 +10,9 @@ function SelectionCheckbox() {
     ),
   );
 }
+import { Button } from "../button";
 import { Table, type SortDescriptor } from "./Table";
+import { TableLayout, Virtualizer } from "./Virtualizer";
 import type { Selection } from "../selection/keys";
 
 function pointerClick(el: Element) {
@@ -314,5 +316,216 @@ describe("Table", () => {
     await rows[2]!.trigger("click");
     await nextTick();
     expect(selected.value).toEqual(new Set(["3"]));
+  });
+});
+
+
+const files = [
+  {
+    id: "1",
+    title: "Documents",
+    type: "Directory",
+    children: [
+      { id: "2", title: "Project", type: "Directory", children: [] },
+    ],
+  },
+  {
+    id: "5",
+    title: "Photos",
+    type: "Directory",
+    children: [
+      { id: "6", title: "Image 1", type: "File", children: [] },
+    ],
+  },
+];
+
+type FileRow = (typeof files)[number];
+
+describe("Table advanced", () => {
+  it("resizes a column when ColumnResizer is dragged", async () => {
+    const Comp = defineComponent({
+      setup() {
+        return () =>
+          h(Table, null, () =>
+            h(Table.ResizableContainer, null, () =>
+              h(Table.Content, { "aria-label": "Resize" }, () => [
+                h(Table.Header, null, () => [
+                  h(Table.Column, { id: "name", defaultWidth: 200, minWidth: 80 }, () => [
+                    "Name",
+                    h(Table.ColumnResizer),
+                  ]),
+                  h(Table.Column, { id: "role", defaultWidth: 200 }, () => "Role"),
+                ]),
+                h(Table.Body, null, () =>
+                  h(Table.Row, { id: "1" }, () => [
+                    h(Table.Cell, null, () => "Kate"),
+                    h(Table.Cell, null, () => "CEO"),
+                  ]),
+                ),
+              ]),
+            ),
+          );
+      },
+    });
+    const wrapper = mount(Comp);
+    expect(wrapper.get('[data-slot="table-resizable-container"]').classes()).toContain(
+      "table__resizable-container",
+    );
+    const column = wrapper.get('[data-slot="table-column"]');
+    const original = column.element.getBoundingClientRect.bind(column.element);
+    column.element.getBoundingClientRect = () =>
+      ({ width: 200, height: 32, top: 0, left: 0, right: 200, bottom: 32, x: 0, y: 0, toJSON() {} }) as DOMRect;
+    const resizer = wrapper.get('[data-slot="table-column-resizer"]');
+    resizer.element.dispatchEvent(
+      new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId: 1, clientX: 200, clientY: 10 }),
+    );
+    window.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, pointerId: 1, clientX: 260, clientY: 10 }));
+    window.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, pointerId: 1, clientX: 260, clientY: 10 }));
+    await nextTick();
+    expect((column.element as HTMLElement).style.width).toBe("260px");
+    expect(resizer.classes()).toContain("table__column-resizer");
+    column.element.getBoundingClientRect = original;
+  });
+
+  it("expands nested rows via Button slot=chevron and expanded-keys", async () => {
+    const expanded = ref<Selection>(new Set());
+    const Comp = defineComponent({
+      setup() {
+        const renderRow = (item: FileRow) =>
+          h(Table.Row, { id: item.id, textValue: item.title }, () => [
+            h(Table.Cell, null, {
+              default: (slot: {
+                hasChildItems: boolean;
+                isExpanded: boolean;
+                isTreeColumn: boolean;
+              }) =>
+                h("span", [
+                  slot.hasChildItems && slot.isTreeColumn
+                    ? h(Button, { slot: "chevron", "aria-label": "Toggle row" }, () => ">")
+                    : null,
+                  item.title,
+                ]),
+            }),
+            h(Table.Cell, null, () => item.type),
+            h(Table.Collection, { items: item.children }, { default: (child: FileRow) => renderRow(child) }),
+          ]);
+        return () =>
+          h(Table, null, () =>
+            h(
+              Table.Content,
+              {
+                "aria-label": "Files",
+                treeColumn: "name",
+                expandedKeys: expanded.value,
+                "onUpdate:expandedKeys": (value: Selection) => {
+                  expanded.value = value;
+                },
+                "onExpandedChange": (value: Selection) => {
+                  expanded.value = value;
+                },
+              },
+              () => [
+                h(Table.Header, null, () => [
+                  h(Table.Column, { id: "name", isRowHeader: true }, () => "Name"),
+                  h(Table.Column, { id: "type" }, () => "Type"),
+                ]),
+                h(Table.Body, { items: files }, { default: (item: FileRow) => renderRow(item) }),
+              ],
+            ),
+          );
+      },
+    });
+    const wrapper = mount(Comp);
+    await nextTick();
+    expect(wrapper.text()).toContain("Documents");
+    expect(wrapper.text()).not.toContain("Project");
+    const docsRow = wrapper.findAll("tbody [data-slot='table-row']")[0]!;
+    expect((docsRow.element as HTMLElement).style.getPropertyValue("--table-row-level")).toBe("1");
+    const chevron = wrapper.get('[aria-label="Toggle row"]');
+    pointerClick(chevron.element);
+    await nextTick();
+    expect(expanded.value).toEqual(new Set(["1"]));
+    expect(wrapper.text()).toContain("Project");
+    const project = wrapper.findAll("tbody [data-slot='table-row']").find((row) => row.text().includes("Project"))!;
+    expect((project.element as HTMLElement).style.getPropertyValue("--table-row-level")).toBe("2");
+    const treeCell = docsRow.findAll('[data-slot="table-cell"]')[0]!;
+    // first column is tree column
+    expect(treeCell.attributes("data-tree-column")).toBe("true");
+  });
+
+  it("calls onLoadMore when the LoadMore sentinel intersects", async () => {
+    let ioCallback: ((entries: Array<{ isIntersecting: boolean }>) => void) | undefined;
+    const Original = globalThis.IntersectionObserver;
+    globalThis.IntersectionObserver = class {
+      constructor(cb: (entries: Array<{ isIntersecting: boolean }>) => void) {
+        ioCallback = cb;
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof IntersectionObserver;
+    const loaded = ref(0);
+    const Comp = defineComponent({
+      setup() {
+        return () =>
+          h(Table, null, () =>
+            h(Table.Content, { "aria-label": "Load" }, () => [
+              h(Table.Header, null, () => h(Table.Column, { id: "name" }, () => "Name")),
+              h(Table.Body, null, () => [
+                h(Table.Row, { id: "1" }, () => h(Table.Cell, null, () => "Kate")),
+                h(Table.LoadMore, {
+                  isLoading: false,
+                  onLoadMore: () => {
+                    loaded.value += 1;
+                  },
+                }, () => h(Table.LoadMoreContent, null, () => "Loading")),
+              ]),
+            ]),
+          );
+      },
+    });
+    const wrapper = mount(Comp);
+    expect(wrapper.get('[data-slot="table-load-more"]').exists()).toBe(true);
+    expect(wrapper.get('[data-slot="table-load-more-content"]').text()).toBe("Loading");
+    expect(ioCallback).toBeTruthy();
+    ioCallback?.([{ isIntersecting: true }]);
+    await nextTick();
+    expect(loaded.value).toBe(1);
+    globalThis.IntersectionObserver = Original;
+  });
+
+  it("virtualizes a large Body so only a window of rows is in the DOM", async () => {
+    const items = Array.from({ length: 200 }, (_, i) => ({ id: i + 1, name: `Row ${i + 1}` }));
+    const Comp = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Virtualizer,
+            { layout: TableLayout, layoutOptions: { rowHeight: 40, headingHeight: 40 } },
+            () =>
+              h(Table, null, () =>
+                h(Table.ScrollContainer, null, () =>
+                  h(
+                    Table.Content,
+                    { "aria-label": "Virtual", class: "h-[200px] overflow-auto" },
+                    () => [
+                      h(Table.Header, null, () => h(Table.Column, { id: "name" }, () => "Name")),
+                      h(Table.Body, { items }, { default: (item: { id: number; name: string }) =>
+                        h(Table.Row, { id: item.id }, () => h(Table.Cell, null, () => item.name)),
+                      }),
+                    ],
+                  ),
+                ),
+              ),
+          );
+      },
+    });
+    const wrapper = mount(Comp);
+    await nextTick();
+    const rows = wrapper.findAll('[data-slot="table-row"]');
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.length).toBeLessThan(80);
+    expect(wrapper.text()).toContain("Row 1");
+    expect(wrapper.text()).not.toContain("Row 200");
   });
 });

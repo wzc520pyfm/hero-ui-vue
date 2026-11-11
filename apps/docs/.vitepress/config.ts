@@ -34,6 +34,9 @@ const enSidebar: DefaultTheme.Sidebar = [
     text: "Feedback",
     items: [
       { text: "Alert", link: "/vue/components/alert" },
+      { text: "Meter", link: "/vue/components/meter" },
+      { text: "ProgressBar", link: "/vue/components/progress-bar" },
+      { text: "ProgressCircle", link: "/vue/components/progress-circle" },
       { text: "Skeleton", link: "/vue/components/skeleton" },
       { text: "Spinner", link: "/vue/components/spinner" },
     ],
@@ -44,6 +47,7 @@ const enSidebar: DefaultTheme.Sidebar = [
       { text: "Card", link: "/vue/components/card" },
       { text: "Separator", link: "/vue/components/separator" },
       { text: "Surface", link: "/vue/components/surface" },
+      { text: "Toolbar", link: "/vue/components/toolbar" },
     ],
   },
   {
@@ -185,6 +189,9 @@ const zhSidebar: DefaultTheme.Sidebar = [
     text: "反馈",
     items: [
       { text: "Alert", link: "/zh/vue/components/alert" },
+      { text: "Meter", link: "/zh/vue/components/meter" },
+      { text: "ProgressBar", link: "/zh/vue/components/progress-bar" },
+      { text: "ProgressCircle", link: "/zh/vue/components/progress-circle" },
       { text: "Skeleton", link: "/zh/vue/components/skeleton" },
       { text: "Spinner", link: "/zh/vue/components/spinner" },
     ],
@@ -195,6 +202,7 @@ const zhSidebar: DefaultTheme.Sidebar = [
       { text: "Card", link: "/zh/vue/components/card" },
       { text: "Separator", link: "/zh/vue/components/separator" },
       { text: "Surface", link: "/zh/vue/components/surface" },
+      { text: "Toolbar", link: "/zh/vue/components/toolbar" },
     ],
   },
   {

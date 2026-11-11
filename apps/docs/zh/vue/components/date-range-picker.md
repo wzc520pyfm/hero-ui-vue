@@ -1,0 +1,81 @@
+---
+title: DateRangePicker
+description: 组合 DateField、RangeCalendar 与弹出层的日期范围选择器
+---
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/date-range-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange`（`{ start, end } \| null`） | `v-model` + `@change` |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `DateField.Input slot="start" \| "end"` | 同名 `slot` prop |
+| `startName` / `endName` | 同名，隐藏表单字段 |
+| `RangeSeparator` | 默认文本 ` - ` |
+
+弹出层中的 `RangeCalendar` 会自动绑定选择器的值，并在起止日期都选定后关闭。
+
+## 用法
+
+```tsx
+import { DateField, DateRangePicker, Label, RangeCalendar } from "@hero-ui-vue/vue";
+```
+
+<Demo name="date-range-picker/Basic" />
+
+## 解剖结构
+
+```tsx
+import { DateField, DateRangePicker, Label, RangeCalendar } from "@hero-ui-vue/vue";
+
+export default () => (
+  <DateRangePicker>
+    <Label />
+    <DateField.Group>
+      <DateField.InputContainer>
+        <DateField.Input slot="start">
+          {(segment) => <DateField.Segment segment={segment} />}
+        </DateField.Input>
+        <DateRangePicker.RangeSeparator />
+        <DateField.Input slot="end">
+          {(segment) => <DateField.Segment segment={segment} />}
+        </DateField.Input>
+      </DateField.InputContainer>
+      <DateField.Suffix>
+        <DateRangePicker.Trigger>
+          <DateRangePicker.TriggerIndicator />
+        </DateRangePicker.Trigger>
+      </DateField.Suffix>
+    </DateField.Group>
+    <DateRangePicker.Popover>
+      <RangeCalendar aria-label="Choose trip dates">
+        <RangeCalendar.Header>
+          <RangeCalendar.Heading />
+          <RangeCalendar.NavButton slot="previous" />
+          <RangeCalendar.NavButton slot="next" />
+        </RangeCalendar.Header>
+        <RangeCalendar.Grid>
+          <RangeCalendar.GridHeader>
+            {({ day }) => <RangeCalendar.HeaderCell>{day}</RangeCalendar.HeaderCell>}
+          </RangeCalendar.GridHeader>
+          <RangeCalendar.GridBody>
+            {({ date }) => <RangeCalendar.Cell date={date} />}
+          </RangeCalendar.GridBody>
+        </RangeCalendar.Grid>
+      </RangeCalendar>
+    </DateRangePicker.Popover>
+  </DateRangePicker>
+)
+```
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[date-range-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-range-picker.css)）
+
+- `.date-range-picker`、`.date-range-picker__trigger`、`.date-range-picker__range-separator`、`.date-range-picker__popover`
+
+相关：[RangeCalendar](/zh/vue/components/range-calendar)、[DatePicker](/zh/vue/components/date-picker)、[DateField](/zh/vue/components/date-field)。

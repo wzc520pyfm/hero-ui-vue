@@ -1,0 +1,61 @@
+---
+title: TimeField
+description: A time field allows a user to enter and edit a time value using segmented input
+---
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/time-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` (`TimeValue`) | `v-model` + `@change` |
+| `TimeField.Input` children `(segment) =>` | default scoped slot receives `segment` |
+| `granularity` | default `"minute"`; `"second"` shows a seconds segment |
+| `hourCycle` | `12 \| 24`, otherwise from the locale |
+
+`Time`, `CalendarDateTime`, and `ZonedDateTime` are valid `TimeValue`s and are re-exported from `@hero-ui-vue/vue`.
+
+## Usage
+
+```tsx
+import { Label, TimeField } from "@hero-ui-vue/vue";
+```
+
+<Demo name="time-field/Basic" />
+
+## Anatomy
+
+```tsx
+import { Description, FieldError, Label, TimeField } from "@hero-ui-vue/vue";
+
+export default () => (
+  <TimeField>
+    <Label />
+    <TimeField.Group>
+      <TimeField.Input>
+        {(segment) => <TimeField.Segment segment={segment} />}
+      </TimeField.Input>
+    </TimeField.Group>
+    <Description />
+    <FieldError />
+  </TimeField>
+)
+```
+
+## Examples
+
+### Seconds
+
+<Demo name="time-field/Seconds" />
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([time-field.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/time-field.css), [date-input-group.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-input-group.css))
+
+- `.time-field`, `.time-field--full-width`
+- Shared group classes: `.date-input-group`, `.date-input-group__segment`
+
+Related: [DateField](/vue/components/date-field), [DatePicker](/vue/components/date-picker).

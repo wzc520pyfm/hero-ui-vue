@@ -1,0 +1,61 @@
+---
+title: TimeField
+description: 时间字段允许用户通过分段输入来输入和编辑时间值
+---
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/time-field)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange`（`TimeValue`） | `v-model` + `@change` |
+| `TimeField.Input` children `(segment) =>` | 默认作用域插槽参数为 `segment` |
+| `granularity` | 默认 `"minute"`；`"second"` 会显示秒分段 |
+| `hourCycle` | `12 \| 24`，否则由 locale 决定 |
+
+`Time`、`CalendarDateTime` 与 `ZonedDateTime` 都是有效的 `TimeValue`，并从 `@hero-ui-vue/vue` 再导出。
+
+## 用法
+
+```tsx
+import { Label, TimeField } from "@hero-ui-vue/vue";
+```
+
+<Demo name="time-field/Basic" />
+
+## 解剖结构
+
+```tsx
+import { Description, FieldError, Label, TimeField } from "@hero-ui-vue/vue";
+
+export default () => (
+  <TimeField>
+    <Label />
+    <TimeField.Group>
+      <TimeField.Input>
+        {(segment) => <TimeField.Segment segment={segment} />}
+      </TimeField.Input>
+    </TimeField.Group>
+    <Description />
+    <FieldError />
+  </TimeField>
+)
+```
+
+## 示例
+
+### 秒
+
+<Demo name="time-field/Seconds" />
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[time-field.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/time-field.css)、[date-input-group.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-input-group.css)）
+
+- `.time-field`、`.time-field--full-width`
+- 共享分组类：`.date-input-group`、`.date-input-group__segment`
+
+相关：[DateField](/zh/vue/components/date-field)、[DatePicker](/zh/vue/components/date-picker)。

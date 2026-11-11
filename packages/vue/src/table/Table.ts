@@ -33,6 +33,7 @@ import {
   type SelectionMode,
 } from "../selection/keys";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { computeTableWindow, resolveTableLayoutOptions } from "./virtual-window";
 import {
   DEFAULT_TABLE_LAYOUT,
   tableColumnContextKey,
@@ -466,6 +467,10 @@ export const TableContent = defineComponent({
         resolved.tableLayout = "fixed";
         resolved.width = resolved.width ?? "100%";
       }
+      if (isVirtualized.value) {
+        const padding = resolveTableLayoutOptions(virtualizer?.layoutOptions.value).padding;
+        if (padding) resolved.padding = `${padding}px`;
+      }
       return resolved;
     });
 
@@ -519,6 +524,13 @@ export const TableHeader = defineComponent({
         { role: rowTag === "tr" ? undefined : "row" },
         children,
       );
+      const headingHeight = isVirtualized.value
+        ? resolveTableLayoutOptions(virtualizer?.layoutOptions.value).headingHeight
+        : undefined;
+      const style: StyleValue = {
+        ...((typeof attrs.style === "object" && attrs.style) || {}),
+        ...(headingHeight != null ? { height: `${headingHeight}px` } : {}),
+      };
       return h(
         BehaviorElement,
         {
@@ -526,6 +538,7 @@ export const TableHeader = defineComponent({
           as: tag.value,
           role: tag.value === "thead" ? undefined : "rowgroup",
           class: className.value,
+          style,
           "data-slot": "table-header",
         },
         () => (tag.value === "tr" ? children : row),
@@ -704,20 +717,19 @@ export const TableBody = defineComponent({
     }
     return () => {
       let children: unknown;
-      if (props.items != null && isVirtualized.value && virtualizer) {
-        const rowHeight = virtualizer.layoutOptions.value.rowHeight ?? 48;
-        const scrollTop = virtualizer.scrollTop.value;
-        const viewport = virtualizer.viewportHeight.value || 480;
-        const overscan = 5;
-        const start = Math.max(0, Math.floor(scrollTop / rowHeight) - overscan);
-        const visible = Math.ceil(viewport / rowHeight) + overscan * 2;
-        const end = Math.min(props.items.length, start + visible);
-        const top = start * rowHeight;
-        const bottom = Math.max(0, (props.items.length - end) * rowHeight);
+      if (props.items != null && isVirtualized.value && virtualizer?.isTableLayout.value) {
+        const windowed = computeTableWindow({
+          scrollTop: virtualizer.scrollTop.value,
+          viewportHeight: virtualizer.viewportHeight.value,
+          itemCount: props.items.length,
+          options: virtualizer.layoutOptions.value,
+        });
         children = [
-          spacer(top),
-          ...props.items.slice(start, end).map((item, offset) => renderItem(item, start + offset)),
-          spacer(bottom),
+          spacer(windowed.top),
+          ...props.items.slice(windowed.start, windowed.end).map((item, offset) =>
+            renderItem(item, windowed.start + offset),
+          ),
+          spacer(windowed.bottom),
         ];
       } else if (props.items != null) {
         children = props.items.map((item, index) => renderItem(item, index));
@@ -884,6 +896,14 @@ export const TableRow = defineComponent({
           style: {
             ...((typeof attrs.style === "object" && attrs.style) || {}),
             "--table-row-level": level.value,
+            ...(isVirtualized.value
+              ? {
+                  height: `${resolveTableLayoutOptions(virtualizer?.layoutOptions.value).rowHeight}px`,
+                  marginBottom: resolveTableLayoutOptions(virtualizer?.layoutOptions.value).gap
+                    ? `${resolveTableLayoutOptions(virtualizer?.layoutOptions.value).gap}px`
+                    : undefined,
+                }
+              : {}),
           },
           onClick,
           onKeydown,
@@ -1029,13 +1049,16 @@ export const TableSortableColumnHeader = defineComponent({
       (root?.slots.value ?? tableVariants()).sortableColumnIndicator(),
     );
     return () => {
-      const indicator =
-        slots.indicator?.({ sortDirection: direction.value }) ??
-        ChevronUpIcon({
-          class: indicatorClass.value,
-          "data-slot": "table-sortable-column-indicator",
-          "data-direction": direction.value,
-        });
+      // Official: default (and custom) indicator only when showIndicator && !!sortDirection.
+      const shouldRenderIndicator = Boolean(props.showIndicator && direction.value);
+      const indicator = shouldRenderIndicator
+        ? (slots.indicator?.({ sortDirection: direction.value }) ??
+          ChevronUpIcon({
+            class: indicatorClass.value,
+            "data-slot": "table-sortable-column-indicator",
+            "data-direction": direction.value,
+          }))
+        : null;
       return h(
         BehaviorElement,
         {
@@ -1045,7 +1068,7 @@ export const TableSortableColumnHeader = defineComponent({
           "data-slot": "table-sortable-column-header",
           "data-direction": direction.value,
         },
-        () => [slots.default?.({ sortDirection: direction.value }) ?? slots.default?.(), props.showIndicator ? indicator : null],
+        () => [slots.default?.({ sortDirection: direction.value }) ?? slots.default?.(), indicator],
       );
     };
   },
@@ -1235,6 +1258,12 @@ export const TableLoadMore = defineComponent({
           as: tag.value,
           role: tag.value === "tr" ? undefined : "row",
           class: className.value,
+          style: {
+            ...((typeof attrs.style === "object" && attrs.style) || {}),
+            ...(isVirtualized.value
+              ? { height: `${resolveTableLayoutOptions(virtualizer?.layoutOptions.value).loaderHeight}px` }
+              : {}),
+          },
           "data-slot": "table-load-more",
           "data-loading": props.isLoading ? "true" : undefined,
           ref: (el: unknown) => {

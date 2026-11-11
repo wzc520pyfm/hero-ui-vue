@@ -211,10 +211,11 @@ describe("Table", () => {
     const wrapper = mount(Comp);
     const column = wrapper.get('[data-slot="table-column"]');
     expect(column.attributes("data-allows-sorting")).toBe("true");
+    expect(wrapper.get('[data-slot="table-sortable-column-header"]').exists()).toBe(true);
+    expect(wrapper.find('[data-slot="table-sortable-column-indicator"]').exists()).toBe(false);
     pointerClick(column.element);
     await nextTick();
     expect(descriptor.value).toEqual({ column: "name", direction: "ascending" });
-    expect(wrapper.get('[data-slot="table-sortable-column-header"]').exists()).toBe(true);
     expect(wrapper.get('[data-slot="table-sortable-column-indicator"]').exists()).toBe(true);
     pointerClick(column.element);
     await nextTick();
@@ -222,6 +223,29 @@ describe("Table", () => {
     expect(
       wrapper.get('[data-slot="table-sortable-column-indicator"]').attributes("data-direction"),
     ).toBe("descending");
+  });
+
+  it("hides the default sort indicator when showIndicator is false, even when sorted", async () => {
+    const Comp = defineComponent({
+      setup() {
+        return () =>
+          h(Table, null, () =>
+            h(Table.Content, { "aria-label": "Hidden indicator", sortDescriptor: { column: "name", direction: "ascending" } }, () => [
+              h(Table.Header, null, () =>
+                h(Table.Column, { id: "name", allowsSorting: true }, {
+                  default: () =>
+                    h(Table.SortableColumnHeader, { sortDirection: "ascending", showIndicator: false }, () => "Name"),
+                }),
+              ),
+              h(Table.Body, { items: people }, { default: (item: { id: string; name: string }) =>
+                h(Table.Row, { id: item.id }, () => h(Table.Cell, null, () => item.name)),
+              }),
+            ]),
+          );
+      },
+    });
+    const wrapper = mount(Comp);
+    expect(wrapper.find('[data-slot="table-sortable-column-indicator"]').exists()).toBe(false);
   });
 
   it("selects rows with selectionMode, row click, and Checkbox slot=selection", async () => {
@@ -527,5 +551,49 @@ describe("Table advanced", () => {
     expect(rows.length).toBeLessThan(80);
     expect(wrapper.text()).toContain("Row 1");
     expect(wrapper.text()).not.toContain("Row 200");
+  });
+
+  it("applies official fixed-row-height layoutOptions to header, rows, and the visible window", async () => {
+    const items = Array.from({ length: 200 }, (_, i) => ({ id: i + 1, name: `Row ${i + 1}` }));
+    function mountWith(options: { rowHeight: number; headingHeight: number }) {
+      return mount(
+        defineComponent({
+          setup() {
+            return () =>
+              h(
+                Virtualizer,
+                { layout: TableLayout, layoutOptions: options },
+                () =>
+                  h(Table, null, () =>
+                    h(Table.ScrollContainer, null, () =>
+                      h(Table.Content, { "aria-label": "Layout", class: "h-[200px] overflow-auto" }, () => [
+                        h(Table.Header, null, () => h(Table.Column, { id: "name" }, () => "Name")),
+                        h(Table.Body, { items }, { default: (item: { id: number; name: string }) =>
+                          h(Table.Row, { id: item.id }, () => h(Table.Cell, null, () => item.name)),
+                        }),
+                      ]),
+                    ),
+                  ),
+              );
+          },
+        }),
+      );
+    }
+    const short = mountWith({ rowHeight: 20, headingHeight: 30 });
+    const tall = mountWith({ rowHeight: 80, headingHeight: 60 });
+    await nextTick();
+    expect((short.get('[data-slot="table-header"]').element as HTMLElement).style.height).toBe("30px");
+    expect((tall.get('[data-slot="table-header"]').element as HTMLElement).style.height).toBe("60px");
+    const shortRow = short.get(" [data-slot='table-body'] [data-slot='table-row']");
+    const tallRow = tall.get(" [data-slot='table-body'] [data-slot='table-row']");
+    expect((shortRow.element as HTMLElement).style.height).toBe("20px");
+    expect((tallRow.element as HTMLElement).style.height).toBe("80px");
+    const shortCount = short.findAll("[data-slot='table-body'] [data-slot='table-row']").length;
+    const tallCount = tall.findAll("[data-slot='table-body'] [data-slot='table-row']").length;
+    expect(shortCount).toBeGreaterThan(tallCount);
+    expect(tallCount).toBeGreaterThan(0);
+    expect(short.text()).not.toContain("Row 200");
+    short.unmount();
+    tall.unmount();
   });
 });

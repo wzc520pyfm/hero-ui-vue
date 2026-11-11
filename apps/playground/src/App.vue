@@ -38,6 +38,7 @@ import {
   RadioGroup,
   Switch,
   SwitchGroup,
+  Slider,
   type ButtonSlotState,
 } from "@hero-ui-vue/vue";
 
@@ -56,6 +57,7 @@ const otp = ref("");
 const toppings = ref<string[]>(["cheese"]);
 const plan = ref("free");
 const notifications = ref(true);
+const sliderValue = ref(40);
 const liveState = ref<ButtonSlotState>({
   isPressed: false,
   isHovered: false,
@@ -508,6 +510,40 @@ async function onUploadPress() {
           </SwitchGroup>
         </div>
       </section>
+
+    <section class="demo-section">
+      <h2>Slider</h2>
+      <div class="row" style="max-width: 20rem; flex-direction: column; align-items: stretch; gap: 1.5rem;">
+        <Slider v-model="sliderValue">
+          <Slider.Output />
+          <Slider.Track>
+            <Slider.Fill />
+            <Slider.Thumb />
+          </Slider.Track>
+        </Slider>
+        <Slider :default-value="[20, 80]">
+          <Slider.Output />
+          <Slider.Track>
+            <Slider.Fill />
+            <Slider.Thumb :index="0" />
+            <Slider.Thumb :index="1" />
+          </Slider.Track>
+        </Slider>
+        <Slider :default-value="40" :step="25">
+          <Slider.Output />
+          <Slider.Track>
+            <Slider.Fill />
+            <Slider.Thumb />
+            <Slider.Steps />
+            <Slider.Marks>
+              <Slider.Mark :value="0" />
+              <Slider.Mark :value="50" />
+              <Slider.Mark :value="100" />
+            </Slider.Marks>
+          </Slider.Track>
+        </Slider>
+      </div>
+    </section>
 
 </main>
   </div>

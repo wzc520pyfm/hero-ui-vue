@@ -159,3 +159,6 @@ export type { SwitchFieldRenderProps, SwitchSize } from "./switch";
 
 export { SwitchGroup } from "./switch-group";
 export type { SwitchGroupOrientation } from "./switch-group";
+
+export { Slider, SliderRoot, SliderOutput, SliderTrack, SliderFill, SliderThumb, SliderSteps, SliderMarks, SliderMark } from "./slider";
+export type { SliderOrientation, SliderRenderProps, SliderValue } from "./slider";

@@ -191,3 +191,15 @@ export {
   AccordionTrigger,
 } from "./accordion";
 export type { AccordionItemSlotState, AccordionSlotState, AccordionVariant } from "./accordion";
+
+export {
+  Tabs,
+  TabsIndicator,
+  TabsList,
+  TabsListContainer,
+  TabsPanel,
+  TabsRoot,
+  TabsSeparator,
+  TabsTab,
+} from "./tabs";
+export type { TabsAlign, TabsKey, TabsOrientation, TabsSlotState, TabsVariant } from "./tabs";

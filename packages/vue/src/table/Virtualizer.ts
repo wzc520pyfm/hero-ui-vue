@@ -21,6 +21,13 @@ export const TableLayout = Object.freeze({ kind: "table" as const });
 
 export type TableLayoutKind = typeof TableLayout;
 
+export function isTableLayout(layout: unknown): boolean {
+  return (
+    layout === TableLayout ||
+    (typeof layout === "object" && layout != null && (layout as { kind?: string }).kind === "table")
+  );
+}
+
 function isScrollable(el: HTMLElement) {
   const style = typeof window !== "undefined" ? window.getComputedStyle(el) : undefined;
   const overflowY = style?.overflowY ?? "";
@@ -81,8 +88,11 @@ export const Virtualizer = defineComponent({
       }
     }
 
+    const layout = computed(() => props.layout ?? TableLayout);
     provide(tableVirtualizerContextKey, {
-      isVirtualized: computed(() => true),
+      layout,
+      isTableLayout: computed(() => isTableLayout(layout.value)),
+      isVirtualized: computed(() => isTableLayout(layout.value)),
       layoutOptions: computed(() => ({
         ...DEFAULT_TABLE_LAYOUT,
         ...props.layoutOptions,

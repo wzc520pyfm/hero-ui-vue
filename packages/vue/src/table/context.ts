@@ -109,6 +109,8 @@ export interface TableColumnContext {
 }
 
 export interface TableVirtualizerContext {
+  layout: ComputedRef<unknown>;
+  isTableLayout: ComputedRef<boolean>;
   layoutOptions: ComputedRef<TableLayoutOptions>;
   isVirtualized: ComputedRef<boolean>;
   scrollTop: Ref<number>;

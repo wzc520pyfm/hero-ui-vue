@@ -18,6 +18,12 @@ Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/sty
 | `Chip` + `Chip.Label` | `color` / `variant` / `size`；纯文本子节点会自动包进 `Chip.Label` |
 | `Card` 复合组件 | `Card.Header` / `Title` / `Description` / `Content` / `Footer`，`variant` 控制层级 |
 | `Skeleton` | `animationType`: `shimmer` \| `pulse` \| `none` |
+| `Badge` + `Badge.Anchor` / `Badge.Label` | `color` / `variant` / `size` / `placement`；无子节点时为圆点 |
+| `Spinner` | `color` / `size`，`role="status"` |
+| `Alert` 复合组件 | `status`；`Alert.Indicator` 默认使用官方状态图标 |
+| `Separator` | `orientation` / `variant` / `isDecorative`；官方 `render` 映射为 `as` |
+| `Surface` | `variant`，并通过 `useSurfaceContext()` 提供上下文 |
+| `ScrollShadow` | `orientation` / `variant` / `size` / `offset` / `hideScrollBar` / `isEnabled` / `visibility` / `@visibility-change` |
 
 **刻意不做**：Select、Menu、Popover、Date Picker，以及 overlays / collections / dates。
 

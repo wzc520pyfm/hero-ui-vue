@@ -68,6 +68,34 @@ const enSidebar: DefaultTheme.Sidebar = [
     text: "Utilities",
     items: [{ text: "ScrollShadow", link: "/vue/components/scroll-shadow" }],
   },
+  {
+    text: "Forms",
+    items: [
+      { text: "Form", link: "/vue/components/form" },
+      { text: "Fieldset", link: "/vue/components/fieldset" },
+      { text: "Label", link: "/vue/components/label" },
+      { text: "Description", link: "/vue/components/description" },
+      { text: "ErrorMessage", link: "/vue/components/error-message" },
+      { text: "FieldError", link: "/vue/components/field-error" },
+      { text: "TextField", link: "/vue/components/text-field" },
+      { text: "Input", link: "/vue/components/input" },
+      { text: "TextArea", link: "/vue/components/text-area" },
+      { text: "InputGroup", link: "/vue/components/input-group" },
+      { text: "SearchField", link: "/vue/components/search-field" },
+      { text: "NumberField", link: "/vue/components/number-field" },
+      { text: "InputOTP", link: "/vue/components/input-otp" },
+      { text: "Checkbox", link: "/vue/components/checkbox" },
+      { text: "CheckboxGroup", link: "/vue/components/checkbox-group" },
+      { text: "RadioGroup", link: "/vue/components/radio-group" },
+    ],
+  },
+  {
+    text: "Controls",
+    items: [
+      { text: "Switch", link: "/vue/components/switch" },
+      { text: "Slider", link: "/vue/components/slider" },
+    ],
+  },
 ];
 
 const zhSidebar: DefaultTheme.Sidebar = [
@@ -137,6 +165,34 @@ const zhSidebar: DefaultTheme.Sidebar = [
   {
     text: "工具",
     items: [{ text: "ScrollShadow", link: "/zh/vue/components/scroll-shadow" }],
+  },
+  {
+    text: "表单",
+    items: [
+      { text: "Form", link: "/zh/vue/components/form" },
+      { text: "Fieldset", link: "/zh/vue/components/fieldset" },
+      { text: "Label", link: "/zh/vue/components/label" },
+      { text: "Description", link: "/zh/vue/components/description" },
+      { text: "ErrorMessage", link: "/zh/vue/components/error-message" },
+      { text: "FieldError", link: "/zh/vue/components/field-error" },
+      { text: "TextField", link: "/zh/vue/components/text-field" },
+      { text: "Input", link: "/zh/vue/components/input" },
+      { text: "TextArea", link: "/zh/vue/components/text-area" },
+      { text: "InputGroup", link: "/zh/vue/components/input-group" },
+      { text: "SearchField", link: "/zh/vue/components/search-field" },
+      { text: "NumberField", link: "/zh/vue/components/number-field" },
+      { text: "InputOTP", link: "/zh/vue/components/input-otp" },
+      { text: "Checkbox", link: "/zh/vue/components/checkbox" },
+      { text: "CheckboxGroup", link: "/zh/vue/components/checkbox-group" },
+      { text: "RadioGroup", link: "/zh/vue/components/radio-group" },
+    ],
+  },
+  {
+    text: "控件",
+    items: [
+      { text: "Switch", link: "/zh/vue/components/switch" },
+      { text: "Slider", link: "/zh/vue/components/slider" },
+    ],
   },
 ];
 

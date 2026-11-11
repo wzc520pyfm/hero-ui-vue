@@ -49,7 +49,7 @@ Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/sty
 | `SwitchGroup` | 官方 Switch 页记录的布局容器（`orientation`），不管理选中状态 |
 | `Slider` + `Output` / `Track` / `Fill` / `Thumb` / `Steps` / `Marks` / `Mark` | `v-model` + `@change` / `@change-end`；`locale` + `formatOptions` 走 `Intl.NumberFormat`；方向读 `document.dir`（未移植 I18nProvider） |
 
-**刻意不做**：Select、ComboBox、Autocomplete、日期时间、颜色选择器、浮层 / Table。本批文档在最后一个 stacked PR 中落地。
+**刻意不做**：Select、ComboBox、Autocomplete、日期时间、颜色选择器、浮层 / Table。本批表单控件的中英文档见 `/docs/vue/components/` 与 `/docs/zh/vue/components/`。
 
 社区移植（[rysinal/hero-ui-vue](https://github.com/rysinal/hero-ui-vue)、[heroui-vue/heroui-vue](https://github.com/heroui-vue/heroui-vue)）仅作参考，不是本仓基线。
 

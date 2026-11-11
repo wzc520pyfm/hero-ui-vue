@@ -555,3 +555,21 @@ export {
   ColorSliderTrack,
   ColorSliderThumb,
 } from "./color-slider";
+
+export {
+  ColorField,
+  ColorFieldRoot,
+  ColorInputGroupRoot,
+  ColorInputGroupInput,
+  ColorInputGroupPrefix,
+  ColorInputGroupSuffix,
+} from "./color-field";
+export type { ColorInputGroupVariant } from "./color-field";
+
+export {
+  ColorPicker,
+  ColorPickerRoot,
+  ColorPickerTrigger,
+  ColorPickerPopover,
+} from "./color-picker";
+export type { ColorPickerPlacement } from "./color-picker";

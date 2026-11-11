@@ -69,3 +69,28 @@ export type {
   ScrollShadowVariant,
   ScrollShadowVisibility,
 } from "./scroll-shadow";
+
+export { Link, LinkIcon } from "./link";
+export type { LinkSlotState } from "./link";
+
+export { Kbd, KbdAbbr, KbdContent } from "./kbd";
+export type { KbdKey, KbdVariant } from "./kbd";
+
+export {
+  Typography,
+  TypographyCode,
+  TypographyHeading,
+  TypographyParagraph,
+  TypographyProse,
+} from "./typography";
+export type {
+  TypographyAlign,
+  TypographyColor,
+  TypographyType,
+  TypographyWeight,
+} from "./typography";
+
+export { Avatar, AvatarFallback, AvatarImage } from "./avatar";
+export type { AvatarColor, AvatarSize, AvatarVariant } from "./avatar";
+
+export { AvatarGroup, AvatarGroupCount } from "./avatar-group";

@@ -1,0 +1,88 @@
+---
+title: ComboBox
+description: A combo box combines a text input with a listbox, allowing users to filter a list of options
+---
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/combo-box) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+Official ComboBox documents both `value` / `onChange` and the single-select alias `selectedKey` / `onSelectionChange`, plus a separate `inputValue` / `onInputChange`. Anatomy uses the already-exported `Input` inside `ComboBox.InputGroup`. `ComboBox.Value` is mainly for showing multiple selection.
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` |
+| `selectedKey` / `onSelectionChange` | `v-model:selected-key` + `@selection-change` |
+| `inputValue` / `onInputChange` | `v-model:input-value` + `@input-change` |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `menuTrigger` | `menu-trigger` (`"focus" \| "input" \| "manual"`, default `"focus"`) |
+| `defaultFilter` | `default-filter` (default case-insensitive contains) |
+| `allowsCustomValue` / `formValue` | `allows-custom-value` / `form-value` |
+
+The RAC `items` collection render API is not ported as a separate layer — compose `ListBox` children. Full native `validate` / `validationBehavior` is not fully ported; `isRequired` / `isInvalid` / `name` are supported.
+
+## Usage
+
+```tsx
+import { ComboBox, Input, ListBox } from "@hero-ui-vue/vue";
+```
+
+<Demo name="combo-box/Basic" />
+
+## Anatomy
+
+```tsx
+import { ComboBox, Description, Input, Label, ListBox } from "@hero-ui-vue/vue";
+
+export default () => (
+  <ComboBox>
+    <Label />
+    <ComboBox.InputGroup>
+      <Input />
+      <ComboBox.Trigger />
+    </ComboBox.InputGroup>
+    <ComboBox.Value />
+    <Description />
+    <ComboBox.Popover>
+      <ListBox>
+        <ListBox.Item>
+          <Label />
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+      </ListBox>
+    </ComboBox.Popover>
+  </ComboBox>
+)
+```
+
+## Examples
+
+### Menu Trigger
+
+`menuTrigger="input"` opens the list while typing instead of on focus.
+
+<Demo name="combo-box/MenuTrigger" />
+
+### Deferred official examples
+
+Asynchronous loading, custom collection `items` render, and Gravity UI icons are omitted or rewritten with already-exported components.
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([combo-box.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/combo-box.css))
+
+- `.combo-box`, `.combo-box__input-group`, `.combo-box__value`, `.combo-box__trigger`, `.combo-box__popover`
+- States: `[data-invalid]`, `[data-disabled]`, `[data-open]`, `[data-focus-visible]`
+
+## API Reference
+
+See the mapping table above for the root. `ComboBox.InputGroup`, `ComboBox.Trigger`, and `ComboBox.Popover` accept `class` and the default slot. `ComboBox.Popover` `placement` defaults to `"bottom"`. `ComboBox.Value` render props include `defaultChildren`, `isPlaceholder`, `selectedItems`, and `inputValue`.
+
+## Related Components
+
+- [Select](/vue/components/select)
+- [Autocomplete](/vue/components/autocomplete)
+- [Input](/vue/components/input)
+- [ListBox](/vue/components/list-box)

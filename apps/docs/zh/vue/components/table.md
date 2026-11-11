@@ -1,0 +1,339 @@
+---
+title: Table 表格
+description: 表格以行和列展示结构化数据，支持排序、选择、列宽调整与无限滚动。
+---
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/table)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/table)。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change`（`Selection` 为 `"all" \| Set<Key>`） |
+| `sortDescriptor` / `onSortChange` | `v-model:sort-descriptor` + `@sort-change` |
+| `expandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change` |
+| `selectionMode` / `treeColumn` | `selection-mode` / `tree-column` |
+| `Header` / `Body` / `Collection` 函数子节点 | Vue 作用域插槽（`#default="column"` / `#default="item"`） |
+| `Column` 渲染参数 `{ sortDirection }` | `v-slot="{ sortDirection }"` |
+| `Cell` 渲染参数 | `v-slot="{ hasChildItems, isDisabled, isExpanded, isTreeColumn }"` |
+| `Checkbox slot="selection"` | 同样使用 `slot="selection"`（需组合 `Checkbox.Content` / `Control` / `Indicator`） |
+| `Button slot="chevron"` | 同样使用 `slot="chevron"` |
+| `renderEmptyState` | `render-empty-state` 或 `#empty` |
+| `LoadMore` `onLoadMore` / `isLoading` / `scrollOffset` | `@load-more` / `is-loading` / `scroll-offset` |
+| RAC `Virtualizer` + `TableLayout` | 从 `@hero-ui-vue/vue` 导出的 Vue `Virtualizer` + `TableLayout`（Vue 移植，不是 React Aria） |
+| `className` | `class` |
+
+官方示例中的 Iconify / Gravity 图标已替换为已导出组件（`Avatar`、`Chip`、`Button`、`Spinner`）或展开按钮上的 `›` 文本，以保证示例只从 `@hero-ui-vue/vue` 导入符号。官方 TanStack Table 示例未移植（见下文），因此不会把 `@tanstack/vue-table` 加为运行时依赖。
+
+## 用法
+
+```tsx
+import { Table } from "@hero-ui-vue/vue";
+```
+
+<Demo name="table/Basic" />
+
+## 组件结构
+
+```tsx
+import { Table } from "@hero-ui-vue/vue";
+
+export default () => (
+  <Table>
+    <Table.ScrollContainer>
+      <Table.Content aria-label="Example table">
+        <Table.Header>
+          <Table.Column>Name</Table.Column>
+          <Table.Column>Role</Table.Column>
+        </Table.Header>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Kate Moore</Table.Cell>
+            <Table.Cell>CEO</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table.Content>
+    </Table.ScrollContainer>
+    <Table.Footer>{/* Optional footer content */}</Table.Footer>
+  </Table>
+);
+```
+
+## 示例
+
+### 次要变体
+
+<Demo name="table/SecondaryVariant" />
+
+### 异步加载
+
+使用 `Table.LoadMore` 实现无限滚动。它会渲染一个哨兵行，在滚入视图时触发 `@load-more`。
+
+<Demo name="table/AsyncLoading" />
+
+### 排序
+
+在 `Table.Column` 上设置 `allows-sorting` 即可排序。在 `Table.Content` 上使用 `v-model:sort-descriptor`（或 `sort-descriptor` + `@sort-change`）管理排序状态。把标签包在 `Table.SortableColumnHeader` 中，并把列作用域插槽里的 `sortDirection` 传下去，即可显示默认的升序/降序指示器。
+
+<Demo name="table/Sorting" />
+
+### 选择
+
+在 `Table.Content` 上设置 `selection-mode` 以启用行选择。使用带 `slot="selection"` 的 `Checkbox` 作为表头全选和行内选择框。
+
+<Demo name="table/Selection" />
+
+### 可展开行
+
+可以通过嵌套行展示层级数据。用 `tree-column` 指定树列，并在该列单元格中渲染 `slot="chevron"` 的 `Button` 以展开/折叠。用 `v-model:expanded-keys` 控制展开的行。官方 Iconify chevron 已替换为简短的 `›` 文本。
+
+<Demo name="table/ExpandableRows" />
+
+### 分页
+
+使用 `Table.Footer` 在表格下方放置 [Pagination](/zh/vue/components/pagination) 组件。
+
+<Demo name="table/Pagination" />
+
+### 列宽调整
+
+用 `Table.ResizableContainer` 包裹表格，并在需要调整宽度的列中放入 `Table.ColumnResizer`。
+
+<Demo name="table/ColumnResizing" />
+
+### 空状态
+
+在 `Table.Body` 上使用 `render-empty-state` 在没有数据时显示自定义内容。也支持 `#empty` 插槽。
+
+<Demo name="table/EmptyState" />
+
+### 虚拟滚动
+
+表格可通过从 `@hero-ui-vue/vue` 导出的 Vue `Virtualizer` 与 `TableLayout` 进行虚拟滚动。包裹表格并传入 `layout-options`（`rowHeight` 与 `headingHeight` 默认 48），即可只渲染视口内的行。这不是 React Aria 的 `Virtualizer`。
+
+<Demo name="table/Virtualization" />
+
+### TanStack Table
+
+官方 React 文档把 Hero UI Table 用作 [TanStack Table](https://tanstack.com/table) 之上的渲染层。该示例未在此移植：`@tanstack/vue-table` 不是 `@hero-ui-vue/vue` 的运行时依赖。如果你在应用中自行加入该库，仍可以把本 Table 当作带样式与无障碍能力的渲染层，由你自己的无头表格状态管理列定义、排序和分页。
+
+### 自定义单元格
+
+该示例中的官方 Iconify 图标已替换为 [Avatar](/zh/vue/components/avatar)、[Chip](/zh/vue/components/chip) 和 [Button](/zh/vue/components/button)。
+
+<Demo name="table/CustomCells" />
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="table/CustomStyles" />
+
+### 全局 CSS
+
+要自定义 Table 组件的类名，可以使用 `@layer components` 指令。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .table-root {
+    @apply max-w-xl;
+  }
+}
+```
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法，以便组件变体和状态可复用、易定制。
+
+### CSS 类
+
+Table 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/table.css)）：
+
+#### 基础类
+- `.table-root` - 根容器（不用 `.table`，因为 `table` 是 Tailwind 的 `display: table` 工具类）
+- `.table__scroll-container` - 横向滚动包裹层
+- `.table__content` - `<table>` 元素
+- `.table__header` - 表头（`<thead>`）
+- `.table__column` - 列表头单元格（`<th>`）
+- `.table__body` - 表体（`<tbody>`）
+- `.table__row` - 行（`<tr>`）
+- `.table__cell` - 数据单元格（`<td>`）
+- `.table__footer` - 页脚容器（在 table 元素之外）
+
+#### 高级类
+- `.table__column-resizer` - 列宽拖动手柄
+- `.table__resizable-container` - 启用列宽调整的包裹层
+- `.table__load-more` - 无限滚动哨兵行
+- `.table__load-more-content` - 加载指示器容器
+- `.table__sortable-column-header` - 可排序列表头包裹层
+- `.table__sortable-column-indicator` - 排序 chevron（`data-direction`）
+
+#### 变体类
+- `.table-root--primary` - 灰色背景、卡片式表体（默认）
+- `.table-root--secondary` - 无背景，独立圆角表头
+
+### 交互状态
+
+Table 同时支持 CSS 伪类和 data 属性：
+
+- **悬停**：`:hover` 或 `[data-hovered="true"]`
+- **选中**：`[data-selected="true"]`
+- **焦点**：`:focus-visible` 或 `[data-focus-visible="true"]`
+- **禁用**：`:disabled` 或 `[aria-disabled="true"]`
+- **可排序**：`[data-allows-sorting="true"]`
+- **拖拽**：`[data-dragging="true"]`
+- **放置目标**：`[data-drop-target="true"]`
+
+## API 参考
+
+以下是官方 Table API 的 Vue 移植，不包含 React Aria / RAC 运行时。
+
+### Table
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体。primary 为灰色背景容器，secondary 为扁平透明行 |
+| `class` | `string` | - | 根容器的额外 CSS 类 |
+
+### Table.ScrollContainer
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `class` | `string` | - | 额外 CSS 类 |
+
+### Table.Content
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `aria-label` | `string` | - | 表格的无障碍标签 |
+| `selectionMode` | `"none" \| "single" \| "multiple"` | `"none"` | 选择行为 |
+| `selectedKeys` | `Selection` | - | 受控选中项（`v-model:selected-keys`） |
+| `defaultSelectedKeys` | `Selection` | - | 非受控初始选中项 |
+| `sortDescriptor` | `SortDescriptor` | - | 当前排序（`v-model:sort-descriptor`） |
+| `defaultSortDescriptor` | `SortDescriptor` | - | 非受控初始排序 |
+| `treeColumn` | `Key` | - | 树/展开列的列 id |
+| `expandedKeys` | `Selection` | - | 受控展开行（`v-model:expanded-keys`） |
+| `defaultExpandedKeys` | `Selection` | - | 非受控初始展开行 |
+| `keyboardNavigationBehavior` | `"tab" \| "arrow"` | `"tab"` | 为 `"arrow"` 时，方向键在单元格之间移动焦点 |
+| `class` | `string` | - | 额外 CSS 类 |
+
+事件：`@selection-change`、`@sort-change`、`@expanded-change`。
+
+### Table.Header
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `columns` | `T[]` | - | 动态列数据（作用域插槽） |
+| `class` | `string` | - | 额外 CSS 类 |
+
+默认插槽可以是渲染函数（`#default="column"`）。
+
+### Table.Column
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `id` | `string \| number` | - | 列标识 |
+| `allowsSorting` | `boolean` | `false` | 是否可排序 |
+| `isRowHeader` | `boolean` | `false` | 是否为行标题列 |
+| `defaultWidth` | `string \| number` | - | 可调整列的默认宽度（数字或 `"1fr"`） |
+| `minWidth` | `number` | - | 最小宽度 |
+| `class` | `string` | - | 额外 CSS 类 |
+
+默认作用域插槽会收到 `{ sortDirection, allowsSorting, isResizing }`。
+
+### Table.Body
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `items` | `T[]` | - | 动态行数据（作用域插槽） |
+| `renderEmptyState` | `() => any` | - | 无数据时的内容（也支持 `#empty`） |
+| `class` | `string` | - | 额外 CSS 类 |
+
+### Table.Row
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `id` | `string \| number` | - | 行标识 |
+| `textValue` | `string` | - | 行的纯文本值 |
+| `isDisabled` | `boolean` | `false` | 是否禁用 |
+| `class` | `string` | - | 额外 CSS 类 |
+
+嵌套的 `Table.Collection` / `Table.Row` 会在父行展开时展平为兄弟行。
+
+### Table.Cell
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `textValue` | `string` | - | 单元格纯文本值 |
+| `class` | `string` | - | 额外 CSS 类 |
+
+默认作用域插槽会收到 `{ hasChildItems, isDisabled, isExpanded, isTreeColumn }`。
+
+### Table.SortableColumnHeader
+
+在可排序列中渲染标签和升降序指示器。把它放在 `Table.Column` 的作用域插槽中，并传入 `sortDirection`。默认指示器是仓库内的 chevron（不是 Iconify），并带有 `data-direction`。
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `sortDirection` | `"ascending" \| "descending"` | - | 当前排序方向 |
+| `showIndicator` | `boolean` | `true` | 是否显示指示器 |
+| `class` | `string` | - | 额外 CSS 类 |
+
+自定义指示器可通过 `#indicator` 插槽提供。
+
+### Table.Footer
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `class` | `string` | - | 额外 CSS 类 |
+
+### Table.ColumnResizer
+
+放在可调整宽度的 `Table.Column` 内的拖动手柄。
+
+### Table.ResizableContainer
+
+包裹 `Table.Content` 以启用列宽调整。
+
+### Table.LoadMore
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `isLoading` | `boolean` | `false` | 是否正在加载 |
+| `scrollOffset` | `number` | `0` | IntersectionObserver 的 rootMargin（官方 stories 使用该属性） |
+
+事件：`@load-more`。
+
+### Table.LoadMoreContent
+
+`Table.LoadMore` 内加载指示器的样式容器（例如 [Spinner](/zh/vue/components/spinner)）。
+
+### Table.Collection
+
+根据 `items` 渲染动态行或单元格，也可在可展开的 `Table.Row` 内渲染子行。
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `items` | `T[]` | `[]` | 集合项 |
+
+默认插槽为 `#default="item"`。
+
+### Virtualizer 与 TableLayout
+
+官方虚拟滚动组合的 Vue 移植。从 `@hero-ui-vue/vue` 导入 `Virtualizer` 和 `TableLayout`。
+
+| `layoutOptions` | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `rowHeight` | `number` | 48 | 固定行高（px） |
+| `estimatedRowHeight` | `number` | - | 行高不固定时的估算值 |
+| `headingHeight` | `number` | 48 | 固定表头高度（px） |
+| `estimatedHeadingHeight` | `number` | - | 表头高度不固定时的估算值 |
+| `loaderHeight` | `number` | 48 | 加载更多元素的固定高度 |
+| `dropIndicatorThickness` | `number` | 2 | 放置指示器厚度 |
+| `gap` | `number` | 0 | 项目间距 |
+| `padding` | `number` | 0 | 列表内边距 |
+
+相关组件：[Checkbox](/zh/vue/components/checkbox)、[Button](/zh/vue/components/button)、[Pagination](/zh/vue/components/pagination)、[Avatar](/zh/vue/components/avatar)、[Chip](/zh/vue/components/chip)、[Spinner](/zh/vue/components/spinner)。

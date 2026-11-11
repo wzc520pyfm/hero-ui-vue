@@ -28,6 +28,7 @@ const enSidebar: DefaultTheme.Sidebar = [
     items: [
       { text: "Badge", link: "/vue/components/badge" },
       { text: "Chip", link: "/vue/components/chip" },
+      { text: "Table", link: "/vue/components/table" },
     ],
   },
   {
@@ -183,6 +184,7 @@ const zhSidebar: DefaultTheme.Sidebar = [
     items: [
       { text: "Badge", link: "/zh/vue/components/badge" },
       { text: "Chip", link: "/zh/vue/components/chip" },
+      { text: "Table", link: "/zh/vue/components/table" },
     ],
   },
   {

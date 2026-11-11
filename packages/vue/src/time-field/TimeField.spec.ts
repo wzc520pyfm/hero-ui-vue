@@ -1,0 +1,80 @@
+import { Time } from "@internationalized/date";
+import { mount } from "@vue/test-utils";
+import { defineComponent, h, nextTick, ref } from "vue";
+import { describe, expect, it } from "vitest";
+import { TimeField } from "./index";
+
+function DefaultField(extra: Record<string, unknown> = {}) {
+  return h(TimeField, { locale: "en-US", hourCycle: 24, shouldForceLeadingZeros: true, ...extra }, () => [
+    h(TimeField.Group, () =>
+      h(TimeField.Input, null, {
+        default: (segment: { type: string }) => h(TimeField.Segment, { segment }),
+      }),
+    ),
+  ]);
+}
+
+function editable(wrapper: ReturnType<typeof mount>, type: string) {
+  return wrapper
+    .findAll("[data-slot='date-input-group-segment']")
+    .find((item) => item.attributes("data-type") === type)!;
+}
+
+describe("TimeField", () => {
+  it("renders official time-field classes and hour/minute segments", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultField();
+        },
+      }),
+      { attachTo: document.body },
+    );
+    expect(wrapper.get("[data-slot='time-field']").classes()).toContain("time-field");
+    expect(wrapper.get("[data-slot='date-input-group']").classes()).toContain("date-input-group");
+    expect(editable(wrapper, "hour").text()).toBe("hh");
+    expect(editable(wrapper, "minute").text()).toBe("mm");
+    expect(
+      wrapper.findAll("[data-slot='date-input-group-segment']").some((item) => item.attributes("data-type") === "second"),
+    ).toBe(false);
+  });
+
+  it("commits a time value on arrow increment and typable minutes", async () => {
+    const value = ref<Time | null>(null);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            DefaultField({
+              modelValue: value.value,
+              placeholderValue: new Time(9, 30),
+              "onUpdate:modelValue": (next: Time | null) => {
+                value.value = next;
+              },
+            });
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await editable(wrapper, "hour").trigger("keydown", { key: "ArrowUp" });
+    await nextTick();
+    expect(value.value?.hour).toBe(10);
+    expect(value.value?.minute).toBe(30);
+    await editable(wrapper, "minute").trigger("keypress", { key: "4" });
+    await editable(wrapper, "minute").trigger("keypress", { key: "5" });
+    await nextTick();
+    expect(value.value?.minute).toBe(45);
+  });
+
+  it("shows seconds when granularity is second", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultField({ granularity: "second", defaultValue: new Time(1, 2, 3) });
+        },
+      }),
+      { attachTo: document.body },
+    );
+    expect(editable(wrapper, "second").text()).toBe("03");
+  });
+});

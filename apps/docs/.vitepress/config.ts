@@ -88,6 +88,17 @@ const enSidebar: DefaultTheme.Sidebar = [
     ],
   },
   {
+    text: "Colors",
+    items: [
+      { text: "ColorArea", link: "/vue/components/color-area" },
+      { text: "ColorField", link: "/vue/components/color-field" },
+      { text: "ColorPicker", link: "/vue/components/color-picker" },
+      { text: "ColorSlider", link: "/vue/components/color-slider" },
+      { text: "ColorSwatch", link: "/vue/components/color-swatch" },
+      { text: "ColorSwatchPicker", link: "/vue/components/color-swatch-picker" },
+    ],
+  },
+  {
     text: "Overlays",
     items: [
       { text: "AlertDialog", link: "/vue/components/alert-dialog" },
@@ -225,6 +236,17 @@ const zhSidebar: DefaultTheme.Sidebar = [
       { text: "TimeField", link: "/zh/vue/components/time-field" },
       { text: "DatePicker", link: "/zh/vue/components/date-picker" },
       { text: "DateRangePicker", link: "/zh/vue/components/date-range-picker" },
+    ],
+  },
+  {
+    text: "颜色",
+    items: [
+      { text: "ColorArea", link: "/zh/vue/components/color-area" },
+      { text: "ColorField", link: "/zh/vue/components/color-field" },
+      { text: "ColorPicker", link: "/zh/vue/components/color-picker" },
+      { text: "ColorSlider", link: "/zh/vue/components/color-slider" },
+      { text: "ColorSwatch", link: "/zh/vue/components/color-swatch" },
+      { text: "ColorSwatchPicker", link: "/zh/vue/components/color-swatch-picker" },
     ],
   },
   {

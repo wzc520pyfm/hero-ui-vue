@@ -1,0 +1,100 @@
+---
+title: ColorField
+description: Color input field with labels, descriptions, and validation
+---
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-field).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` (`Color \| null`) |
+| `channel` / `colorSpace` | `channel` / `color-space`. Without `channel`, the input edits hex |
+| `isRequired` / `isDisabled` / `isReadOnly` / `isInvalid` | `is-required` / `is-disabled` / `is-read-only` / `is-invalid` |
+| `isWheelDisabled` | `is-wheel-disabled` (channel fields only) |
+| `validate` | `validate` |
+| `fullWidth` | `full-width` |
+| `ColorField.Group` `variant` | `"primary"` (default) or `"secondary"` |
+
+Works with already-shipped [Label](/vue/components/label), [Description](/vue/components/description), [FieldError](/vue/components/field-error), and [ColorSwatch](/vue/components/color-swatch). A prefix swatch with no `color` inherits the field value. Inside [ColorPicker](/vue/components/color-picker), the field inherits the shared color when no local value is passed.
+
+The official form-example and render-function demos are omitted here.
+
+## Usage
+
+```tsx
+import { ColorField, ColorSwatch, parseColor } from "@hero-ui-vue/vue";
+```
+
+<Demo name="color-field/Basic" />
+
+## Anatomy
+
+```tsx
+import { ColorField, ColorSwatch, Description, FieldError, Label, parseColor } from "@hero-ui-vue/vue";
+
+export default () => (
+  <ColorField>
+    <Label />
+    <ColorField.Group>
+      <ColorField.Prefix>
+        <ColorSwatch color="#000000" />
+      </ColorField.Prefix>
+      <ColorField.Input />
+    </ColorField.Group>
+    <Description />
+    <FieldError />
+  </ColorField>
+);
+```
+
+## Examples
+
+### Variants
+
+<Demo name="color-field/Variants" />
+
+### On Surface
+
+<Demo name="color-field/OnSurface" />
+
+### With Description
+
+<Demo name="color-field/WithDescription" />
+
+### Required Field
+
+<Demo name="color-field/Required" />
+
+### Disabled State
+
+<Demo name="color-field/Disabled" />
+
+### Full Width
+
+<Demo name="color-field/FullWidth" />
+
+### Validation
+
+<Demo name="color-field/Invalid" />
+
+### Channel Editing
+
+<Demo name="color-field/ChannelEditing" />
+
+### Controlled
+
+<Demo name="color-field/Controlled" />
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-field.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-field.css), [color-input-group.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-input-group.css))
+
+- `.color-field`, `.color-field--full-width`
+- `.color-input-group`, `.color-input-group__input`, `.color-input-group__prefix`, `.color-input-group__suffix`
+- `.color-input-group--primary`, `.color-input-group--secondary`, `.color-input-group--full-width`
+
+Related: [ColorSwatch](/vue/components/color-swatch), [ColorPicker](/vue/components/color-picker), [Label](/vue/components/label).

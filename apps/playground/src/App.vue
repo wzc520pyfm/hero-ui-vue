@@ -15,6 +15,11 @@ import {
   Separator,
   Surface,
   ScrollShadow,
+  Link,
+  Kbd,
+  Typography,
+  Avatar,
+  AvatarGroup,
   type ButtonSlotState,
 } from "@hero-ui-vue/vue";
 
@@ -303,6 +308,48 @@ async function onUploadPress() {
               <Skeleton animation-type="none" class="h-3 w-4/5 rounded-lg" />
             </div>
           </div>
+        </div>
+      </section>
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Link / Kbd / Typography</h2>
+        </div>
+        <div class="flex flex-col items-start gap-3">
+          <Link href="https://heroui.com" target="_blank" rel="noreferrer">
+            HeroUI docs
+            <Link.Icon />
+          </Link>
+          <p class="text-sm">
+            打开命令面板：
+            <Kbd>
+              <Kbd.Abbr key-value="command" />
+              <Kbd.Content>K</Kbd.Content>
+            </Kbd>
+          </p>
+          <Typography type="h3">Build better interfaces</Typography>
+          <Typography color="muted" type="body-sm">Vue 写法的语义化排版原语。</Typography>
+          <Typography.Code>pnpm add @hero-ui-vue/vue</Typography.Code>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Avatar / AvatarGroup</h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <Avatar>
+            <Avatar.Fallback>JD</Avatar.Fallback>
+          </Avatar>
+          <Avatar color="accent" variant="soft">
+            <Avatar.Fallback>AC</Avatar.Fallback>
+          </Avatar>
+          <AvatarGroup max="4" size="sm">
+            <Avatar><Avatar.Fallback>A</Avatar.Fallback></Avatar>
+            <Avatar><Avatar.Fallback>B</Avatar.Fallback></Avatar>
+            <Avatar><Avatar.Fallback>C</Avatar.Fallback></Avatar>
+            <Avatar><Avatar.Fallback>D</Avatar.Fallback></Avatar>
+            <Avatar><Avatar.Fallback>E</Avatar.Fallback></Avatar>
+          </AvatarGroup>
         </div>
       </section>
     </main>

@@ -24,6 +24,11 @@ Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/sty
 | `Separator` | `orientation` / `variant` / `isDecorative`；官方 `render` 映射为 `as` |
 | `Surface` | `variant`，并通过 `useSurfaceContext()` 提供上下文 |
 | `ScrollShadow` | `orientation` / `variant` / `size` / `offset` / `hideScrollBar` / `isEnabled` / `visibility` / `@visibility-change` |
+| `Link` + `Link.Icon` | `href` / `isDisabled` / `@press`；自定义图标用插槽（官方 `asChild`/`render` 的 Vue 写法） |
+| `Kbd` + `Kbd.Abbr` / `Kbd.Content` | `variant`；`Kbd.Abbr` 的 `keyValue` 使用官方符号表 |
+| `Typography` + `Heading` / `Paragraph` / `Code` / `Prose` | `type` / `align` / `color` / `weight` / `truncate`；官方 `render` 映射为 `as` |
+| `Avatar` + `Avatar.Image` / `Avatar.Fallback` | `size` / `color` / `variant`；`Fallback` 支持 `delayMs`。Image 默认插槽用于自定义图片元素 |
+| `AvatarGroup` + `AvatarGroup.Count` | `size` / `color` / `variant` / `max` / `isGrid` / `overlap`；无显式 Count 且超出 `max` 时自动计数 |
 
 **刻意不做**：Select、Menu、Popover、Date Picker，以及 overlays / collections / dates。
 

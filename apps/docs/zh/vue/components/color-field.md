@@ -1,0 +1,100 @@
+---
+title: ColorField
+description: 颜色输入字段，支持标签、描述与验证
+---
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-field)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-field)。
+:::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change`（`Color \| null`） |
+| `channel` / `colorSpace` | `channel` / `color-space`。未设置 `channel` 时编辑十六进制 |
+| `isRequired` / `isDisabled` / `isReadOnly` / `isInvalid` | `is-required` / `is-disabled` / `is-read-only` / `is-invalid` |
+| `isWheelDisabled` | `is-wheel-disabled`（仅通道模式） |
+| `validate` | `validate` |
+| `fullWidth` | `full-width` |
+| `ColorField.Group` `variant` | `"primary"`（默认）或 `"secondary"` |
+
+可与已提供的 [Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error) 和 [ColorSwatch](/zh/vue/components/color-swatch) 组合。前缀色块未传 `color` 时继承字段值。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。
+
+官方表单示例与渲染函数示例略过。
+
+## 用法
+
+```tsx
+import { ColorField, ColorSwatch, parseColor } from "@hero-ui-vue/vue";
+```
+
+<Demo name="color-field/Basic" />
+
+## 解剖结构
+
+```tsx
+import { ColorField, ColorSwatch, Description, FieldError, Label, parseColor } from "@hero-ui-vue/vue";
+
+export default () => (
+  <ColorField>
+    <Label />
+    <ColorField.Group>
+      <ColorField.Prefix>
+        <ColorSwatch color="#000000" />
+      </ColorField.Prefix>
+      <ColorField.Input />
+    </ColorField.Group>
+    <Description />
+    <FieldError />
+  </ColorField>
+);
+```
+
+## 示例
+
+### 变体
+
+<Demo name="color-field/Variants" />
+
+### 在 Surface 上
+
+<Demo name="color-field/OnSurface" />
+
+### 带描述
+
+<Demo name="color-field/WithDescription" />
+
+### 必填
+
+<Demo name="color-field/Required" />
+
+### 禁用
+
+<Demo name="color-field/Disabled" />
+
+### 全宽
+
+<Demo name="color-field/FullWidth" />
+
+### 校验
+
+<Demo name="color-field/Invalid" />
+
+### 通道编辑
+
+<Demo name="color-field/ChannelEditing" />
+
+### 受控
+
+<Demo name="color-field/Controlled" />
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-field.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-field.css)、[color-input-group.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-input-group.css)）
+
+- `.color-field`、`.color-field--full-width`
+- `.color-input-group`、`.color-input-group__input`、`.color-input-group__prefix`、`.color-input-group__suffix`
+- `.color-input-group--primary`、`.color-input-group--secondary`、`.color-input-group--full-width`
+
+相关：[ColorSwatch](/zh/vue/components/color-swatch)、[ColorPicker](/zh/vue/components/color-picker)、[Label](/zh/vue/components/label)。

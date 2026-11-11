@@ -616,12 +616,21 @@ export {
   TableCollection,
   TableSortableColumnHeader,
 } from "./table";
+export {
+  TableResizableContainer,
+  TableColumnResizer,
+  TableLoadMore,
+  TableLoadMoreContent,
+  Virtualizer,
+  TableLayout,
+} from "./table";
 export type {
   SortDescriptor,
   TableCellRenderProps,
   TableColumnRenderProps,
   TableKeyboardNavigationBehavior,
   TableLayoutOptions,
+  TableLayoutKind,
   TableSortDirection,
   TableVariant,
   TableVariants,

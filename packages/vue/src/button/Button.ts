@@ -15,6 +15,7 @@ import {
 import { buttonVariants, type ButtonVariants } from "@heroui/styles";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { BUTTON_GROUP_CHILD, buttonGroupContextKey } from "./context";
+import { tableRowContextKey } from "../table/context";
 
 export type ButtonVariant = NonNullable<ButtonVariants["variant"]>;
 export type ButtonSize = NonNullable<ButtonVariants["size"]>;
@@ -93,6 +94,7 @@ export const Button = defineComponent({
     const overlayClose = useOverlayClose();
     const overlayPressClose = useOverlayPressClose();
     const overlayForceTrigger = useOverlayForceTrigger();
+    const tableRow = inject(tableRowContextKey, null);
     const slotName = computed(
       () => props.slot ?? (attrs.slot as string | undefined),
     );
@@ -136,6 +138,7 @@ export const Button = defineComponent({
       isDisabled,
       isPending,
       onPress: (event) => {
+        if (slotName.value === "chevron" && tableRow) tableRow.toggleExpanded();
         if (isDisclosureTrigger.value) disclosure?.toggle();
         if (isOverlayClose.value || overlayPressClose) overlayClose?.();
         else if (isOverlayTrigger.value) overlayRoot?.open();
@@ -199,11 +202,16 @@ export const Button = defineComponent({
           disabled: props.as === "button" ? disabled || undefined : undefined,
           "aria-disabled": disabled ? "true" : undefined,
           "aria-busy": props.isPending ? "true" : undefined,
-          "aria-expanded": isDisclosureTrigger.value
-            ? disclosure?.isExpanded.value
-              ? "true"
-              : "false"
-            : undefined,
+          "aria-expanded":
+            slotName.value === "chevron" && tableRow
+              ? tableRow.isExpanded.value
+                ? "true"
+                : "false"
+              : isDisclosureTrigger.value
+                ? disclosure?.isExpanded.value
+                  ? "true"
+                  : "false"
+                : undefined,
           "aria-controls": isDisclosureTrigger.value ? disclosure?.panelId.value : undefined,
           id: isDisclosureTrigger.value ? disclosure?.triggerId.value : undefined,
           ref: (el: unknown) => {

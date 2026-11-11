@@ -11,7 +11,12 @@ export {
   TableFooter,
   TableCollection,
   TableSortableColumnHeader,
+  TableResizableContainer,
+  TableColumnResizer,
+  TableLoadMore,
+  TableLoadMoreContent,
 } from "./Table";
+export { Virtualizer, TableLayout } from "./Virtualizer";
 export type {
   SortDescriptor,
   TableCellRenderProps,
@@ -22,3 +27,4 @@ export type {
   TableVariant,
   TableVariants,
 } from "./Table";
+export type { TableLayoutKind } from "./Virtualizer";

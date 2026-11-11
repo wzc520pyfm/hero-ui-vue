@@ -105,11 +105,26 @@ export interface TableColumnContext {
   allowsSorting: ComputedRef<boolean>;
   sortDirection: ComputedRef<TableSortDirection | undefined>;
   minWidth: ComputedRef<number | undefined>;
+  element: Ref<HTMLElement | null>;
 }
 
 export interface TableVirtualizerContext {
   layoutOptions: ComputedRef<TableLayoutOptions>;
   isVirtualized: ComputedRef<boolean>;
+  scrollTop: Ref<number>;
+  viewportHeight: Ref<number>;
+  registerScrollElement: (el: HTMLElement | null) => void;
+}
+
+export interface TableResizableContext {
+  isResizable: ComputedRef<boolean>;
+}
+
+export interface TableRowRenderContext {
+  claimCellIndex: () => number;
+  resetCellIndex: () => void;
+  isTreeColumnAt: (index: number) => boolean;
+  isRowHeaderAt: (index: number) => boolean;
 }
 
 export const tableRootContextKey: InjectionKey<TableRootContext> = Symbol("hero-ui-vue-table-root");
@@ -122,6 +137,12 @@ export const tableColumnContextKey: InjectionKey<TableColumnContext> = Symbol(
 );
 export const tableVirtualizerContextKey: InjectionKey<TableVirtualizerContext> = Symbol(
   "hero-ui-vue-table-virtualizer",
+);
+export const tableResizableContextKey: InjectionKey<TableResizableContext> = Symbol(
+  "hero-ui-vue-table-resizable",
+);
+export const tableRowRenderContextKey: InjectionKey<TableRowRenderContext> = Symbol(
+  "hero-ui-vue-table-row-render",
 );
 
 export const DEFAULT_TABLE_LAYOUT: Required<

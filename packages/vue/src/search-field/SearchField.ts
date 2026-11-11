@@ -26,6 +26,7 @@ import {
 } from "../field";
 import { SearchIcon } from "../icons";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { collectionInputContextKey } from "../selection/host";
 import { searchFieldContextKey, type SearchFieldContext } from "./context";
 
 export type SearchFieldVariant = NonNullable<SearchFieldVariants["variant"]>;
@@ -72,12 +73,13 @@ export const SearchFieldRoot = defineComponent({
   },
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
+    const collectionInput = inject(collectionInputContextKey, null);
     const form = useOptionalForm();
     const isDisabled = useInheritedDisabled(computed(() => props.isDisabled));
     const validationBehavior = computed(
       () => props.validationBehavior ?? form?.validationBehavior.value ?? "native",
     );
-    const { current, set } = useControllableValue<string>({
+    const local = useControllableValue<string>({
       modelValue: () => props.modelValue,
       value: () => props.value,
       defaultValue: () => props.defaultValue,
@@ -88,6 +90,13 @@ export const SearchFieldRoot = defineComponent({
         emit("change", value);
       },
     });
+    const current = computed(() =>
+      collectionInput ? collectionInput.inputValue.value : local.current.value,
+    );
+    function set(value: string) {
+      if (collectionInput) collectionInput.setInputValue(value);
+      else local.set(value);
+    }
     const name = computed(() => props.name);
     const serverErrors = computed(() => {
       const local = props.validationErrors ?? [];

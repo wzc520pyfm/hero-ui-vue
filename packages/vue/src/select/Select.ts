@@ -31,6 +31,7 @@ import {
   useOverlayRoot,
   type OverlayPlacement,
 } from "../overlay";
+import { listBoxHostContextKey } from "../selection/host";
 import { type Key, type Selection, type SelectionMode, toKeySet } from "../selection/keys";
 import { surfaceContextKey, type SurfaceContext } from "../surface";
 import { normalizeClass, omitClass } from "../utils/class-name";
@@ -186,6 +187,7 @@ export const SelectRoot = defineComponent({
       },
     };
     provide(selectHostContextKey, host);
+    provide(listBoxHostContextKey, host);
 
     return () => {
       const hidden =

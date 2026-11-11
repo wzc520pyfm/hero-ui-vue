@@ -1,0 +1,21 @@
+<script setup lang="ts">
+import { Label, Slider } from "@hero-ui-vue/vue";
+</script>
+<template>
+    <Slider class="w-full max-w-xs" :default-value="0.4" :max-value="1" :step="0.1">
+      <Label>
+        Volume
+      </Label>
+      <Slider.Output />
+      <Slider.Track>
+        <Slider.Fill />
+        <Slider.Steps />
+        <Slider.Thumb />
+      </Slider.Track>
+      <Slider.Marks>
+        <Slider.Mark :value="0" />
+        <Slider.Mark :value="0.5" />
+        <Slider.Mark :value="1" />
+      </Slider.Marks>
+    </Slider>
+</template>

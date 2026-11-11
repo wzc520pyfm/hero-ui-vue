@@ -1,0 +1,87 @@
+---
+title: DatePicker
+description: 组合 DateField、Calendar 与弹出层的日期选择器
+---
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/date-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `DatePicker.TriggerIndicator` | 无子节点时渲染官方日历图标 |
+
+`DatePicker` 负责字段与弹出层状态。请组合 `DateField.Group` / `DateField.Input` / `DateField.Suffix`，并在 `DatePicker.Popover` 中放入 `Calendar` —— 日历会自动绑定选择器的值，并在选定日期后关闭弹出层。`DatePicker.Popover` 复用已有 overlay 定位（默认 `placement="bottom"`）。官方 `I18nProvider` 示例已省略，请改用 `locale`。
+
+## 用法
+
+```tsx
+import { Calendar, DateField, DatePicker, Label } from "@hero-ui-vue/vue";
+```
+
+<Demo name="date-picker/Basic" />
+
+## 解剖结构
+
+```tsx
+import { Calendar, DateField, DatePicker, Label } from "@hero-ui-vue/vue";
+
+export default () => (
+  <DatePicker>
+    <Label />
+    <DateField.Group>
+      <DateField.Input>
+        {(segment) => <DateField.Segment segment={segment} />}
+      </DateField.Input>
+      <DateField.Suffix>
+        <DatePicker.Trigger>
+          <DatePicker.TriggerIndicator />
+        </DatePicker.Trigger>
+      </DateField.Suffix>
+    </DateField.Group>
+    <DatePicker.Popover>
+      <Calendar aria-label="Choose date">
+        <Calendar.Header>
+          <Calendar.YearPickerTrigger>
+            <Calendar.YearPickerTriggerHeading />
+            <Calendar.YearPickerTriggerIndicator />
+          </Calendar.YearPickerTrigger>
+          <Calendar.NavButton slot="previous" />
+          <Calendar.NavButton slot="next" />
+        </Calendar.Header>
+        <Calendar.Grid>
+          <Calendar.GridHeader>
+            {({ day }) => <Calendar.HeaderCell>{day}</Calendar.HeaderCell>}
+          </Calendar.GridHeader>
+          <Calendar.GridBody>
+            {({ date }) => <Calendar.Cell date={date} />}
+          </Calendar.GridBody>
+        </Calendar.Grid>
+        <Calendar.YearPickerGrid>
+          <Calendar.YearPickerGridBody>
+            {({ year }) => <Calendar.YearPickerCell year={year} />}
+          </Calendar.YearPickerGridBody>
+        </Calendar.YearPickerGrid>
+      </Calendar>
+    </DatePicker.Popover>
+  </DatePicker>
+)
+```
+
+## 示例
+
+### 受控
+
+<Demo name="date-picker/Controlled" />
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[date-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-picker.css)）
+
+- `.date-picker`、`.date-picker__trigger`、`.date-picker__trigger-indicator`、`.date-picker__popover`
+
+相关：[DateField](/zh/vue/components/date-field)、[Calendar](/zh/vue/components/calendar)、[DateRangePicker](/zh/vue/components/date-range-picker)、[Popover](/zh/vue/components/popover)。

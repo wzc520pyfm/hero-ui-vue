@@ -77,6 +77,17 @@ const enSidebar: DefaultTheme.Sidebar = [
     ],
   },
   {
+    text: "Date and Time",
+    items: [
+      { text: "Calendar", link: "/vue/components/calendar" },
+      { text: "RangeCalendar", link: "/vue/components/range-calendar" },
+      { text: "DateField", link: "/vue/components/date-field" },
+      { text: "TimeField", link: "/vue/components/time-field" },
+      { text: "DatePicker", link: "/vue/components/date-picker" },
+      { text: "DateRangePicker", link: "/vue/components/date-range-picker" },
+    ],
+  },
+  {
     text: "Overlays",
     items: [
       { text: "AlertDialog", link: "/vue/components/alert-dialog" },
@@ -203,6 +214,17 @@ const zhSidebar: DefaultTheme.Sidebar = [
       { text: "ComboBox", link: "/zh/vue/components/combo-box" },
       { text: "Autocomplete", link: "/zh/vue/components/autocomplete" },
       { text: "Dropdown", link: "/zh/vue/components/dropdown" },
+    ],
+  },
+  {
+    text: "日期与时间",
+    items: [
+      { text: "Calendar", link: "/zh/vue/components/calendar" },
+      { text: "RangeCalendar", link: "/zh/vue/components/range-calendar" },
+      { text: "DateField", link: "/zh/vue/components/date-field" },
+      { text: "TimeField", link: "/zh/vue/components/time-field" },
+      { text: "DatePicker", link: "/zh/vue/components/date-picker" },
+      { text: "DateRangePicker", link: "/zh/vue/components/date-range-picker" },
     ],
   },
   {

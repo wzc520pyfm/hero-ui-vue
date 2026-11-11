@@ -1,0 +1,192 @@
+---
+title: Card
+description: Flexible container component for grouping related content and actions
+---
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/card) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
+| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| Avatar.Image `asChild` | `Avatar.Image` default slot |
+| `className` | `class` |
+| `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
+
+
+## Usage
+
+```tsx
+```
+
+<Demo name="card/Default" />
+
+
+## Anatomy
+
+```tsx
+
+export default () => (
+  <Card>
+    <Card.Header>
+      <Card.Title />
+      <Card.Description />
+    </Card.Header>
+    <Card.Content />
+    <Card.Footer />
+  </Card>
+);
+```
+
+## Examples
+
+### Variants
+
+Cards come in semantic variants that describe their prominence level rather than specific visual styles. This allows themes to interpret them differently:
+
+<Demo name="card/Variants" />
+
+
+- **`transparent`** - Minimal prominence, transparent background (great for nested cards)
+- **`default`** - Standard card for most use cases (surface-secondary)
+- **`secondary`** - Medium prominence to draw moderate attention (surface-tertiary)
+- **`tertiary`** - Higher prominence for important content (surface-tertiary)
+
+### Horizontal Layout
+
+<Demo name="card/Horizontal" />
+
+
+### With Avatar
+
+<Demo name="card/WithAvatar" />
+
+
+### With Images
+
+<Demo name="card/WithImages" />
+
+
+### With Form
+
+<Demo name="card/WithForm" />
+
+
+## Customization
+
+### Tailwind CSS
+
+<Demo name="card/CustomStyles" />
+
+
+### Global CSS
+
+To customize the Card component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
+```css
+@layer components {
+  .card--secondary {
+    @apply bg-gradient-to-br from-blue-50 to-purple-50;
+  }
+
+  .card__title {
+    @apply text-xl font-bold;
+  }
+}
+```
+
+## Styling Reference
+
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
+
+### CSS Classes
+
+Card uses [BEM](https://bem.info/en/methodology/) naming for predictable styling ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/card.css)):
+
+#### Base Classes
+
+- `.card` - Base container with padding and border
+- `.card__header` - Header section container
+- `.card__title` - Title with base font size and weight
+- `.card__description` - Muted description text
+- `.card__content` - Flexible content container
+- `.card__footer` - Footer with row layout
+
+#### Variant Classes
+
+- `.card--transparent` - Minimal prominence, transparent background (maps to `transparent` variant)
+- `.card--default` - Standard appearance with surface-secondary (default)
+- `.card--secondary` - Medium prominence with surface-tertiary (maps to `secondary` variant)
+- `.card--tertiary` - Higher prominence with surface-tertiary (maps to `tertiary` variant)
+
+## API Reference
+
+### Card
+
+| Prop        | Type                                                      | Default      | Description                |
+| ----------- | --------------------------------------------------------- | ------------ | -------------------------- |
+| `variant`   | `"transparent" \| "default" \| "secondary" \| "tertiary"`         | `"default"` | Semantic variant indicating prominence level |
+| `className` | `string`                          | -       | Additional CSS classes     |
+| `children`  | `React.ReactNode`                 | -       | Card content               |
+
+### Card.Header
+
+| Prop        | Type              | Default | Description               |
+| ----------- | ----------------- | ------- | ------------------------- |
+| `className` | `string`          | -       | Additional CSS classes    |
+| `children`  | `React.ReactNode` | -       | Header content            |
+
+### Card.Title
+
+| Prop        | Type              | Default | Description                      |
+| ----------- | ----------------- | ------- | -------------------------------- |
+| `className` | `string`          | -       | Additional CSS classes           |
+| `children`  | `React.ReactNode` | -       | Title content (renders as `h3`) |
+
+### Card.Description
+
+| Prop        | Type              | Default | Description                     |
+| ----------- | ----------------- | ------- | ------------------------------- |
+| `className` | `string`          | -       | Additional CSS classes          |
+| `children`  | `React.ReactNode` | -       | Description content (renders as `p`) |
+
+### Card.Content
+
+| Prop        | Type              | Default | Description               |
+| ----------- | ----------------- | ------- | ------------------------- |
+| `className` | `string`          | -       | Additional CSS classes    |
+| `children`  | `React.ReactNode` | -       | Main content              |
+
+### Card.Footer
+
+| Prop        | Type              | Default | Description               |
+| ----------- | ----------------- | ------- | ------------------------- |
+| `className` | `string`          | -       | Additional CSS classes    |
+| `children`  | `React.ReactNode` | -       | Footer content            |
+
+## Accessibility
+
+```tsx
+
+// Semantic markup
+<Card role="article" aria-labelledby="card-title">
+  <Card.Header>
+    <Card.Title id="card-title">Article Title</Card.Title>
+  </Card.Header>
+</Card>
+
+// Interactive cards
+<a className={cardVariants().base()} href="/details" aria-label="View product details">
+  <Card.Title>Product Name</Card.Title>
+</a>
+```
+

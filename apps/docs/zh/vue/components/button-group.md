@@ -1,0 +1,170 @@
+---
+title: ButtonGroup 按钮组
+description: 将相关按钮组合在一起，保持一致的样式与间距
+---
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/button-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
+| `className` | `class` |
+| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
+
+
+## 用法
+
+```tsx
+```
+
+<Demo name="button-group/Basic" />
+
+
+## 组件结构
+
+```tsx
+
+export default () => (
+  <ButtonGroup>
+    <Button>First</Button>
+    <Button>
+      <ButtonGroup.Separator />
+      Second
+    </Button>
+    <Button>
+      <ButtonGroup.Separator />
+      Third
+    </Button>
+  </ButtonGroup>
+);
+```
+
+> **ButtonGroup** 将多个 Button 组合在一起，应用一致的样式、间距与自动圆角处理。它通过 React Context 向所有子按钮传递 `size`、`variant` 与 `isDisabled` 属性。
+
+## 示例
+
+### 变体
+
+<Demo name="button-group/Variants" />
+
+
+### 尺寸
+
+<Demo name="button-group/Sizes" />
+
+
+### 方向
+
+使用 `orientation` 属性可水平或垂直排列按钮。
+
+<Demo name="button-group/Orientation" />
+
+
+### 带图标
+
+<Demo name="button-group/WithIcons" />
+
+
+### 宽度充满
+
+<Demo name="button-group/FullWidth" />
+
+
+### 禁用状态
+
+<Demo name="button-group/Disabled" />
+
+
+### 无分隔线
+
+省略按钮中的 `<ButtonGroup.Separator />` 组件即可。
+
+<Demo name="button-group/WithoutSeparator" />
+
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="button-group/CustomStyles" />
+
+
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 ButtonGroup 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .button-group {
+    @apply gap-2 rounded-lg;
+  }
+
+  .button-group__separator {
+    @apply opacity-25;
+  }
+}
+```
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+
+### CSS 类
+
+ButtonGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/button-group.css)）：
+
+#### 基础类
+- `.button-group` - 按钮组根容器
+- `.button-group--full-width` - 全宽修饰符
+- `.button-group__separator` - 按钮之间的分隔元素
+
+ButtonGroup 组件自动为按钮应用圆角：
+- 第一个按钮圆角左/起始边
+- 最后一个按钮圆角右/结束边
+- 中间按钮无圆角
+- 单个按钮四边全圆角
+
+在每个 Button 内（第一个除外）添加 `<ButtonGroup.Separator />` 以显示分隔线。
+
+## API 参考
+
+### ButtonGroup
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `variant` | `'primary' \| 'secondary' \| 'tertiary' \| 'ghost' \| 'danger'` | - | 应用于组内所有按钮的视觉变体 |
+| `size` | `'sm' \| 'md' \| 'lg'` | - | 应用于组内所有按钮的尺寸 |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 按钮组方向 |
+| `fullWidth` | `boolean` | `false` | 是否占满容器宽度 |
+| `isDisabled` | `boolean` | `false` | 是否禁用组内所有按钮（单个按钮可覆盖） |
+| `className` | `string` | - | 附加 CSS 类 |
+| `children` | `React.ReactNode` | - | 要组合的 Button 组件 |
+
+### ButtonGroup.Separator
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `className` | `string` | - | 附加 CSS 类 |
+
+## 说明
+
+- ButtonGroup 通过 React Context 向所有子 Button 传递 `size`、`variant` 与 `isDisabled` 属性
+- **仅直接子按钮接收 ButtonGroup 属性** - 嵌套在其他组件（如 Modal、Dropdown 等）内的 Button 即使位于 ButtonGroup 后代也不会继承组属性
+- 单个 Button 可通过 `isDisabled={false}` 覆盖组的 `isDisabled` 属性
+- 组件自动处理按钮之间的圆角
+- 在每个 Button 内（第一个除外）添加 `<ButtonGroup.Separator />` 以显示分隔线
+- 组内按钮移除 active/pressed 缩放变换，外观更统一
+
+## 相关组件
+

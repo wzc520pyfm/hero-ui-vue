@@ -1,0 +1,177 @@
+---
+title: Accordion 手风琴
+description: 在紧凑空间中组织信息的可折叠内容面板
+---
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/accordion) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `expandedKeys` / `defaultExpandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change`（`Set`，也接受 `Iterable`） |
+| `Accordion.Item` 的 `isExpanded` / `onExpandedChange` | `v-model:is-expanded` + `@expanded-change` |
+| `allowsMultipleExpanded` | 同名，默认 `false` |
+| `hideSeparator` | `hide-separator` / `hideSeparator` |
+| `onPress` | `@press` |
+| `useDisclosureGroupNavigation` | 已从 `@hero-ui-vue/vue` 导出 |
+| `render` | `as` 与额外 DOM 属性（官方 render 回调未移植） |
+| `className` | `class` |
+
+官方 React 示例中的 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
+
+## 用法
+
+```tsx
+import { Accordion } from "@hero-ui-vue/vue";
+```
+
+<Demo name="accordion/Basic" />
+
+## 组件结构
+
+```tsx
+import { Accordion } from "@hero-ui-vue/vue";
+
+export default () => (
+  <Accordion>
+    <Accordion.Item>
+      <Accordion.Heading>
+        <Accordion.Trigger>
+          <Accordion.Indicator />
+        </Accordion.Trigger>
+      </Accordion.Heading>
+      <Accordion.Panel>
+        <Accordion.Body />
+      </Accordion.Panel>
+    </Accordion.Item>
+  </Accordion>
+)
+```
+
+## 示例
+
+### Surface
+
+<Demo name="accordion/Surface" />
+
+### 无分隔线
+
+<Demo name="accordion/WithoutSeparator" />
+
+### 多项展开
+
+<Demo name="accordion/Multiple" />
+
+### 禁用状态
+
+<Demo name="accordion/Disabled" />
+
+### 受控
+
+官方受控示例同样使用 `useDisclosureGroupNavigation` 做上一项 / 下一项控制。
+
+<Demo name="accordion/Controlled" />
+
+### 自定义指示器
+
+<Demo name="accordion/CustomIndicator" />
+
+### FAQ 布局
+
+<Demo name="accordion/FAQ" />
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="accordion/CustomStyles" />
+
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 Accordion 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .accordion {
+    @apply rounded-xl bg-gray-50;
+  }
+
+  .accordion__trigger {
+    @apply font-semibold text-lg;
+  }
+}
+```
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+
+### CSS 类
+
+Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/accordion.css)）：
+
+#### 基础类
+
+- `.accordion` - 基础手风琴容器
+- `.accordion__body` - 内容区内层
+- `.accordion__heading` - 标题包裹层
+- `.accordion__indicator` - 展开/收起指示图标
+- `.accordion__item` - 单个手风琴项
+- `.accordion__panel` - 可折叠面板
+- `.accordion__trigger` - 可点击的触发按钮
+
+#### 变体类
+
+- `.accordion--surface` - Surface 变体（背景与圆角）
+
+#### 状态类
+
+- `.accordion__trigger[aria-expanded="true"]` - 展开状态
+- `.accordion__panel[aria-hidden="false"]` - 面板可见
+- `.accordion__item[data-hide-separator="true"]` - 隐藏分隔线
+
+### 交互状态
+
+- Hover：触发器上的 `:hover`
+- Focus：`:focus-visible` 或 `[data-focus-visible="true"]`
+- Disabled：`:disabled` 或 `[aria-disabled="true"]`
+- Expanded：触发器上的 `[aria-expanded="true"]`
+
+## API 参考
+
+### Accordion
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `allowsMultipleExpanded` | `boolean` | `false` | 是否允许同时展开多项 |
+| `defaultExpandedKeys` | `Iterable` | - | 初始展开的 keys |
+| `expandedKeys` | `Iterable` | - | 受控展开 keys（`v-model:expanded-keys`） |
+| `isDisabled` | `boolean` | `false` | 是否禁用整个手风琴 |
+| `variant` | `"default" \| "surface"` | `"default"` | 视觉变体 |
+| `hideSeparator` | `boolean` | `false` | 隐藏项之间的分隔线 |
+| `class` | `string` | - | 附加 CSS 类 |
+
+事件：`update:expandedKeys`、`expanded-change`。
+
+### Accordion.Item
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `id` | `string \| number` | 自动生成 | 项的唯一标识 |
+| `isDisabled` | `boolean` | `false` | 是否禁用该项 |
+| `defaultExpanded` | `boolean` | `false` | 是否默认展开 |
+| `isExpanded` | `boolean` | - | 受控展开状态（`v-model:is-expanded`） |
+| `class` | `string` | - | 附加 CSS 类 |
+
+### Accordion.Trigger / Panel / Body / Indicator / Heading
+
+`Trigger` 支持 `@press` 与 `isDisabled`。`Indicator` 可通过默认插槽传入自定义图标（会带上 `data-expanded` 与官方旋转样式）。
+
+## 相关组件
+
+- [DisclosureGroup](/zh/vue/components/disclosure-group)
+- [Disclosure](/zh/vue/components/disclosure)

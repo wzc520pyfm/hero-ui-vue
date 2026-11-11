@@ -1,0 +1,30 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import { Pagination } from "@hero-ui-vue/vue";
+
+const page = ref(1);
+const totalPages = 3;
+</script>
+<template>
+  <Pagination class="justify-center">
+    <Pagination.Content>
+      <Pagination.Item>
+        <Pagination.Previous is-disabled @press="page -= 1">
+          <Pagination.PreviousIcon />
+          <span>Previous</span>
+        </Pagination.Previous>
+      </Pagination.Item>
+      <Pagination.Item v-for="p in totalPages" :key="p">
+        <Pagination.Link :is-active="p === page" @press="page = p">
+          {{ p }}
+        </Pagination.Link>
+      </Pagination.Item>
+      <Pagination.Item>
+        <Pagination.Next is-disabled @press="page += 1">
+          <span>Next</span>
+          <Pagination.NextIcon />
+        </Pagination.Next>
+      </Pagination.Item>
+    </Pagination.Content>
+  </Pagination>
+</template>

@@ -1,0 +1,194 @@
+---
+title: Pagination 分页
+description: 可组合的页码链接、上一页 / 下一页按钮与省略号指示
+---
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/pagination) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+官方 Pagination 是**组合式**控件：根组件不持有当前页。由调用方在本地状态中保存页码，并传入 `isActive` / `isDisabled` / `@press`。
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `isActive` / `isDisabled` / `size` | 同名 |
+| `className` | `class` |
+
+`Pagination` 根上没有 `v-model`，与官方 API 一致。
+
+官方 Iconify 自定义图标示例已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
+
+## 用法
+
+```tsx
+import { Pagination } from "@hero-ui-vue/vue";
+```
+
+<Demo name="pagination/Basic" />
+
+## 组件结构
+
+```tsx
+import { Pagination } from "@hero-ui-vue/vue";
+
+export default () => (
+  <Pagination>
+    <Pagination.Summary>Showing 1-10 of 100 results</Pagination.Summary>
+    <Pagination.Content>
+      <Pagination.Item>
+        <Pagination.Previous>
+          <Pagination.PreviousIcon />
+          <span>Previous</span>
+        </Pagination.Previous>
+      </Pagination.Item>
+      <Pagination.Item>
+        <Pagination.Link isActive>1</Pagination.Link>
+      </Pagination.Item>
+      <Pagination.Item>
+        <Pagination.Ellipsis />
+      </Pagination.Item>
+      <Pagination.Item>
+        <Pagination.Link>10</Pagination.Link>
+      </Pagination.Item>
+      <Pagination.Item>
+        <Pagination.Next>
+          <span>Next</span>
+          <Pagination.NextIcon />
+        </Pagination.Next>
+      </Pagination.Item>
+    </Pagination.Content>
+  </Pagination>
+)
+```
+
+## 示例
+
+### 尺寸
+
+<Demo name="pagination/Sizes" />
+
+### 禁用
+
+<Demo name="pagination/Disabled" />
+
+### 简易（上一页 / 下一页）
+
+<Demo name="pagination/SimplePrevNext" />
+
+### 受控
+
+<Demo name="pagination/Controlled" />
+
+### 带省略号
+
+<Demo name="pagination/WithEllipsis" />
+
+### 带摘要
+
+<Demo name="pagination/WithSummary" />
+
+### 自定义图标
+
+可通过向 `PreviousIcon` 与 `NextIcon` 传入自定义子节点来替换默认箭头。
+
+<Demo name="pagination/CustomIcons" />
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="pagination/CustomStyles" />
+
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 Pagination 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .pagination {
+    @apply gap-8;
+  }
+
+  .pagination__link {
+    @apply rounded-md;
+  }
+
+  .pagination__summary {
+    @apply text-xs font-semibold;
+  }
+}
+```
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+
+### CSS 类
+
+Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/pagination.css)）：
+
+#### 基础与布局
+
+- `.pagination` - 根导航容器
+- `.pagination__summary` - 左侧摘要文本
+- `.pagination__content` - 分页项容器
+- `.pagination__item` - 单项包裹层
+- `.pagination__link` - 页码按钮
+- `.pagination__link--nav` - 上一页 / 下一页修饰类
+- `.pagination__ellipsis` - 省略号
+
+#### 尺寸类
+
+- `.pagination--sm` / `.pagination--md` / `.pagination--lg`
+
+### 交互状态
+
+- 当前页：`[data-active="true"]` 或 `[aria-current="page"]`
+- Hover：`:hover` 或 `[data-hovered="true"]`
+- Focus：`:focus-visible` 或 `[data-focus-visible="true"]`
+- Disabled：`:disabled` 或 `[aria-disabled="true"]`
+- Pressed：`:active` 或 `[data-pressed="true"]`
+
+## API 参考
+
+### Pagination
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | 分页项尺寸 |
+| `class` | `string` | - | 附加 CSS 类 |
+
+### Pagination.Link
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `isActive` | `boolean` | `false` | 是否为当前页 |
+| `isDisabled` | `boolean` | `false` | 是否禁用 |
+| `onPress` / `@press` | `(e: PressEvent) => void` | - | 按压处理 |
+| `class` | `string` | - | 附加 CSS 类 |
+
+### Pagination.Previous / Next
+
+与 `Link` 一样使用 `@press` 与 `isDisabled`。`PreviousIcon` / `NextIcon` 可通过默认插槽替换箭头。`Ellipsis` 带有 `aria-hidden="true"`。
+
+## 说明
+
+分页按钮使用 `@press` 而不是 `@click`。按压处理会统一指针与键盘激活，并与官方 `onPress` 对齐。
+
+## 无障碍
+
+- 语义化 `nav`，带有 `aria-label="pagination"` 与 `role="navigation"`
+- 当前页通过 `aria-current="page"` 标识
+- 可用 Tab 在交互元素间移动焦点
+- 键盘聚焦环使用 `:focus-visible`
+- 省略号带有 `aria-hidden="true"`
+- 禁用状态通过 `isDisabled` / `aria-disabled` 暴露
+
+## 相关组件
+
+- [Button](/zh/vue/components/button)
+- [Link](/zh/vue/components/link)

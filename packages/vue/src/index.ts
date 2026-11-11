@@ -402,3 +402,68 @@ export {
   DropdownSubmenuIndicator,
   DropdownSubmenuTrigger,
 } from "./dropdown";
+
+export {
+  Calendar,
+  CalendarRoot,
+  CalendarHeader,
+  CalendarHeading,
+  CalendarNavButton,
+  CalendarGrid,
+  CalendarGridHeader,
+  CalendarGridBody,
+  CalendarHeaderCell,
+  CalendarCell,
+  CalendarCellIndicator,
+  CalendarYearPickerTrigger,
+  CalendarYearPickerTriggerHeading,
+  CalendarYearPickerTriggerIndicator,
+  CalendarYearPickerGrid,
+  CalendarYearPickerGridBody,
+  CalendarYearPickerCell,
+} from "./calendar";
+export type { CalendarValue } from "./calendar";
+
+export {
+  RangeCalendar,
+  RangeCalendarRoot,
+  RangeCalendarHeader,
+  RangeCalendarHeading,
+  RangeCalendarNavButton,
+  RangeCalendarGrid,
+  RangeCalendarGridHeader,
+  RangeCalendarGridBody,
+  RangeCalendarHeaderCell,
+  RangeCalendarCell,
+  RangeCalendarCellIndicator,
+  RangeCalendarYearPickerTrigger,
+  RangeCalendarYearPickerTriggerHeading,
+  RangeCalendarYearPickerTriggerIndicator,
+  RangeCalendarYearPickerGrid,
+  RangeCalendarYearPickerGridBody,
+  RangeCalendarYearPickerCell,
+} from "./range-calendar";
+export type { RangeCalendarValue } from "./range-calendar";
+
+export type { DateRangeValue, VisibleDuration, PageBehavior, SelectionAlignment, CalendarSelectionMode } from "./calendar-core";
+
+export {
+  CalendarDate,
+  CalendarDateTime,
+  Time,
+  ZonedDateTime,
+  today,
+  now,
+  getLocalTimeZone,
+  startOfMonth,
+  endOfMonth,
+  startOfWeek,
+  endOfWeek,
+  getWeeksInMonth,
+  getDayOfWeek,
+  isSameDay,
+  isSameMonth,
+  isToday,
+  toCalendarDate,
+} from "@internationalized/date";
+export type { DateValue, DayOfWeek } from "@internationalized/date";

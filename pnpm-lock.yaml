@@ -103,6 +103,9 @@ importers:
       '@heroui/styles':
         specifier: ^3.2.7
         version: 3.2.7(tailwindcss@4.3.5)
+      '@internationalized/date':
+        specifier: ^3.12.4
+        version: 3.12.4
       vue:
         specifier: ^3.5.0
         version: 3.5.45(typescript@5.9.3)

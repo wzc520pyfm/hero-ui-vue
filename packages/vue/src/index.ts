@@ -353,3 +353,14 @@ export { TagGroup, TagGroupRoot, TagGroupList } from "./tag-group";
 export type { TagSize, TagVariant } from "./tag-group";
 
 export { Tag, TagRoot, TagRemoveButton } from "./tag";
+
+export {
+  Select,
+  SelectRoot,
+  SelectTrigger,
+  SelectValue,
+  SelectIndicator,
+  SelectClearButton,
+  SelectPopover,
+} from "./select";
+export type { SelectValue, SelectVariant } from "./select";

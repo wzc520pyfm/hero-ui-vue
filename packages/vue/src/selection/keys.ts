@@ -47,6 +47,14 @@ export function toggleKey(selection: Selection, key: Key, allKeys: Iterable<Key>
 }
 
 export function textFromChildren(children: unknown): string | undefined {
+  if (children == null) return undefined;
   if (typeof children === "string" || typeof children === "number") return String(children);
+  if (Array.isArray(children)) {
+    const parts = children.map((child) => textFromChildren(child)).filter(Boolean) as string[];
+    return parts.length ? parts.join("") : undefined;
+  }
+  if (typeof children === "object" && children !== null && "children" in children) {
+    return textFromChildren((children as { children: unknown }).children);
+  }
   return undefined;
 }

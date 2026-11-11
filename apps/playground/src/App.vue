@@ -9,6 +9,12 @@ import {
   Skeleton,
   ToggleButton,
   ToggleButtonGroup,
+  Badge,
+  Spinner,
+  Alert,
+  Separator,
+  Surface,
+  ScrollShadow,
   type ButtonSlotState,
 } from "@hero-ui-vue/vue";
 
@@ -179,6 +185,55 @@ async function onUploadPress() {
         <p class="text-sm text-muted">
           已选：{{ [...formatKeys].join(", ") || "无" }}
         </p>
+      </section>
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Badge / Spinner / Alert</h2>
+          <p class="text-sm text-muted">Badge 需放在 <code>Badge.Anchor</code> 内定位；空 Badge 为状态圆点。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <Badge.Anchor>
+            <span class="inline-flex size-10 items-center justify-center rounded-full bg-surface-secondary text-sm">A</span>
+            <Badge color="danger" size="sm">5</Badge>
+          </Badge.Anchor>
+          <Badge.Anchor>
+            <span class="inline-flex size-10 items-center justify-center rounded-full bg-surface-secondary text-sm">B</span>
+            <Badge color="success" placement="bottom-right" size="sm" />
+          </Badge.Anchor>
+          <Spinner />
+          <Spinner color="current" size="sm" />
+        </div>
+        <Alert status="warning" class="max-w-xl">
+          <Alert.Indicator />
+          <Alert.Content>
+            <Alert.Title>Scheduled maintenance</Alert.Title>
+            <Alert.Description>Sunday 02:00–06:00 UTC.</Alert.Description>
+          </Alert.Content>
+        </Alert>
+      </section>
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Separator / Surface / ScrollShadow</h2>
+        </div>
+        <Surface class="flex max-w-md flex-col gap-3 rounded-3xl p-6" variant="secondary">
+          <p class="text-sm font-medium">Secondary surface</p>
+          <Separator />
+          <p class="text-sm text-muted">与 Separator 搭配使用。</p>
+        </Surface>
+        <div class="flex h-5 items-center gap-4 text-sm">
+          <span>Blog</span>
+          <Separator orientation="vertical" />
+          <span>Docs</span>
+        </div>
+        <ScrollShadow class="max-h-[160px] max-w-sm p-3">
+          <div class="space-y-3 text-sm text-muted">
+            <p v-for="n in 8" :key="n">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque sit amet hendrerit risus.
+            </p>
+          </div>
+        </ScrollShadow>
       </section>
 
       <section class="space-y-4">

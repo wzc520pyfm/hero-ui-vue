@@ -41,3 +41,31 @@ export type { CardVariant } from "./card";
 
 export { Skeleton } from "./skeleton";
 export type { SkeletonAnimation } from "./skeleton";
+
+export { Badge, BadgeAnchor, BadgeLabel } from "./badge";
+export type { BadgeColor, BadgePlacement, BadgeSize, BadgeVariant } from "./badge";
+
+export { Spinner } from "./spinner";
+export type { SpinnerColor, SpinnerSize } from "./spinner";
+
+export {
+  Alert,
+  AlertContent,
+  AlertDescription,
+  AlertIndicator,
+  AlertTitle,
+} from "./alert";
+export type { AlertStatus } from "./alert";
+
+export { Separator } from "./separator";
+export type { SeparatorOrientation, SeparatorVariant } from "./separator";
+
+export { Surface, useSurfaceContext } from "./surface";
+export type { SurfaceContext, SurfaceVariant } from "./surface";
+
+export { ScrollShadow } from "./scroll-shadow";
+export type {
+  ScrollShadowOrientation,
+  ScrollShadowVariant,
+  ScrollShadowVisibility,
+} from "./scroll-shadow";

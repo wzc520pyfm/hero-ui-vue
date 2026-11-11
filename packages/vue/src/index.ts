@@ -510,3 +510,38 @@ export {
   DateRangePickerRangeSeparator,
 } from "./date-range-picker";
 export type { DateRangePickerValue } from "./date-range-picker";
+
+export {
+  parseColor,
+  normalizeColor,
+  tryParseColor,
+  getColorChannels,
+  colorsEqual,
+  getColorLuminance,
+  toColor,
+} from "./color";
+export type {
+  Color,
+  ColorAxes,
+  ColorChannel,
+  ColorChannelRange,
+  ColorFormat,
+  ColorSpace,
+  ColorValue,
+} from "./color";
+
+export { ColorSwatch } from "./color-swatch";
+export type { ColorSwatchShape, ColorSwatchSize } from "./color-swatch";
+
+export {
+  ColorSwatchPicker,
+  ColorSwatchPickerRoot,
+  ColorSwatchPickerItem,
+  ColorSwatchPickerSwatch,
+  ColorSwatchPickerIndicator,
+} from "./color-swatch-picker";
+export type {
+  ColorSwatchPickerLayout,
+  ColorSwatchPickerSize,
+  ColorSwatchPickerVariant,
+} from "./color-swatch-picker";

@@ -1,0 +1,476 @@
+import {
+  computed,
+  defineComponent,
+  h,
+  inject,
+  provide,
+  ref,
+  Teleport,
+  useAttrs,
+  watch,
+  onBeforeUnmount,
+  type PropType,
+} from "vue";
+import {
+  BehaviorElement,
+  toHeroDataAttrs,
+  useFocusVisible,
+  useHover,
+  usePress,
+} from "@hero-ui-vue/behavior";
+import { comboBoxVariants } from "@heroui/styles";
+import { useControllableValue } from "../field/use-controllable";
+import { ChevronDownIcon } from "../icons";
+import {
+  createOverlayController,
+  provideOverlayContent,
+  provideOverlayRoot,
+  useAnchorPosition,
+  useExitHold,
+  useOverlayRoot,
+  type OverlayPlacement,
+} from "../overlay";
+import {
+  collectionInputContextKey,
+  listBoxHostContextKey,
+  listFilterContextKey,
+} from "../selection/host";
+import { type Key, type Selection, type SelectionMode, toKeySet } from "../selection/keys";
+import { defaultContains } from "../selection/use-filter";
+import { surfaceContextKey, type SurfaceContext } from "../surface";
+import { normalizeClass, omitClass } from "../utils/class-name";
+import {
+  comboBoxHostContextKey,
+  type ComboBoxHostContext,
+  type ComboBoxMenuTrigger,
+  type ComboBoxValue,
+} from "./context";
+
+export type { ComboBoxMenuTrigger, ComboBoxValue };
+export type ComboBoxVariant = "primary" | "secondary";
+
+function useComboHost() {
+  const ctx = inject(comboBoxHostContextKey, null);
+  if (!ctx) throw new Error("ComboBox compound parts must be used within ComboBox");
+  return ctx;
+}
+
+function valueToSelection(value: ComboBoxValue | undefined, mode: SelectionMode): Selection {
+  if (value == null) return new Set();
+  if (Array.isArray(value)) return new Set(value);
+  if (mode === "multiple") return new Set([value]);
+  return new Set([value]);
+}
+
+function selectionToValue(selection: Selection, mode: SelectionMode): ComboBoxValue {
+  if (selection === "all") return mode === "multiple" ? [] : null;
+  const keys = [...selection];
+  if (mode === "multiple") return keys;
+  return keys[0] ?? null;
+}
+
+function emitValue(
+  emit: (
+    e:
+      | "update:modelValue"
+      | "change"
+      | "update:selectedKey"
+      | "selection-change"
+      | "selectionChange",
+    value: ComboBoxValue | Key | null,
+  ) => void,
+  value: ComboBoxValue,
+  mode: SelectionMode,
+) {
+  emit("update:modelValue", value);
+  emit("change", value);
+  if (mode === "single") {
+    const key = Array.isArray(value) ? (value[0] ?? null) : value;
+    emit("update:selectedKey", key);
+    emit("selection-change", key);
+    emit("selectionChange", key);
+  }
+}
+
+function emitOpen(
+  emit: (e: "update:isOpen" | "open-change" | "openChange", value: boolean) => void,
+  value: boolean,
+) {
+  emit("update:isOpen", value);
+  emit("open-change", value);
+  emit("openChange", value);
+}
+
+export const ComboBoxRoot = defineComponent({
+  name: "HeroComboBox",
+  inheritAttrs: false,
+  props: {
+    inputValue: { type: String, default: undefined },
+    defaultInputValue: { type: String, default: undefined },
+    selectionMode: { type: String as PropType<SelectionMode>, default: "single" },
+    selectedKey: { type: [String, Number] as PropType<Key | null | undefined>, default: undefined },
+    defaultSelectedKey: { type: [String, Number] as PropType<Key | null | undefined>, default: undefined },
+    modelValue: { type: [String, Number, Array] as PropType<ComboBoxValue | undefined>, default: undefined },
+    value: { type: [String, Number, Array] as PropType<ComboBoxValue | undefined>, default: undefined },
+    defaultValue: { type: [String, Number, Array] as PropType<ComboBoxValue | undefined>, default: undefined },
+    isOpen: { type: Boolean as PropType<boolean | undefined>, default: undefined },
+    defaultOpen: { type: Boolean, default: false },
+    disabledKeys: { type: [Array, Set, Object] as PropType<Iterable<Key>>, default: undefined },
+    defaultFilter: {
+      type: Function as PropType<(text: string, inputValue: string) => boolean>,
+      default: undefined,
+    },
+    isDisabled: { type: Boolean, default: false },
+    isReadOnly: { type: Boolean, default: false },
+    isRequired: { type: Boolean, default: false },
+    isInvalid: { type: Boolean, default: false },
+    name: { type: String, default: undefined },
+    formValue: { type: String as PropType<"text" | "key">, default: "key" },
+    autoComplete: { type: String, default: undefined },
+    allowsCustomValue: { type: Boolean, default: false },
+    allowsEmptyCollection: { type: Boolean, default: false },
+    menuTrigger: { type: String as PropType<ComboBoxMenuTrigger>, default: "focus" },
+    fullWidth: { type: Boolean, default: false },
+    variant: { type: String as PropType<ComboBoxVariant>, default: "primary" },
+  },
+  emits: {
+    "update:modelValue": (_value: ComboBoxValue) => true,
+    change: (_value: ComboBoxValue) => true,
+    "update:selectedKey": (_value: Key | null) => true,
+    "selection-change": (_value: Key | null) => true,
+    selectionChange: (_value: Key | null) => true,
+    "update:inputValue": (_value: string) => true,
+    "input-change": (_value: string) => true,
+    inputChange: (_value: string) => true,
+    "update:isOpen": (_value: boolean) => true,
+    "open-change": (_value: boolean) => true,
+    openChange: (_value: boolean) => true,
+  },
+  setup(props, { emit, slots }) {
+    const attrs = useAttrs();
+    const itemText = new Map<Key, string>();
+    const listId = `combo-list-${Math.random().toString(36).slice(2, 9)}`;
+    const inputGroupEl = ref<HTMLElement | null>(null);
+    const slotsMap = computed(() => comboBoxVariants({ fullWidth: props.fullWidth }));
+    const defaultSelection =
+      props.defaultValue !== undefined
+        ? props.defaultValue
+        : props.defaultSelectedKey !== undefined
+          ? props.defaultSelectedKey
+          : null;
+    const { current, set } = useControllableValue<ComboBoxValue>({
+      modelValue: () => props.modelValue,
+      value: () => (props.value !== undefined ? props.value : props.selectedKey),
+      defaultValue: () => defaultSelection,
+      fallback: null,
+      onChange: (value) => emitValue(emit, value, props.selectionMode),
+    });
+    const selectedKeys = computed(() => valueToSelection(current.value, props.selectionMode));
+    const disabledKeys = computed(() => toKeySet(props.disabledKeys));
+    const input = useControllableValue<string>({
+      modelValue: () => props.inputValue,
+      value: () => undefined,
+      defaultValue: () => props.defaultInputValue,
+      fallback: "",
+      onChange: (value) => {
+        emit("update:inputValue", value);
+        emit("input-change", value);
+        emit("inputChange", value);
+      },
+    });
+    const controller = createOverlayController({
+      isOpen: () => props.isOpen,
+      defaultOpen: () => props.defaultOpen,
+      onChange: (value) => emitOpen(emit, value),
+    });
+    provideOverlayRoot(controller);
+    watch(inputGroupEl, (el) => {
+      if (el) controller.triggerEl.value = el;
+    });
+    function setSelectedKeys(selection: Selection) {
+      set(selectionToValue(selection, props.selectionMode));
+      if (props.selectionMode === "single") {
+        const key = selection !== "all" ? [...selection][0] : undefined;
+        if (key != null) input.set(itemText.get(key) ?? String(key));
+      }
+    }
+    function onItemChosen(_key: Key) {
+      if (props.selectionMode === "single") controller.close();
+    }
+    const selectedItems = computed(() => {
+      const keys = selectedKeys.value === "all" ? [...itemText.keys()] : [...selectedKeys.value];
+      return keys.map((key) => ({ key, textValue: itemText.get(key) ?? String(key) }));
+    });
+    const filterFn = computed(() => props.defaultFilter ?? defaultContains);
+    provide(listFilterContextKey, {
+      isVisible: (textValue: string) => filterFn.value(textValue, input.current.value),
+    });
+    provide(listBoxHostContextKey, {
+      selectionMode: computed(() => props.selectionMode),
+      selectedKeys,
+      disabledKeys,
+      setSelectedKeys,
+      onItemChosen,
+      rememberItem: (item) => {
+        itemText.set(item.key, item.textValue);
+      },
+      listId,
+    });
+    provide(collectionInputContextKey, {
+      inputValue: input.current,
+      setInputValue: (value: string) => {
+        input.set(value);
+        if (props.menuTrigger !== "manual" && !props.isReadOnly && !props.isDisabled) {
+          if (props.menuTrigger === "input" || controller.isOpen.value) controller.open();
+        }
+      },
+      isDisabled: computed(() => props.isDisabled),
+      isReadOnly: computed(() => props.isReadOnly),
+      isRequired: computed(() => props.isRequired),
+      isInvalid: computed(() => props.isInvalid),
+      onFocus: () => {
+        if (props.menuTrigger === "focus" && !props.isReadOnly && !props.isDisabled) controller.open();
+      },
+      onInput: () => {
+        if (props.menuTrigger === "input" && !props.isReadOnly && !props.isDisabled) controller.open();
+      },
+      listId,
+      isOpen: controller.isOpen,
+    });
+    const host: ComboBoxHostContext = {
+      slots: slotsMap,
+      isOpen: controller.isOpen,
+      isDisabled: computed(() => props.isDisabled),
+      isReadOnly: computed(() => props.isReadOnly),
+      isInvalid: computed(() => props.isInvalid),
+      isRequired: computed(() => props.isRequired),
+      inputValue: input.current,
+      selectedItems,
+      setInputGroupEl: (el) => {
+        inputGroupEl.value = el;
+      },
+    };
+    provide(comboBoxHostContextKey, host);
+    return () => {
+      const hidden =
+        props.name != null
+          ? h("input", {
+              type: "hidden",
+              name: props.name,
+              value:
+                props.formValue === "text" || props.allowsCustomValue
+                  ? input.current.value
+                  : current.value == null
+                    ? ""
+                    : Array.isArray(current.value)
+                      ? current.value.join(",")
+                      : String(current.value),
+              autocomplete: props.autoComplete,
+            })
+          : null;
+      return h(
+        "div",
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          class: slotsMap.value.base({ class: normalizeClass(attrs.class) }),
+          "data-slot": "combo-box",
+          ...toHeroDataAttrs({
+            disabled: props.isDisabled,
+            invalid: props.isInvalid,
+            readonly: props.isReadOnly,
+            open: controller.isOpen.value,
+          }),
+        },
+        [hidden, slots.default?.()],
+      );
+    };
+  },
+});
+
+export const ComboBoxInputGroup = defineComponent({
+  name: "HeroComboBoxInputGroup",
+  inheritAttrs: false,
+  setup(_props, { slots }) {
+    const attrs = useAttrs();
+    const host = useComboHost();
+    return () =>
+      h(
+        "div",
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          ref: (el: unknown) => host.setInputGroupEl((el as HTMLElement) ?? null),
+          class: host.slots.value.inputGroup({ class: normalizeClass(attrs.class) }),
+          "data-slot": "combo-box-input-group",
+        },
+        slots.default?.(),
+      );
+  },
+});
+
+export const ComboBoxValue = defineComponent({
+  name: "HeroComboBoxValue",
+  inheritAttrs: false,
+  props: {
+    placeholder: { type: String, default: undefined },
+  },
+  setup(props, { slots }) {
+    const attrs = useAttrs();
+    const host = useComboHost();
+    return () => {
+      const items = host.selectedItems.value;
+      const isPlaceholder = items.length === 0;
+      const defaultChildren = isPlaceholder
+        ? (props.placeholder ?? "")
+        : items.map((item) => item.textValue).join(", ");
+      return h(
+        "span",
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          class: host.slots.value.value({ class: normalizeClass(attrs.class) }),
+          "data-slot": "combo-box-value",
+          "data-placeholder": isPlaceholder ? "true" : undefined,
+        },
+        slots.default?.({
+          defaultChildren,
+          isPlaceholder,
+          selectedItems: items,
+          inputValue: host.inputValue.value,
+        }) ?? defaultChildren,
+      );
+    };
+  },
+});
+
+export const ComboBoxTrigger = defineComponent({
+  name: "HeroComboBoxTrigger",
+  inheritAttrs: false,
+  setup(_props, { slots }) {
+    const attrs = useAttrs();
+    const host = useComboHost();
+    const root = useOverlayRoot();
+    const isDisabled = computed(() => host.isDisabled.value || host.isReadOnly.value);
+    const { isPressed, pressProps } = usePress({
+      isDisabled,
+      onPress: () => {
+        if (!isDisabled.value) root?.toggle();
+      },
+    });
+    const { isHovered, hoverProps } = useHover({ isDisabled });
+    const { isFocused, isFocusVisible, focusProps } = useFocusVisible({ isDisabled });
+    return () =>
+      h(
+        BehaviorElement,
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          ...pressProps,
+          ...hoverProps,
+          ...focusProps,
+          as: "button",
+          type: "button",
+          tabindex: -1,
+          class: host.slots.value.trigger({ class: normalizeClass(attrs.class) }),
+          "aria-label": (attrs["aria-label"] as string | undefined) ?? "Show suggestions",
+          ...toHeroDataAttrs({
+            slot: "combo-box-trigger",
+            open: host.isOpen.value,
+            pressed: isPressed.value,
+            hovered: isHovered.value,
+            focused: isFocused.value,
+            focusVisible: isFocusVisible.value,
+            disabled: isDisabled.value,
+          }),
+        },
+        () =>
+          slots.default?.() ??
+          ChevronDownIcon({ "data-slot": "combo-box-trigger-default-icon" } as never),
+      );
+  },
+});
+
+export const ComboBoxPopover = defineComponent({
+  name: "HeroComboBoxPopover",
+  inheritAttrs: false,
+  props: {
+    placement: { type: String as PropType<OverlayPlacement>, default: "bottom" },
+    offset: { type: Number, default: 8 },
+    shouldFlip: { type: Boolean, default: true },
+    portalContainer: { type: Object as PropType<HTMLElement | string | null>, default: null },
+  },
+  setup(props, { slots }) {
+    const attrs = useAttrs();
+    const host = useComboHost();
+    const controller = useOverlayRoot();
+    if (!controller) throw new Error("ComboBox.Popover must be used within ComboBox");
+    provideOverlayContent();
+    const floating = ref<HTMLElement | null>(null);
+    const { present, phase, bind } = useExitHold(controller.isOpen);
+    watch(
+      () => floating.value,
+      (el) => bind(el),
+    );
+    useAnchorPosition({
+      trigger: controller.triggerEl,
+      floating,
+      placement: computed(() => props.placement),
+      offset: computed(() => props.offset),
+      shouldFlip: computed(() => props.shouldFlip),
+      active: present,
+    });
+    function onDocumentPointer(event: MouseEvent) {
+      if (!controller.isOpen.value) return;
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (floating.value?.contains(target)) return;
+      if (controller.triggerEl.value?.contains(target)) return;
+      controller.close();
+    }
+    function onKeydown(event: KeyboardEvent) {
+      if (!controller.isOpen.value) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        controller.close();
+      }
+    }
+    if (typeof document !== "undefined") {
+      document.addEventListener("mousedown", onDocumentPointer, true);
+      document.addEventListener("keydown", onKeydown);
+      onBeforeUnmount(() => {
+        document.removeEventListener("mousedown", onDocumentPointer, true);
+        document.removeEventListener("keydown", onKeydown);
+      });
+    }
+    const surface = computed<SurfaceContext>(() => ({ variant: "default" }));
+    provide(surfaceContextKey, surface);
+    return () => {
+      if (!present.value) return null;
+      const presence = toHeroDataAttrs({
+        entering: phase.value === "entering",
+        exiting: phase.value === "exiting",
+      });
+      return h(
+        Teleport,
+        { to: props.portalContainer ?? "body" },
+        h(
+          "div",
+          {
+            ...omitClass(attrs as Record<string, unknown>),
+            ref: floating,
+            class: host.slots.value.popover({ class: normalizeClass(attrs.class) }),
+            "data-slot": "combo-box-popover",
+            "data-placement": props.placement,
+            ...presence,
+          },
+          slots.default?.(),
+        ),
+      );
+    };
+  },
+});
+
+export const ComboBox = Object.assign(ComboBoxRoot, {
+  Root: ComboBoxRoot,
+  InputGroup: ComboBoxInputGroup,
+  Value: ComboBoxValue,
+  Trigger: ComboBoxTrigger,
+  Popover: ComboBoxPopover,
+});

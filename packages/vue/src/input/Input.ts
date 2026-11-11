@@ -10,6 +10,7 @@ import { useInheritedDisabled, useOptionalField } from "../field";
 import { textFieldContextKey } from "../textfield/context";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { useControllableValue } from "../field";
+import { collectionInputContextKey } from "../selection/host";
 
 export type InputVariant = NonNullable<InputVariants["variant"]>;
 
@@ -102,6 +103,7 @@ export const Input = defineComponent({
     const attrs = useAttrs();
     const field = useOptionalField();
     const textField = inject(textFieldContextKey, null);
+    const collectionInput = inject(collectionInputContextKey, null);
     const isDisabled = useInheritedDisabled(
       computed(() => props.disabled ?? field?.isDisabled.value),
     );
@@ -117,10 +119,22 @@ export const Input = defineComponent({
       },
     });
 
-    const value = computed(() => (textField ? textField.value.value : current.value));
-    const isReadOnly = computed(() => props.readOnly ?? field?.isReadOnly.value ?? false);
-    const isRequired = computed(() => props.required ?? field?.isRequired.value ?? false);
-    const isInvalid = computed(() => field?.isInvalid.value ?? false);
+    const value = computed(() =>
+      textField
+        ? textField.value.value
+        : collectionInput
+          ? collectionInput.inputValue.value
+          : current.value,
+    );
+    const isReadOnly = computed(
+      () => props.readOnly ?? collectionInput?.isReadOnly.value ?? field?.isReadOnly.value ?? false,
+    );
+    const isRequired = computed(
+      () => props.required ?? collectionInput?.isRequired?.value ?? field?.isRequired.value ?? false,
+    );
+    const isInvalid = computed(
+      () => collectionInput?.isInvalid?.value ?? field?.isInvalid.value ?? false,
+    );
     const variant = computed(() => props.variant ?? textField?.variant.value);
     const name = computed(() => props.name ?? textField?.name.value ?? field?.name.value);
     const id = computed(() => props.id ?? field?.inputId);
@@ -166,7 +180,10 @@ export const Input = defineComponent({
     function onInput(event: Event) {
       const next = (event.target as HTMLInputElement).value;
       if (textField) textField.setValue(next);
-      else set(next);
+      else if (collectionInput) {
+        collectionInput.setInputValue(next);
+        collectionInput.onInput?.();
+      } else set(next);
       const native = attrs.onInput as ((event: Event) => void) | undefined;
       native?.(event);
     }
@@ -203,8 +220,17 @@ export const Input = defineComponent({
         "aria-required": isRequired.value ? "true" : undefined,
         "aria-describedby": field?.describedBy.value,
         "aria-labelledby": field?.labelledBy.value,
+        role: collectionInput?.listId ? "combobox" : undefined,
+        "aria-expanded": collectionInput?.isOpen ? String(collectionInput.isOpen.value) : undefined,
+        "aria-controls": collectionInput?.listId,
+        "aria-autocomplete": collectionInput?.listId ? "list" : undefined,
         ...dataAttrs.value,
         onInput,
+        onFocus: (event: FocusEvent) => {
+          collectionInput?.onFocus?.();
+          const native = attrs.onFocus as ((event: FocusEvent) => void) | undefined;
+          native?.(event);
+        },
       });
   },
 });

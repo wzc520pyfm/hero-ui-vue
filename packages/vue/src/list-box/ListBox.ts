@@ -22,7 +22,7 @@ import {
   listboxVariants,
   type ListBoxVariants,
 } from "@heroui/styles";
-import { selectHostContextKey } from "../select/context";
+import { listBoxHostContextKey, listFilterContextKey } from "../selection/host";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
   isKeySelected,
@@ -81,7 +81,8 @@ export const ListBoxRoot = defineComponent({
   },
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
-    const host = inject(selectHostContextKey, null);
+    const host = inject(listBoxHostContextKey, null);
+    const filter = inject(listFilterContextKey, null);
     const items: ListBoxItemRecord[] = [];
     const internal = ref<Selection>(
       flattenKeys(props.defaultSelectedKeys) ?? new Set(),
@@ -168,7 +169,11 @@ export const ListBoxRoot = defineComponent({
     }
 
     function enabledItems() {
-      return items.filter((item) => !ctx.isItemDisabled(item.key));
+      return items.filter((item) => {
+        if (ctx.isItemDisabled(item.key)) return false;
+        if (filter && !filter.isVisible(item.textValue, item.key)) return false;
+        return true;
+      });
     }
 
     function moveFocus(delta: number, toEnd = false) {
@@ -296,7 +301,8 @@ export const ListBoxItem = defineComponent({
         return el.value;
       },
     };
-    const host = inject(selectHostContextKey, null);
+    const host = inject(listBoxHostContextKey, null);
+    const filter = inject(listFilterContextKey, null);
     const unregister = list?.registerItem(record);
     onBeforeUnmount(() => unregister?.());
     if (host) host.rememberItem({ key: key.value, textValue: textValue.value });
@@ -332,6 +338,9 @@ export const ListBoxItem = defineComponent({
         if (extracted) extractedText.value = extracted;
       }
       host?.rememberItem({ key: key.value, textValue: textValue.value });
+      const isFilteredOut = Boolean(
+        filter && !filter.isVisible(textValue.value, key.value),
+      );
       const slotsMap = listboxItemVariants({
         variant: props.variant ?? list?.variant.value ?? "default",
       });
@@ -353,8 +362,11 @@ export const ListBoxItem = defineComponent({
             el.value = (node as { $el?: HTMLElement })?.$el ?? (node as HTMLElement) ?? null;
           },
           role: "option",
-          tabindex: isFocused.value ? 0 : -1,
+          tabindex: isFilteredOut ? -1 : isFocused.value ? 0 : -1,
           id: String(key.value),
+          hidden: isFilteredOut || undefined,
+          "aria-hidden": isFilteredOut ? "true" : undefined,
+          style: isFilteredOut ? "display: none" : undefined,
           class: slotsMap.item({ class: normalizeClass(attrs.class) }),
           "aria-selected": isSelected.value,
           "aria-disabled": isDisabled.value || undefined,

@@ -364,3 +364,28 @@ export {
   SelectPopover,
 } from "./select";
 export type { SelectValue, SelectVariant } from "./select";
+
+export {
+  ComboBox,
+  ComboBoxRoot,
+  ComboBoxInputGroup,
+  ComboBoxValue,
+  ComboBoxTrigger,
+  ComboBoxPopover,
+} from "./combo-box";
+export type { ComboBoxMenuTrigger, ComboBoxValue, ComboBoxVariant } from "./combo-box";
+
+export {
+  Autocomplete,
+  AutocompleteRoot,
+  AutocompleteTrigger,
+  AutocompleteValue,
+  AutocompleteIndicator,
+  AutocompleteClearButton,
+  AutocompletePopover,
+  AutocompleteFilter,
+} from "./autocomplete";
+export type { AutocompleteValue, AutocompleteVariant } from "./autocomplete";
+
+export { useFilter } from "./selection/use-filter";
+export type { FilterOptions, FilterSensitivity } from "./selection/use-filter";

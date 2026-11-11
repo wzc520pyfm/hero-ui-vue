@@ -1,4 +1,5 @@
 import { computed, defineComponent, h, useAttrs, type PropType } from "vue";
+import { useOverlayClose } from "../overlay/context";
 import {
   BehaviorElement,
   toHeroDataAttrs,
@@ -32,6 +33,10 @@ export const CloseButton = defineComponent({
       type: Boolean,
       default: false,
     },
+    slot: {
+      type: String as PropType<string | undefined>,
+      default: undefined,
+    },
     type: {
       type: String as PropType<"button" | "submit" | "reset">,
       default: "button",
@@ -43,10 +48,18 @@ export const CloseButton = defineComponent({
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
     const isDisabled = computed(() => props.isDisabled);
+    const overlayClose = useOverlayClose();
+    const isOverlayClose = computed(() => {
+      const slotName = props.slot ?? (attrs.slot as string | undefined);
+      return Boolean(overlayClose) && slotName === "close";
+    });
 
     const { isPressed, pressProps } = usePress({
       isDisabled,
-      onPress: (event) => emit("press", event),
+      onPress: (event) => {
+        if (isOverlayClose.value) overlayClose?.();
+        emit("press", event);
+      },
     });
     const { isHovered, hoverProps } = useHover({ isDisabled });
     const { isFocused, isFocusVisible, focusProps } = useFocusVisible({ isDisabled });

@@ -220,3 +220,43 @@ export {
   PaginationSummary,
 } from "./pagination";
 export type { PaginationSize } from "./pagination";
+
+export { useOverlayState } from "./overlay";
+export type { UseOverlayStateProps, UseOverlayStateReturn } from "./overlay";
+
+export {
+  Modal,
+  ModalRoot,
+  ModalTrigger,
+  ModalBackdrop,
+  ModalContainer,
+  ModalDialog,
+  ModalHeader,
+  ModalIcon,
+  ModalHeading,
+  ModalBody,
+  ModalFooter,
+  ModalCloseTrigger,
+} from "./modal";
+export type { ModalBackdropVariant, ModalPlacement, ModalScroll, ModalSize } from "./modal";
+
+export {
+  AlertDialog,
+  AlertDialogRoot,
+  AlertDialogTrigger,
+  AlertDialogBackdrop,
+  AlertDialogContainer,
+  AlertDialogDialog,
+  AlertDialogHeader,
+  AlertDialogIcon,
+  AlertDialogHeading,
+  AlertDialogBody,
+  AlertDialogFooter,
+  AlertDialogCloseTrigger,
+} from "./alert-dialog";
+export type {
+  AlertDialogBackdropVariant,
+  AlertDialogPlacement,
+  AlertDialogSize,
+  AlertDialogStatus,
+} from "./alert-dialog";

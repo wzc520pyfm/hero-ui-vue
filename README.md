@@ -35,8 +35,12 @@ Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/sty
 | `FieldError` | 仅在关联字段无效时显示；默认插槽可拿到 `validationErrors` |
 | `Fieldset` + `Legend` / `Group` / `Actions` | 原生 `disabled` 会输出 `data-disabled="true"` 并向子孙提供禁用上下文 |
 | `Form` | `validationBehavior` (`native` \| `aria`) / `validationErrors` / `@submit` / `@invalid` / `@reset` |
+| `Input` | 原语单行输入；`variant` / `fullWidth`；`v-model`；在 `TextField` 内继承值与校验 |
+| `TextArea` | 原语多行输入；默认 `rows=3`；`v-model` |
+| `TextField` | 字段壳：`variant` / `fullWidth` / `v-model` + `@change(string)` / `isDisabled` / `isInvalid` / `isRequired` / `isReadOnly` / `validate` |
+| `InputGroup` + `Input` / `TextArea` / `Prefix` / `Suffix` | 点击组会聚焦内部输入；可组合在 `TextField` 内 |
 
-**刻意不做**：Select、ComboBox、Autocomplete、日期时间、颜色选择器、浮层 / Table。第二批其余表单控件（Input、TextField、Checkbox、Slider 等）按 stacked PR 继续。
+**刻意不做**：Select、ComboBox、Autocomplete、日期时间、颜色选择器、浮层 / Table。第二批其余表单控件（SearchField、NumberField、InputOTP、Checkbox、Slider 等）按 stacked PR 继续。
 
 社区移植（[rysinal/hero-ui-vue](https://github.com/rysinal/hero-ui-vue)、[heroui-vue/heroui-vue](https://github.com/heroui-vue/heroui-vue)）仅作参考，不是本仓基线。
 

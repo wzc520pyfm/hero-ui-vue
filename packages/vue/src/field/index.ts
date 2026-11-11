@@ -19,3 +19,6 @@ export type {
   ValidationErrors,
   ValidationResult,
 } from "./types";
+export { useControllableValue } from "./use-controllable";
+export { runValidate } from "./validate";
+export { useFocusWithin } from "./use-focus-within";

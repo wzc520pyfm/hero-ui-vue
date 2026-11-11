@@ -1,5 +1,6 @@
-import { computed, defineComponent, h, useAttrs, type PropType } from "vue";
+import { computed, defineComponent, h, inject, useAttrs, type PropType } from "vue";
 import { useOverlayClose } from "../overlay/context";
+import { tagRemoveContextKey } from "../tag-group/context";
 import {
   BehaviorElement,
   toHeroDataAttrs,
@@ -49,15 +50,16 @@ export const CloseButton = defineComponent({
     const attrs = useAttrs();
     const isDisabled = computed(() => props.isDisabled);
     const overlayClose = useOverlayClose();
-    const isOverlayClose = computed(() => {
-      const slotName = props.slot ?? (attrs.slot as string | undefined);
-      return Boolean(overlayClose) && slotName === "close";
-    });
+    const tagRemove = inject(tagRemoveContextKey, null);
+    const slotName = computed(() => props.slot ?? (attrs.slot as string | undefined));
+    const isOverlayClose = computed(() => Boolean(overlayClose) && slotName.value === "close");
+    const isTagRemove = computed(() => Boolean(tagRemove) && slotName.value === "remove");
 
     const { isPressed, pressProps } = usePress({
       isDisabled,
       onPress: (event) => {
         if (isOverlayClose.value) overlayClose?.();
+        if (isTagRemove.value) tagRemove?.();
         emit("press", event);
       },
     });

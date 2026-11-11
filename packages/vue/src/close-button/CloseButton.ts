@@ -60,7 +60,7 @@ export const CloseButton = defineComponent({
 
     const dataAttrs = computed(() =>
       toHeroDataAttrs({
-        slot: "close-button",
+        slot: (typeof attrs["data-slot"] === "string" && attrs["data-slot"]) || "close-button",
         pressed: isPressed.value,
         hovered: isHovered.value,
         focused: isFocused.value,

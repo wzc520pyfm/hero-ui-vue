@@ -29,6 +29,9 @@ import {
   TextArea,
   TextField,
   InputGroup,
+  SearchField,
+  NumberField,
+  InputOTP,
   type ButtonSlotState,
 } from "@hero-ui-vue/vue";
 
@@ -41,6 +44,9 @@ const formatKeys = ref(new Set<string>(["bold"]));
 const email = ref("");
 const bio = ref("");
 const username = ref("");
+const search = ref("");
+const quantity = ref<number | undefined>(2);
+const otp = ref("");
 const liveState = ref<ButtonSlotState>({
   isPressed: false,
   isHovered: false,
@@ -411,6 +417,39 @@ async function onUploadPress() {
               <InputGroup.Suffix>.dev</InputGroup.Suffix>
             </InputGroup>
           </TextField>
+        </div>
+      </section>
+
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Search / Number / OTP</h2>
+        </div>
+        <div class="flex max-w-md flex-col gap-4">
+          <SearchField v-model="search" aria-label="Search">
+            <SearchField.Group>
+              <SearchField.SearchIcon />
+              <SearchField.Input placeholder="Search" />
+              <SearchField.ClearButton />
+            </SearchField.Group>
+          </SearchField>
+          <NumberField v-model="quantity" locale="en-US" :min-value="0" :max-value="99">
+            <Label>Quantity</Label>
+            <NumberField.Group>
+              <NumberField.DecrementButton />
+              <NumberField.Input />
+              <NumberField.IncrementButton />
+            </NumberField.Group>
+          </NumberField>
+          <InputOTP v-model="otp" :max-length="4" aria-label="OTP">
+            <InputOTP.Group>
+              <InputOTP.Slot :index="0" />
+              <InputOTP.Slot :index="1" />
+              <InputOTP.Separator />
+              <InputOTP.Slot :index="2" />
+              <InputOTP.Slot :index="3" />
+            </InputOTP.Group>
+          </InputOTP>
         </div>
       </section>
 

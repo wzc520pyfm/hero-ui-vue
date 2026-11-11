@@ -19,8 +19,8 @@ on each docs page.
 
 Keyboard symbol maps used by Kbd.Abbr follow the official Hero UI kbd
 constants (Apache License 2.0). Default SVG paths for Hero UI status /
-close / external-link icons used by Alert, CloseButton, and Link likewise
-follow official Hero UI assets (Apache License 2.0).
+close / external-link / search / plus / minus icons used by Alert, CloseButton, Link,
+SearchField, and NumberField likewise follow official Hero UI assets (Apache License 2.0).
 
 See each package's LICENSE file in node_modules (or its upstream repository)
 for the full license text. This repository itself is licensed under MIT.

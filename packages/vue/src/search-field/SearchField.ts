@@ -1,0 +1,347 @@
+import {
+  computed,
+  defineComponent,
+  h,
+  inject,
+  onBeforeUnmount,
+  onMounted,
+  provide,
+  useAttrs,
+  type PropType,
+} from "vue";
+import { BehaviorElement, toHeroDataAttrs } from "@hero-ui-vue/behavior";
+import { searchFieldVariants, type SearchFieldVariants } from "@heroui/styles";
+import { CloseButton } from "../close-button";
+import {
+  createFieldContext,
+  fieldContextKey,
+  runValidate,
+  toErrorList,
+  useControllableValue,
+  useFocusWithin,
+  useInheritedDisabled,
+  useOptionalForm,
+  type ValidateResult,
+  type ValidationBehavior,
+} from "../field";
+import { SearchIcon } from "../icons";
+import { normalizeClass, omitClass } from "../utils/class-name";
+import { searchFieldContextKey, type SearchFieldContext } from "./context";
+
+export type SearchFieldVariant = NonNullable<SearchFieldVariants["variant"]>;
+
+export type SearchFieldSlotState = {
+  isDisabled: boolean;
+  isInvalid: boolean;
+  isReadOnly: boolean;
+  isRequired: boolean;
+  isFocused: boolean;
+  isFocusWithin: boolean;
+  isFocusVisible: boolean;
+  value: string;
+  isEmpty: boolean;
+};
+
+export const SearchFieldRoot = defineComponent({
+  name: "HeroSearchField",
+  inheritAttrs: false,
+  props: {
+    variant: { type: String as PropType<SearchFieldVariant>, default: undefined },
+    fullWidth: { type: Boolean, default: false },
+    modelValue: { type: String, default: undefined },
+    value: { type: String, default: undefined },
+    defaultValue: { type: String, default: "" },
+    isDisabled: { type: Boolean as PropType<boolean | undefined>, default: undefined },
+    isReadOnly: { type: Boolean, default: false },
+    isRequired: { type: Boolean, default: false },
+    isInvalid: { type: Boolean as PropType<boolean | undefined>, default: undefined },
+    validate: { type: Function as PropType<(value: string) => ValidateResult>, default: undefined },
+    validationBehavior: { type: String as PropType<ValidationBehavior>, default: undefined },
+    validationErrors: { type: Array as PropType<string[]>, default: undefined },
+    name: { type: String, default: undefined },
+    autoFocus: { type: Boolean, default: false },
+    id: { type: String, default: undefined },
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
+  },
+  emits: {
+    "update:modelValue": (_value: string) => true,
+    "update:value": (_value: string) => true,
+    change: (_value: string) => true,
+    submit: (_value: string) => true,
+    clear: () => true,
+  },
+  setup(props, { emit, slots }) {
+    const attrs = useAttrs();
+    const form = useOptionalForm();
+    const isDisabled = useInheritedDisabled(computed(() => props.isDisabled));
+    const validationBehavior = computed(
+      () => props.validationBehavior ?? form?.validationBehavior.value ?? "native",
+    );
+    const { current, set } = useControllableValue<string>({
+      modelValue: () => props.modelValue,
+      value: () => props.value,
+      defaultValue: () => props.defaultValue,
+      fallback: "",
+      onChange: (value) => {
+        emit("update:modelValue", value);
+        emit("update:value", value);
+        emit("change", value);
+      },
+    });
+    const name = computed(() => props.name);
+    const serverErrors = computed(() => {
+      const local = props.validationErrors ?? [];
+      if (!name.value || !form) return local;
+      if (form.isServerErrorCleared(name.value)) return local;
+      return [...toErrorList(form.validationErrors.value[name.value]), ...local];
+    });
+    const { field, validation } = createFieldContext({
+      id: props.id,
+      name,
+      isDisabled,
+      isRequired: computed(() => props.isRequired),
+      isReadOnly: computed(() => props.isReadOnly),
+      isInvalidProp: computed(() => props.isInvalid),
+      validationBehavior,
+      serverErrors,
+      onClearServerError: () => {
+        if (name.value) form?.clearServerError(name.value);
+      },
+    });
+    function applyValidate() {
+      const errors = runValidate(props.validate, current.value);
+      field.setCustomErrors(errors);
+      return errors;
+    }
+    function setValue(value: string) {
+      field.clearServerError();
+      set(value);
+      if (validationBehavior.value === "aria") applyValidate();
+      else field.setCustomErrors([]);
+    }
+    function clear() {
+      setValue("");
+      emit("clear");
+      field.focusInput();
+    }
+    function submit() {
+      emit("submit", current.value);
+    }
+    const isEmpty = computed(() => current.value.length === 0);
+    const slotsFn = computed(() =>
+      searchFieldVariants({ fullWidth: props.fullWidth, variant: props.variant }),
+    );
+    provide(fieldContextKey, field);
+    provide(searchFieldContextKey, {
+      slots: slotsFn,
+      value: current,
+      setValue,
+      clear,
+      submit,
+      autoFocus: computed(() => props.autoFocus),
+      name,
+      isEmpty,
+    } satisfies SearchFieldContext);
+
+    const { isFocusWithin, isFocusVisible, focusWithinProps, dispose } = useFocusWithin();
+    onBeforeUnmount(dispose);
+
+    if (name.value) {
+      const unregister = form?.registerField(name.value, {
+        focus: () => field.focusInput(),
+        validate: () => {
+          const errors = applyValidate();
+          return errors.length ? errors : field.validationErrors.value;
+        },
+        getValue: () => current.value,
+      });
+      onBeforeUnmount(() => unregister?.());
+    }
+    onMounted(() => {
+      if (validationBehavior.value === "aria") applyValidate();
+    });
+
+    const className = computed(() =>
+      slotsFn.value.base({ class: normalizeClass(attrs.class) }),
+    );
+    const dataAttrs = computed(() => ({
+      ...toHeroDataAttrs({
+        slot: "search-field",
+        disabled: isDisabled.value,
+        invalid: validation.value.isInvalid,
+        focusWithin: isFocusWithin.value,
+        focusVisible: isFocusVisible.value,
+      }),
+      ...(isEmpty.value ? { "data-empty": "true" as const } : {}),
+      ...(props.isRequired ? { "data-required": "true" as const } : {}),
+    }));
+    const slotState = computed<SearchFieldSlotState>(() => ({
+      isDisabled: isDisabled.value,
+      isInvalid: validation.value.isInvalid,
+      isReadOnly: props.isReadOnly,
+      isRequired: props.isRequired,
+      isFocused: isFocusWithin.value,
+      isFocusWithin: isFocusWithin.value,
+      isFocusVisible: isFocusVisible.value,
+      value: current.value,
+      isEmpty: isEmpty.value,
+    }));
+
+    return () =>
+      h(
+        BehaviorElement,
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          ...focusWithinProps,
+          as: props.as,
+          class: className.value,
+          ...dataAttrs.value,
+        },
+        () => slots.default?.(slotState.value) ?? slots.default?.(),
+      );
+  },
+});
+
+export const SearchFieldGroup = defineComponent({
+  name: "HeroSearchFieldGroup",
+  inheritAttrs: false,
+  props: {
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
+  },
+  setup(props, { slots }) {
+    const attrs = useAttrs();
+    const ctx = inject(searchFieldContextKey, null);
+    const className = computed(() =>
+      (ctx?.slots.value ?? searchFieldVariants()).group({ class: normalizeClass(attrs.class) }),
+    );
+    return () =>
+      h(
+        BehaviorElement,
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          as: props.as,
+          class: className.value,
+          "data-slot": "search-field-group",
+          role: (attrs.role as string | undefined) ?? "group",
+        },
+        () => slots.default?.(),
+      );
+  },
+});
+
+export const SearchFieldInput = defineComponent({
+  name: "HeroSearchFieldInput",
+  inheritAttrs: false,
+  props: {
+    placeholder: { type: String, default: undefined },
+    type: { type: String, default: "search" },
+  },
+  setup(props) {
+    const attrs = useAttrs();
+    const ctx = inject(searchFieldContextKey, null);
+    const field = inject(fieldContextKey, null);
+    const isDisabled = computed(() => field?.isDisabled.value ?? false);
+    const className = computed(() =>
+      (ctx?.slots.value ?? searchFieldVariants()).input({ class: normalizeClass(attrs.class) }),
+    );
+    function setElement(el: unknown) {
+      const node = el && typeof el === "object" && "$el" in el ? (el as { $el: unknown }).$el : el;
+      if (node instanceof HTMLInputElement) field?.registerInputElement(node);
+    }
+    onBeforeUnmount(() => field?.registerInputElement(null));
+    return () =>
+      h(BehaviorElement, {
+        ...omitClass(attrs as Record<string, unknown>),
+        ref: setElement,
+        as: "input",
+        type: props.type,
+        id: field?.inputId,
+        name: ctx?.name.value ?? field?.name.value,
+        class: className.value,
+        value: ctx?.value.value ?? "",
+        placeholder: props.placeholder,
+        disabled: isDisabled.value || undefined,
+        readonly: field?.isReadOnly.value || undefined,
+        required: field?.isRequired.value || undefined,
+        autofocus: ctx?.autoFocus.value || undefined,
+        "aria-invalid": field?.isInvalid.value ? "true" : undefined,
+        "aria-describedby": field?.describedBy.value,
+        "aria-labelledby": field?.labelledBy.value,
+        "data-slot": "search-field-input",
+        onInput: (event: Event) => {
+          ctx?.setValue((event.target as HTMLInputElement).value);
+        },
+        onKeydown: (event: KeyboardEvent) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            ctx?.submit();
+          }
+          const native = attrs.onKeydown as ((event: KeyboardEvent) => void) | undefined;
+          native?.(event);
+        },
+      });
+  },
+});
+
+export const SearchFieldSearchIcon = defineComponent({
+  name: "HeroSearchFieldSearchIcon",
+  inheritAttrs: false,
+  setup(_, { slots }) {
+    const attrs = useAttrs();
+    const ctx = inject(searchFieldContextKey, null);
+    const className = computed(() =>
+      (ctx?.slots.value ?? searchFieldVariants()).searchIcon({
+        class: normalizeClass(attrs.class),
+      }),
+    );
+    return () => {
+      const child = slots.default?.()?.[0];
+      if (child) {
+        return h(child, {
+          ...omitClass(attrs as Record<string, unknown>),
+          class: className.value,
+          "data-slot": "search-field-search-icon",
+        });
+      }
+      return SearchIcon({
+        ...omitClass(attrs as Record<string, unknown>),
+        class: className.value,
+        "data-slot": "search-field-search-icon",
+      });
+    };
+  },
+});
+
+export const SearchFieldClearButton = defineComponent({
+  name: "HeroSearchFieldClearButton",
+  inheritAttrs: false,
+  setup(_, { slots }) {
+    const attrs = useAttrs();
+    const ctx = inject(searchFieldContextKey, null);
+    const field = inject(fieldContextKey, null);
+    const className = computed(() =>
+      (ctx?.slots.value ?? searchFieldVariants()).clearButton({
+        class: normalizeClass(attrs.class),
+      }),
+    );
+    function setSlotAttr(el: unknown) {
+      const node = el && typeof el === "object" && "$el" in el ? (el as { $el: unknown }).$el : el;
+      if (node instanceof HTMLElement) node.setAttribute("slot", "clear");
+    }
+    return () =>
+      h(
+        CloseButton,
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          ref: setSlotAttr,
+          class: className.value,
+          "data-slot": "search-field-clear-button",
+          isDisabled: field?.isDisabled.value || field?.isReadOnly.value,
+          type: "button",
+          "aria-label": (attrs["aria-label"] as string | undefined) ?? "Clear search",
+          onPress: () => ctx?.clear(),
+        },
+        () => slots.default?.(),
+      );
+  },
+});

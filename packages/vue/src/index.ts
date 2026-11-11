@@ -94,3 +94,17 @@ export { Avatar, AvatarFallback, AvatarImage } from "./avatar";
 export type { AvatarColor, AvatarSize, AvatarVariant } from "./avatar";
 
 export { AvatarGroup, AvatarGroupCount } from "./avatar-group";
+
+export { Label } from "./label";
+
+export { Description } from "./description";
+
+export { ErrorMessage } from "./error-message";
+
+export { FieldError } from "./field-error";
+export type { ValidationResult } from "./field-error";
+
+export { Fieldset, FieldsetActions, FieldsetGroup, FieldsetLegend, FieldsetRoot } from "./fieldset";
+
+export { Form } from "./form";
+export type { ValidationBehavior, ValidationErrors } from "./form";

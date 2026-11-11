@@ -55,7 +55,15 @@ const enSidebar: DefaultTheme.Sidebar = [
   },
   {
     text: "Navigation",
-    items: [{ text: "Link", link: "/vue/components/link" }],
+    items: [
+      { text: "Link", link: "/vue/components/link" },
+      { text: "Disclosure", link: "/vue/components/disclosure" },
+      { text: "DisclosureGroup", link: "/vue/components/disclosure-group" },
+      { text: "Accordion", link: "/vue/components/accordion" },
+      { text: "Tabs", link: "/vue/components/tabs" },
+      { text: "Breadcrumbs", link: "/vue/components/breadcrumbs" },
+      { text: "Pagination", link: "/vue/components/pagination" },
+    ],
   },
   {
     text: "Typography",
@@ -153,7 +161,15 @@ const zhSidebar: DefaultTheme.Sidebar = [
   },
   {
     text: "导航",
-    items: [{ text: "Link", link: "/zh/vue/components/link" }],
+    items: [
+      { text: "Link", link: "/zh/vue/components/link" },
+      { text: "Disclosure", link: "/zh/vue/components/disclosure" },
+      { text: "DisclosureGroup", link: "/zh/vue/components/disclosure-group" },
+      { text: "Accordion", link: "/zh/vue/components/accordion" },
+      { text: "Tabs", link: "/zh/vue/components/tabs" },
+      { text: "Breadcrumbs", link: "/zh/vue/components/breadcrumbs" },
+      { text: "Pagination", link: "/zh/vue/components/pagination" },
+    ],
   },
   {
     text: "排版",

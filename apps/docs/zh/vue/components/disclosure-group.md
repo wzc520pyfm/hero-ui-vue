@@ -1,0 +1,126 @@
+---
+title: DisclosureGroup 折叠面板组
+description: 统一管理多个 Disclosure 展开状态的容器
+---
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/disclosure-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `expandedKeys` / `defaultExpandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change`（值为 `Set`，也接受 `Iterable`） |
+| `allowsMultipleExpanded` | 同名，默认 `false`（互斥展开） |
+| `useDisclosureGroupNavigation` | 同名 composable，返回 computed refs 以及 `onPrevious` / `onNext` |
+| `onPress` | `@press` |
+| `className` | `class` |
+
+## 用法
+
+```tsx
+import { DisclosureGroup } from "@hero-ui-vue/vue";
+```
+
+<Demo name="disclosure-group/Basic" />
+
+## 组件结构
+
+```tsx
+import { Disclosure, DisclosureGroup } from "@hero-ui-vue/vue";
+
+export default () => (
+  <DisclosureGroup>
+    <Disclosure id="item1">
+      <Disclosure.Heading>
+        <Disclosure.Trigger>
+          <Disclosure.Indicator />
+        </Disclosure.Trigger>
+      </Disclosure.Heading>
+      <Disclosure.Content />
+    </Disclosure>
+  </DisclosureGroup>
+)
+```
+
+## 示例
+
+### 受控
+
+可使用 `v-model:expanded-keys` 与 `useDisclosureGroupNavigation`，用外部导航控制当前展开项。
+
+<Demo name="disclosure-group/Controlled" />
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="disclosure-group/CustomStyles" />
+
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 DisclosureGroup 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .disclosure-group {
+    @apply w-full;
+    contain: layout style;
+  }
+}
+```
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+
+### CSS 类
+
+DisclosureGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/disclosure-group.css)）：
+
+#### 基础类
+
+- `.disclosure-group` - 带布局 containment 的基础容器
+
+### 交互状态
+
+- Disabled：整个组上的 `:disabled` 或 `[aria-disabled="true"]`
+- 展开管理：自动协调子 Disclosure 的展开状态
+
+## API 参考
+
+### DisclosureGroup
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `expandedKeys` | `Set \| Iterable` | - | 当前展开项（受控，`v-model:expanded-keys`） |
+| `defaultExpandedKeys` | `Iterable` | - | 初始展开项（非受控） |
+| `allowsMultipleExpanded` | `boolean` | `false` | 是否允许同时展开多项 |
+| `isDisabled` | `boolean` | `false` | 是否禁用组内全部 Disclosure |
+| `class` | `string` | - | 附加 CSS 类 |
+
+事件：`update:expandedKeys`、`expanded-change`（`Set`）。
+
+### useDisclosureGroupNavigation
+
+| 入参 | 类型 | 描述 |
+| --- | --- | --- |
+| `expandedKeys` | `MaybeRefOrGetter<Set>` | 当前展开的 keys |
+| `itemIds` | `MaybeRefOrGetter<string[]>` | 按顺序的 item id |
+| `onExpandedChange` | `(keys: Set) => void` | 导航改变集合时调用 |
+| `allowsMultipleExpanded` | `MaybeRefOrGetter<boolean>` | 为 true 时，上一项/下一项会添加 key 而不是替换 |
+
+| 返回 | 类型 | 描述 |
+| --- | --- | --- |
+| `currentIndex` | `ComputedRef<number>` | 当前项索引 |
+| `isPrevDisabled` / `isNextDisabled` | `ComputedRef<boolean>` | 是否无法前进或后退 |
+| `onPrevious` / `onNext` | `() => void` | 导航处理函数 |
+
+## 相关组件
+
+- [Accordion](/zh/vue/components/accordion)
+- [Disclosure](/zh/vue/components/disclosure)
+- [Button](/zh/vue/components/button)
+- [Separator](/zh/vue/components/separator)

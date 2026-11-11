@@ -167,3 +167,36 @@ export const PaymentMark = createIcon(
   "PaymentMarkIcon",
   "M2.5 4A1.5 1.5 0 0 0 1 5.5v5A1.5 1.5 0 0 0 2.5 12h11A1.5 1.5 0 0 0 15 10.5v-5A1.5 1.5 0 0 0 13.5 4h-11ZM2.5 6h11v1.25h-11V6Z",
 );
+
+export const ChevronUp = createIcon(
+  "ChevronUpIcon",
+  "M12.78 10.03a.75.75 0 0 1-1.06 0L8 6.31 4.28 10.03a.75.75 0 1 1-1.06-1.06l4.25-4.25a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06Z",
+);
+export const ChevronLeft = createIcon(
+  "ChevronLeftIcon",
+  "M10.03 3.22a.75.75 0 0 1 0 1.06L6.31 8l3.72 3.72a.75.75 0 1 1-1.06 1.06L4.72 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z",
+);
+export const ChevronRight = createIcon(
+  "ChevronRightIcon",
+  "M5.97 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 1 1-1.06-1.06L9.69 8 5.97 4.28a.75.75 0 0 1 0-1.06Z",
+);
+export const Minus = createIcon(
+  "MinusIcon",
+  "M2.5 8A.75.75 0 0 1 3.25 7.25h9.5a.75.75 0 0 1 0 1.5h-9.5A.75.75 0 0 1 2.5 8Z",
+);
+export const ShoppingBag = createIcon(
+  "ShoppingBagIcon",
+  "M5.5 4.5A2.5 2.5 0 0 1 8 2a2.5 2.5 0 0 1 2.5 2.5V5h1.75A1.75 1.75 0 0 1 14 6.75v5.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-5.5A1.75 1.75 0 0 1 3.75 5H5.5v-.5ZM7 5h2v-.5a1 1 0 0 0-2 0V5Z",
+);
+export const Receipt = createIcon(
+  "ReceiptIcon",
+  "M3.5 2.5A.5.5 0 0 1 4 2h8a.5.5 0 0 1 .5.5v11.2a.5.5 0 0 1-.8.4L10 12.5l-1.7 1.6a.5.5 0 0 1-.6 0L6 12.5l-1.7 1.6a.5.5 0 0 1-.8-.4V2.5ZM6 5.25h4a.75.75 0 0 1 0 1.5H6a.75.75 0 0 1 0-1.5Zm0 3h4a.75.75 0 0 1 0 1.5H6a.75.75 0 0 1 0-1.5Z",
+);
+export const Package = createIcon(
+  "PackageIcon",
+  "M7.7 1.7a.75.75 0 0 1 .6 0l5.5 2.5A.75.75 0 0 1 14 4.9v6.2a.75.75 0 0 1-.45.69l-5.5 2.5a.75.75 0 0 1-.6 0l-5.5-2.5A.75.75 0 0 1 2 11.1V4.9a.75.75 0 0 1 .45-.69l5.25-2.51ZM4.1 6.16 8 7.9l3.9-1.74L8 4.16 4.1 6.16ZM3.5 7.5v3.22L7.25 12.4V8.9L3.5 7.5Zm5.25 1.4v3.5l3.75-1.7V7.5L8.75 8.9Z",
+);
+export const RotateLeft = createIcon(
+  "RotateLeftIcon",
+  "M8 3.25A4.75 4.75 0 1 1 3.25 8a.75.75 0 0 1 1.5 0A3.25 3.25 0 1 0 8 4.75V6.2a.75.75 0 0 1-1.2.6L4.3 4.9a.75.75 0 0 1 0-1.2l2.5-1.9A.75.75 0 0 1 8 2.4v.85Z",
+);

@@ -3,7 +3,7 @@ import {
   disclosureContextKey,
   disclosureHeadingContextKey,
 } from "../disclosure/context";
-import { useOverlayClose, useOverlayContent, useOverlayRoot } from "../overlay/context";
+import { useOverlayClose, useOverlayContent, useOverlayForceTrigger, useOverlayPressClose, useOverlayRoot } from "../overlay/context";
 import {
   BehaviorElement,
   toHeroDataAttrs,
@@ -91,6 +91,8 @@ export const Button = defineComponent({
     const overlayRoot = useOverlayRoot();
     const overlayInContent = useOverlayContent();
     const overlayClose = useOverlayClose();
+    const overlayPressClose = useOverlayPressClose();
+    const overlayForceTrigger = useOverlayForceTrigger();
     const slotName = computed(
       () => props.slot ?? (attrs.slot as string | undefined),
     );
@@ -98,9 +100,10 @@ export const Button = defineComponent({
       () => Boolean(overlayClose) && slotName.value === "close",
     );
     const isOverlayTrigger = computed(() => {
-      if (!overlayRoot || overlayInContent || isOverlayClose.value) return false;
+      if (!overlayRoot || isOverlayClose.value) return false;
+      if (overlayInContent && !overlayForceTrigger) return false;
       // Official DialogTrigger: a Button sibling of the backdrop opens the overlay.
-      // If slot is consumed as a Vue named slot, still treat it as a trigger.
+      // Sheet.Trigger may wrap a Button even inside a parent sheet body.
       return slotName.value === "trigger" || slotName.value === undefined;
     });
     const isDisclosureTrigger = computed(() => {
@@ -134,7 +137,7 @@ export const Button = defineComponent({
       isPending,
       onPress: (event) => {
         if (isDisclosureTrigger.value) disclosure?.toggle();
-        if (isOverlayClose.value) overlayClose?.();
+        if (isOverlayClose.value || overlayPressClose) overlayClose?.();
         else if (isOverlayTrigger.value) overlayRoot?.open();
         emit("press", event);
       },

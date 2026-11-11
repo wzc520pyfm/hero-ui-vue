@@ -260,3 +260,37 @@ export type {
   AlertDialogSize,
   AlertDialogStatus,
 } from "./alert-dialog";
+
+export {
+  Drawer,
+  DrawerRoot,
+  DrawerTrigger,
+  DrawerBackdrop,
+  DrawerContent,
+  DrawerDialog,
+  DrawerHandle,
+  DrawerCloseTrigger,
+  DrawerHeader,
+  DrawerHeading,
+  DrawerBody,
+  DrawerFooter,
+} from "./drawer";
+export type { DrawerBackdropVariant, DrawerPlacement } from "./drawer";
+
+export {
+  Sheet,
+  SheetRoot,
+  SheetNestedRoot,
+  SheetTrigger,
+  SheetClose,
+  SheetBackdrop,
+  SheetContent,
+  SheetDialog,
+  SheetHandle,
+  SheetCloseTrigger,
+  SheetHeader,
+  SheetHeading,
+  SheetBody,
+  SheetFooter,
+} from "./sheet";
+export type { SheetBackdropVariant, SheetPlacement, SheetSnapPoint } from "./sheet";

@@ -66,6 +66,17 @@ const enSidebar: DefaultTheme.Sidebar = [
     ],
   },
   {
+    text: "Collections",
+    items: [
+      { text: "ListBox", link: "/vue/components/list-box" },
+      { text: "TagGroup", link: "/vue/components/tag-group" },
+      { text: "Select", link: "/vue/components/select" },
+      { text: "ComboBox", link: "/vue/components/combo-box" },
+      { text: "Autocomplete", link: "/vue/components/autocomplete" },
+      { text: "Dropdown", link: "/vue/components/dropdown" },
+    ],
+  },
+  {
     text: "Overlays",
     items: [
       { text: "AlertDialog", link: "/vue/components/alert-dialog" },
@@ -181,6 +192,17 @@ const zhSidebar: DefaultTheme.Sidebar = [
       { text: "Tabs", link: "/zh/vue/components/tabs" },
       { text: "Breadcrumbs", link: "/zh/vue/components/breadcrumbs" },
       { text: "Pagination", link: "/zh/vue/components/pagination" },
+    ],
+  },
+  {
+    text: "集合与选择",
+    items: [
+      { text: "ListBox", link: "/zh/vue/components/list-box" },
+      { text: "TagGroup", link: "/zh/vue/components/tag-group" },
+      { text: "Select", link: "/zh/vue/components/select" },
+      { text: "ComboBox", link: "/zh/vue/components/combo-box" },
+      { text: "Autocomplete", link: "/zh/vue/components/autocomplete" },
+      { text: "Dropdown", link: "/zh/vue/components/dropdown" },
     ],
   },
   {

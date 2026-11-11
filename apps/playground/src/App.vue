@@ -20,6 +20,11 @@ import {
   Typography,
   Avatar,
   AvatarGroup,
+  Label,
+  Description,
+  ErrorMessage,
+  Fieldset,
+  Form,
   type ButtonSlotState,
 } from "@hero-ui-vue/vue";
 
@@ -352,6 +357,30 @@ async function onUploadPress() {
           </AvatarGroup>
         </div>
       </section>
-    </main>
+    
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Form primitives</h2>
+          <p class="text-sm text-muted">Label、Description、ErrorMessage、FieldError、Fieldset 与 Form。</p>
+        </div>
+        <Form class="flex max-w-md flex-col gap-4" @submit.prevent>
+          <Fieldset>
+            <Fieldset.Legend>Account</Fieldset.Legend>
+            <Fieldset.Group class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1">
+                <Label for="pg-email" is-required>Email</Label>
+                <input id="pg-email" class="input input--primary" name="email" type="email" />
+                <Description>We'll never share your email.</Description>
+              </div>
+              <ErrorMessage>This is a low-level ErrorMessage (always visible).</ErrorMessage>
+            </Fieldset.Group>
+            <Fieldset.Actions>
+              <Button size="sm" type="submit">Submit</Button>
+            </Fieldset.Actions>
+          </Fieldset>
+        </Form>
+      </section>
+
+</main>
   </div>
 </template>

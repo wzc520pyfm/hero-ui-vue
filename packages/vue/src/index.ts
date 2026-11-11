@@ -573,3 +573,28 @@ export {
   ColorPickerPopover,
 } from "./color-picker";
 export type { ColorPickerPlacement } from "./color-picker";
+
+export { Meter, MeterRoot, MeterOutput, MeterTrack, MeterFill } from "./meter";
+export type { MeterColor, MeterSize, MeterRenderProps } from "./meter";
+
+export {
+  ProgressBar,
+  ProgressBarRoot,
+  ProgressBarOutput,
+  ProgressBarTrack,
+  ProgressBarFill,
+} from "./progress-bar";
+export type { ProgressBarColor, ProgressBarSize, ProgressBarRenderProps } from "./progress-bar";
+
+export {
+  ProgressCircle,
+  ProgressCircleRoot,
+  ProgressCircleTrack,
+  ProgressCircleTrackCircle,
+  ProgressCircleFillCircle,
+} from "./progress-circle";
+export type {
+  ProgressCircleColor,
+  ProgressCircleSize,
+  ProgressCircleRenderProps,
+} from "./progress-circle";

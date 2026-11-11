@@ -545,3 +545,13 @@ export type {
   ColorSwatchPickerSize,
   ColorSwatchPickerVariant,
 } from "./color-swatch-picker";
+
+export { ColorArea, ColorAreaRoot, ColorAreaThumb } from "./color-area";
+
+export {
+  ColorSlider,
+  ColorSliderRoot,
+  ColorSliderOutput,
+  ColorSliderTrack,
+  ColorSliderThumb,
+} from "./color-slider";

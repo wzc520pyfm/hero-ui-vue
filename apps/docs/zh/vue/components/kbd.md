@@ -129,7 +129,9 @@ Kbd 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-
 | `children`  | `React.ReactNode` | -       | 要显示的符号或文本（如 ⌘、⌥、⇧）                                                                                          |
 | `className` | `string` | -       | 自定义 CSS 类                                                                                                                       |
 
-### Kbd.Key
+### Kbd.Content
+
+本移植只实现 `Kbd.Content`（官方源码与示例亦为 `Content`），没有 `Kbd.Key` 导出。
 
 | Prop        | 类型              | 默认值 | 描述                        |
 | ----------- | ----------------- | ------- | ---------------------------------- |

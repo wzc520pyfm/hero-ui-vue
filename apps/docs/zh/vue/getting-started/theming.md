@@ -44,54 +44,7 @@ HeroUI 的主题系统构建于 [Tailwind CSS v4](https://tailwindcss.com/docs/t
 <html class="dark" data-theme="dark">
 ```
 
-**使用 [next-themes](https://github.com/pacocoursey/next-themes) 以编程方式切换主题（适用于 Next.js）：**
-
-首先，用 `ThemeProvider` 包装你的应用：
-
-```tsx
-// app/providers.tsx
-"use client";
-
-
-export function Providers({ children }: { children: React.ReactNode }) {
-  return (
-    <ThemeProvider attribute="class" defaultTheme="light">
-      {children}
-    </ThemeProvider>
-  );
-}
-```
-
-```tsx
-// app/layout.tsx
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <body class="bg-background text-foreground">
-        <Providers>{children}</Providers>
-      </body>
-    </html>
-  );
-}
-```
-
-然后使用 `useTheme` 在主题之间切换：
-
-```tsx
-"use client";
-
-
-export function ThemeSwitch() {
-  const { theme, setTheme } = useTheme();
-
-  return (
-    <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-      Toggle {theme === "dark" ? "Light" : "Dark"} Mode
-    </button>
-  );
-}
-```
+**以编程方式切换主题：** 官方 `useTheme` 与 `next-themes` 属于 React/Next.js API，尚未移植——`@hero-ui-vue/vue` 并不导出主题钩子。请自行在 `<html>` 上切换 `dark` / `light` 类和 `data-theme`。Vue 示例见 [暗色模式](/vue/getting-started/dark-mode)。
 
 **覆盖颜色：**
 
@@ -109,7 +62,7 @@ export function ThemeSwitch() {
 
 > **注意**：完整的调色板和视觉参考请参见 [颜色](/vue/getting-started/colors)。
 
-> **深色模式**：如需基于 `next-themes` 与 HeroUI `useTheme` 钩子的完整配置指南，请参见 [深色模式](/vue/getting-started/dark-mode)。
+> **深色模式**：完整的 Vue 配置（添加 `dark` 类与 `data-theme`；`useTheme` 尚未移植）见 [暗色模式](/vue/getting-started/dark-mode)。
 
 **创建你自己的主题：**
 

@@ -389,3 +389,16 @@ export type { AutocompleteValue, AutocompleteVariant } from "./autocomplete";
 
 export { useFilter } from "./selection/use-filter";
 export type { FilterOptions, FilterSensitivity } from "./selection/use-filter";
+
+export {
+  Dropdown,
+  DropdownRoot,
+  DropdownTrigger,
+  DropdownPopover,
+  DropdownMenu,
+  DropdownSection,
+  DropdownItem,
+  DropdownItemIndicator,
+  DropdownSubmenuIndicator,
+  DropdownSubmenuTrigger,
+} from "./dropdown";

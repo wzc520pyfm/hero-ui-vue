@@ -22,10 +22,12 @@ import {
   listboxVariants,
   type ListBoxVariants,
 } from "@heroui/styles";
+import { selectHostContextKey } from "../select/context";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
   isKeySelected,
   normalizeSelection,
+  textFromChildren,
   toKeySet,
   type Key,
   type Selection,
@@ -79,18 +81,20 @@ export const ListBoxRoot = defineComponent({
   },
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
+    const host = inject(selectHostContextKey, null);
     const items: ListBoxItemRecord[] = [];
     const internal = ref<Selection>(
       flattenKeys(props.defaultSelectedKeys) ?? new Set(),
     );
     const selectedKeys = computed<Selection>({
       get() {
-        return props.selectedKeys !== undefined
-          ? (flattenKeys(props.selectedKeys) ?? new Set())
-          : internal.value;
+        if (props.selectedKeys !== undefined) return flattenKeys(props.selectedKeys) ?? new Set();
+        if (host) return host.selectedKeys.value;
+        return internal.value;
       },
       set(value) {
-        if (props.selectedKeys === undefined) internal.value = value;
+        if (props.selectedKeys === undefined && !host) internal.value = value;
+        host?.setSelectedKeys(value);
         emit("update:selectedKeys", value);
         emit("selection-change", value);
         emit("selectionChange", value);
@@ -101,14 +105,19 @@ export const ListBoxRoot = defineComponent({
     let typeahead = "";
     let typeaheadTimer: ReturnType<typeof setTimeout> | undefined;
 
-    const disabledKeys = computed(() => toKeySet(props.disabledKeys));
+    const disabledKeys = computed(() =>
+      host ? host.disabledKeys.value : toKeySet(props.disabledKeys),
+    );
+    const selectionMode = computed(() =>
+      host ? host.selectionMode.value : props.selectionMode,
+    );
 
     const emitSelection = (next: Selection) => {
       selectedKeys.value = next;
     };
 
     const ctx = {
-      selectionMode: computed(() => props.selectionMode),
+      selectionMode,
       selectedKeys,
       disabledKeys,
       focusedKey,
@@ -117,9 +126,10 @@ export const ListBoxRoot = defineComponent({
       isSelected: (key: Key) => isKeySelected(selectedKeys.value, key, items.map((item) => item.key)),
       isItemDisabled: (key: Key) => disabledKeys.value.has(key),
       select(key: Key) {
-        if (ctx.isItemDisabled(key) || props.selectionMode === "none") return;
-        if (props.selectionMode === "single") {
+        if (ctx.isItemDisabled(key) || selectionMode.value === "none") return;
+        if (selectionMode.value === "single") {
           emitSelection(new Set([key]));
+          host?.onItemChosen(key);
           return;
         }
         emitSelection(
@@ -208,7 +218,7 @@ export const ListBoxRoot = defineComponent({
       } else if (
         event.key === "a" &&
         (event.metaKey || event.ctrlKey) &&
-        props.selectionMode === "multiple"
+        selectionMode.value === "multiple"
       ) {
         event.preventDefault();
         emitSelection("all");
@@ -234,7 +244,8 @@ export const ListBoxRoot = defineComponent({
           "aria-label": props["aria-label"] ?? (attrs["aria-label"] as string | undefined),
           "aria-labelledby":
             props["aria-labelledby"] ?? (attrs["aria-labelledby"] as string | undefined),
-          "aria-multiselectable": props.selectionMode === "multiple" ? "true" : undefined,
+          id: host?.listId,
+          "aria-multiselectable": selectionMode.value === "multiple" ? "true" : undefined,
           onKeydown,
           onFocusin: (event: FocusEvent) => {
             isFocusVisible.value = (event.target as HTMLElement).matches?.(":focus-visible") ?? false;
@@ -265,7 +276,8 @@ export const ListBoxItem = defineComponent({
     const autoId = `list-box-item-${Math.random().toString(36).slice(2, 9)}`;
     const key = computed(() => props.id ?? autoId);
     const el = ref<HTMLElement | null>(null);
-    const textValue = computed(() => props.textValue ?? String(key.value));
+    const extractedText = ref(props.textValue ?? String(key.value));
+    const textValue = computed(() => props.textValue ?? extractedText.value);
     const isDisabled = computed(
       () => props.isDisabled || Boolean(list?.isItemDisabled(key.value)),
     );
@@ -284,8 +296,10 @@ export const ListBoxItem = defineComponent({
         return el.value;
       },
     };
+    const host = inject(selectHostContextKey, null);
     const unregister = list?.registerItem(record);
     onBeforeUnmount(() => unregister?.());
+    if (host) host.rememberItem({ key: key.value, textValue: textValue.value });
 
     const { isPressed, pressProps } = usePress({
       isDisabled,
@@ -313,6 +327,11 @@ export const ListBoxItem = defineComponent({
 
     return () => {
       record.key = key.value;
+      if (props.textValue == null) {
+        const extracted = textFromChildren(slots.default?.());
+        if (extracted) extractedText.value = extracted;
+      }
+      host?.rememberItem({ key: key.value, textValue: textValue.value });
       const slotsMap = listboxItemVariants({
         variant: props.variant ?? list?.variant.value ?? "default",
       });

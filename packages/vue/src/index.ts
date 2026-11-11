@@ -601,3 +601,28 @@ export type {
 
 export { Toolbar, ToolbarRoot } from "./toolbar";
 export type { ToolbarOrientation } from "./toolbar";
+
+export {
+  Table,
+  TableRoot,
+  TableScrollContainer,
+  TableContent,
+  TableHeader,
+  TableColumn,
+  TableBody,
+  TableRow,
+  TableCell,
+  TableFooter,
+  TableCollection,
+  TableSortableColumnHeader,
+} from "./table";
+export type {
+  SortDescriptor,
+  TableCellRenderProps,
+  TableColumnRenderProps,
+  TableKeyboardNavigationBehavior,
+  TableLayoutOptions,
+  TableSortDirection,
+  TableVariant,
+  TableVariants,
+} from "./table";

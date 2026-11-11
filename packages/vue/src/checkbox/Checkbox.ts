@@ -28,6 +28,10 @@ import {
   type CheckboxFieldRenderProps,
   type CheckboxVariant,
 } from "./context";
+import {
+  tableContentContextKey,
+  tableRowContextKey,
+} from "../table/context";
 
 export type { CheckboxFieldRenderProps, CheckboxVariant };
 export type CheckboxSizeVariant = NonNullable<CheckboxVariants["variant"]>;
@@ -48,6 +52,8 @@ export const CheckboxRoot = defineComponent({
     value: { type: String, default: "on" },
     id: { type: String, default: undefined },
     as: { type: [String, Object] as PropType<string | object>, default: "div" },
+    /** Official React Aria `slot="selection"` mapping for Table header/row checkboxes. */
+    slot: { type: String as PropType<string | undefined>, default: undefined },
   },
   emits: {
     "update:isSelected": (_value: boolean) => true,
@@ -56,6 +62,11 @@ export const CheckboxRoot = defineComponent({
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
     const group = inject(checkboxGroupContextKey, null);
+    const tableContent = inject(tableContentContextKey, null);
+    const tableRow = inject(tableRowContextKey, null);
+    const selectionSlot = computed(
+      () => (props.slot ?? (attrs.slot as string | undefined)) === "selection" && Boolean(tableContent),
+    );
     const isDisabled = useInheritedDisabled(
       computed(() => props.isDisabled ?? group?.isDisabled.value),
     );
@@ -73,8 +84,18 @@ export const CheckboxRoot = defineComponent({
       },
     });
     const isSelected = computed(() => {
+      if (selectionSlot.value && tableContent) {
+        if (tableRow) return tableRow.isSelected.value;
+        return tableContent.areAllSelected.value;
+      }
       if (inGroup.value && group) return group.value.value.includes(props.value);
       return current.value;
+    });
+    const isIndeterminate = computed(() => {
+      if (selectionSlot.value && tableContent && !tableRow) {
+        return tableContent.isIndeterminateSelection.value;
+      }
+      return props.isIndeterminate;
     });
     const { field, validation } = createFieldContext({
       id: props.id,
@@ -89,6 +110,11 @@ export const CheckboxRoot = defineComponent({
     });
     function toggle() {
       if (isDisabled.value || isReadOnly.value) return;
+      if (selectionSlot.value && tableContent) {
+        if (tableRow) tableRow.toggle();
+        else tableContent.toggleAll();
+        return;
+      }
       if (inGroup.value && group) {
         group.toggle(props.value);
         const next = !isSelected.value;
@@ -102,7 +128,7 @@ export const CheckboxRoot = defineComponent({
     const slotsFn = computed(() => checkboxVariants({ variant: variant.value }));
     const state = computed<CheckboxFieldRenderProps>(() => ({
       isSelected: isSelected.value,
-      isIndeterminate: props.isIndeterminate,
+      isIndeterminate: isIndeterminate.value,
       isDisabled: isDisabled.value,
       isReadOnly: isReadOnly.value,
       isInvalid: validation.value.isInvalid,
@@ -121,11 +147,11 @@ export const CheckboxRoot = defineComponent({
     const dataAttrs = computed(() => ({
       ...toHeroDataAttrs({
         slot: "checkbox",
-        selected: isSelected.value && !props.isIndeterminate,
+        selected: isSelected.value && !isIndeterminate.value,
         disabled: isDisabled.value,
         invalid: validation.value.isInvalid,
       }),
-      ...(props.isIndeterminate ? { "data-indeterminate": "true" as const } : {}),
+      ...(isIndeterminate.value ? { "data-indeterminate": "true" as const } : {}),
       ...(isRequired.value ? { "data-required": "true" as const } : {}),
     }));
 
@@ -147,7 +173,7 @@ export const CheckboxRoot = defineComponent({
             checked: isSelected.value,
             disabled: isDisabled.value || undefined,
             required: isRequired.value || undefined,
-            indeterminate: props.isIndeterminate,
+            indeterminate: isIndeterminate.value,
             "aria-hidden": "true",
             tabindex: -1,
             style: {

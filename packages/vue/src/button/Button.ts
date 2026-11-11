@@ -206,6 +206,15 @@ export const Button = defineComponent({
             : undefined,
           "aria-controls": isDisclosureTrigger.value ? disclosure?.panelId.value : undefined,
           id: isDisclosureTrigger.value ? disclosure?.triggerId.value : undefined,
+          ref: (el: unknown) => {
+            if (!isOverlayTrigger.value || !overlayRoot) return;
+            const node = el as { $el?: HTMLElement } | HTMLElement | null;
+            const dom =
+              node && typeof node === "object" && "$el" in node
+                ? node.$el
+                : (node as HTMLElement | null);
+            if (dom instanceof HTMLElement) overlayRoot.triggerEl.value = dom;
+          },
         },
         () => slots.default?.(state) ?? slots.default?.(),
       );

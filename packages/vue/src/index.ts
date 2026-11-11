@@ -162,3 +162,20 @@ export type { SwitchGroupOrientation } from "./switch-group";
 
 export { Slider, SliderRoot, SliderOutput, SliderTrack, SliderFill, SliderThumb, SliderSteps, SliderMarks, SliderMark } from "./slider";
 export type { SliderOrientation, SliderRenderProps, SliderValue } from "./slider";
+
+export {
+  Disclosure,
+  DisclosureBody,
+  DisclosureContent,
+  DisclosureHeading,
+  DisclosureIndicator,
+  DisclosureRoot,
+  DisclosureTrigger,
+} from "./disclosure";
+export type { DisclosureKey, DisclosureSlotState } from "./disclosure";
+
+export { DisclosureGroup, DisclosureGroupRoot, useDisclosureGroupNavigation } from "./disclosure-group";
+export type {
+  DisclosureGroupSlotState,
+  UseDisclosureGroupNavigationProps,
+} from "./disclosure-group";

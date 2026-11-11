@@ -1,5 +1,9 @@
 import { computed, defineComponent, h, inject, useAttrs, type PropType } from "vue";
 import {
+  disclosureContextKey,
+  disclosureHeadingContextKey,
+} from "../disclosure/context";
+import {
   BehaviorElement,
   toHeroDataAttrs,
   useFocusVisible,
@@ -59,6 +63,16 @@ export const Button = defineComponent({
       type: String as PropType<"button" | "submit" | "reset">,
       default: "button",
     },
+    /**
+     * Official React Aria `slot="trigger"` mapping. When this Button sits in
+     * `Disclosure.Heading` (or Accordion.Heading) with slot="trigger", it
+     * becomes the disclosure trigger. Vue templates may also put the Button
+     * in a `#trigger` slot on the heading.
+     */
+    slot: {
+      type: String as PropType<string | undefined>,
+      default: undefined,
+    },
     // Internal: set by ButtonGroup on direct children only. Not a public API.
     [BUTTON_GROUP_CHILD]: {
       type: Boolean,
@@ -71,6 +85,16 @@ export const Button = defineComponent({
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
     const group = inject(buttonGroupContextKey, null);
+    const disclosure = inject(disclosureContextKey, null);
+    const disclosureHeading = inject(disclosureHeadingContextKey, null);
+    const isDisclosureTrigger = computed(() => {
+      if (!disclosure || !disclosureHeading) return false;
+      const slotName = props.slot ?? (attrs.slot as string | undefined);
+      // Official examples use Button slot="trigger" inside the heading.
+      // If `slot` was consumed as a Vue named slot, treat any Button in the
+      // heading as the trigger (the official composition has no other Button).
+      return slotName === "trigger" || slotName === undefined;
+    });
 
     const inherited = computed(() => {
       const fromGroup = props[BUTTON_GROUP_CHILD] ? group?.value : undefined;
@@ -82,13 +106,20 @@ export const Button = defineComponent({
       };
     });
 
-    const isDisabled = computed(() => inherited.value.isDisabled);
+    const isDisabled = computed(
+      () =>
+        inherited.value.isDisabled ||
+        (isDisclosureTrigger.value && Boolean(disclosure?.isDisabled.value)),
+    );
     const isPending = computed(() => props.isPending);
 
     const { isPressed, pressProps } = usePress({
       isDisabled,
       isPending,
-      onPress: (event) => emit("press", event),
+      onPress: (event) => {
+        if (isDisclosureTrigger.value) disclosure?.toggle();
+        emit("press", event);
+      },
     });
     const { isHovered, hoverProps } = useHover({ isDisabled });
     const { isFocused, isFocusVisible, focusProps } = useFocusVisible({
@@ -147,6 +178,13 @@ export const Button = defineComponent({
           disabled: props.as === "button" ? disabled || undefined : undefined,
           "aria-disabled": disabled ? "true" : undefined,
           "aria-busy": props.isPending ? "true" : undefined,
+          "aria-expanded": isDisclosureTrigger.value
+            ? disclosure?.isExpanded.value
+              ? "true"
+              : "false"
+            : undefined,
+          "aria-controls": isDisclosureTrigger.value ? disclosure?.panelId.value : undefined,
+          id: isDisclosureTrigger.value ? disclosure?.triggerId.value : undefined,
         },
         () => slots.default?.(state) ?? slots.default?.(),
       );

@@ -143,3 +143,51 @@ export function MinusIcon(props: IconProps = {}) {
     props,
   );
 }
+
+/** Official HeroUI IconChevronDown (Apache-2.0). */
+export function ChevronDownIcon(props: IconProps = {}) {
+  return svg(
+    [
+      path(
+        "M2.97 5.47a.75.75 0 0 1 1.06 0L8 9.44l3.97-3.97a.75.75 0 1 1 1.06 1.06l-4.5 4.5a.75.75 0 0 1-1.06 0l-4.5-4.5a.75.75 0 0 1 0-1.06",
+      ),
+    ],
+    props,
+  );
+}
+
+/** Official HeroUI IconChevronUp (Apache-2.0). */
+export function ChevronUpIcon(props: IconProps = {}) {
+  return svg(
+    [
+      path(
+        "M13.03 10.53a.75.75 0 0 1-1.06 0L8 6.56l-3.97 3.97a.75.75 0 0 1-1.06-1.06l4.5-4.5a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06",
+      ),
+    ],
+    props,
+  );
+}
+
+/** Official HeroUI IconChevronLeft (Apache-2.0). */
+export function ChevronLeftIcon(props: IconProps = {}) {
+  return svg(
+    [
+      path(
+        "M10.53 2.97a.75.75 0 0 1 0 1.06L6.56 8l3.97 3.97a.75.75 0 1 1-1.06 1.06l-4.5-4.5a.75.75 0 0 1 0-1.06l4.5-4.5a.75.75 0 0 1 1.06 0",
+      ),
+    ],
+    props,
+  );
+}
+
+/** Official HeroUI IconChevronRight (Apache-2.0). */
+export function ChevronRightIcon(props: IconProps = {}) {
+  return svg(
+    [
+      path(
+        "M5.47 2.97a.75.75 0 0 1 1.06 0l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 1 1-1.06-1.06L9.44 8 5.47 4.03a.75.75 0 0 1 0-1.06Z",
+      ),
+    ],
+    props,
+  );
+}

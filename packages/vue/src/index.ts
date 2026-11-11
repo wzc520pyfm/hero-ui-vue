@@ -203,3 +203,20 @@ export {
   TabsTab,
 } from "./tabs";
 export type { TabsAlign, TabsKey, TabsOrientation, TabsSlotState, TabsVariant } from "./tabs";
+
+export { Breadcrumbs, BreadcrumbsItem, BreadcrumbsRoot } from "./breadcrumbs";
+
+export {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationNextIcon,
+  PaginationPrevious,
+  PaginationPreviousIcon,
+  PaginationRoot,
+  PaginationSummary,
+} from "./pagination";
+export type { PaginationSize } from "./pagination";

@@ -42,8 +42,13 @@ Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/sty
 | `SearchField` + `Group` / `Input` / `SearchIcon` / `ClearButton` | `v-model` + `@change` / `@submit` / `@clear`；空值时发 `data-empty` |
 | `NumberField` + `Group` / `Input` / `IncrementButton` / `DecrementButton` | `v-model` (`number \| undefined`)；`locale` + `formatOptions` 走 `Intl.NumberFormat`（未移植 I18nProvider） |
 | `InputOTP` + `Group` / `Slot` / `Separator` | `maxLength` / `v-model` / `@complete`；Vue 原生实现，不依赖 React 的 `input-otp` 包 |
+| `Checkbox` + `Content` / `Control` / `Indicator` | `v-model:is-selected` + `@change`；`isIndeterminate` |
+| `CheckboxGroup` | 官方 `value` / `onChange` → `v-model` + `@change`（`string[]`） |
+| `RadioGroup` + `Radio`（`Content` / `Control` / `Indicator`） | `v-model` + `@change`；`orientation` |
+| `Switch` + `Content` / `Control` / `Thumb` / `Icon` | `v-model:is-selected` + `@change`；`size` |
+| `SwitchGroup` | 官方 Switch 页记录的布局容器（`orientation`），不管理选中状态 |
 
-**刻意不做**：Select、ComboBox、Autocomplete、日期时间、颜色选择器、浮层 / Table。第二批其余表单控件（Checkbox、RadioGroup、Switch、Slider 等）按 stacked PR 继续。
+**刻意不做**：Select、ComboBox、Autocomplete、日期时间、颜色选择器、浮层 / Table。Slider 与本批文档在后续 stacked PR 中落地。
 
 社区移植（[rysinal/hero-ui-vue](https://github.com/rysinal/hero-ui-vue)、[heroui-vue/heroui-vue](https://github.com/heroui-vue/heroui-vue)）仅作参考，不是本仓基线。
 

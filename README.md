@@ -39,8 +39,11 @@ Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/sty
 | `TextArea` | 原语多行输入；默认 `rows=3`；`v-model` |
 | `TextField` | 字段壳：`variant` / `fullWidth` / `v-model` + `@change(string)` / `isDisabled` / `isInvalid` / `isRequired` / `isReadOnly` / `validate` |
 | `InputGroup` + `Input` / `TextArea` / `Prefix` / `Suffix` | 点击组会聚焦内部输入；可组合在 `TextField` 内 |
+| `SearchField` + `Group` / `Input` / `SearchIcon` / `ClearButton` | `v-model` + `@change` / `@submit` / `@clear`；空值时发 `data-empty` |
+| `NumberField` + `Group` / `Input` / `IncrementButton` / `DecrementButton` | `v-model` (`number \| undefined`)；`locale` + `formatOptions` 走 `Intl.NumberFormat`（未移植 I18nProvider） |
+| `InputOTP` + `Group` / `Slot` / `Separator` | `maxLength` / `v-model` / `@complete`；Vue 原生实现，不依赖 React 的 `input-otp` 包 |
 
-**刻意不做**：Select、ComboBox、Autocomplete、日期时间、颜色选择器、浮层 / Table。第二批其余表单控件（SearchField、NumberField、InputOTP、Checkbox、Slider 等）按 stacked PR 继续。
+**刻意不做**：Select、ComboBox、Autocomplete、日期时间、颜色选择器、浮层 / Table。第二批其余表单控件（Checkbox、RadioGroup、Switch、Slider 等）按 stacked PR 继续。
 
 社区移植（[rysinal/hero-ui-vue](https://github.com/rysinal/hero-ui-vue)、[heroui-vue/heroui-vue](https://github.com/heroui-vue/heroui-vue)）仅作参考，不是本仓基线。
 

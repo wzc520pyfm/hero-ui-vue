@@ -127,3 +127,17 @@ export {
   InputGroupTextArea,
 } from "./input-group";
 export type { InputGroupVariant } from "./input-group";
+
+export { SearchField } from "./search-field";
+export type { SearchFieldSlotState, SearchFieldVariant } from "./search-field";
+
+export { NumberField } from "./number-field";
+export type { NumberFieldSlotState, NumberFieldVariant } from "./number-field";
+
+export {
+  InputOTP,
+  REGEXP_ONLY_CHARS,
+  REGEXP_ONLY_DIGITS,
+  REGEXP_ONLY_DIGITS_AND_CHARS,
+} from "./input-otp";
+export type { InputOTPVariant } from "./input-otp";

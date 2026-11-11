@@ -157,3 +157,27 @@ export const overlayDialogRefKey = Symbol("hero-ui-vue-overlay-dialog-ref") as I
 export function useOverlayDialogRef(): Ref<HTMLElement | null> | null {
   return inject(overlayDialogRefKey, null);
 }
+
+export const overlayPressCloseContextKey = Symbol(
+  "hero-ui-vue-overlay-press-close",
+) as InjectionKey<true>;
+
+export function useOverlayPressClose(): boolean {
+  return inject(overlayPressCloseContextKey, false);
+}
+
+export function provideOverlayPressClose() {
+  provide(overlayPressCloseContextKey, true);
+}
+
+export const overlayForceTriggerContextKey = Symbol(
+  "hero-ui-vue-overlay-force-trigger",
+) as InjectionKey<true>;
+
+export function useOverlayForceTrigger(): boolean {
+  return inject(overlayForceTriggerContextKey, false);
+}
+
+export function provideOverlayForceTrigger() {
+  provide(overlayForceTriggerContextKey, true);
+}

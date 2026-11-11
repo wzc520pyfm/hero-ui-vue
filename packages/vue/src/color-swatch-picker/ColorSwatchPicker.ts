@@ -22,6 +22,7 @@ import {
   getColorLuminance,
   normalizeColor,
   toColor,
+  useOptionalColorValue,
   type Color,
   type ColorValue,
 } from "../color";
@@ -64,6 +65,10 @@ export const ColorSwatchPickerRoot = defineComponent({
   },
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
+    const inherited = useOptionalColorValue();
+    const isLocallyManaged = computed(
+      () => props.modelValue !== undefined || props.value !== undefined || props.defaultValue !== undefined,
+    );
     const { current, set } = useControllableValue<ColorValue | undefined>({
       modelValue: () => props.modelValue,
       value: () => props.value,
@@ -77,7 +82,10 @@ export const ColorSwatchPickerRoot = defineComponent({
         emit("change", color);
       },
     });
-    const selected = computed(() => (current.value != null ? toColor(current.value) : null));
+    const selected = computed(() => {
+      if (!isLocallyManaged.value && inherited) return inherited.value.value;
+      return current.value != null ? toColor(current.value) : null;
+    });
     const items: RegisteredItem[] = [];
     function register(item: RegisteredItem) {
       items.push(item);
@@ -110,6 +118,13 @@ export const ColorSwatchPickerRoot = defineComponent({
       value: selected,
       setValue: (color) => {
         if (props.isDisabled) return;
+        if (!isLocallyManaged.value && inherited) {
+          inherited.setValue(color);
+          emit("update:modelValue", color);
+          emit("update:value", color);
+          emit("change", color);
+          return;
+        }
         set(color);
       },
       isDisabled: computed(() => props.isDisabled),

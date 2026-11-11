@@ -5,6 +5,7 @@ import { parseColor, type Color } from "../color";
 import { ColorArea } from "../color-area";
 import { ColorSlider } from "../color-slider";
 import { ColorSwatch } from "../color-swatch";
+import { ColorSwatchPicker } from "../color-swatch-picker";
 import { Label } from "../label";
 import { ColorPicker } from "./index";
 
@@ -137,6 +138,44 @@ describe("ColorPicker", () => {
     await nextTick();
     expect(isOpen.value).toBe(true);
     expect(document.querySelector('[data-slot="color-picker-popover"]')).toBeTruthy();
+    wrapper.unmount();
+  });
+
+  it("shares color state with ColorSwatchPicker items", async () => {
+    const current = ref(parseColor("#ef4444"));
+    const Dummy = defineComponent({
+      components: {
+        ColorPicker,
+        Trigger: ColorPicker.Trigger,
+        Popover: ColorPicker.Popover,
+        ColorSwatch,
+        ColorSwatchPicker,
+        Item: ColorSwatchPicker.Item,
+        Swatch: ColorSwatchPicker.Swatch,
+      },
+      setup() {
+        return { current };
+      },
+      template: `
+        <ColorPicker v-model="current" :default-open="true">
+          <Trigger><ColorSwatch /></Trigger>
+          <Popover>
+            <ColorSwatchPicker>
+              <Item color="#ef4444"><Swatch /></Item>
+              <Item color="#3b82f6"><Swatch /></Item>
+            </ColorSwatchPicker>
+          </Popover>
+        </ColorPicker>
+      `,
+    });
+    const wrapper = mount(Dummy, { attachTo: document.body });
+    const items = document.querySelectorAll('[data-slot="color-swatch-picker-item"]');
+    expect(items[0]?.getAttribute("data-selected")).toBe("true");
+    pointerDown(items[1]!);
+    pointerUp(items[1]!);
+    await nextTick();
+    expect(current.value.toString("hex")).toBe("#3B82F6");
+    expect(items[1]?.getAttribute("data-selected")).toBe("true");
     wrapper.unmount();
   });
 });

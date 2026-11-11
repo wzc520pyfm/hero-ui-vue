@@ -598,3 +598,6 @@ export type {
   ProgressCircleSize,
   ProgressCircleRenderProps,
 } from "./progress-circle";
+
+export { Toolbar, ToolbarRoot } from "./toolbar";
+export type { ToolbarOrientation } from "./toolbar";

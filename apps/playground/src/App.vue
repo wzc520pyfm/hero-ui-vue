@@ -25,6 +25,10 @@ import {
   ErrorMessage,
   Fieldset,
   Form,
+  Input,
+  TextArea,
+  TextField,
+  InputGroup,
   type ButtonSlotState,
 } from "@hero-ui-vue/vue";
 
@@ -34,6 +38,9 @@ const lastPress = ref("尚未按下");
 const closeCount = ref(0);
 const liked = ref(false);
 const formatKeys = ref(new Set<string>(["bold"]));
+const email = ref("");
+const bio = ref("");
+const username = ref("");
 const liveState = ref<ButtonSlotState>({
   isPressed: false,
   isHovered: false,
@@ -379,6 +386,32 @@ async function onUploadPress() {
             </Fieldset.Actions>
           </Fieldset>
         </Form>
+      </section>
+
+
+      <section class="space-y-4">
+        <div>
+          <h2 class="text-base font-semibold">Text inputs</h2>
+        </div>
+        <div class="flex max-w-md flex-col gap-4">
+          <TextField v-model="email" name="email" class="flex flex-col gap-1">
+            <Label is-required>Email</Label>
+            <Input type="email" placeholder="you@example.com" />
+            <Description>We'll never share your email.</Description>
+          </TextField>
+          <TextField v-model="bio" class="flex flex-col gap-1">
+            <Label>Bio</Label>
+            <TextArea rows="3" placeholder="A short bio" />
+          </TextField>
+          <TextField v-model="username" class="flex flex-col gap-1">
+            <Label>Username</Label>
+            <InputGroup>
+              <InputGroup.Prefix>@</InputGroup.Prefix>
+              <InputGroup.Input placeholder="username" />
+              <InputGroup.Suffix>.dev</InputGroup.Suffix>
+            </InputGroup>
+          </TextField>
+        </div>
       </section>
 
 </main>

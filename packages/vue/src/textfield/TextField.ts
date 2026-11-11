@@ -1,0 +1,240 @@
+import {
+  computed,
+  defineComponent,
+  h,
+  onBeforeUnmount,
+  onMounted,
+  provide,
+  useAttrs,
+  type PropType,
+} from "vue";
+import { BehaviorElement, toHeroDataAttrs } from "@hero-ui-vue/behavior";
+import { textFieldVariants } from "@heroui/styles";
+import {
+  createFieldContext,
+  runValidate,
+  toErrorList,
+  useControllableValue,
+  useInheritedDisabled,
+  useFocusWithin,
+  useOptionalForm,
+  fieldContextKey,
+  type ValidateResult,
+  type ValidationBehavior,
+} from "../field";
+import { normalizeClass, omitClass } from "../utils/class-name";
+import { textFieldContextKey, type TextFieldVariant } from "./context";
+
+export type { TextFieldVariant };
+
+export type TextFieldSlotState = {
+  isDisabled: boolean;
+  isInvalid: boolean;
+  isReadOnly: boolean;
+  isRequired: boolean;
+  isFocused: boolean;
+  isFocusWithin: boolean;
+  isFocusVisible: boolean;
+};
+
+export const TextField = defineComponent({
+  name: "HeroTextField",
+  inheritAttrs: false,
+  props: {
+    variant: {
+      type: String as PropType<TextFieldVariant>,
+      default: undefined,
+    },
+    fullWidth: {
+      type: Boolean,
+      default: false,
+    },
+    modelValue: {
+      type: String,
+      default: undefined,
+    },
+    value: {
+      type: String,
+      default: undefined,
+    },
+    defaultValue: {
+      type: String,
+      default: "",
+    },
+    isDisabled: {
+      type: Boolean as PropType<boolean | undefined>,
+      default: undefined,
+    },
+    isReadOnly: {
+      type: Boolean,
+      default: false,
+    },
+    isRequired: {
+      type: Boolean,
+      default: false,
+    },
+    isInvalid: {
+      type: Boolean as PropType<boolean | undefined>,
+      default: undefined,
+    },
+    validate: {
+      type: Function as PropType<(value: string) => ValidateResult>,
+      default: undefined,
+    },
+    validationBehavior: {
+      type: String as PropType<ValidationBehavior>,
+      default: undefined,
+    },
+    validationErrors: {
+      type: Array as PropType<string[]>,
+      default: undefined,
+    },
+    name: {
+      type: String,
+      default: undefined,
+    },
+    autoFocus: {
+      type: Boolean,
+      default: false,
+    },
+    id: {
+      type: String,
+      default: undefined,
+    },
+    as: {
+      type: [String, Object] as PropType<string | object>,
+      default: "div",
+    },
+  },
+  emits: {
+    "update:modelValue": (_value: string) => true,
+    "update:value": (_value: string) => true,
+    change: (_value: string) => true,
+  },
+  setup(props, { emit, slots }) {
+    const attrs = useAttrs();
+    const form = useOptionalForm();
+    const isDisabled = useInheritedDisabled(computed(() => props.isDisabled));
+    const validationBehavior = computed(
+      () => props.validationBehavior ?? form?.validationBehavior.value ?? "native",
+    );
+
+    const { current, set } = useControllableValue<string>({
+      modelValue: () => props.modelValue,
+      value: () => props.value,
+      defaultValue: () => props.defaultValue,
+      fallback: "",
+      onChange: (value) => {
+        emit("update:modelValue", value);
+        emit("update:value", value);
+        emit("change", value);
+      },
+    });
+
+    const name = computed(() => props.name);
+    const serverErrors = computed(() => {
+      const local = props.validationErrors ?? [];
+      if (!name.value || !form) return local;
+      if (form.isServerErrorCleared(name.value)) return local;
+      return [...toErrorList(form.validationErrors.value[name.value]), ...local];
+    });
+
+    const { field, validation } = createFieldContext({
+      id: props.id,
+      name,
+      isDisabled,
+      isRequired: computed(() => props.isRequired),
+      isReadOnly: computed(() => props.isReadOnly),
+      isInvalidProp: computed(() => props.isInvalid),
+      validationBehavior,
+      serverErrors,
+      onClearServerError: () => {
+        if (name.value) form?.clearServerError(name.value);
+      },
+    });
+
+    function applyValidate() {
+      const errors = runValidate(props.validate, current.value);
+      field.setCustomErrors(errors);
+      return errors;
+    }
+
+    function setValue(value: string) {
+      field.clearServerError();
+      set(value);
+      if (validationBehavior.value === "aria") applyValidate();
+      else field.setCustomErrors([]);
+    }
+
+    provide(fieldContextKey, field);
+    provide(textFieldContextKey, {
+      variant: computed(() => props.variant),
+      value: current,
+      setValue,
+      autoFocus: computed(() => props.autoFocus),
+      name,
+    });
+
+    const { isFocusWithin, isFocusVisible, focusWithinProps, dispose } = useFocusWithin();
+    onBeforeUnmount(dispose);
+
+    const className = computed(() =>
+      textFieldVariants({
+        fullWidth: props.fullWidth,
+        class: normalizeClass(attrs.class),
+      }),
+    );
+
+    const dataAttrs = computed(() =>
+      toHeroDataAttrs({
+        slot: "textfield",
+        disabled: isDisabled.value,
+        invalid: validation.value.isInvalid,
+        focusWithin: isFocusWithin.value,
+        focusVisible: isFocusVisible.value,
+      }),
+    );
+
+    const slotState = computed<TextFieldSlotState>(() => ({
+      isDisabled: isDisabled.value,
+      isInvalid: validation.value.isInvalid,
+      isReadOnly: props.isReadOnly,
+      isRequired: props.isRequired,
+      isFocused: isFocusWithin.value,
+      isFocusWithin: isFocusWithin.value,
+      isFocusVisible: isFocusVisible.value,
+    }));
+
+    if (name.value) {
+      const unregister = form?.registerField(name.value, {
+        focus: () => field.focusInput(),
+        validate: () => {
+          const errors = applyValidate();
+          return errors.length ? errors : field.validationErrors.value;
+        },
+        getValue: () => current.value,
+      });
+      onBeforeUnmount(() => unregister?.());
+    }
+
+    onMounted(() => {
+      if (validationBehavior.value === "aria") applyValidate();
+    });
+
+    return () => {
+      const state = slotState.value;
+      return h(
+        BehaviorElement,
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          ...focusWithinProps,
+          as: props.as,
+          class: className.value,
+          ...dataAttrs.value,
+          ...(props.isRequired ? { "data-required": "true" } : {}),
+        },
+        () => slots.default?.(state) ?? slots.default?.(),
+      );
+    };
+  },
+});

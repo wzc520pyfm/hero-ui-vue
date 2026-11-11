@@ -108,3 +108,22 @@ export { Fieldset, FieldsetActions, FieldsetGroup, FieldsetLegend, FieldsetRoot 
 
 export { Form } from "./form";
 export type { ValidationBehavior, ValidationErrors } from "./form";
+
+export { Input } from "./input";
+export type { InputVariant } from "./input";
+
+export { TextArea } from "./textarea";
+export type { TextAreaVariant } from "./textarea";
+
+export { TextField } from "./textfield";
+export type { TextFieldSlotState, TextFieldVariant } from "./textfield";
+
+export {
+  InputGroup,
+  InputGroupInput,
+  InputGroupPrefix,
+  InputGroupRoot,
+  InputGroupSuffix,
+  InputGroupTextArea,
+} from "./input-group";
+export type { InputGroupVariant } from "./input-group";

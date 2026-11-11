@@ -49,6 +49,8 @@ export interface FieldContext {
   clearServerError: () => void;
   setNativeValidity: (state: ValidityState | null) => void;
   setCustomErrors: (errors: string[]) => void;
+  registerInputElement: (el: HTMLInputElement | HTMLTextAreaElement | null) => void;
+  focusInput: () => void;
 }
 
 export interface DisabledContext {

@@ -47,6 +47,7 @@ export function createFieldContext(options: {
   const labelId = ref<string | undefined>();
   const nativeValidity = ref<ValidityState | null>(null);
   const customErrors = ref<string[]>([]);
+  const inputElement = ref<HTMLInputElement | HTMLTextAreaElement | null>(null);
 
   const validationErrors = computed(() => {
     const custom = customErrors.value;
@@ -111,6 +112,12 @@ export function createFieldContext(options: {
     },
     setCustomErrors: (errors) => {
       customErrors.value = errors;
+    },
+    registerInputElement: (el) => {
+      inputElement.value = el;
+    },
+    focusInput: () => {
+      inputElement.value?.focus();
     },
   };
 

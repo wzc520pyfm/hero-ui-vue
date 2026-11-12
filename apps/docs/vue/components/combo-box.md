@@ -20,6 +20,9 @@ Official ComboBox documents both `value` / `onChange` and the single-select alia
 | `menuTrigger` | `menu-trigger` (`"focus" \| "input" \| "manual"`, default `"focus"`) |
 | `defaultFilter` | `default-filter` (default case-insensitive contains) |
 | `allowsCustomValue` / `formValue` | `allows-custom-value` / `form-value` |
+| `allowsEmptyCollection` | `allows-empty-collection` (`false` by default) |
+| `variant` | `variant` (`"primary" \| "secondary"`, default `"primary"`) |
+| `fullWidth` | `full-width` (default `false`) |
 
 The RAC `items` collection render API is not ported as a separate layer — compose `ListBox` children. Full native `validate` / `validationBehavior` is not fully ported; `isRequired` / `isInvalid` / `name` are supported.
 
@@ -64,6 +67,10 @@ export default () => (
 `menuTrigger="input"` opens the list while typing instead of on focus.
 
 <Demo name="combo-box/MenuTrigger" />
+
+### In Surface
+
+When used inside a [Surface](/vue/components/surface), use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
 
 ### Deferred official examples
 

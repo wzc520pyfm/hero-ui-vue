@@ -19,6 +19,10 @@ description: 组合框将文本输入与列表框结合，允许用户过滤选�
 | `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
 | `menuTrigger` | `menu-trigger`（`"focus" \| "input" \| "manual"`，默认 `"focus"`） |
 | `defaultFilter` | `default-filter`（默认大小写不敏感 contains） |
+| `allowsCustomValue` / `formValue` | `allows-custom-value` / `form-value` |
+| `allowsEmptyCollection` | `allows-empty-collection`（默认 `false`） |
+| `variant` | `variant`（`"primary" \| "secondary"`，默认 `"primary"`） |
+| `fullWidth` | `full-width`（默认 `false`） |
 
 RAC `items` 集合渲染层未单独移植，请组合 `ListBox` 子项。完整的原生 `validate` / `validationBehavior` 未完全移植，保留 `isRequired` / `isInvalid` / `name`。
 
@@ -63,6 +67,10 @@ export default () => (
 `menuTrigger="input"` 会在输入时打开列表，而不是在聚焦时打开。
 
 <Demo name="combo-box/MenuTrigger" />
+
+### 在 Surface 中使用
+
+当组合框放在[Surface](/zh/vue/components/surface)内时，使用 `variant="secondary"` 应用适合表面背景的较低强调样式。
 
 ### 推迟的官方示例
 

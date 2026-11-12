@@ -65,6 +65,14 @@ import { Alert, Button, Card } from "@hero-ui-vue/vue";
 
 请尊重 `prefers-reduced-motion`。官方样式已在多处使用 `motion-reduce:transition-none`。不要只靠动画传达状态，请保留 `data-*` 与 ARIA 属性。
 
+## 渲染属性
+
+官方 React 动画示例使用 RAC render props 时省略。Vue 的作用域插槽已经在文档中描述的部分上暴露了 `{ isOpen }` 或 `{ isPressed }` 等状态。
+
+## 性能
+
+尽可能使用 `transform` 和 `opacity`。本移植中覆盖层的退出动画已经在 `data-exiting` 结束前保留元素。
+
 ## 下一步
 
 - [样式](/zh/vue/getting-started/styling)

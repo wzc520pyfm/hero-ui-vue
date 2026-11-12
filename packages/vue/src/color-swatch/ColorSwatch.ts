@@ -2,6 +2,7 @@ import { computed, defineComponent, h, useAttrs, type PropType, type CSSProperti
 import { BehaviorElement } from "@hero-ui-vue/behavior";
 import { colorSwatchVariants, type ColorSwatchVariants } from "@heroui/styles";
 import { toColor, useOptionalColorValue, type Color, type ColorValue } from "../color";
+import { resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 
 export type ColorSwatchShape = NonNullable<ColorSwatchVariants["shape"]>;
@@ -31,9 +32,13 @@ export const ColorSwatch = defineComponent({
         class: normalizeClass(attrs.class),
       }),
     );
-    const label = computed(
-      () => props.colorName ?? resolved.value?.toString("hex") ?? "transparent",
-    );
+    const label = computed(() => {
+      const provided = attrs["aria-label"];
+      if (typeof provided === "string" && provided.length) return provided;
+      if (props.colorName) return props.colorName;
+      if (resolved.value) return resolved.value.getColorName(resolveLocale());
+      return "transparent";
+    });
 
     return () => {
       const color = resolved.value;
@@ -41,10 +46,11 @@ export const ColorSwatch = defineComponent({
         ...(attrs.style as CSSProperties | undefined),
         ["--color-swatch-current" as string]: color?.toString("css") ?? "transparent",
       };
+      const rest = omitClass(attrs as Record<string, unknown>);
       return h(
         BehaviorElement,
         {
-          ...omitClass(attrs as Record<string, unknown>),
+          ...rest,
           as: props.as,
           class: className.value,
           style,

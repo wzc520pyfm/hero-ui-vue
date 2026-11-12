@@ -105,7 +105,7 @@ describe("ColorSwatchPicker", () => {
     pointerUp(items[1].element);
     await wrapper.vm.$nextTick();
     expect(current.value).toBeTruthy();
-    expect((current.value as { toString: (f: string) => string }).toString("hex")).toBe("#8B5CF6");
+    expect((current.value as { toString: (f: string) => string }).toString("hex")).toBe("#8b5cf6");
     expect(changes).toHaveLength(1);
     expect(items[1].attributes("data-selected")).toBe("true");
     expect(items[0].attributes("data-selected")).toBeUndefined();

@@ -18,6 +18,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `orientation` | default `"horizontal"` |
 | `isDisabled` | `is-disabled` |
 | `ColorSlider.Output` | defaults to the formatted channel value |
+| `name` | `name` — renders a hidden form input whose value is the current channel number, matching official form integration |
 
 Works with already-shipped [Label](/vue/components/label). Inside [ColorPicker](/vue/components/color-picker), the slider inherits the shared color when no local value is passed. Official render-function examples are omitted.
 

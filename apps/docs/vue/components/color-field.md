@@ -21,7 +21,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 
 Works with already-shipped [Label](/vue/components/label), [Description](/vue/components/description), [FieldError](/vue/components/field-error), and [ColorSwatch](/vue/components/color-swatch). A prefix swatch with no `color` inherits the field value. Inside [ColorPicker](/vue/components/color-picker), the field inherits the shared color when no local value is passed.
 
-The official form-example and render-function demos are omitted here.
+The official form-example and render-function demos are omitted here. `color.toString("hex")` is lowercase, matching official examples such as `const hex = color.toString('hex'); // "#3b82f6"`.
 
 ## Usage
 

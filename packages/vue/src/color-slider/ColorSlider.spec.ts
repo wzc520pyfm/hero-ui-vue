@@ -140,4 +140,17 @@ describe("ColorSlider", () => {
     expect(current.value.getChannelValue("hue")).toBe(40);
     wrapper.unmount();
   });
+
+  it("renders official hidden form inputs when name is set", () => {
+    const wrapper = mount(ColorSlider, {
+      props: { channel: "hue", defaultValue: "hsl(40, 100%, 50%)", name: "accent-hue" },
+      slots: { default: () => [h(ColorSlider.Track, null, () => h(ColorSlider.Thumb))] },
+      attachTo: document.body,
+    });
+    const input = wrapper.get('input[type="hidden"]');
+    expect(input.attributes("name")).toBe("accent-hue");
+    expect(input.attributes("value")).toBe("40");
+    wrapper.unmount();
+  });
 });
+

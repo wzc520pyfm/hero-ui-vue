@@ -18,6 +18,8 @@ description: 可组合的颜色选择器，在多个颜色组件间同步颜色�
 
 `ColorPicker.Popover` 复用已落地的浮层原语（锚点定位、exit-hold、Teleport）。官方受控示例中的 Iconify 随机图标改为带 “Shuffle” 文案的 tertiary [Button](/zh/vue/components/button)。
 
+仓库内的 `Color` 对象与官方方法面对齐：`toString(format)`（`"hex"` / `"hexa"` 为小写，例如 `"#3b82f6"`）、`toFormat`、`getChannelValue`、`withChannelValue`，以及官方文档所指向的 RAC Color 完整接口中的 `getColorName()`、`getChannelName()`、`getHueName()`。
+
 ## 用法
 
 ```tsx

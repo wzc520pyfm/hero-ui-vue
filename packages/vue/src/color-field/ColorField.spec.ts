@@ -31,7 +31,7 @@ describe("ColorField", () => {
     expect(wrapper.get('[data-slot="color-input-group"]').classes()).toContain("color-input-group");
     expect(wrapper.get('[data-slot="color-input-group-prefix"]').exists()).toBe(true);
     const input = wrapper.get('[data-slot="color-input-group-input"]');
-    expect((input.element as HTMLInputElement).value).toBe("#F43F5E");
+    expect((input.element as HTMLInputElement).value).toBe("#f43f5e");
     const swatch = wrapper.get('[data-slot="color-swatch"]');
     expect(swatch.attributes("style") ?? "").toContain("--color-swatch-current");
     wrapper.unmount();
@@ -60,8 +60,8 @@ describe("ColorField", () => {
     const input = wrapper.get('[data-slot="color-input-group-input"]');
     await input.setValue("#00FF00");
     await input.trigger("change");
-    expect(current.value?.toString("hex")).toBe("#00FF00");
-    expect(changes.at(-1)?.toString("hex")).toBe("#00FF00");
+    expect(current.value?.toString("hex")).toBe("#00ff00");
+    expect(changes.at(-1)?.toString("hex")).toBe("#00ff00");
     wrapper.unmount();
   });
 

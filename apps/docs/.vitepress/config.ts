@@ -4,13 +4,40 @@ const enSidebar: DefaultTheme.Sidebar = [
   {
     text: "Getting Started",
     items: [
-      { text: "Quick Start", link: "/vue/getting-started/quick-start" },
-      { text: "Frameworks", link: "/vue/getting-started/frameworks" },
-      { text: "Styling", link: "/vue/getting-started/styling" },
-      { text: "Theming", link: "/vue/getting-started/theming" },
-      { text: "Dark Mode", link: "/vue/getting-started/dark-mode" },
-      { text: "Colors", link: "/vue/getting-started/colors" },
-      { text: "Composition", link: "/vue/getting-started/composition" },
+      {
+        text: "Overview",
+        collapsed: false,
+        items: [
+          { text: "Introduction", link: "/vue/" },
+          { text: "Quick Start", link: "/vue/getting-started/quick-start" },
+          { text: "Design Principles", link: "/vue/getting-started/design-principles" },
+          { text: "Frameworks", link: "/vue/getting-started/frameworks" },
+          { text: "CLI", link: "/vue/getting-started/cli" },
+        ],
+      },
+      {
+        text: "Handbook",
+        collapsed: false,
+        items: [
+          { text: "Colors", link: "/vue/getting-started/colors" },
+          { text: "Theming", link: "/vue/getting-started/theming" },
+          { text: "Dark Mode", link: "/vue/getting-started/dark-mode" },
+          { text: "Styling", link: "/vue/getting-started/styling" },
+          { text: "Animation", link: "/vue/getting-started/animation" },
+          { text: "Composition", link: "/vue/getting-started/composition" },
+        ],
+      },
+      {
+        text: "UI for Agents",
+        collapsed: false,
+        items: [
+          { text: "LLMs.txt", link: "/vue/getting-started/llms-txt" },
+          { text: "MCP Server", link: "/vue/getting-started/mcp-server" },
+          { text: "Agent Skills", link: "/vue/getting-started/agent-skills" },
+          { text: "AGENTS.md", link: "/vue/getting-started/agents-md" },
+          { text: "DESIGN.md", link: "/vue/getting-started/design-md" },
+        ],
+      },
     ],
   },
   {
@@ -160,13 +187,40 @@ const zhSidebar: DefaultTheme.Sidebar = [
   {
     text: "入门",
     items: [
-      { text: "快速开始", link: "/zh/vue/getting-started/quick-start" },
-      { text: "框架集成", link: "/zh/vue/getting-started/frameworks" },
-      { text: "样式", link: "/zh/vue/getting-started/styling" },
-      { text: "主题", link: "/zh/vue/getting-started/theming" },
-      { text: "暗色模式", link: "/zh/vue/getting-started/dark-mode" },
-      { text: "颜色", link: "/zh/vue/getting-started/colors" },
-      { text: "组合", link: "/zh/vue/getting-started/composition" },
+      {
+        text: "概述",
+        collapsed: false,
+        items: [
+          { text: "介绍", link: "/zh/vue/" },
+          { text: "快速开始", link: "/zh/vue/getting-started/quick-start" },
+          { text: "设计原则", link: "/zh/vue/getting-started/design-principles" },
+          { text: "框架集成", link: "/zh/vue/getting-started/frameworks" },
+          { text: "命令行", link: "/zh/vue/getting-started/cli" },
+        ],
+      },
+      {
+        text: "手册",
+        collapsed: false,
+        items: [
+          { text: "颜色", link: "/zh/vue/getting-started/colors" },
+          { text: "主题", link: "/zh/vue/getting-started/theming" },
+          { text: "暗色模式", link: "/zh/vue/getting-started/dark-mode" },
+          { text: "样式", link: "/zh/vue/getting-started/styling" },
+          { text: "动画", link: "/zh/vue/getting-started/animation" },
+          { text: "组合", link: "/zh/vue/getting-started/composition" },
+        ],
+      },
+      {
+        text: "代理用户界面",
+        collapsed: false,
+        items: [
+          { text: "LLMs.txt", link: "/zh/vue/getting-started/llms-txt" },
+          { text: "MCP 服务器", link: "/zh/vue/getting-started/mcp-server" },
+          { text: "Agent Skills", link: "/zh/vue/getting-started/agent-skills" },
+          { text: "AGENTS.md", link: "/zh/vue/getting-started/agents-md" },
+          { text: "DESIGN.md", link: "/zh/vue/getting-started/design-md" },
+        ],
+      },
     ],
   },
   {

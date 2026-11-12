@@ -18,6 +18,8 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 
 `ColorPicker.Popover` reuses the already-shipped overlay primitives (anchor position, exit-hold, Teleport). The official Iconify shuffle icon in the controlled demo is replaced with a tertiary [Button](/vue/components/button) labeled "Shuffle".
 
+The in-tree `Color` object matches the official method surface: `toString(format)` (`"hex"` / `"hexa"` are lowercase, e.g. `"#3b82f6"`), `toFormat`, `getChannelValue`, `withChannelValue`, plus `getColorName()`, `getChannelName()`, and `getHueName()` from the RAC Color API that official docs point to for the full surface.
+
 ## Usage
 
 ```tsx

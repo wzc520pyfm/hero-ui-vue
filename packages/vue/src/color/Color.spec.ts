@@ -8,11 +8,11 @@ import {
 
 describe("parseColor", () => {
   it("parses hex, rgb, hsl, and hsb strings", () => {
-    expect(parseColor("#ff0000").toString("hex")).toBe("#FF0000");
-    expect(parseColor("#f00").toString("hex")).toBe("#FF0000");
-    expect(parseColor("rgb(0, 255, 0)").toString("hex")).toBe("#00FF00");
-    expect(parseColor("hsl(240, 100%, 50%)").toString("hex")).toBe("#0000FF");
-    expect(parseColor("hsb(120, 100%, 100%)").toString("hex")).toBe("#00FF00");
+    expect(parseColor("#ff0000").toString("hex")).toBe("#ff0000");
+    expect(parseColor("#f00").toString("hex")).toBe("#ff0000");
+    expect(parseColor("rgb(0, 255, 0)").toString("hex")).toBe("#00ff00");
+    expect(parseColor("hsl(240, 100%, 50%)").toString("hex")).toBe("#0000ff");
+    expect(parseColor("hsb(120, 100%, 100%)").toString("hex")).toBe("#00ff00");
   });
 
   it("throws on invalid values", () => {
@@ -40,5 +40,19 @@ describe("parseColor", () => {
     expect(getColorLuminance("#ffffff")).toBeGreaterThan(0.5);
     expect(getColorLuminance("#000000")).toBeLessThan(0.5);
     expect(getColorChannels("hsb")).toEqual(["hue", "saturation", "brightness"]);
+  });
+
+  it("emits lowercase hex like official Hero UI examples and names colors", () => {
+    const red = parseColor("#3B82F6");
+    expect(red.toString("hex")).toBe("#3b82f6");
+    expect(red.toString("hexa")).toBe("#3b82f6ff");
+    expect(parseColor("#ffffff").getColorName("en-US")).toBe("white");
+    expect(parseColor("#000000").getColorName("en-US")).toBe("black");
+    expect(parseColor("#ff0000").getColorName("en-US")).toMatch(/red/);
+    expect(parseColor("#ff0000").getHueName("en-US")).toBe("red");
+    expect(parseColor("#ff0000").getChannelName("hue", "en-US")).toBe("Hue");
+    expect(parseColor("#ff0000").getChannelName("red", "en-US")).toBe("Red");
+    const faded = parseColor("rgba(0, 0, 255, 0.5)");
+    expect(faded.getColorName("en-US")).toMatch(/transparent/);
   });
 });

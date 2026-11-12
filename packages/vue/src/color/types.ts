@@ -46,6 +46,10 @@ export interface Color {
   getColorSpaceAxes(xyChannels: { xChannel?: ColorChannel; yChannel?: ColorChannel }): ColorAxes;
   getColorChannels(): [ColorChannel, ColorChannel, ColorChannel];
   toHexInt(): number;
+  /** Localized accessible color name (official RAC Color surface). */
+  getColorName(locale?: string): string;
+  getChannelName(channel: ColorChannel, locale?: string): string;
+  getHueName(locale?: string): string;
 }
 
 export type ColorValue = string | Color;

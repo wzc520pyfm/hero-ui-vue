@@ -101,6 +101,7 @@ export const ColorSliderRoot = defineComponent({
     defaultValue: { type: [String, Object] as PropType<ColorValue>, default: undefined },
     orientation: { type: String as PropType<"horizontal" | "vertical">, default: "horizontal" },
     isDisabled: { type: Boolean, default: false },
+    name: { type: String, default: undefined },
     as: { type: [String, Object] as PropType<string | object>, default: "div" },
   },
   emits: {
@@ -276,7 +277,17 @@ export const ColorSliderRoot = defineComponent({
           "aria-orientation": props.orientation,
           onKeydown: onKeyDown,
         },
-        () => slots.default?.(),
+        () => [
+          slots.default?.(),
+          props.name
+            ? h("input", {
+                type: "hidden",
+                name: props.name,
+                value: String(resolved.value.getChannelValue(channel.value)),
+                disabled: props.isDisabled || undefined,
+              })
+            : null,
+        ],
       );
   },
 });

@@ -18,6 +18,7 @@ description: 颜色滑块允许用户调整颜色值的单个通道
 | `orientation` | 默认 `"horizontal"` |
 | `isDisabled` | `is-disabled` |
 | `ColorSlider.Output` | 默认展示格式化后的通道值 |
+| `name` | `name` — 渲染隐藏表单字段，值为当前通道数值，对应官方的表单集成 |
 
 可与已提供的 [Label](/zh/vue/components/label) 组合。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。官方渲染函数示例略过。
 

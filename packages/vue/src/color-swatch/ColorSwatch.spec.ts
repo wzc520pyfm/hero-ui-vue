@@ -18,15 +18,24 @@ describe("ColorSwatch", () => {
     expect(style.toLowerCase()).toContain("rgba(244, 63, 94");
   });
 
-  it("accepts a parsed Color value and exposes a hex accessible name", () => {
+  it("accepts a parsed Color value and defaults aria-label to getColorName()", () => {
+    const color = parseColor("#00ff00");
     const wrapper = mount(ColorSwatch, {
-      props: { color: parseColor("#00ff00") },
+      props: { color },
     });
     const root = wrapper.get('[data-slot="color-swatch"]');
-    expect(root.attributes("aria-label")).toBe("#00FF00");
+    expect(root.attributes("aria-label")).toBe(color.getColorName("en-US"));
     expect(root.classes()).toEqual(
       expect.arrayContaining(["color-swatch", "color-swatch--circle", "color-swatch--md"]),
     );
+  });
+
+  it("does not overwrite a caller-provided aria-label", () => {
+    const wrapper = mount(ColorSwatch, {
+      props: { color: "#00ff00", colorName: "Should not win" },
+      attrs: { "aria-label": "Green from caller" },
+    });
+    expect(wrapper.get('[data-slot="color-swatch"]').attributes("aria-label")).toBe("Green from caller");
   });
 
   it("uses colorName when provided", () => {

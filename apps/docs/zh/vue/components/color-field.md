@@ -21,7 +21,7 @@ description: 颜色输入字段，支持标签、描述与验证
 
 可与已提供的 [Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error) 和 [ColorSwatch](/zh/vue/components/color-swatch) 组合。前缀色块未传 `color` 时继承字段值。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。
 
-官方表单示例与渲染函数示例略过。
+官方表单示例与渲染函数示例略过。`color.toString("hex")` 为小写，与官方示例 `const hex = color.toString('hex'); // "#3b82f6"` 一致。
 
 ## 用法
 

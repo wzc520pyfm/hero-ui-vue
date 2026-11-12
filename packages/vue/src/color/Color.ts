@@ -17,6 +17,7 @@ import type {
   ColorSpace,
   ColorValue,
 } from "./types";
+import { colorChannelName, colorHueName, colorName } from "./color-names";
 
 export type {
   Color,
@@ -124,6 +125,18 @@ abstract class ColorBase implements Color {
     return formatNumber(value, locale, options);
   }
 
+  getColorName(locale = "en-US"): string {
+    return colorName(this, locale);
+  }
+
+  getChannelName(channel: ColorChannel, locale = "en-US"): string {
+    return colorChannelName(channel, locale);
+  }
+
+  getHueName(locale = "en-US"): string {
+    return colorHueName(this, locale);
+  }
+
   getChannelFormatOptions(channel: ColorChannel): Intl.NumberFormatOptions {
     switch (channel) {
       case "red":
@@ -206,7 +219,7 @@ class RGBColor extends ColorBase {
       case "hex":
         return (
           "#" +
-          (r.toString(16).padStart(2, "0") + g.toString(16).padStart(2, "0") + b.toString(16).padStart(2, "0")).toUpperCase()
+          (r.toString(16).padStart(2, "0") + g.toString(16).padStart(2, "0") + b.toString(16).padStart(2, "0")).toLowerCase()
         );
       case "hexa":
         return (
@@ -218,7 +231,7 @@ class RGBColor extends ColorBase {
             Math.round(this.alpha * 255)
               .toString(16)
               .padStart(2, "0")
-          ).toUpperCase()
+          ).toLowerCase()
         );
       case "rgb":
         return `rgb(${r}, ${g}, ${b})`;

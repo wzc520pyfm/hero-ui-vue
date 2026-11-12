@@ -174,7 +174,7 @@ describe("ColorPicker", () => {
     pointerDown(items[1]!);
     pointerUp(items[1]!);
     await nextTick();
-    expect(current.value.toString("hex")).toBe("#3B82F6");
+    expect(current.value.toString("hex")).toBe("#3b82f6");
     expect(items[1]?.getAttribute("data-selected")).toBe("true");
     wrapper.unmount();
   });

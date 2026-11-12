@@ -109,6 +109,9 @@ export { Fieldset, FieldsetActions, FieldsetGroup, FieldsetLegend, FieldsetRoot 
 export { Form } from "./form";
 export type { ValidationBehavior, ValidationErrors } from "./form";
 
+export { I18nProvider, useLocale, useI18n, resolveLocale, localeDirection } from "./i18n";
+export type { I18nContext, TextDirection } from "./i18n";
+
 export { Input } from "./input";
 export type { InputVariant } from "./input";
 

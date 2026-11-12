@@ -5,7 +5,7 @@ import { Calendar, DateField, DatePicker, Label } from "@hero-ui-vue/vue";
   <DatePicker locale="en-US" :should-force-leading-zeros="true">
     <Label>Appointment</Label>
     <DateField.Group>
-      <DateField.Input v-slot="segment">
+      <DateField.Input v-slot="{ segment }">
         <DateField.Segment :segment="segment" />
       </DateField.Input>
       <DateField.Suffix>

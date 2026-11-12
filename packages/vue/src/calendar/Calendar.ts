@@ -7,6 +7,7 @@ import {
 } from "@internationalized/date";
 import { computed, defineComponent, h, inject, provide, ref, type PropType } from "vue";
 import { useControllableValue } from "../field/use-controllable";
+import { resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
   calendarViewContextKey,
@@ -34,7 +35,6 @@ import {
   alignVisibleStart,
   asCalendarDate,
   clampDate,
-  defaultLocale,
   isDateInVisible,
   resolveDuration,
   resolveMinMax,
@@ -98,7 +98,7 @@ const CalendarRoot = defineComponent({
   },
   setup(props, { attrs, emit, slots }) {
     const picker = inject(datePickerBindingKey, null);
-    const locale = computed(() => props.locale || picker?.locale.value || defaultLocale());
+    const locale = computed(() => resolveLocale(props.locale || picker?.locale.value));
     const duration = computed(() => resolveDuration(props.visibleDuration));
     const minValue = computed(() => props.minValue ?? picker?.minValue.value);
     const maxValue = computed(() => props.maxValue ?? picker?.maxValue.value);
@@ -263,6 +263,8 @@ const CalendarRoot = defineComponent({
       weeksInMonth: computed(() => props.weeksInMonth),
       minValue: computed(() => bounds.value.min),
       maxValue: computed(() => bounds.value.max),
+      explicitMinValue: computed(() => minValue.value),
+      explicitMaxValue: computed(() => maxValue.value),
       isDisabled,
       isReadOnly,
       isInvalid: computed(() => props.isInvalid),
@@ -290,7 +292,11 @@ const CalendarRoot = defineComponent({
         "div",
         {
           ...omitClass(attrs as Record<string, unknown>),
-          class: calendarSlots.base({ class: normalizeClass(attrs.class) }),
+          class: normalizeClass([
+            calendarSlots.base({ class: normalizeClass(attrs.class) }),
+            props.visibleDuration?.weeks != null ? "calendar--week-view" : undefined,
+            props.visibleDuration?.days != null ? "calendar--day-view" : undefined,
+          ]),
           "data-slot": "calendar",
           "data-disabled": isDisabled.value ? "true" : undefined,
           "data-invalid": props.isInvalid ? "true" : undefined,

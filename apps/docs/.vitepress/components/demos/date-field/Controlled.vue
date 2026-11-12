@@ -10,7 +10,7 @@ const value = ref<CalendarDate | null>(new CalendarDate(2024, 6, 15));
     <DateField v-model="value" locale="en-US" :should-force-leading-zeros="true">
       <Label>Event date</Label>
       <DateField.Group>
-        <DateField.Input v-slot="segment">
+        <DateField.Input v-slot="{ segment }">
           <DateField.Segment :segment="segment" />
         </DateField.Input>
       </DateField.Group>

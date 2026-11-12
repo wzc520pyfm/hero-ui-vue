@@ -974,7 +974,7 @@ async function onUploadPress() {
           <DateField locale="en-US" :should-force-leading-zeros="true">
             <Label>Birth date</Label>
             <DateField.Group>
-              <DateField.Input v-slot="segment">
+              <DateField.Input v-slot="{ segment }">
                 <DateField.Segment :segment="segment" />
               </DateField.Input>
             </DateField.Group>
@@ -982,7 +982,7 @@ async function onUploadPress() {
           <TimeField locale="en-US" :hour-cycle="24" :should-force-leading-zeros="true">
             <Label>Meeting time</Label>
             <TimeField.Group>
-              <TimeField.Input v-slot="segment">
+              <TimeField.Input v-slot="{ segment }">
                 <TimeField.Segment :segment="segment" />
               </TimeField.Input>
             </TimeField.Group>
@@ -990,7 +990,7 @@ async function onUploadPress() {
           <DatePicker locale="en-US" :should-force-leading-zeros="true">
             <Label>Appointment</Label>
             <DateField.Group>
-              <DateField.Input v-slot="segment">
+              <DateField.Input v-slot="{ segment }">
                 <DateField.Segment :segment="segment" />
               </DateField.Input>
               <DateField.Suffix>
@@ -1021,11 +1021,11 @@ async function onUploadPress() {
             <Label>Trip dates</Label>
             <DateField.Group>
               <DateField.InputContainer>
-                <DateField.Input v-slot="segment" :slot="'start'">
+                <DateField.Input v-slot="{ segment }" :slot="'start'">
                   <DateField.Segment :segment="segment" />
                 </DateField.Input>
                 <DateRangePicker.RangeSeparator />
-                <DateField.Input v-slot="segment" :slot="'end'">
+                <DateField.Input v-slot="{ segment }" :slot="'end'">
                   <DateField.Segment :segment="segment" />
                 </DateField.Input>
               </DateField.InputContainer>

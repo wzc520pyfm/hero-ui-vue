@@ -14,7 +14,7 @@ const value = ref(new Time(9, 30, 0));
   >
     <Label>Start time</Label>
     <TimeField.Group>
-      <TimeField.Input v-slot="segment">
+      <TimeField.Input v-slot="{ segment }">
         <TimeField.Segment :segment="segment" />
       </TimeField.Input>
     </TimeField.Group>

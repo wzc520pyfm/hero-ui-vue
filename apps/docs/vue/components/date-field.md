@@ -12,12 +12,12 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | Official React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange` | `v-model` + `@change` |
-| `DateField.Input` children `(segment) =>` | default scoped slot receives `segment` |
+| `DateField.Input` children `{(segment) => …}` | default scoped slot `{ segment }` (`v-slot="{ segment }"`). Legacy `v-slot="segment"` still works because the payload also spreads segment fields |
 | `name` (ISO 8601) | same, renders a hidden input |
 | `granularity` | default `"day"` |
 | `hourCycle` | `12 \| 24`, otherwise from the locale |
 
-Works with already-shipped [Label](/vue/components/label), [Description](/vue/components/description), and [FieldError](/vue/components/field-error). Arrow keys increment a segment; typing digits fills it; Left / Right move between segments.
+Works with already-shipped [Label](/vue/components/label), [Description](/vue/components/description), and [FieldError](/vue/components/field-error). Arrow keys increment a segment; typing digits fills it; Left / Right move between segments. `hideTimeZone` defaults to `false`, matching official DateField / TimeField docs. `minValue`, `maxValue`, and `validate` are supported. When `locale` is omitted, the field inherits [I18nProvider](/vue/components/calendar).
 
 ## Usage
 
@@ -37,7 +37,7 @@ export default () => (
     <Label />
     <DateField.Group>
       <DateField.Input>
-        {(segment) => <DateField.Segment segment={segment} />}
+        {({ segment }) => <DateField.Segment segment={segment} />}
       </DateField.Input>
     </DateField.Group>
     <Description />

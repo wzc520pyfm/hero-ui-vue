@@ -17,7 +17,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | GridHeader / GridBody children `(day) =>` / `(date) =>` | scoped slots `{ day }` / `{ date }` |
 | `NavButton slot="previous" \| "next"` | same `slot` prop |
 
-`selectionMode` is `"single"` (default, value `DateValue | null`) or `"multiple"` (`DateValue[]`). Date math uses `@internationalized/date`; `CalendarDate`, `today`, and `getLocalTimeZone` are re-exported from `@hero-ui-vue/vue`. There is no `I18nProvider` in this port — pass `locale` (and `firstDayOfWeek` if needed). `visibleDuration` supports `{ months }`, `{ weeks }`, and `{ days }`. YearPicker parts are optional and are not in the default anatomy.
+`selectionMode` is `"single"` (default, value `DateValue | null`) or `"multiple"` (`DateValue[]`). Date math uses `@internationalized/date`; `CalendarDate`, `today`, and `getLocalTimeZone` are re-exported from `@hero-ui-vue/vue`. Wrap a subtree in `I18nProvider` (Vue provide/inject, not React) to set `locale`, including Unicode calendar extensions such as `hi-IN-u-ca-indian`. A component `locale` prop still wins. `firstDayOfWeek` remains a Calendar prop, as in official docs. `visibleDuration` supports `{ months }`, `{ weeks }`, and `{ days }`; week and day views also apply official `.calendar--week-view` / `.calendar--day-view` classes from `@heroui/styles`. `YearPickerGrid` `visibleYears` follows official v3: the prop if set, otherwise the inclusive year span when both `minValue` and `maxValue` are set, otherwise `20`. Pass `format` (for example `{ year: "2-digit" }`) to change year labels. YearPicker parts are optional and are not in the default anatomy.
 
 ## Usage
 
@@ -77,7 +77,7 @@ Use `visible-duration="{ months: 2 }"` and a second `Calendar.Grid` with `offset
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([calendar.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/calendar.css))
 
-- `.calendar`, `.calendar__header`, `.calendar__heading`, `.calendar__nav-button`, `.calendar__grid`, `.calendar__cell`, `.calendar__cell-indicator`
+- `.calendar`, `.calendar--week-view`, `.calendar--day-view`, `.calendar__header`, `.calendar__heading`, `.calendar__nav-button`, `.calendar__grid`, `.calendar__cell`, `.calendar__cell-indicator`
 - Year picker: `.calendar-year-picker__trigger`, `.calendar-year-picker__year-grid`, `.calendar-year-picker__year-cell`
 
 Related: [RangeCalendar](/vue/components/range-calendar), [DatePicker](/vue/components/date-picker), [DateField](/vue/components/date-field).

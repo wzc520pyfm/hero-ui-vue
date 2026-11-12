@@ -13,6 +13,8 @@ export type CalendarViewContext = {
   weeksInMonth: ComputedRef<number | undefined>;
   minValue: ComputedRef<CalendarDate>;
   maxValue: ComputedRef<CalendarDate>;
+  explicitMinValue: ComputedRef<DateValue | undefined>;
+  explicitMaxValue: ComputedRef<DateValue | undefined>;
   isDisabled: ComputedRef<boolean>;
   isReadOnly: ComputedRef<boolean>;
   isInvalid: ComputedRef<boolean>;

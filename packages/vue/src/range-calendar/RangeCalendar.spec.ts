@@ -131,4 +131,27 @@ describe("RangeCalendar", () => {
     expect(value.value?.start.day).toBe(5);
     expect(value.value?.end.day).toBe(5);
   });
+
+
+  it("applies official range-calendar--week-view and range-calendar--day-view root classes", () => {
+    const week = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultRange({ visibleDuration: { weeks: 2 } });
+        },
+      }),
+    );
+    expect(week.get("[data-slot='range-calendar']").classes()).toContain("range-calendar--week-view");
+    week.unmount();
+
+    const day = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultRange({ visibleDuration: { days: 7 } });
+        },
+      }),
+    );
+    expect(day.get("[data-slot='range-calendar']").classes()).toContain("range-calendar--day-view");
+    day.unmount();
+  });
 });

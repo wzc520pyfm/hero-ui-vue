@@ -1,14 +1,15 @@
-import { CalendarDate } from "@internationalized/date";
+import { CalendarDate, parseZonedDateTime } from "@internationalized/date";
 import { mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../i18n";
 import { DateField } from "./index";
 
 function DefaultField(extra: Record<string, unknown> = {}) {
   return h(DateField, { locale: "en-US", shouldForceLeadingZeros: true, ...extra }, () => [
     h(DateField.Group, () =>
       h(DateField.Input, null, {
-        default: (segment: { type: string }) => h(DateField.Segment, { segment }),
+        default: ({ segment }: { segment: { type: string } }) => h(DateField.Segment, { segment }),
       }),
     ),
   ]);
@@ -130,5 +131,136 @@ describe("DateField", () => {
     await editable(wrapper, "day").trigger("keydown", { key: "ArrowUp" });
     await nextTick();
     expect(value.value?.day).toBe(15);
+  });
+
+
+  it("uses the official { segment } slot payload and keeps legacy v-slot=\"segment\" compatible", () => {
+    const officialTypes: string[] = [];
+    const legacyTypes: string[] = [];
+    const official = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(DateField, { locale: "en-US" }, () =>
+              h(DateField.Group, () =>
+                h(DateField.Input, null, {
+                  default: (payload: { segment: { type: string }; type?: string }) => {
+                    officialTypes.push(payload.segment.type);
+                    return h(DateField.Segment, { segment: payload.segment });
+                  },
+                }),
+              ),
+            );
+        },
+      }),
+    );
+    official.unmount();
+    const legacy = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(DateField, { locale: "en-US" }, () =>
+              h(DateField.Group, () =>
+                h(DateField.Input, null, {
+                  default: (segment: { type: string }) => {
+                    legacyTypes.push(segment.type);
+                    return h(DateField.Segment, { segment });
+                  },
+                }),
+              ),
+            );
+        },
+      }),
+    );
+    legacy.unmount();
+    expect(officialTypes).toContain("month");
+    expect(legacyTypes).toEqual(officialTypes);
+  });
+
+  it("defaults hideTimeZone to false so a zoned value shows a time zone segment", () => {
+    const zoned = parseZonedDateTime("2024-06-15T14:30:00[America/Los_Angeles]");
+    const shown = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultField({ defaultValue: zoned, granularity: "minute" });
+        },
+      }),
+    );
+    expect(
+      shown
+        .findAll("[data-slot='date-input-group-segment']")
+        .some((item) => item.attributes("data-type") === "timeZoneName"),
+    ).toBe(true);
+    shown.unmount();
+    const hidden = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultField({ defaultValue: zoned, granularity: "minute", hideTimeZone: true });
+        },
+      }),
+    );
+    expect(
+      hidden
+        .findAll("[data-slot='date-input-group-segment']")
+        .some((item) => item.attributes("data-type") === "timeZoneName"),
+    ).toBe(false);
+    hidden.unmount();
+  });
+
+  it("marks the field invalid when the value is outside minValue / maxValue or validate fails", () => {
+    const tooEarly = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            DefaultField({
+              defaultValue: new CalendarDate(2020, 1, 1),
+              minValue: new CalendarDate(2024, 1, 1),
+            });
+        },
+      }),
+    );
+    expect(tooEarly.get("[data-slot='date-field']").attributes("data-invalid")).toBe("true");
+    tooEarly.unmount();
+
+    const custom = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            DefaultField({
+              defaultValue: new CalendarDate(2024, 6, 15),
+              validate: (value: CalendarDate | null) =>
+                value && value.day === 15 ? "The 15th is reserved." : true,
+            });
+        },
+      }),
+    );
+    expect(custom.get("[data-slot='date-field']").attributes("data-invalid")).toBe("true");
+    custom.unmount();
+  });
+
+  it("inherits locale from I18nProvider when the locale prop is omitted", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "de-DE" }, () =>
+              h(DateField, { shouldForceLeadingZeros: true, defaultValue: new CalendarDate(2024, 6, 15) }, () =>
+                h(DateField.Group, () =>
+                  h(DateField.Input, null, {
+                    default: ({ segment }: { segment: { type: string } }) =>
+                      h(DateField.Segment, { segment }),
+                  }),
+                ),
+              ),
+            );
+        },
+      }),
+    );
+    const literals = wrapper
+      .findAll("[data-slot='date-input-group-segment']")
+      .filter((item) => item.attributes("data-type") === "literal")
+      .map((item) => item.text());
+    expect(literals.join("")).toContain(".");
+    wrapper.unmount();
   });
 });

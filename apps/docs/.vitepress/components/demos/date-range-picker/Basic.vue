@@ -6,11 +6,11 @@ import { DateField, DateRangePicker, Label, RangeCalendar } from "@hero-ui-vue/v
     <Label>Trip dates</Label>
     <DateField.Group>
       <DateField.InputContainer>
-        <DateField.Input v-slot="segment" :slot="'start'">
+        <DateField.Input v-slot="{ segment }" :slot="'start'">
           <DateField.Segment :segment="segment" />
         </DateField.Input>
         <DateRangePicker.RangeSeparator />
-        <DateField.Input v-slot="segment" :slot="'end'">
+        <DateField.Input v-slot="{ segment }" :slot="'end'">
           <DateField.Segment :segment="segment" />
         </DateField.Input>
       </DateField.InputContainer>

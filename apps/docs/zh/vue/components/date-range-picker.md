@@ -17,7 +17,7 @@ description: 组合 DateField、RangeCalendar 与弹出层的日期范围选择�
 | `startName` / `endName` | 同名，隐藏表单字段 |
 | `RangeSeparator` | 默认文本 ` - ` |
 
-弹出层中的 `RangeCalendar` 会自动绑定选择器的值，并在起止日期都选定后关闭。
+弹出层中的 `RangeCalendar` 会自动绑定选择器的值，并在起止日期都选定后关闭，包括起止为同一天的情况（与官方 RAC DateRangePicker 行为一致）。`hideTimeZone` 默认值为 `false`。可传入 `locale`，或用 `I18nProvider` 包裹。DateField.Input 使用官方 `{ segment }` 作用域插槽（旧的 `v-slot="segment"` 仍然兼容）。
 
 ## 用法
 
@@ -38,11 +38,11 @@ export default () => (
     <DateField.Group>
       <DateField.InputContainer>
         <DateField.Input slot="start">
-          {(segment) => <DateField.Segment segment={segment} />}
+          {({ segment }) => <DateField.Segment segment={segment} />}
         </DateField.Input>
         <DateRangePicker.RangeSeparator />
         <DateField.Input slot="end">
-          {(segment) => <DateField.Segment segment={segment} />}
+          {({ segment }) => <DateField.Segment segment={segment} />}
         </DateField.Input>
       </DateField.InputContainer>
       <DateField.Suffix>

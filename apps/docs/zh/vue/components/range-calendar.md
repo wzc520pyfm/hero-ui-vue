@@ -17,7 +17,7 @@ description: 范围日历展示一个或多个日期网格，并允许用户选�
 | GridHeader / GridBody children | 作用域插槽 `{ day }` / `{ date }` |
 | `allowsNonContiguousRanges` | `allows-non-contiguous-ranges` |
 
-范围单元格使用官方内部的 `range-calendar__cell-button`。`data-selection-start` / `data-selection-end` 位于单元格上；内部按钮仅在起止日期设置 `data-selected`。
+范围单元格使用官方内部的 `range-calendar__cell-button`。`data-selection-start` / `data-selection-end` 位于单元格上；内部按钮仅在起止日期设置 `data-selected`。周视图与日视图会加上官方 `.range-calendar--week-view` / `.range-calendar--day-view` 类。可通过 `locale` 或继承自 `I18nProvider` 设置区域。`YearPickerGrid` 的 `visibleYears` 默认规则与 Calendar 官方行为一致。
 
 ## 用法
 
@@ -61,6 +61,6 @@ export default () => (
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[range-calendar.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/range-calendar.css)）
 
-- `.range-calendar`、`.range-calendar__cell`、`.range-calendar__cell-button`
+- `.range-calendar`、`.range-calendar--week-view`、`.range-calendar--day-view`、`.range-calendar__cell`、`.range-calendar__cell-button`
 
 相关：[Calendar](/zh/vue/components/calendar)、[DateRangePicker](/zh/vue/components/date-range-picker)。

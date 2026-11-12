@@ -1,14 +1,15 @@
-import { Time } from "@internationalized/date";
+import { parseZonedDateTime, Time } from "@internationalized/date";
 import { mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../i18n";
 import { TimeField } from "./index";
 
 function DefaultField(extra: Record<string, unknown> = {}) {
   return h(TimeField, { locale: "en-US", hourCycle: 24, shouldForceLeadingZeros: true, ...extra }, () => [
     h(TimeField.Group, () =>
       h(TimeField.Input, null, {
-        default: (segment: { type: string }) => h(TimeField.Segment, { segment }),
+        default: ({ segment }: { segment: { type: string } }) => h(TimeField.Segment, { segment }),
       }),
     ),
   ]);
@@ -76,5 +77,67 @@ describe("TimeField", () => {
       { attachTo: document.body },
     );
     expect(editable(wrapper, "second").text()).toBe("03");
+  });
+
+
+  it("defaults hideTimeZone to false and shows a time zone segment for zoned values", () => {
+    const zoned = parseZonedDateTime("2024-06-15T14:30:00[America/Los_Angeles]");
+    const shown = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultField({ defaultValue: zoned });
+        },
+      }),
+    );
+    expect(
+      shown
+        .findAll("[data-slot='date-input-group-segment']")
+        .some((item) => item.attributes("data-type") === "timeZoneName"),
+    ).toBe(true);
+    shown.unmount();
+  });
+
+  it("applies official minValue, maxValue, and validate", () => {
+    const tooLate = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            DefaultField({
+              defaultValue: new Time(18, 0),
+              maxValue: new Time(12, 0),
+            });
+        },
+      }),
+    );
+    expect(tooLate.get("[data-slot='time-field']").attributes("data-invalid")).toBe("true");
+    tooLate.unmount();
+
+    const tooEarly = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            DefaultField({
+              defaultValue: new Time(8, 0),
+              minValue: new Time(9, 0),
+            });
+        },
+      }),
+    );
+    expect(tooEarly.get("[data-slot='time-field']").attributes("data-invalid")).toBe("true");
+    tooEarly.unmount();
+
+    const custom = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            DefaultField({
+              defaultValue: new Time(11, 0),
+              validate: (value: Time | null) => (value && value.hour === 11 ? "Closed at 11." : true),
+            });
+        },
+      }),
+    );
+    expect(custom.get("[data-slot='time-field']").attributes("data-invalid")).toBe("true");
+    custom.unmount();
   });
 });

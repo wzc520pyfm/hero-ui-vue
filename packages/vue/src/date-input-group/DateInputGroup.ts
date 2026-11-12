@@ -154,8 +154,7 @@ export const DateInputGroupInput = defineComponent({
       const segments = field.getSegments(role.value);
       const content = segments.map((segment, index) => {
         const child =
-          slots.default?.(segment) ??
-          slots.default?.({ segment, index } as never) ??
+          slots.default?.({ ...segment, segment, index } as never) ??
           h(DateInputGroupSegment, { segment, index, role: role.value });
         return child;
       });

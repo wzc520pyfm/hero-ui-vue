@@ -22,6 +22,7 @@ import {
   type ValidationBehavior,
 } from "../field";
 import { createOverlayController, provideOverlayRoot } from "../overlay";
+import { resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 
 export type DateRangePickerValue = DateRangeValue | null;
@@ -50,7 +51,7 @@ const DateRangePickerRoot = defineComponent({
     locale: { type: String, default: undefined },
     granularity: { type: String as PropType<DateGranularity>, default: "day" },
     hourCycle: { type: Number as PropType<HourCycle>, default: undefined },
-    hideTimeZone: { type: Boolean, default: true },
+    hideTimeZone: { type: Boolean, default: false },
     shouldForceLeadingZeros: { type: Boolean, default: false },
     minValue: { type: Object as PropType<DateValue>, default: undefined },
     maxValue: { type: Object as PropType<DateValue>, default: undefined },
@@ -113,7 +114,7 @@ const DateRangePickerRoot = defineComponent({
 
     const fieldState = useDateFieldState({
       kind: "date",
-      locale: () => props.locale,
+      locale: () => resolveLocale(props.locale),
       granularity: () => props.granularity,
       hourCycle: () => props.hourCycle,
       shouldForceLeadingZeros: () => props.shouldForceLeadingZeros,
@@ -162,7 +163,7 @@ const DateRangePickerRoot = defineComponent({
       isDateUnavailable: props.isDateUnavailable,
       isDisabled,
       isReadOnly: computed(() => props.isReadOnly),
-      locale: computed(() => props.locale),
+      locale: computed(() => resolveLocale(props.locale)),
       closeOnComplete: () => controller.close(),
     };
     provide(datePickerBindingKey, binding);

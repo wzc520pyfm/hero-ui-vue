@@ -1,13 +1,15 @@
 import { timeFieldVariants } from "@heroui/styles";
-import { computed, defineComponent, h, provide, type PropType } from "vue";
+import { computed, defineComponent, h, onBeforeUnmount, provide, watch, type PropType } from "vue";
 import {
   createFieldContext,
   fieldContextKey,
+  runValidate,
   useControllableValue,
   useInheritedDisabled,
   useOptionalForm,
   type ValidationBehavior,
 } from "../field";
+import { resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { dateFieldStateKey } from "../date-input-group/context";
 import {
@@ -35,8 +37,10 @@ const TimeFieldRoot = defineComponent({
     locale: { type: String, default: undefined },
     granularity: { type: String as PropType<TimeGranularity>, default: "minute" },
     hourCycle: { type: Number as PropType<HourCycle>, default: undefined },
-    hideTimeZone: { type: Boolean, default: true },
+    hideTimeZone: { type: Boolean, default: false },
     shouldForceLeadingZeros: { type: Boolean, default: false },
+    minValue: { type: Object as PropType<TimeValue>, default: undefined },
+    maxValue: { type: Object as PropType<TimeValue>, default: undefined },
     isDisabled: { type: Boolean as PropType<boolean | undefined>, default: undefined },
     isReadOnly: { type: Boolean, default: false },
     isRequired: { type: Boolean, default: false },
@@ -46,6 +50,7 @@ const TimeFieldRoot = defineComponent({
     autoComplete: { type: String, default: undefined },
     fullWidth: { type: Boolean, default: false },
     validationBehavior: { type: String as PropType<ValidationBehavior>, default: undefined },
+    validate: { type: Function as PropType<(value: TimeValue | null) => string | string[] | true | null | undefined>, default: undefined },
   },
   emits: {
     "update:modelValue": (_value: TimeValue | null) => true,
@@ -82,9 +87,43 @@ const TimeFieldRoot = defineComponent({
       }),
     });
     provide(fieldContextKey, field);
+
+    function applyValidate(value: TimeValue | null) {
+      const errors = [...runValidate(props.validate, value)];
+      if (value && props.minValue && value.compare(props.minValue) < 0) {
+        errors.push("Value must be the minimum value or later.");
+      }
+      if (value && props.maxValue && value.compare(props.maxValue) > 0) {
+        errors.push("Value must be the maximum value or earlier.");
+      }
+      field.setCustomErrors(errors);
+      return errors;
+    }
+
+    watch(
+      () => [valueState.current.value, props.minValue, props.maxValue, props.validate],
+      () => {
+        applyValidate(valueState.current.value);
+      },
+      { immediate: true },
+    );
+
+    const name = computed(() => props.name);
+    if (name.value) {
+      const unregister = form?.registerField(name.value, {
+        focus: () => field.focusInput(),
+        validate: () => {
+          const errors = applyValidate(valueState.current.value);
+          return errors.length ? errors : field.validationErrors.value;
+        },
+        getValue: () => valueState.current.value,
+      });
+      onBeforeUnmount(() => unregister?.());
+    }
+
     const state = useDateFieldState({
       kind: "time",
-      locale: () => props.locale,
+      locale: () => resolveLocale(props.locale),
       granularity: () => props.granularity,
       hourCycle: () => props.hourCycle,
       shouldForceLeadingZeros: () => props.shouldForceLeadingZeros,
@@ -118,7 +157,8 @@ const TimeFieldRoot = defineComponent({
           slots.default?.() ??
             h(DateInputGroupRoot, () =>
               h(DateInputGroupInput, null, {
-                default: (segment: unknown) => h(DateInputGroupSegment, { segment: segment as never }),
+                default: (payload: { segment: unknown }) =>
+                  h(DateInputGroupSegment, { segment: payload.segment as never }),
               }),
             ),
           props.name

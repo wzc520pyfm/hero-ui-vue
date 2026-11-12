@@ -17,7 +17,7 @@ description: 日历展示一个或多个日期网格，并允许用户选择一�
 | GridHeader / GridBody children `(day) =>` / `(date) =>` | 作用域插槽 `{ day }` / `{ date }` |
 | `NavButton slot="previous" \| "next"` | 同名 `slot` prop |
 
-`selectionMode` 为 `"single"`（默认，值是 `DateValue | null`）或 `"multiple"`（`DateValue[]`）。日期计算使用 `@internationalized/date`；`CalendarDate`、`today`、`getLocalTimeZone` 已从 `@hero-ui-vue/vue` 再导出。本移植未提供 `I18nProvider`，请传入 `locale`（以及可选的 `firstDayOfWeek`）。`visibleDuration` 支持 `{ months }`、`{ weeks }` 与 `{ days }`。YearPicker 为可选部件，默认解剖不含该面板。
+`selectionMode` 为 `"single"`（默认，值是 `DateValue | null`）或 `"multiple"`（`DateValue[]`）。日期计算使用 `@internationalized/date`；`CalendarDate`、`today`、`getLocalTimeZone` 已从 `@hero-ui-vue/vue` 再导出。可用 `I18nProvider`（Vue provide/inject，而非 React）为子树设置 `locale`，包括 Unicode 历法扩展（如 `hi-IN-u-ca-indian`）。组件自身的 `locale` prop 优先。`firstDayOfWeek` 仍是 Calendar 的 prop，与官方文档一致。`visibleDuration` 支持 `{ months }`、`{ weeks }` 与 `{ days }`；周视图与日视图会加上官方 `@heroui/styles` 中的 `.calendar--week-view` / `.calendar--day-view` 类。`YearPickerGrid` 的 `visibleYears` 与官方 v3 一致：若传入该 prop 则用之，否则在同时设置了 `minValue` 与 `maxValue` 时使用完整年份跨度，再否则为 `20`。可通过 `format`（例如 `{ year: "2-digit" }`）自定义年份文案。YearPicker 为可选部件，默认解剖不含该面板。
 
 ## 用法
 
@@ -77,7 +77,7 @@ export default () => (
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[calendar.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/calendar.css)）
 
-- `.calendar`、`.calendar__header`、`.calendar__heading`、`.calendar__nav-button`、`.calendar__grid`、`.calendar__cell`、`.calendar__cell-indicator`
+- `.calendar`、`.calendar--week-view`、`.calendar--day-view`、`.calendar__header`、`.calendar__heading`、`.calendar__nav-button`、`.calendar__grid`、`.calendar__cell`、`.calendar__cell-indicator`
 - 年份选择器：`.calendar-year-picker__trigger`、`.calendar-year-picker__year-grid`、`.calendar-year-picker__year-cell`
 
 相关：[RangeCalendar](/zh/vue/components/range-calendar)、[DatePicker](/zh/vue/components/date-picker)、[DateField](/zh/vue/components/date-field)。

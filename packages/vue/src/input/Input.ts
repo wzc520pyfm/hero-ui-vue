@@ -8,6 +8,7 @@ import {
 import { inputVariants, type InputVariants } from "@heroui/styles";
 import { useInheritedDisabled, useOptionalField } from "../field";
 import { textFieldContextKey } from "../textfield/context";
+import { comboBoxHostContextKey } from "../combo-box/context";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { useControllableValue } from "../field";
 import { collectionInputContextKey } from "../selection/host";
@@ -103,6 +104,7 @@ export const Input = defineComponent({
     const attrs = useAttrs();
     const field = useOptionalField();
     const textField = inject(textFieldContextKey, null);
+    const comboBoxHost = inject(comboBoxHostContextKey, null);
     const collectionInput = inject(collectionInputContextKey, null);
     const isDisabled = useInheritedDisabled(
       computed(() => props.disabled ?? field?.isDisabled.value),
@@ -135,7 +137,11 @@ export const Input = defineComponent({
     const isInvalid = computed(
       () => collectionInput?.isInvalid?.value ?? field?.isInvalid.value ?? false,
     );
-    const variant = computed(() => props.variant ?? textField?.variant.value);
+    // Official fallback order: explicit Input variant, then TextField context, then the
+    // ComboBox context variant set on the ComboBox root.
+    const variant = computed(
+      () => props.variant ?? textField?.variant.value ?? comboBoxHost?.variant.value,
+    );
     const name = computed(() => props.name ?? textField?.name.value ?? field?.name.value);
     const id = computed(() => props.id ?? field?.inputId);
     const autoFocus = computed(() => textField?.autoFocus.value ?? false);

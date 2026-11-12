@@ -41,6 +41,21 @@ function DefaultCombo(extra: Record<string, unknown> = {}) {
   ]);
 }
 
+function mountCombo(extra: Record<string, unknown> = {}) {
+  return mount(
+    defineComponent({
+      setup() {
+        return () => DefaultCombo(extra);
+      },
+    }),
+    { attachTo: document.body },
+  );
+}
+
+function popoverOpen(): boolean {
+  return document.querySelector("[data-slot='combo-box-popover']") !== null;
+}
+
 describe("ComboBox", () => {
   it("renders official classes and selects a value into the input", async () => {
     const value = ref<string | null>(null);
@@ -97,6 +112,62 @@ describe("ComboBox", () => {
     );
     expect(visible).toHaveLength(1);
     expect(visible[0].textContent).toContain("Kangaroo");
+    wrapper.unmount();
+  });
+
+  it("applies the root variant to the combo box input", async () => {
+    const wrapper = mountCombo({ variant: "secondary" });
+    const input = wrapper.get("input");
+    expect(input.classes()).toEqual(expect.arrayContaining(["input", "input--secondary"]));
+    wrapper.unmount();
+  });
+
+  it("defaults the combo box input to the primary variant", async () => {
+    const wrapper = mountCombo({});
+    const input = wrapper.get("input");
+    expect(input.classes()).toEqual(expect.arrayContaining(["input", "input--primary"]));
+    wrapper.unmount();
+  });
+
+  it("does not open when the filtered collection is empty and allowsEmptyCollection is false", async () => {
+    const wrapper = mountCombo({ menuTrigger: "input" });
+    const input = wrapper.get("input");
+    await input.setValue("zzz");
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    expect(popoverOpen()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("opens when allowsEmptyCollection is true even with an empty filtered collection", async () => {
+    const wrapper = mountCombo({ menuTrigger: "input", allowsEmptyCollection: true });
+    const input = wrapper.get("input");
+    await input.setValue("zzz");
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(popoverOpen()).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("closes when an open combo box has an empty filtered collection and allowsEmptyCollection is false", async () => {
+    const wrapper = mountCombo({ defaultOpen: true, defaultInputValue: "zzz" });
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    await flushPromises();
+    // Filtered collection for "zzz" is empty → the open menu must close.
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("keeps an open combo box open when allowsEmptyCollection is true and the filtered collection is empty", async () => {
+    const wrapper = mountCombo({ defaultOpen: true, defaultInputValue: "zzz", allowsEmptyCollection: true });
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(popoverOpen()).toBe(true);
     wrapper.unmount();
   });
 });

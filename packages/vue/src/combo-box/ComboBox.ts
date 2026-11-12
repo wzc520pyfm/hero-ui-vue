@@ -149,6 +149,7 @@ export const ComboBoxRoot = defineComponent({
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
     const itemText = new Map<Key, string>();
+    const itemCount = ref(0);
     const listId = `combo-list-${Math.random().toString(36).slice(2, 9)}`;
     const inputGroupEl = ref<HTMLElement | null>(null);
     const slotsMap = computed(() => comboBoxVariants({ fullWidth: props.fullWidth }));
@@ -182,6 +183,7 @@ export const ComboBoxRoot = defineComponent({
       isOpen: () => props.isOpen,
       defaultOpen: () => props.defaultOpen,
       onChange: (value) => emitOpen(emit, value),
+      canOpen: () => canOpenComboBox(),
     });
     provideOverlayRoot(controller);
     watch(inputGroupEl, (el) => {
@@ -202,6 +204,37 @@ export const ComboBoxRoot = defineComponent({
       return keys.map((key) => ({ key, textValue: itemText.get(key) ?? String(key) }));
     });
     const filterFn = computed(() => props.defaultFilter ?? defaultContains);
+    const filteredCount = computed(() => {
+      const inputValue = input.current.value;
+      let count = 0;
+      for (const textValue of itemText.values()) {
+        if (filterFn.value(textValue, inputValue)) count += 1;
+      }
+      return count;
+    });
+    // Mirrors official `useComboBoxState`: the menu may open when `allowsEmptyCollection` is
+    // set, when the filtered collection has items, or when the trigger opens the full
+    // (unfiltered) collection (menuTrigger "focus" / "manual").
+    function canOpenComboBox(): boolean {
+      if (props.allowsEmptyCollection) return true;
+      if (filteredCount.value > 0) return true;
+      // Opening via menuTrigger "focus" (focus) or "manual" (trigger press) displays the full
+      // collection, so an empty filter is not an empty collection at that point.
+      if (props.menuTrigger === "manual" || props.menuTrigger === "focus") return true;
+      // menuTrigger === "input": opening follows the filtered collection.
+      return false;
+    }
+    const closeWhenEmpty = computed(() => {
+      if (!controller.isOpen.value) return false;
+      if (props.allowsEmptyCollection) return false;
+      // Items register through the popover content; wait until the collection is populated
+      // before deciding the open menu should close on an empty filtered collection.
+      if (itemCount.value === 0) return false;
+      return filteredCount.value === 0;
+    });
+    watch(closeWhenEmpty, (shouldClose) => {
+      if (shouldClose) controller.close();
+    });
     provide(listFilterContextKey, {
       isVisible: (textValue: string) => filterFn.value(textValue, input.current.value),
     });
@@ -212,6 +245,7 @@ export const ComboBoxRoot = defineComponent({
       setSelectedKeys,
       onItemChosen,
       rememberItem: (item) => {
+        if (!itemText.has(item.key)) itemCount.value += 1;
         itemText.set(item.key, item.textValue);
       },
       listId,
@@ -239,6 +273,9 @@ export const ComboBoxRoot = defineComponent({
     });
     const host: ComboBoxHostContext = {
       slots: slotsMap,
+      // Official mapping: the root `variant` travels through ComboBox context for children
+      // (the inner Input picks it up); it is NOT passed into `comboBoxVariants({ fullWidth })`.
+      variant: computed(() => props.variant),
       isOpen: controller.isOpen,
       isDisabled: computed(() => props.isDisabled),
       isReadOnly: computed(() => props.isReadOnly),

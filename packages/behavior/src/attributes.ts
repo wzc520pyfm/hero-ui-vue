@@ -16,6 +16,8 @@ export function toHeroDataAttrs(state: InteractionState): HeroDataAttrs {
   if (state.entering) attrs["data-entering"] = "true";
   if (state.exiting) attrs["data-exiting"] = "true";
   if (state.invalid) attrs["data-invalid"] = "true";
+  if (state.open) attrs["data-open"] = "true";
+  if (state.expanded) attrs["data-expanded"] = "true";
   if (state.placement) attrs["data-placement"] = state.placement;
 
   return attrs;

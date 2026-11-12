@@ -2,6 +2,7 @@ import { computed, defineComponent, h, onMounted, provide, ref, useAttrs, type P
 import { BehaviorElement } from "@hero-ui-vue/behavior";
 import { toolbarVariants, type ToolbarVariants } from "@heroui/styles";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { isElementRtl } from "../utils/direction";
 import { toolbarContextKey, type ToolbarOrientation } from "./context";
 
 export type { ToolbarOrientation };
@@ -104,8 +105,9 @@ export const ToolbarRoot = defineComponent({
       const root = rootEl.value;
       if (!root) return;
       const horizontal = props.orientation === "horizontal";
-      const nextKey = horizontal ? "ArrowRight" : "ArrowDown";
-      const prevKey = horizontal ? "ArrowLeft" : "ArrowUp";
+      const rtl = horizontal && isElementRtl(root);
+      const nextKey = horizontal ? (rtl ? "ArrowLeft" : "ArrowRight") : "ArrowDown";
+      const prevKey = horizontal ? (rtl ? "ArrowRight" : "ArrowLeft") : "ArrowUp";
       if (
         event.key !== nextKey &&
         event.key !== prevKey &&

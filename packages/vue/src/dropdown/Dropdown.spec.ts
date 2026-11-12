@@ -117,4 +117,47 @@ describe("Dropdown", () => {
     expect(keys.value.has("serif")).toBe(true);
     wrapper.unmount();
   });
+
+
+  it("defaults popover placement to official bottom and emits CSS-required menu attrs", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Dropdown, { defaultOpen: true }, () => [
+              h(Dropdown.Trigger, () => h(Button, () => "Actions")),
+              h(Dropdown.Popover, () =>
+                h(Dropdown.Menu, { "aria-label": "Actions", selectionMode: "multiple" }, () => [
+                  h(Dropdown.Item, { id: "copy", textValue: "Copy" }, () => "Copy"),
+                  h(Dropdown.SubmenuTrigger, () => [
+                    h(Dropdown.Item, { id: "share", textValue: "Share" }, () => [
+                      "Share",
+                      h(Dropdown.SubmenuIndicator),
+                    ]),
+                    h(Dropdown.Popover, () =>
+                      h(Dropdown.Menu, { "aria-label": "Share" }, () => [
+                        h(Dropdown.Item, { id: "mail", textValue: "Mail" }, () => "Mail"),
+                      ]),
+                    ),
+                  ]),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    const popover = document.querySelector("[data-slot='dropdown-popover']");
+    expect(popover?.getAttribute("data-placement")).toBe("bottom");
+    const menu = document.querySelector("[data-slot='dropdown-menu']");
+    expect(menu?.getAttribute("data-selection-mode")).toBe("multiple");
+    const share = [...document.querySelectorAll("[data-slot='menu-item']")].find((item) =>
+      item.textContent?.includes("Share"),
+    );
+    expect(share?.getAttribute("data-has-submenu")).toBe("true");
+    expect(share?.getAttribute("data-selection-mode")).toBe("multiple");
+    wrapper.unmount();
+  });
 });

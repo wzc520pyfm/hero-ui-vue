@@ -33,6 +33,7 @@ import {
   type SelectionMode,
 } from "../selection/keys";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { isElementRtl } from "../utils/direction";
 import { computeTableWindow, resolveTableLayoutOptions } from "./virtual-window";
 import {
   DEFAULT_TABLE_LAYOUT,
@@ -446,12 +447,16 @@ export const TableContent = defineComponent({
       } else if (event.key === "ArrowUp" && rowIndex > 0) {
         event.preventDefault();
         focusAt(rowEls[rowIndex - 1]!, cellIndex);
-      } else if (event.key === "ArrowRight" && cellIndex < cells.length - 1) {
-        event.preventDefault();
-        cells[cellIndex + 1]?.focus();
-      } else if (event.key === "ArrowLeft" && cellIndex > 0) {
-        event.preventDefault();
-        cells[cellIndex - 1]?.focus();
+      } else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        const rtl = isElementRtl(rootEl);
+        const movingEnd = event.key === "ArrowRight" ? !rtl : rtl;
+        if (movingEnd && cellIndex < cells.length - 1) {
+          event.preventDefault();
+          cells[cellIndex + 1]?.focus();
+        } else if (!movingEnd && cellIndex > 0) {
+          event.preventDefault();
+          cells[cellIndex - 1]?.focus();
+        }
       }
     }
 

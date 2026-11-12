@@ -16,6 +16,8 @@ describe("toHeroDataAttrs", () => {
         entering: false,
         exiting: false,
         invalid: false,
+        open: false,
+        expanded: false,
         placement: null,
         slot: "",
       }),
@@ -37,6 +39,8 @@ describe("toHeroDataAttrs", () => {
         entering: true,
         exiting: true,
         invalid: true,
+        open: true,
+        expanded: true,
         placement: "bottom",
       }),
     ).toEqual({
@@ -52,6 +56,8 @@ describe("toHeroDataAttrs", () => {
       "data-entering": "true",
       "data-exiting": "true",
       "data-invalid": "true",
+      "data-open": "true",
+      "data-expanded": "true",
       "data-placement": "bottom",
     });
   });

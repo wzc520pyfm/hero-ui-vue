@@ -217,7 +217,7 @@ Table 同时支持 CSS 伪类和 data 属性：
 | `treeColumn` | `Key` | - | 树/展开列的列 id |
 | `expandedKeys` | `Selection` | - | 受控展开行（`v-model:expanded-keys`） |
 | `defaultExpandedKeys` | `Selection` | - | 非受控初始展开行 |
-| `keyboardNavigationBehavior` | `"tab" \| "arrow"` | `"tab"` | 为 `"arrow"` 时，方向键在单元格之间移动焦点 |
+| `keyboardNavigationBehavior` | `"tab" \| "arrow"` | `"tab"` | 为 `"arrow"` 时，方向键在单元格之间移动焦点。在 `direction: rtl` 下左右键会对调。 |
 | `class` | `string` | - | 额外 CSS 类 |
 
 事件：`@selection-change`、`@sort-change`、`@expanded-change`。
@@ -332,7 +332,7 @@ Table 同时支持 CSS 伪类和 data 属性：
 | `headingHeight` | `number` | 48 | 固定表头高度（px） |
 | `estimatedHeadingHeight` | `number` | - | 表头高度不固定时的估算值 |
 | `loaderHeight` | `number` | 48 | 加载更多元素的固定高度 |
-| `dropIndicatorThickness` | `number` | 2 | 放置指示器厚度 |
+| `dropIndicatorThickness` | `number` | 2 | 放置指示器厚度。**本移植未使用** — 尚未实现 Table 拖放。 |
 | `gap` | `number` | 0 | 项目间距 |
 | `padding` | `number` | 0 | 列表内边距 |
 

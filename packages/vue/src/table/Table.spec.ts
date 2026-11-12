@@ -596,4 +596,37 @@ describe("Table advanced", () => {
     short.unmount();
     tall.unmount();
   });
+
+
+  it("flips cell arrow keys under RTL when keyboardNavigationBehavior is arrow", async () => {
+    const wrapper = mount(BasicTable({}, { keyboardNavigationBehavior: "arrow" }), {
+      attachTo: document.body,
+    });
+    await nextTick();
+    const root = wrapper.get('[data-slot="table-content"]').element as HTMLElement;
+    const original = window.getComputedStyle;
+    window.getComputedStyle = ((el: Element, pseudo?: string) => {
+      const style = original.call(window, el, pseudo);
+      if (el === root) {
+        return new Proxy(style, {
+          get(target, prop) {
+            if (prop === "direction") return "rtl";
+            const value = Reflect.get(target, prop);
+            return typeof value === "function" ? value.bind(target) : value;
+          },
+        });
+      }
+      return style;
+    }) as typeof window.getComputedStyle;
+    const firstRow = wrapper.findAll("[data-slot='table-row']").find((row) =>
+      row.findAll("[data-slot='table-cell']").length > 0,
+    )!;
+    const cells = firstRow.findAll("[data-slot='table-cell']");
+    (cells[0]!.element as HTMLElement).focus();
+    cells[0]!.element.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+    await nextTick();
+    expect(document.activeElement).toBe(cells[1]!.element);
+    window.getComputedStyle = original;
+    wrapper.unmount();
+  });
 });

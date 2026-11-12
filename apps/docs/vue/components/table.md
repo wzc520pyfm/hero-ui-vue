@@ -219,7 +219,7 @@ Vue ports of the official Table API. There is no React Aria / RAC runtime.
 | `treeColumn` | `Key` | - | Column id used as the tree/expand column |
 | `expandedKeys` | `Selection` | - | Controlled expanded row keys (`v-model:expanded-keys`) |
 | `defaultExpandedKeys` | `Selection` | - | Uncontrolled initial expanded keys |
-| `keyboardNavigationBehavior` | `"tab" \| "arrow"` | `"tab"` | When `"arrow"`, arrow keys move focus between cells |
+| `keyboardNavigationBehavior` | `"tab" \| "arrow"` | `"tab"` | When `"arrow"`, arrow keys move focus between cells. Left/Right are flipped under `direction: rtl`. |
 | `class` | `string` | - | Additional CSS classes |
 
 Events: `@selection-change`, `@sort-change`, `@expanded-change`.
@@ -334,7 +334,7 @@ Vue ports of the official virtualization composition. Import `Virtualizer` and `
 | `headingHeight` | `number` | 48 | Fixed header height in px |
 | `estimatedHeadingHeight` | `number` | - | Estimated header height when variable |
 | `loaderHeight` | `number` | 48 | Fixed height of a load-more element |
-| `dropIndicatorThickness` | `number` | 2 | Thickness of the drop indicator |
+| `dropIndicatorThickness` | `number` | 2 | Thickness of the drop indicator. **Unused in this port** — Table drag-and-drop is not implemented. |
 | `gap` | `number` | 0 | Gap between items |
 | `padding` | `number` | 0 | Padding around the list |
 

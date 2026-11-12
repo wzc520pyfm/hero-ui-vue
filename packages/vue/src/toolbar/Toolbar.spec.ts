@@ -79,4 +79,42 @@ describe("Toolbar", () => {
     expect(document.activeElement).toBe(buttons[1]!.element);
     wrapper.unmount();
   });
+
+
+  it("flips horizontal arrow keys under RTL", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Toolbar, { "aria-label": "RTL toolbar", dir: "rtl" }, () => [
+              h(Button, { variant: "secondary" }, () => "Undo"),
+              h(Button, { variant: "secondary" }, () => "Redo"),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const root = wrapper.get('[data-slot="toolbar"]').element as HTMLElement;
+    const original = window.getComputedStyle;
+    window.getComputedStyle = ((el: Element, pseudo?: string) => {
+      const style = original.call(window, el, pseudo);
+      if (el === root) {
+        return new Proxy(style, {
+          get(target, prop) {
+            if (prop === "direction") return "rtl";
+            const value = Reflect.get(target, prop);
+            return typeof value === "function" ? value.bind(target) : value;
+          },
+        });
+      }
+      return style;
+    }) as typeof window.getComputedStyle;
+    const buttons = wrapper.findAll("button");
+    (buttons[0]!.element as HTMLButtonElement).focus();
+    await wrapper.get('[data-slot="toolbar"]').trigger("keydown", { key: "ArrowLeft" });
+    expect(document.activeElement).toBe(buttons[1]!.element);
+    window.getComputedStyle = original;
+    wrapper.unmount();
+  });
 });

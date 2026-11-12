@@ -21,6 +21,10 @@ The root only manages open state. Selection and actions live on `Dropdown.Menu`,
 
 `longPress` is a simplified ~500ms press. Official Gravity / Iconify icon demos are rewritten with text items. Section-level independently controlled `selectedKeys` is not fully ported as a separate model.
 
+Official `Dropdown.Popover` `placement` defaults to `"bottom"` (Vue previously defaulted `"bottom start"`). Official React can treat a non-Item child as an implicit trigger; Vue keeps an explicit `Dropdown.Trigger` because the default slot cannot distinguish a trigger from menu content. Do not omit `Dropdown.Trigger`.
+
+`Dropdown.Menu` emits official `data-selection-mode` when selection is not `"none"`. Menu items also emit `data-selection-mode` (required by `@heroui/styles` `.menu-item[data-selection-mode="multiple"]`) and `data-has-submenu="true"` when a submenu is present.
+
 ## Usage
 
 ```tsx

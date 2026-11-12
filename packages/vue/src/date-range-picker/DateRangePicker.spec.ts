@@ -36,11 +36,11 @@ function DefaultPicker(extra: Record<string, unknown> = {}) {
     h(DateField.Group, () => [
       h(DateField.InputContainer, () => [
         h(DateField.Input, { slot: "start" }, {
-          default: (segment: { type: string }) => h(DateField.Segment, { segment }),
+          default: ({ segment }: { segment: { type: string } }) => h(DateField.Segment, { segment }),
         }),
         h(DateRangePicker.RangeSeparator),
         h(DateField.Input, { slot: "end" }, {
-          default: (segment: { type: string }) => h(DateField.Segment, { segment }),
+          default: ({ segment }: { segment: { type: string } }) => h(DateField.Segment, { segment }),
         }),
       ]),
       h(DateField.Suffix, () =>
@@ -121,5 +121,42 @@ describe("DateRangePicker", () => {
     expect(document.querySelector("[data-slot='date-range-picker-popover']")?.getAttribute("data-exiting")).toBe("true");
     await new Promise((resolve) => setTimeout(resolve, 350));
     expect(document.querySelector("[data-slot='date-range-picker-popover']")).toBeNull();
+  });
+
+
+  it("closes when the same day is selected as both start and end, matching official RAC behavior", async () => {
+    const value = ref<DateRangePickerValue>(null);
+    wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            DefaultPicker({
+              modelValue: value.value,
+              "onUpdate:modelValue": (next: DateRangePickerValue) => {
+                value.value = next;
+              },
+            });
+        },
+      }),
+      { attachTo: document.body },
+    );
+    pointerClick(wrapper.get("[data-slot='date-range-picker-trigger']").element);
+    await nextTick();
+    await flushPromises();
+    const inMonth = (day: string) =>
+      [...document.querySelectorAll("[data-slot='range-calendar-cell']")].find(
+        (item) => item.textContent === day && item.getAttribute("data-outside-month") !== "true",
+      );
+    pointerClick(inMonth("12")!);
+    await nextTick();
+    await flushPromises();
+    expect(value.value?.start.day).toBe(12);
+    expect(document.querySelector("[data-slot='date-range-picker-popover']")).not.toBeNull();
+    pointerClick(inMonth("12")!);
+    await nextTick();
+    await flushPromises();
+    expect(value.value?.start.day).toBe(12);
+    expect(value.value?.end.day).toBe(12);
+    expect(document.querySelector("[data-slot='date-range-picker-popover']")?.getAttribute("data-exiting")).toBe("true");
   });
 });

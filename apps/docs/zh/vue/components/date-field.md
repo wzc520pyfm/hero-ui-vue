@@ -12,12 +12,12 @@ description: 日期字段允许用户通过分段输入来输入和编辑日期�
 | 官方 React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange` | `v-model` + `@change` |
-| `DateField.Input` children `(segment) =>` | 默认作用域插槽参数为 `segment` |
+| `DateField.Input` children `{(segment) => …}` | 默认作用域插槽 `{ segment }`（`v-slot="{ segment }"`）。兼容旧的 `v-slot="segment"`（载荷同时展开了分段字段） |
 | `name`（ISO 8601） | 同名，渲染隐藏 input |
 | `granularity` | 默认 `"day"` |
 | `hourCycle` | `12 \| 24`，否则由 locale 决定 |
 
-可与已提供的 [Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error) 组合。方向键增减当前分段，数字键输入，左右键在分段之间移动。
+可与已提供的 [Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error) 组合。方向键增减当前分段，数字键输入，左右键在分段之间移动。`hideTimeZone` 默认值为 `false`，与官方 DateField / TimeField 文档一致。支持 `minValue`、`maxValue` 与 `validate`。未传入 `locale` 时会继承 `I18nProvider`。
 
 ## 用法
 
@@ -37,7 +37,7 @@ export default () => (
     <Label />
     <DateField.Group>
       <DateField.Input>
-        {(segment) => <DateField.Segment segment={segment} />}
+        {({ segment }) => <DateField.Segment segment={segment} />}
       </DateField.Input>
     </DateField.Group>
     <Description />

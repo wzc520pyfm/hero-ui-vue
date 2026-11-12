@@ -35,7 +35,7 @@ function DefaultPicker(extra: Record<string, unknown> = {}) {
   return h(DatePicker, { locale: "en-US", shouldForceLeadingZeros: true, ...extra }, () => [
     h(DateField.Group, () => [
       h(DateField.Input, null, {
-        default: (segment: { type: string }) => h(DateField.Segment, { segment }),
+        default: ({ segment }: { segment: { type: string } }) => h(DateField.Segment, { segment }),
       }),
       h(DateField.Suffix, () =>
         h(DatePicker.Trigger, () => h(DatePicker.TriggerIndicator)),

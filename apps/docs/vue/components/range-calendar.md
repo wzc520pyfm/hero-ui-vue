@@ -17,7 +17,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | GridHeader / GridBody children | scoped slots `{ day }` / `{ date }` |
 | `allowsNonContiguousRanges` | `allows-non-contiguous-ranges` |
 
-Range cells use the official inner `range-calendar__cell-button`. `data-selection-start` / `data-selection-end` are set on the cell; `data-selected` on the inner button is applied only at the start and end.
+Range cells use the official inner `range-calendar__cell-button`. `data-selection-start` / `data-selection-end` are set on the cell; `data-selected` on the inner button is applied only at the start and end. Week and day views apply official `.range-calendar--week-view` / `.range-calendar--day-view` classes. Locale can be set with `locale` or inherited from `I18nProvider`. `YearPickerGrid` `visibleYears` follows the same official default as Calendar.
 
 ## Usage
 
@@ -61,6 +61,6 @@ export default () => (
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([range-calendar.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/range-calendar.css))
 
-- `.range-calendar`, `.range-calendar__cell`, `.range-calendar__cell-button`
+- `.range-calendar`, `.range-calendar--week-view`, `.range-calendar--day-view`, `.range-calendar__cell`, `.range-calendar__cell-button`
 
 Related: [Calendar](/vue/components/calendar), [DateRangePicker](/vue/components/date-range-picker).

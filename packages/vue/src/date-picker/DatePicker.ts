@@ -39,6 +39,7 @@ import {
   type OverlayPlacement,
 } from "../overlay";
 import { surfaceContextKey, type SurfaceContext } from "../surface/Surface";
+import { resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { dateFieldStateKey } from "../date-input-group/context";
 import { isoString } from "../date-input-group/segments";
@@ -73,7 +74,7 @@ const DatePickerRoot = defineComponent({
     locale: { type: String, default: undefined },
     granularity: { type: String as PropType<DateGranularity>, default: "day" },
     hourCycle: { type: Number as PropType<HourCycle>, default: undefined },
-    hideTimeZone: { type: Boolean, default: true },
+    hideTimeZone: { type: Boolean, default: false },
     shouldForceLeadingZeros: { type: Boolean, default: false },
     minValue: { type: Object as PropType<DateValue>, default: undefined },
     maxValue: { type: Object as PropType<DateValue>, default: undefined },
@@ -134,7 +135,7 @@ const DatePickerRoot = defineComponent({
 
     const fieldState = useDateFieldState({
       kind: "date",
-      locale: () => props.locale,
+      locale: () => resolveLocale(props.locale),
       granularity: () => props.granularity,
       hourCycle: () => props.hourCycle,
       shouldForceLeadingZeros: () => props.shouldForceLeadingZeros,
@@ -160,7 +161,7 @@ const DatePickerRoot = defineComponent({
       isDateUnavailable: props.isDateUnavailable,
       isDisabled,
       isReadOnly: computed(() => props.isReadOnly),
-      locale: computed(() => props.locale),
+      locale: computed(() => resolveLocale(props.locale)),
       closeOnComplete: () => controller.close(),
     };
     provide(datePickerBindingKey, binding);

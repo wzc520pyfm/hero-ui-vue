@@ -12,11 +12,11 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | Official React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange` (`TimeValue`) | `v-model` + `@change` |
-| `TimeField.Input` children `(segment) =>` | default scoped slot receives `segment` |
+| `TimeField.Input` children `{(segment) => …}` | default scoped slot `{ segment }` (`v-slot="{ segment }"`). Legacy `v-slot="segment"` still works because the payload also spreads segment fields |
 | `granularity` | default `"minute"`; `"second"` shows a seconds segment |
 | `hourCycle` | `12 \| 24`, otherwise from the locale |
 
-`Time`, `CalendarDateTime`, and `ZonedDateTime` are valid `TimeValue`s and are re-exported from `@hero-ui-vue/vue`.
+`Time`, `CalendarDateTime`, and `ZonedDateTime` are valid `TimeValue`s and are re-exported from `@hero-ui-vue/vue`. Official `minValue`, `maxValue`, and `validate` are supported. `hideTimeZone` defaults to `false`. When `locale` is omitted, the field inherits `I18nProvider`.
 
 ## Usage
 
@@ -36,7 +36,7 @@ export default () => (
     <Label />
     <TimeField.Group>
       <TimeField.Input>
-        {(segment) => <TimeField.Segment segment={segment} />}
+        {({ segment }) => <TimeField.Segment segment={segment} />}
       </TimeField.Input>
     </TimeField.Group>
     <Description />

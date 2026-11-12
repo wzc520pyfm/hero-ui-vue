@@ -6,6 +6,7 @@ import {
 } from "@internationalized/date";
 import { computed, defineComponent, h, inject, provide, ref, type PropType } from "vue";
 import { useControllableValue } from "../field/use-controllable";
+import { resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
   calendarViewContextKey,
@@ -33,7 +34,6 @@ import {
   alignVisibleStart,
   asCalendarDate,
   clampDate,
-  defaultLocale,
   isDateInVisible,
   resolveDuration,
   resolveMinMax,
@@ -89,7 +89,7 @@ const RangeCalendarRoot = defineComponent({
   },
   setup(props, { attrs, emit, slots }) {
     const picker = inject(datePickerBindingKey, null);
-    const locale = computed(() => props.locale || picker?.locale.value || defaultLocale());
+    const locale = computed(() => resolveLocale(props.locale || picker?.locale.value));
     const duration = computed(() => resolveDuration(props.visibleDuration));
     const minValue = computed(() => props.minValue ?? picker?.minValue.value);
     const maxValue = computed(() => props.maxValue ?? picker?.maxValue.value);
@@ -97,6 +97,7 @@ const RangeCalendarRoot = defineComponent({
     const isDisabled = computed(() => props.isDisabled || (picker?.isDisabled.value ?? false));
     const isReadOnly = computed(() => props.isReadOnly || (picker?.isReadOnly.value ?? false));
     const anchorDate = ref<DateValue | null>(null);
+    let completingSelection = false;
 
     const valueState = useControllableValue<RangeCalendarValue>({
       modelValue: () =>
@@ -109,7 +110,7 @@ const RangeCalendarRoot = defineComponent({
         emit("change", value);
         if (picker) {
           picker.setRangeValue(value);
-          if (value && asCalendarDate(value.start).compare(asCalendarDate(value.end)) !== 0) {
+          if (completingSelection) {
             picker.closeOnComplete();
           }
         }
@@ -236,7 +237,12 @@ const RangeCalendarRoot = defineComponent({
         end = swap;
       }
       if (!props.allowsNonContiguousRanges && rangeHasUnavailable(start, end)) return;
-      valueState.set({ start, end });
+      completingSelection = true;
+      try {
+        valueState.set({ start, end });
+      } finally {
+        completingSelection = false;
+      }
       anchorDate.value = null;
     }
 
@@ -282,6 +288,8 @@ const RangeCalendarRoot = defineComponent({
       weeksInMonth: computed(() => props.weeksInMonth),
       minValue: computed(() => bounds.value.min),
       maxValue: computed(() => bounds.value.max),
+      explicitMinValue: computed(() => minValue.value),
+      explicitMaxValue: computed(() => maxValue.value),
       isDisabled,
       isReadOnly,
       isInvalid: computed(() => props.isInvalid),
@@ -315,7 +323,11 @@ const RangeCalendarRoot = defineComponent({
         "div",
         {
           ...omitClass(attrs as Record<string, unknown>),
-          class: rangeSlots.base({ class: normalizeClass(attrs.class) }),
+          class: normalizeClass([
+            rangeSlots.base({ class: normalizeClass(attrs.class) }),
+            props.visibleDuration?.weeks != null ? "range-calendar--week-view" : undefined,
+            props.visibleDuration?.days != null ? "range-calendar--day-view" : undefined,
+          ]),
           "data-slot": "range-calendar",
           "data-disabled": isDisabled.value ? "true" : undefined,
           "data-invalid": props.isInvalid ? "true" : undefined,

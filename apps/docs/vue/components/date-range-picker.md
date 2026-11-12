@@ -17,7 +17,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `startName` / `endName` | same, hidden form inputs |
 | `RangeSeparator` | default text ` - ` |
 
-The popover `RangeCalendar` binds to the picker value automatically and closes once both ends of the range are selected.
+The popover `RangeCalendar` binds to the picker value automatically and closes once both ends of the range are selected, including when the start and end are the same day (matching official RAC DateRangePicker behavior). `hideTimeZone` defaults to `false`. Pass `locale`, or wrap the tree in `I18nProvider`. DateField.Input uses the official `{ segment }` scoped slot (legacy `v-slot="segment"` remains compatible).
 
 ## Usage
 
@@ -38,11 +38,11 @@ export default () => (
     <DateField.Group>
       <DateField.InputContainer>
         <DateField.Input slot="start">
-          {(segment) => <DateField.Segment segment={segment} />}
+          {({ segment }) => <DateField.Segment segment={segment} />}
         </DateField.Input>
         <DateRangePicker.RangeSeparator />
         <DateField.Input slot="end">
-          {(segment) => <DateField.Segment segment={segment} />}
+          {({ segment }) => <DateField.Segment segment={segment} />}
         </DateField.Input>
       </DateField.InputContainer>
       <DateField.Suffix>

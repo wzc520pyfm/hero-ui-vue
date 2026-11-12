@@ -546,7 +546,16 @@ export const CalendarYearPickerGridBody = defineComponent({
       const minY = view.minValue.value.year;
       const maxY = view.maxValue.value.year;
       const focusedYear = view.focusedDate.value.year;
-      const requested = options.value.visibleYears ?? 20;
+      let requested = options.value.visibleYears;
+      if (requested == null) {
+        const explicitMin = view.explicitMinValue.value;
+        const explicitMax = view.explicitMaxValue.value;
+        // Official YearPickerGrid: prop, else full span when both min and max are set, else 20.
+        requested =
+          explicitMin && explicitMax
+            ? Math.max(explicitMax.year - explicitMin.year + 1, 1)
+            : 20;
+      }
       const count = Math.min(Math.max(requested, 1), Math.max(maxY - minY + 1, 1));
       let start = focusedYear - Math.floor(count / 2);
       if (start < minY) start = minY;
@@ -571,13 +580,14 @@ export const CalendarYearPickerCell = defineComponent({
   setup(props, { slots }) {
     const attrs = useAttrs();
     const view = useView();
+    const options = inject(yearPickerOptionsKey, computed(() => ({ visibleYears: undefined as number | undefined, format: undefined as Intl.DateTimeFormatOptions | undefined })));
     const isDisabled = computed(() => {
       if (view.isDisabled.value) return true;
       return props.year < view.minValue.value.year || props.year > view.maxValue.value.year;
     });
     const isSelected = computed(() => view.focusedDate.value.year === props.year);
     const label = computed(() =>
-      new Intl.DateTimeFormat(view.locale.value, { year: "numeric" }).format(
+      new Intl.DateTimeFormat(view.locale.value, options.value.format ?? { year: "numeric" }).format(
         new Date(props.year, 0, 1),
       ),
     );

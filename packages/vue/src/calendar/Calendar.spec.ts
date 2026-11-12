@@ -2,6 +2,7 @@ import { CalendarDate } from "@internationalized/date";
 import { mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../i18n";
 import { Calendar } from "./index";
 
 function pointerClick(el: Element) {
@@ -235,5 +236,143 @@ describe("Calendar", () => {
     pointerClick(day("20").element);
     await nextTick();
     expect(value.value).toBeNull();
+  });
+
+
+  it("applies official calendar--week-view and calendar--day-view root classes", () => {
+    const week = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultCalendar({ visibleDuration: { weeks: 2 } });
+        },
+      }),
+    );
+    expect(week.get("[data-slot='calendar']").classes()).toContain("calendar--week-view");
+    expect(week.get("[data-slot='calendar']").classes()).not.toContain("calendar--day-view");
+    week.unmount();
+
+    const day = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultCalendar({ visibleDuration: { days: 7 } });
+        },
+      }),
+    );
+    expect(day.get("[data-slot='calendar']").classes()).toContain("calendar--day-view");
+    expect(day.get("[data-slot='calendar']").classes()).not.toContain("calendar--week-view");
+    day.unmount();
+  });
+
+  it("inherits locale from I18nProvider when the calendar locale prop is omitted", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "de-DE" }, () =>
+              h(Calendar, { defaultFocusedValue: june }, () => [
+                h(Calendar.Header, () => [
+                  h(Calendar.Heading),
+                  h(Calendar.NavButton, { slot: "previous" }),
+                  h(Calendar.NavButton, { slot: "next" }),
+                ]),
+                h(Calendar.Grid, () => [h(Calendar.GridHeader), h(Calendar.GridBody)]),
+              ]),
+            );
+        },
+      }),
+    );
+    expect(wrapper.get("[data-slot='calendar-heading']").text()).toMatch(/Juni 2024/);
+    wrapper.unmount();
+  });
+
+  it("defaults YearPickerGrid visibleYears to 20, or the min/max year span, and honors format", async () => {
+    const open = ref(true);
+    const defaultCount = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Calendar,
+              {
+                locale: "en-US",
+                defaultFocusedValue: june,
+                isYearPickerOpen: open.value,
+              },
+              () => [
+                h(Calendar.Header, () => [
+                  h(Calendar.Heading),
+                  h(Calendar.YearPickerTrigger, () => [
+                    h(Calendar.YearPickerTriggerHeading),
+                    h(Calendar.YearPickerTriggerIndicator),
+                  ]),
+                ]),
+                h(Calendar.Grid, () => [h(Calendar.GridHeader), h(Calendar.GridBody)]),
+                h(Calendar.YearPickerGrid, () => h(Calendar.YearPickerGridBody)),
+              ],
+            );
+        },
+      }),
+    );
+    expect(defaultCount.findAll("[data-slot='calendar-year-picker-year-cell']")).toHaveLength(20);
+    defaultCount.unmount();
+
+    const span = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Calendar,
+              {
+                locale: "en-US",
+                defaultFocusedValue: june,
+                isYearPickerOpen: true,
+                minValue: new CalendarDate(2020, 1, 1),
+                maxValue: new CalendarDate(2025, 12, 31),
+              },
+              () => [
+                h(Calendar.Header, () => h(Calendar.Heading)),
+                h(Calendar.Grid, () => [h(Calendar.GridHeader), h(Calendar.GridBody)]),
+                h(Calendar.YearPickerGrid, () => h(Calendar.YearPickerGridBody)),
+              ],
+            );
+        },
+      }),
+    );
+    const spanYears = span.findAll("[data-slot='calendar-year-picker-year-cell']");
+    expect(spanYears).toHaveLength(6);
+    expect(spanYears.map((item) => item.text())).toEqual(["2020", "2021", "2022", "2023", "2024", "2025"]);
+    span.unmount();
+
+    const formatted = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Calendar,
+              {
+                locale: "en-US",
+                defaultFocusedValue: june,
+                isYearPickerOpen: true,
+                minValue: new CalendarDate(2024, 1, 1),
+                maxValue: new CalendarDate(2025, 12, 31),
+              },
+              () => [
+                h(Calendar.Header, () => h(Calendar.Heading)),
+                h(Calendar.Grid, () => [h(Calendar.GridHeader), h(Calendar.GridBody)]),
+                h(
+                  Calendar.YearPickerGrid,
+                  { format: { year: "2-digit" } },
+                  () => h(Calendar.YearPickerGridBody),
+                ),
+              ],
+            );
+        },
+      }),
+    );
+    expect(formatted.findAll("[data-slot='calendar-year-picker-year-cell']").map((item) => item.text())).toEqual([
+      "24",
+      "25",
+    ]);
+    formatted.unmount();
   });
 });

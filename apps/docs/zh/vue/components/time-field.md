@@ -12,11 +12,11 @@ description: 时间字段允许用户通过分段输入来输入和编辑时间�
 | 官方 React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange`（`TimeValue`） | `v-model` + `@change` |
-| `TimeField.Input` children `(segment) =>` | 默认作用域插槽参数为 `segment` |
+| `TimeField.Input` children `{(segment) => …}` | 默认作用域插槽 `{ segment }`（`v-slot="{ segment }"`）。兼容旧的 `v-slot="segment"`（载荷同时展开了分段字段） |
 | `granularity` | 默认 `"minute"`；`"second"` 会显示秒分段 |
 | `hourCycle` | `12 \| 24`，否则由 locale 决定 |
 
-`Time`、`CalendarDateTime` 与 `ZonedDateTime` 都是有效的 `TimeValue`，并从 `@hero-ui-vue/vue` 再导出。
+`Time`、`CalendarDateTime` 与 `ZonedDateTime` 都是有效的 `TimeValue`，并从 `@hero-ui-vue/vue` 再导出。支持官方的 `minValue`、`maxValue` 与 `validate`。`hideTimeZone` 默认值为 `false`。未传入 `locale` 时会继承 `I18nProvider`。
 
 ## 用法
 
@@ -36,7 +36,7 @@ export default () => (
     <Label />
     <TimeField.Group>
       <TimeField.Input>
-        {(segment) => <TimeField.Segment segment={segment} />}
+        {({ segment }) => <TimeField.Segment segment={segment} />}
       </TimeField.Input>
     </TimeField.Group>
     <Description />

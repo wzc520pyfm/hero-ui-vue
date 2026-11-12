@@ -159,7 +159,7 @@ export function buildSegments(options: {
     options.granularity,
     hourCycle,
     options.shouldForceLeadingZeros ?? false,
-    options.hideTimeZone ?? true,
+    options.hideTimeZone ?? false,
     options.value ?? options.placeholderValue ?? null,
   );
   const jsDate = toJsDate(options.value, options.placeholderValue ?? null);

@@ -17,7 +17,7 @@ Autocomplete is closer to Select on the trigger (`Trigger` / `Value` / `ClearBut
 | `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
 | `placeholder` | default `"Select an item"` |
 | `Autocomplete.Filter` `filter` / `inputValue` / `onInputChange` | `filter` + `v-model:input-value` + `@input-change` |
-| `useFilter` from `@heroui/react` | `useFilter` from `@hero-ui-vue/vue` (`contains` / `startsWith` / `endsWith`, `sensitivity` default `"base"`) |
+| `useFilter` from `@heroui/react` | `useFilter` from `@hero-ui-vue/vue` (`contains` / `startsWith` / `endsWith`, `sensitivity` default `"base"`). Implemented with `Intl.Collator({ usage: "search" })` so `"base"` vs `"accent"` differ (accents are ignored only for `"base"`). |
 | `onClear` | `@clear` |
 
 `Autocomplete.Trigger` renders a `div` (official Group) so `ClearButton` can be a real `button`. Official `EmptyState` / virtualization examples are omitted.

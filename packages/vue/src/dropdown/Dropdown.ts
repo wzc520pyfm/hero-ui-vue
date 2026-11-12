@@ -182,7 +182,7 @@ export const DropdownPopover = defineComponent({
   name: "HeroDropdownPopover",
   inheritAttrs: false,
   props: {
-    placement: { type: String as PropType<OverlayPlacement>, default: "bottom start" },
+    placement: { type: String as PropType<OverlayPlacement>, default: "bottom" },
     offset: { type: Number, default: 8 },
     shouldFlip: { type: Boolean, default: true },
     portalContainer: { type: Object as PropType<HTMLElement | string | null>, default: null },
@@ -403,6 +403,7 @@ export const DropdownMenu = defineComponent({
             .filter(Boolean)
             .join(" "),
           "data-slot": "dropdown-menu",
+          "data-selection-mode": props.selectionMode !== "none" ? props.selectionMode : undefined,
           role: "menu",
           tabindex: focusedKey.value == null ? 0 : -1,
           "aria-multiselectable": props.selectionMode === "multiple" ? "true" : undefined,
@@ -513,7 +514,13 @@ export const DropdownItem = defineComponent({
             pressed: isPressed.value,
             hovered: isHovered.value,
             focusVisible: isFocusVisible.value,
+            open: hasSubmenu.value ? Boolean(submenuOpen(submenu)) : undefined,
           }),
+          "data-selection-mode":
+            menu?.selectionMode.value && menu.selectionMode.value !== "none"
+              ? menu.selectionMode.value
+              : undefined,
+          "data-has-submenu": hasSubmenu.value ? "true" : undefined,
         },
         () => slots.default?.(renderProps) ?? slots.default?.(),
       );

@@ -19,6 +19,8 @@ export interface HeroDataAttrs {
   "data-exiting"?: "true";
   "data-placement"?: string;
   "data-invalid"?: "true";
+  "data-open"?: "true";
+  "data-expanded"?: "true";
 }
 
 export interface InteractionState {
@@ -35,6 +37,8 @@ export interface InteractionState {
   exiting?: boolean;
   invalid?: boolean;
   placement?: string | null;
+  open?: boolean;
+  expanded?: boolean;
 }
 
 export type PointerType = "mouse" | "pen" | "touch" | "keyboard";

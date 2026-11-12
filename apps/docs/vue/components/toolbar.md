@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `aria-label` / `aria-labelledby` | same attributes |
 | children / render props | default slot (scoped `{ orientation }`) |
 
-`Separator` inside a Toolbar uses the inverted orientation when `orientation` is omitted (horizontal toolbar → vertical separator). `ToggleButtonGroup` inside a Toolbar inherits the toolbar orientation when its own `orientation` is omitted. Arrow keys move focus (`ArrowRight`/`ArrowLeft` when horizontal, `ArrowDown`/`ArrowUp` when vertical, plus `Home`/`End`).
+`Separator` inside a Toolbar uses the inverted orientation when `orientation` is omitted (horizontal toolbar → vertical separator). `ToggleButtonGroup` inside a Toolbar inherits the toolbar orientation when its own `orientation` is omitted. Arrow keys move focus (`ArrowRight`/`ArrowLeft` when horizontal, `ArrowDown`/`ArrowUp` when vertical, plus `Home`/`End`). In a horizontal toolbar, Left/Right are flipped when the toolbar (or an ancestor) is `direction: rtl`, matching official RTL behavior.
 
 Official Iconify icons in toolbar demos are replaced with short text labels (`B` / `I` / `U`, `Copy` / `Cut`, `Undo` / `Redo`) so examples only import symbols exported from `@hero-ui-vue/vue`.
 

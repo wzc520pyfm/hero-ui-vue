@@ -17,7 +17,7 @@ Autocomplete 的触发器更接近 Select（`Trigger` / `Value` / `ClearButton` 
 | `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
 | `placeholder` | 默认 `"Select an item"` |
 | `Autocomplete.Filter` 的 `filter` / `inputValue` / `onInputChange` | `filter` + `v-model:input-value` + `@input-change` |
-| `useFilter`（`@heroui/react`） | `useFilter`（`@hero-ui-vue/vue`，提供 `contains` / `startsWith` / `endsWith`，`sensitivity` 默认 `"base"`） |
+| `useFilter`（`@heroui/react`） | `useFilter`（`@hero-ui-vue/vue`，提供 `contains` / `startsWith` / `endsWith`，`sensitivity` 默认 `"base"`）。使用 `Intl.Collator({ usage: "search" })`，因此 `"base"` 与 `"accent"` 会区分开（仅 `"base"` 忽略重音）。 |
 | `onClear` | `@clear` |
 
 `Autocomplete.Trigger` 渲染为 `div`（对应官方 Group），以便 `ClearButton` 使用真正的 `button`。官方 `EmptyState` / 虚拟化示例已省略。

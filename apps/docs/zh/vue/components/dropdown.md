@@ -21,6 +21,10 @@ description: 下拉菜单展示一组用户可选择的操作或选项
 
 `longPress` 为约 500ms 的简化长按。官方 Gravity / Iconify 图标示例已改写为文本项。Section 级独立受控的 `selectedKeys` 未做成完全独立的模型。
 
+官方 `Dropdown.Popover` 的 `placement` 默认为 `"bottom"`（Vue 先前默认为 `"bottom start"`）。官方 React 可以把非 Item 子节点当作隐式 Trigger；由于 Vue 默认插槽无法区分触发器与菜单内容，本移植保留显式的 `Dropdown.Trigger`，请不要省略。
+
+`Dropdown.Menu` 在选择模式不是 `"none"` 时会输出官方的 `data-selection-mode`。菜单项也会输出 `data-selection-mode`（`@heroui/styles` 的 `.menu-item[data-selection-mode="multiple"]` 需要）以及存在子菜单时的 `data-has-submenu="true"`。
+
 ## 用法
 
 ```tsx

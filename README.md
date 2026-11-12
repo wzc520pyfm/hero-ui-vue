@@ -93,10 +93,12 @@ Hero UI 官方样式同时识别伪类（`:hover`、`:active`、`:focus-visible`
 | `data-focus-visible` | Button | 键盘（或非指针）聚焦，驱动 focus ring |
 | `data-disabled` | Button（`isDisabled`） | 同时设置 `disabled` 与 `aria-disabled` |
 | `data-pending` | Button（`isPending`） | 同时设置 `aria-busy`；不锁死 `disabled`，避免丢失焦点 |
-| `data-selected` | 辅助函数已支持 | 本轮四个组件用不到，不伪造 |
-| `data-entering` / `data-exiting` | `usePresenceState` 已支持 | 留给后续 overlay 动画 |
-| `data-placement` | `usePlacement` 已支持 | 留给后续 Popover / Tooltip |
-| `data-invalid` | `useInvalid` 已支持 | 留给后续表单控件 |
+| `data-selected` | `toHeroDataAttrs({ selected })`；Select / ListBox / Table 等 | 选中时为 `"true"`，仅在为真时出现 |
+| `data-entering` / `data-exiting` | `usePresenceState` / overlay 动画 | 进入或退出过渡期间为 `"true"` |
+| `data-placement` | `usePlacement`；Popover / Tooltip / Dropdown | 字符串值，例如 `bottom` |
+| `data-invalid` | `useInvalid`；表单控件 | 校验失败时为 `"true"` |
+| `data-open` | `toHeroDataAttrs({ open })`；Popover / Dialog / Dropdown 等 | 打开时为 `"true"`，仅在为真时出现 |
+| `data-expanded` | `toHeroDataAttrs({ expanded })` | 展开时为 `"true"`；官方样式使用 `[data-expanded="true"]` |
 
 不要为了“看起来齐”而在 Button 上写空的 `data-selected` / `data-placement`。官方选择器认的是存在且（多为）`="true"`。
 

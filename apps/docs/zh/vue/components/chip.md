@@ -16,7 +16,7 @@ description: 用于显示标签、状态与分类的小型信息徽章
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -144,7 +144,7 @@ Chip 支持组合变体与颜色类（如 `.chip--secondary.chip--accent`）。�
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `default slot` | `slot content` | - | 标签内显示的内容 |
-| `className` | `string` | - | 根元素附加 CSS 类 |
+| `class` | `string` | - | 根元素附加 CSS 类 |
 | `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | 标签颜色变体 |
 | `variant` | `"primary" \| "secondary" \| "tertiary" \| "soft"` | `"secondary"` | 视觉样式变体 |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | 标签尺寸 |
@@ -154,7 +154,7 @@ Chip 支持组合变体与颜色类（如 `.chip--secondary.chip--accent`）。�
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `default slot` | `slot content` | - | 标签文本内容 |
-| `className` | `string` | - | 标签 slot 附加 CSS 类 |
+| `class` | `string` | - | 标签 slot 附加 CSS 类 |
 
 ## 相关组件
 

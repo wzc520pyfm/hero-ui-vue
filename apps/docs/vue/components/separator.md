@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
 | `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
@@ -118,6 +118,6 @@ The Separator component uses these CSS classes ([View source styles](https://git
 | `isDecorative` | `boolean` | `false` | Hides a purely visual divider from assistive technology and removes separator semantics |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | The orientation of the separator |
 | `variant` | `'default' \| 'secondary' \| 'tertiary'` | `'default'` | The visual variant of the separator |
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 

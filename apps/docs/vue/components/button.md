@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
 | `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
@@ -91,7 +91,7 @@ You can extend HeroUI components by wrapping them and adding your own custom var
 
 ### Adding Ripple Effect
 
-The Button component supports ripple effects through composition, allowing you to nest ripple components as children. This example uses [m3-ripple](https://github.com/saltyaom/m3-ripple).
+The official React demo nests `m3-ripple` (React-specific) inside `Button`. The Vue port implements the same ink ripple with a small Vue component nested in the Button's default slot — press (or keyboard-activate) to see the ripple expand from the press point.
 
 <Demo name="button/RippleEffect" />
 
@@ -170,7 +170,7 @@ The button supports both CSS pseudo-classes and data attributes for flexibility:
 | `isDisabled` | `boolean` | `false` | Whether the button is disabled |
 | `isPending` | `boolean` | `false` | Whether the button is in a loading state |
 | `isIconOnly` | `boolean` | `false` | Whether the button contains only an icon |
-| `onPress` | `(e: PressEvent) => void` | - | Handler called when the button is pressed |
+| `@press` | `(e: PressEvent) => void` | - | Handler called when the button is pressed |
 | `children` | `slot content / scoped slot (ButtonRenderProps)` | - | Button content (default slot) or scoped slot |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 

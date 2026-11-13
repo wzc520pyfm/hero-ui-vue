@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
 | `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
@@ -151,18 +151,18 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 | `rel` | `string` | - | Relationship between the current and linked documents |
 | `download` | `boolean \| string` | - | Prompts file download instead of navigation |
 | `isDisabled` | `boolean` | `false` | Disables pointer and keyboard interaction |
-| `className` | `string` | - | Custom classes merged with the default styles |
-| `default slot` | `slot content` | - | Content rendered inside the link |
-| `onPress` | `(e: PressEvent) => void` | - | Fired when the link is activated |
+| `class` | `string` | - | Custom classes merged with the default styles |
+| `default slot` | `slot content / scoped slot (LinkSlotState)` | - | Content rendered inside the link |
+| `@press` | `(e: PressEvent) => void` | - | Fired when the link is activated |
 | `autoFocus` | `boolean` | - | Whether the element should receive focus on render |
-| `render` | - | - | Not implemented for Link in this batch; the rendered element is fixed to `<a>`. |
+| `as` | `element or component` | `"a"` | Overrides the default rendered element. Maps the official React `render`. |
 
 ### Link.Icon
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `default slot` | `slot content` | - | Custom icon element; defaults to the built-in arrow icon when omitted |
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 
 ### Using with Routing Libraries
 

@@ -16,7 +16,7 @@ description: 灵活容器组件，用于分组相关内容与操作
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -135,42 +135,42 @@ Card 使用 [BEM](https://bem.info/en/methodology/) 命名以实现可预测的�
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `variant` | `"transparent" \| "default" \| "secondary" \| "tertiary"` | `"default"` | 表示 prominence 级别的语义变体 |
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `slot content` | - | 卡片内容 |
 
 ### Card.Header
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `slot content` | - | 头部内容 |
 
 ### Card.Title
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `slot content` | - | 标题内容（渲染为 `h3`） |
 
 ### Card.Description
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `slot content` | - | 描述内容（渲染为 `p`） |
 
 ### Card.Content
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `slot content` | - | 主要内容 |
 
 ### Card.Footer
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `slot content` | - | 页脚内容 |
 
 ## 无障碍

@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { defineComponent, nextTick, ref } from "vue";
+import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { Button } from "./Button";
 
@@ -131,5 +131,59 @@ describe("Button", () => {
     expect(wrapper.get("button").attributes("data-focused")).toBe("true");
     expect(wrapper.get("button").attributes("data-focus-visible")).toBe("true");
     wrapper.unmount();
+  });
+
+  it("renders a custom `as` host (official `render` mapping)", async () => {
+    // Mirrors the official render-function demo: a custom host element that
+    // keeps Button styles, state and press behavior.
+    const wrapper = mount(Button, {
+      props: { as: "a", href: "https://heroui.com" },
+      slots: { default: "Press me" },
+    });
+    const el = wrapper.get("a");
+    expect(el.classes()).toContain("button");
+    expect(el.attributes("href")).toBe("https://heroui.com");
+    // Anchor hosts must not receive an invalid `type` attribute.
+    expect(el.attributes("type")).toBeUndefined();
+    pointerDown(el.element);
+    await nextTick();
+    expect(el.attributes("data-pressed")).toBe("true");
+    pointerUp(el.element);
+    await nextTick();
+    expect(el.attributes("data-pressed")).toBeUndefined();
+  });
+
+  it("renders a custom `as` component host with attrs and scoped state", async () => {
+    const RouterLink = defineComponent({
+      name: "RouterLink",
+      props: { to: { type: String, default: undefined } },
+      inheritAttrs: false,
+      setup(props, { slots, attrs }) {
+        return () =>
+          h("a", { href: props.to, "data-testid": "router-link", ...attrs }, slots.default?.());
+      },
+    });
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Button,
+            { as: RouterLink as unknown as object, to: "/privacy-policy" },
+            {
+              default: ({ isPressed }: { isPressed: boolean }) =>
+                `{{ isPressed }: ${isPressed ? "pressed" : "idle"}}`,
+            },
+          );
+      },
+    });
+    const wrapper = mount(Host);
+    const el = wrapper.get('[data-testid="router-link"]');
+    expect(el.element.tagName).toBe("A");
+    expect(el.attributes("href")).toBe("/privacy-policy");
+    expect(el.classes()).toContain("button");
+    expect(el.text()).toBe("{{ isPressed }: idle}");
+    pointerDown(el.element);
+    await nextTick();
+    expect(el.text()).toBe("{{ isPressed }: pressed}");
   });
 });

@@ -207,7 +207,7 @@ Checkbox 组件使用以下 CSS 类（[查看源码样式](https://github.com/he
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `children` | `slot content / scoped slot (CheckboxButtonRenderProps)` | - | 按钮内容（控件 + 标签）或按钮 scoped slot |
-| `className` | `string \| (values: CheckboxButtonRenderProps) => string` | - | 应用于可点击 label 的类 |
+| `class` | `string \| (values: CheckboxButtonRenderProps) => string` | - | 应用于可点击 label 的类 |
 
 ### CheckboxFieldRenderProps
 

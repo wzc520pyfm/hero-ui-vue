@@ -187,7 +187,7 @@ InputOTP 基于 [input-otp](https://github.com/guilhermerodz/input-otp) 库构�
 | `value` | `string` | - | 受控值（未提供则为非受控） |
 | `onChange` | `(value: string) => void` | - | 值变化时的回调 |
 | `onComplete` | `(value: string) => void` | - | 所有 slot 填满时的回调 |
-| `className` | `string` | - | 容器的附加 CSS 类 |
+| `class` | `string` | - | 容器的附加 CSS 类 |
 | `containerClassName` | `string` | - | 内部容器的 CSS 类 |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体。`primary` 为默认带阴影样式；`secondary` 为低强调无阴影，适用于 Surface 内 |
 | `default slot` | `slot content` | - | InputOTP.Group、InputOTP.Slot 与 InputOTP.Separator 组件 |
@@ -222,7 +222,7 @@ InputOTP 基于 [input-otp](https://github.com/guilhermerodz/input-otp) 库构�
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
-| `className` | `string` | - | 组的附加 CSS 类 |
+| `class` | `string` | - | 组的附加 CSS 类 |
 | `default slot` | `slot content` | - | InputOTP.Slot 组件 |
 
 ### InputOTP.Slot
@@ -230,13 +230,13 @@ InputOTP 基于 [input-otp](https://github.com/guilhermerodz/input-otp) 库构�
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
 | `index` | `number` | - | **必填。** slot 的从零开始索引 |
-| `className` | `string` | - | slot 的附加 CSS 类 |
+| `class` | `string` | - | slot 的附加 CSS 类 |
 
 ### InputOTP.Separator
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
-| `className` | `string` | - | 分隔符的附加 CSS 类 |
+| `class` | `string` | - | 分隔符的附加 CSS 类 |
 
 ### Exported Patterns
 

@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
 | `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
@@ -104,5 +104,5 @@ The Spinner component uses these CSS classes ([View source styles](https://githu
 |------|------|---------|-------------|
 | `size` | `"sm" \| "md" \| "lg" \| "xl"` | `"md"` | Size of the spinner |
 | `color` | `"current" \| "accent" \| "success" \| "warning" \| "danger"` | `"accent"` | Color variant of the spinner |
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 

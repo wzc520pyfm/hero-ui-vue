@@ -196,7 +196,7 @@ export const Button = defineComponent({
             focusProps.onBlur(event);
           },
           as: props.as,
-          type: props.type,
+          type: props.as === "button" ? props.type : undefined,
           class: className.value,
           ...dataAttrs.value,
           disabled: props.as === "button" ? disabled || undefined : undefined,

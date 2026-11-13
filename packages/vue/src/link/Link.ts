@@ -30,6 +30,15 @@ export const LinkRoot = defineComponent({
     download: { type: [Boolean, String] as PropType<boolean | string>, default: undefined },
     isDisabled: { type: Boolean, default: false },
     autoFocus: { type: Boolean, default: false },
+    /**
+     * Official React `render` maps to the Vue `as` prop. `"a"` renders the
+     * default anchor host; a string tag or component overrides it (props
+     * like `href`/`target`/`rel`/`download` are forwarded to the host).
+     */
+    as: {
+      type: [String, Object] as PropType<string | object>,
+      default: "a",
+    },
   },
   emits: {
     press: (_event: PressEvent) => true,
@@ -73,7 +82,7 @@ export const LinkRoot = defineComponent({
             pressProps.onBlur(event);
             focusProps.onBlur(event);
           },
-          as: "a",
+          as: props.as,
           href: props.isDisabled ? undefined : props.href,
           target: props.target,
           rel: props.rel,

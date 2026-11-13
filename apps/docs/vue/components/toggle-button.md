@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
 | `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
@@ -129,7 +129,7 @@ Inherits from [React Aria ToggleButton](https://react-spectrum.adobe.com/react-a
 | `defaultSelected` | `boolean` | `false` | Default selected state (uncontrolled) |
 | `isDisabled` | `boolean` | `false` | Whether the toggle button is disabled |
 | `onChange` | `(isSelected: boolean) => void` | - | Handler called when selection changes |
-| `onPress` | `(e: PressEvent) => void` | - | Handler called when the button is pressed |
+| `@press` | `(e: PressEvent) => void` | - | Handler called when the button is pressed |
 | `children` | `slot content / scoped slot (ToggleButtonRenderProps)` | - | Button content (default slot) or scoped slot |
 
 ### Render Props

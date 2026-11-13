@@ -214,7 +214,7 @@ SwitchGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `name` | `string` | - | 输入元素名称，用于提交 HTML 表单。 |
 | `value` | `string` | - | 输入元素值，用于提交 HTML 表单。 |
 | `onChange` | `(isSelected: boolean) => void` | - | Switch 值变化时的事件处理函数。 |
-| `onPress` | `(e: PressEvent) => void` | - | Switch 被按下时的事件处理函数。 |
+| `@press` | `(e: PressEvent) => void` | - | Switch 被按下时的事件处理函数。 |
 | `children` | `slot content / scoped slot (SwitchFieldRenderProps)` | - | Switch 内容或字段级渲染 prop。 |
 | `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
 
@@ -224,7 +224,7 @@ SwitchGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `children` | `slot content / scoped slot (SwitchButtonRenderProps)` | - | 按钮内容（控件 + 标签），或按钮级渲染 prop |
-| `className` | `string \| (values: SwitchButtonRenderProps) => string` | - | 应用到可点击 label 的类名 |
+| `class` | `string \| (values: SwitchButtonRenderProps) => string` | - | 应用到可点击 label 的类名 |
 
 ### SwitchFieldRenderProps
 
@@ -248,7 +248,7 @@ SwitchGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 |------|------|--------|------|
 | `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | Switch 组方向。 |
 | `default slot` | `slot content` | - | 要渲染的 Switch 项。 |
-| `className` | `string` | - | 额外的 CSS 类。 |
+| `class` | `string` | - | 额外的 CSS 类。 |
 
 ## 相关组件
 

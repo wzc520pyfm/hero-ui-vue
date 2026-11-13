@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
 | `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
@@ -135,42 +135,42 @@ Card uses [BEM](https://bem.info/en/methodology/) naming for predictable styling
 | Prop        | Type                                                      | Default      | Description                |
 | ----------- | --------------------------------------------------------- | ------------ | -------------------------- |
 | `variant`   | `"transparent" \| "default" \| "secondary" \| "tertiary"`         | `"default"` | Semantic variant indicating prominence level |
-| `className` | `string`                          | -       | Additional CSS classes     |
+| `class` | `string`                          | -       | Additional CSS classes     |
 | `children`  | `slot content`                 | -       | Card content               |
 
 ### Card.Header
 
 | Prop        | Type              | Default | Description               |
 | ----------- | ----------------- | ------- | ------------------------- |
-| `className` | `string`          | -       | Additional CSS classes    |
+| `class` | `string`          | -       | Additional CSS classes    |
 | `children`  | `slot content` | -       | Header content            |
 
 ### Card.Title
 
 | Prop        | Type              | Default | Description                      |
 | ----------- | ----------------- | ------- | -------------------------------- |
-| `className` | `string`          | -       | Additional CSS classes           |
+| `class` | `string`          | -       | Additional CSS classes           |
 | `children`  | `slot content` | -       | Title content (renders as `h3`) |
 
 ### Card.Description
 
 | Prop        | Type              | Default | Description                     |
 | ----------- | ----------------- | ------- | ------------------------------- |
-| `className` | `string`          | -       | Additional CSS classes          |
+| `class` | `string`          | -       | Additional CSS classes          |
 | `children`  | `slot content` | -       | Description content (renders as `p`) |
 
 ### Card.Content
 
 | Prop        | Type              | Default | Description               |
 | ----------- | ----------------- | ------- | ------------------------- |
-| `className` | `string`          | -       | Additional CSS classes    |
+| `class` | `string`          | -       | Additional CSS classes    |
 | `children`  | `slot content` | -       | Main content              |
 
 ### Card.Footer
 
 | Prop        | Type              | Default | Description               |
 | ----------- | ----------------- | ------- | ------------------------- |
-| `className` | `string`          | -       | Additional CSS classes    |
+| `class` | `string`          | -       | Additional CSS classes    |
 | `children`  | `slot content` | -       | Footer content            |
 
 ## Accessibility

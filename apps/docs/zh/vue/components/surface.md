@@ -16,7 +16,7 @@ description: 提供表面级样式与子组件上下文的容器组件。
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -95,7 +95,7 @@ Surface 组件使用以下 CSS 类（[查看源码样式](https://github.com/her
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `variant` | ` "transparent" \| "default" \| "secondary" \| "tertiary"` | `"default"` | Surface 的视觉变体。 |
-| `className` | `string` | - | 额外的 CSS 类。 |
+| `class` | `string` | - | 额外的 CSS 类。 |
 | `children` | `slot content` | - | Surface 内容。 |
 
 ## Context API

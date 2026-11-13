@@ -16,7 +16,7 @@ description: 用于导航的样式化锚点组件，内置图标支持。
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -151,17 +151,17 @@ Link 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/h
 | `rel` | `string` | - | 当前文档与链接文档的关系 |
 | `download` | `boolean \| string` | - | 触发下载而非导航 |
 | `isDisabled` | `boolean` | `false` | 禁用指针与键盘交互 |
-| `className` | `string` | - | 与默认样式合并的自定义类 |
-| `default slot` | `slot content` | - | 渲染在链接内部的内容 |
-| `onPress` | `(e: PressEvent) => void` | - | 链接被激活时触发 |
+| `class` | `string` | - | 与默认样式合并的自定义类 |
+| `default slot` | `slot content / scoped slot（LinkSlotState）` | - | 渲染在链接内部的内容 |
+| `@press` | `(e: PressEvent) => void` | - | 链接被激活时触发 |
 | `autoFocus` | `boolean` | - | 元素挂载时是否应获得焦点 |
-| `render` | - | - | 本批未实现 Link 的 `render`（渲染元素固定为 `<a>`）。 |
+| `as` | `元素或组件` | `"a"` | 覆盖默认渲染元素。对应官方 React 的 `render`。 |
 
 ### Link.Icon
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `default slot` | `slot content` | - | 自定义图标元素；省略时使用内置箭头图标 |
-| `className` | `string` | - | 附加的 CSS 类 |
+| `class` | `string` | - | 附加的 CSS 类 |
 
 
 

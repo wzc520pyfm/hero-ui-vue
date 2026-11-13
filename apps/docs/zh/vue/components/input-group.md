@@ -301,7 +301,7 @@ InputGroup 继承 React Aria [Group](https://react-spectrum.adobe.com/react-aria
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `children` | `slot content / scoped slot (GroupRenderProps)` | - | 子组件（Input、TextArea、Prefix、Suffix）或 render 函数 |
-| `className` | `string \| (values: GroupRenderProps) => string` | - | CSS 类，支持 scoped slots |
+| `class` | `string \| (values: GroupRenderProps) => string` | - | CSS 类，支持 scoped slots |
 | `style` | `StyleValue \| ((values: GroupRenderProps) => StyleValue)` | - | 行内样式，支持 scoped slots |
 | `fullWidth` | `boolean` | `false` | 输入组是否占满容器宽度 |
 | `id` | `string` | - | 元素唯一标识符 |
@@ -338,7 +338,7 @@ InputGroup.Input 继承 React Aria [Input](https://react-spectrum.adobe.com/reac
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | CSS 类 |
+| `class` | `string` | - | CSS 类 |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 输入视觉变体 |
 | `type` | `string` | `'text'` | 输入类型（text、password、email 等） |
 | `value` | `string` | - | 当前值（受控） |
@@ -353,7 +353,7 @@ InputGroup.TextArea 继承 React Aria [TextArea](https://react-spectrum.adobe.co
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | CSS 类 |
+| `class` | `string` | - | CSS 类 |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | textarea 视觉变体 |
 | `value` | `string` | - | 当前值（受控） |
 | `defaultValue` | `string` | - | 默认值（非受控） |
@@ -367,14 +367,14 @@ InputGroup.TextArea 继承 React Aria [TextArea](https://react-spectrum.adobe.co
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `default slot` | `slot content` | - | 前缀内容（图标、文字等） |
-| `className` | `string` | - | CSS 类 |
+| `class` | `string` | - | CSS 类 |
 
 #### InputGroup.Suffix
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `default slot` | `slot content` | - | 后缀内容（图标、按钮、徽章等） |
-| `className` | `string` | - | CSS 类 |
+| `class` | `string` | - | CSS 类 |
 
 ## 相关案例
 

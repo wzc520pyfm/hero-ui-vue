@@ -36,7 +36,7 @@ HeroUI 的变体函数位于 `@heroui/styles` 包中，可以独立于 React 使
 
 ```vue
 
-// Style a Next.js Link as a primary button
+// 将 Vue Router 的 `RouterLink` 设置为按钮样式
 <Link
   class={buttonVariants({ variant: "primary" })}
   href="/about"
@@ -72,15 +72,15 @@ HeroUI 的变体函数位于 `@heroui/styles` 包中，可以独立于 React 使
 // With custom root - pass class manually
 const slots = linkVariants();
 
-<NextLink class={slots.base()} href="/about">
+<RouterLink class={slots.base()} to="/about">
   About Page
   <Link.Icon class={slots.icon()} />
-</NextLink>
+</RouterLink>
 
-<NextLink class="link" href="/about">
+<RouterLink class="link" to="/about">
   About Page
   <Link.Icon class="link__icon" />
-</NextLink>
+</RouterLink>
 ```
 
 这种方法之所以可行，是因为 HeroUI 的变体函数和 BEM 类可以应用到任何元素上，让你能够灵活地用 HeroUI 的设计系统为框架组件、原生元素或自定义组件设置样式。
@@ -89,7 +89,7 @@ const slots = linkVariants();
 
 为链接或其他元素设置样式最简单的方法，就是直接使用 HeroUI 的 [BEM](https://bem.info/en/methodology/) 类。这种方法简单直接，适用于任何框架或纯 HTML。
 
-**配合 Next.js Link 使用：**
+**配合 Vue Router 的 `RouterLink` 使用：**
 ```vue
 
 <Link class="button button--tertiary" href="/">
@@ -116,16 +116,16 @@ const slots = linkVariants();
 
 如需更多控制和类型安全，可以使用变体函数将 HeroUI 样式应用到特定框架的组件或自定义元素上。在 Vue 中，变体函数从 `@hero-ui-vue/vue` 重新导出。
 
-**配合 Next.js Link 使用：**
+**配合 Vue Router 的 `RouterLink` 使用：**
 
 ```vue
 
 const slots = linkVariants();
 
-<NextLink class={slots.base()} href="/about">
+<RouterLink class={slots.base()} to="/about">
   About Page
   <Link.Icon class={slots.icon()} />
-</NextLink>
+</RouterLink>
 ```
 
 **配合 Button 样式：**
@@ -342,7 +342,7 @@ type MyAvatarProps = Avatar["RootProps"];
 
 ## 自定义元素
 
-在实现了 `as` prop 的组件上（Button、Typography、Separator），可以渲染自定义组件或元素来代替默认的 DOM 元素。
+在实现了 `as` prop 的组件上（Button、Typography、Separator、Link），可以渲染自定义组件或元素来代替默认的 DOM 元素。
 
 例如，你可以渲染一个客户端路由链接，同时保留 Button 的行为和状态：
 
@@ -352,7 +352,7 @@ type MyAvatarProps = Avatar["RootProps"];
 </Button>
 ```
 
-`as` prop 对于复用已有的展示型组件也很有用。如果需要获取渲染时的状态，请使用默认的作用域插槽（例如 `#default="{ isPressed }"`），而不是 render prop。另外请注意，本批次中 `Link` 组件并未实现 `render`。
+`as` prop 对于复用已有的展示型组件也很有用。如果需要获取渲染时的状态，请使用默认的作用域插槽（例如 `#default="{ isPressed }"`），而不是 render prop。`Link` 组件同样实现了 `as`（其渲染元素默认为 `<a>`）。
 
 请遵循以下规则，以免破坏组件的行为和无障碍能力：
 - 始终渲染期望的元素类型（例如，如果期望的是 `<button>`，就不要渲染 `<a>`）。如果检测到不匹配，开发期间你会看到警告。
@@ -362,46 +362,46 @@ type MyAvatarProps = Avatar["RootProps"];
 
 ## 框架集成
 
-**配合 Next.js 使用：**
+**配合 Vue Router 使用：**
 
 使用变体函数获得类型安全的样式：
 ```vue
 
-<Link
-  class={buttonVariants({ variant: "primary" })}
-  href="/dashboard"
->
-  Dashboard
-</Link>
-```
-
-或者直接应用 BEM 类（最简单）：
-```vue
-
-<Link class="button button--primary" href="/dashboard">
-  Dashboard
-</Link>
-```
-
-**配合 React Router 使用：**
-
-使用变体函数：
-```vue
-
-<Link
+<RouterLink
   class={buttonVariants({ variant: "primary" })}
   to="/dashboard"
 >
   Dashboard
-</Link>
+</RouterLink>
 ```
 
 或者直接应用 BEM 类（最简单）：
 ```vue
 
-<Link class="button button--primary" to="/dashboard">
+<RouterLink class="button button--primary" to="/dashboard">
   Dashboard
-</Link>
+</RouterLink>
+```
+
+**配合其他路由库（如 TanStack Router）使用：**
+
+使用变体函数：
+```vue
+
+<RouterLink
+  class={buttonVariants({ variant: "primary" })}
+  to="/dashboard"
+>
+  Dashboard
+</RouterLink>
+```
+
+或者直接应用 BEM 类（最简单）：
+```vue
+
+<RouterLink class="button button--primary" to="/dashboard">
+  Dashboard
+</RouterLink>
 ```
 
 **配合 Vue、Svelte 或其他框架使用：**

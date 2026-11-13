@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
 | `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
@@ -99,7 +99,7 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 | ---------- | ----------------------- | ----------- | ----------- |
 | `variant`  | `"default"`             | `"default"` | Visual variant of the button |
 | `children` | `slot content / scoped slot` | `<CloseIcon />` | Content to display (defaults to close icon) |
-| `onPress`  | `() => void`            | -           | Handler called when the button is pressed |
+| `@press`  | `() => void`            | -           | Handler called when the button is pressed |
 | `isDisabled` | `boolean`             | `false`     | Whether the button is disabled |
 
 ### React Aria Button Props

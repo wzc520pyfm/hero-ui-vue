@@ -101,7 +101,7 @@ The Fieldset compound component exposes these CSS selectors:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Tailwind CSS classes applied to the root element. |
+| `class` | `string` | - | Tailwind CSS classes applied to the root element. |
 | `default slot` | `slot content` | - | Fieldset content (legend, groups, descriptions, actions). |
 | `nativeProps` | `Record<string, unknown>` | Supports native fieldset attributes and events. |
 
@@ -109,7 +109,7 @@ The Fieldset compound component exposes these CSS selectors:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Tailwind classes for the legend element. |
+| `class` | `string` | - | Tailwind classes for the legend element. |
 | `default slot` | `slot content` | - | Legend content, usually plain text. |
 | `nativeProps` | `Record<string, unknown>` |  - | Native legend attributes. |
 
@@ -117,7 +117,7 @@ The Fieldset compound component exposes these CSS selectors:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Layout and spacing classes for grouped fields. |
+| `class` | `string` | - | Layout and spacing classes for grouped fields. |
 | `default slot` | `slot content` | - | Form controls to group inside the fieldset. |
 | `nativeProps` | `Record<string, unknown>` | - | Native div attributes. |
 
@@ -125,7 +125,7 @@ The Fieldset compound component exposes these CSS selectors:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Tailwind classes to align action buttons or text. |
+| `class` | `string` | - | Tailwind classes to align action buttons or text. |
 | `default slot` | `slot content` | - | Action buttons or helper text. |
 | `nativeProps` | `Record<string, unknown>` | - | Native div attributes. |
 

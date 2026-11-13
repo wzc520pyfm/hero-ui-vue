@@ -249,28 +249,28 @@ Slider 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 | `isDisabled` | `boolean` | - | Slider 是否禁用。 |
 | `aria-label` | `string` | - | Slider 的无障碍标签。 |
 | `aria-labelledby` | `string` | - | 标注 Slider 的元素 ID。 |
-| `className` | `string` | - | 额外的 CSS 类。 |
+| `class` | `string` | - | 额外的 CSS 类。 |
 | `children` | `slot content / scoped slot` | - | Slider 内容或作用域插槽。 |
 | `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
 
 ### Slider.Output
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 额外的 CSS 类。 |
+| `class` | `string` | - | 额外的 CSS 类。 |
 | `children` | `slot content / scoped slot` | - | 输出内容或作用域插槽。 |
 | `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
 
 ### Slider.Track
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 额外的 CSS 类。 |
+| `class` | `string` | - | 额外的 CSS 类。 |
 | `children` | `slot content / scoped slot` | - | 轨道内容或作用域插槽。 |
 | `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
 
 ### Slider.Fill
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 额外的 CSS 类。 |
+| `class` | `string` | - | 额外的 CSS 类。 |
 | `style` | `StyleValue` | - | 行内样式。 |
 
 ### Slider.Thumb
@@ -279,7 +279,7 @@ Slider 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 | `index` | `number` | `0` | 滑块在 Slider 内的索引。 |
 | `isDisabled` | `boolean` | - | 该滑块是否禁用。 |
 | `name` | `string` | - | 输入元素名称，用于提交 HTML 表单。 |
-| `className` | `string` | - | 额外的 CSS 类。 |
+| `class` | `string` | - | 额外的 CSS 类。 |
 | `children` | `slot content / scoped slot` | - | 滑块内容或作用域插槽。 |
 | `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
 
@@ -289,7 +289,7 @@ Slider 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 容器的额外 CSS 类。 |
+| `class` | `string` | - | 容器的额外 CSS 类。 |
 | `style` | `StyleValue` | - | 容器的行内样式。 |
 | `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。 |
 
@@ -300,7 +300,7 @@ Slider 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `children` | `slot content` | - | 刻度标签。 |
-| `className` | `string` | - | 容器的额外 CSS 类。 |
+| `class` | `string` | - | 容器的额外 CSS 类。 |
 | `style` | `StyleValue` | - | 容器的行内样式。 |
 | `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。 |
 
@@ -312,7 +312,7 @@ Slider 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 |------|------|--------|------|
 | `value` | `number` | 必填 | 标签对应的数值；非有限值或超出范围的值不会渲染。 |
 | `children` | `slot content` | 格式化后的数值 | 自定义标签内容；未提供时使用 Slider 的区域设置和 `formatOptions`。 |
-| `className` | `string` | - | 额外的 CSS 类。 |
+| `class` | `string` | - | 额外的 CSS 类。 |
 | `style` | `StyleValue` | - | 额外的行内样式；数值定位由组件自动管理。 |
 | `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。 |
 

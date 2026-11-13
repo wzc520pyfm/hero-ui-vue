@@ -216,7 +216,7 @@ Inherits from [React Aria Switch](https://react-spectrum.adobe.com/react-aria/Sw
 | `name` | `string` | - | The name of the input element, used when submitting an HTML form |
 | `value` | `string` | - | The value of the input element, used when submitting an HTML form |
 | `onChange` | `(isSelected: boolean) => void` | - | Handler called when the switch value changes |
-| `onPress` | `(e: PressEvent) => void` | - | Handler called when the switch is pressed |
+| `@press` | `(e: PressEvent) => void` | - | Handler called when the switch is pressed |
 | `children` | `slot content / scoped slot (SwitchRenderProps)` | - | Switch content or scoped slot |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
@@ -243,7 +243,7 @@ When using the scoped slot pattern, these values are provided:
 |------|------|---------|-------------|
 | `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | The orientation of the switch group |
 | `default slot` | `slot content` | - | The switch items to render |
-| `className` | `string` | - | Additional CSS class names |
+| `class` | `string` | - | Additional CSS class names |
 
 ## Related Components
 

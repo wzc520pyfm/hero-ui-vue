@@ -36,7 +36,7 @@ You can use `buttonVariants` to style a Link component with button styles:
 
 ```vue
 
-// Style a Next.js Link as a primary button
+// Style a Vue Router `RouterLink` as a primary button
 <Link
   class={buttonVariants({ variant: "primary" })}
   href="/about"
@@ -72,15 +72,15 @@ When using a custom root element instead of HeroUI's Root component, child compo
 // With custom root - pass class manually
 const slots = linkVariants();
 
-<NextLink class={slots.base()} href="/about">
+<RouterLink class={slots.base()} to="/about">
   About Page
   <Link.Icon class={slots.icon()} />
-</NextLink>
+</RouterLink>
 
-<NextLink class="link" href="/about">
+<RouterLink class="link" to="/about">
   About Page
   <Link.Icon class="link__icon" />
-</NextLink>
+</RouterLink>
 ```
 
 This approach works because HeroUI's variant functions and BEM classes can be applied to any element, giving you complete flexibility to style framework components, native elements, or custom components with HeroUI's design system.
@@ -89,7 +89,7 @@ This approach works because HeroUI's variant functions and BEM classes can be ap
 
 The simplest way to style links or other elements is to apply HeroUI's [BEM](https://bem.info/en/methodology/) classes directly. This approach is straightforward and works with any framework or vanilla HTML.
 
-**With Next.js Link:**
+**With Vue Router's `RouterLink`:**
 ```vue
 
 <Link class="button button--tertiary" href="/">
@@ -116,16 +116,16 @@ This approach works because HeroUI uses [BEM](https://bem.info/en/methodology/) 
 
 For more control and type safety, use variant functions to apply HeroUI styles to framework-specific components or custom elements. Variant functions are re-exported from `@hero-ui-vue/vue` for Vue consumers.
 
-**With Next.js Link:**
+**With Vue Router's `RouterLink`:**
 
 ```vue
 
 const slots = linkVariants();
 
-<NextLink class={slots.base()} href="/about">
+<RouterLink class={slots.base()} to="/about">
   About Page
   <Link.Icon class={slots.icon()} />
-</NextLink>
+</RouterLink>
 ```
 
 **With Button styles:**
@@ -342,7 +342,7 @@ type MyAvatarProps = Avatar["RootProps"];
 
 ## Custom Element
 
-Use the `as` prop on components that implement it (Button, Typography, Separator) to render a custom component or element in place of the default DOM element.
+Use the `as` prop on components that implement it (Button, Typography, Separator, Link) to render a custom component or element in place of the default DOM element.
 
 For example, you can render a client-side router link as a button-styled element while keeping Button's behavior and state:
 
@@ -352,7 +352,7 @@ For example, you can render a client-side router link as a button-styled element
 </Button>
 ```
 
-The `as` prop is also useful for reusing existing presentational components. If you need per-render state, use the default scoped slot (for example `#default="{ isPressed }"`) instead of a render prop. Note that the `Link` component does not implement `render` in this batch.
+The `as` prop is also useful for reusing existing presentational components. If you need per-render state, use the default scoped slot (for example `#default="{ isPressed }"`) instead of a render prop. The `Link` component also implements `as` (its rendered element defaults to `<a>`).
 
 Follow these rules to avoid breaking the behavior and accessibility of the component:
 - Always render the expected element type (e.g. if `<button>` is expected, do not render an `<a>`). You will see a warning in development if a mismatch is detected.
@@ -362,46 +362,46 @@ Follow these rules to avoid breaking the behavior and accessibility of the compo
 
 ## Framework Integration
 
-**With Next.js:**
+**With Vue Router:**
 
 Use variant functions for type-safe styling:
 ```vue
 
-<Link
-  class={buttonVariants({ variant: "primary" })}
-  href="/dashboard"
->
-  Dashboard
-</Link>
-```
-
-Or apply BEM classes directly (simplest):
-```vue
-
-<Link class="button button--primary" href="/dashboard">
-  Dashboard
-</Link>
-```
-
-**With React Router:**
-
-Use variant functions:
-```vue
-
-<Link
+<RouterLink
   class={buttonVariants({ variant: "primary" })}
   to="/dashboard"
 >
   Dashboard
-</Link>
+</RouterLink>
 ```
 
 Or apply BEM classes directly (simplest):
 ```vue
 
-<Link class="button button--primary" to="/dashboard">
+<RouterLink class="button button--primary" to="/dashboard">
   Dashboard
-</Link>
+</RouterLink>
+```
+
+**With other router libraries (e.g. TanStack Router):**
+
+Use variant functions:
+```vue
+
+<RouterLink
+  class={buttonVariants({ variant: "primary" })}
+  to="/dashboard"
+>
+  Dashboard
+</RouterLink>
+```
+
+Or apply BEM classes directly (simplest):
+```vue
+
+<RouterLink class="button button--primary" to="/dashboard">
+  Dashboard
+</RouterLink>
 ```
 
 **With Vue, Svelte, or Other Frameworks:**

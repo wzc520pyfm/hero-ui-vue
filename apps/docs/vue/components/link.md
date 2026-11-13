@@ -155,7 +155,7 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 | `default slot` | `slot content` | - | Content rendered inside the link |
 | `onPress` | `(e: PressEvent) => void` | - | Fired when the link is activated |
 | `autoFocus` | `boolean` | - | Whether the element should receive focus on render |
-| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
+| `render` | - | - | Not implemented for Link in this batch; the rendered element is fixed to `<a>`. |
 
 ### Link.Icon
 

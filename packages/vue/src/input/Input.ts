@@ -194,6 +194,16 @@ export const Input = defineComponent({
       native?.(event);
     }
 
+    function onKeydown(event: KeyboardEvent) {
+      if (collectionInput?.listId && !isDisabled.value && !isReadOnly.value) {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          collectionInput.open?.("manual");
+        }
+      }
+      const native = attrs.onKeydown as ((event: KeyboardEvent) => void) | undefined;
+      native?.(event);
+    }
+
     expose({
       focus: () => elRef.value?.focus(),
     });
@@ -232,6 +242,7 @@ export const Input = defineComponent({
         "aria-autocomplete": collectionInput?.listId ? "list" : undefined,
         ...dataAttrs.value,
         onInput,
+        onKeydown,
         onFocus: (event: FocusEvent) => {
           collectionInput?.onFocus?.();
           const native = attrs.onFocus as ((event: FocusEvent) => void) | undefined;

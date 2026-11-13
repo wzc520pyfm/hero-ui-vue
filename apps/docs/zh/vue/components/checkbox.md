@@ -14,7 +14,7 @@ description: 复选框允许用户从列表中选择多项，或标记单个项�
 | `isSelected` / `onChange` | `v-model:is-selected` + `@change` |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ## 用法
@@ -197,8 +197,8 @@ Checkbox 组件使用以下 CSS 类（[查看源码样式](https://github.com/he
 | `name` | `string` | - | 提交 HTML 表单时 input 元素的名称 |
 | `value` | `string` | - | 提交 HTML 表单时 input 元素的值 |
 | `onChange` | `(isSelected: boolean) => void` | - | 值变化时的回调 |
-| `children` | `React.ReactNode \| (values: CheckboxFieldRenderProps) => React.ReactNode` | - | 内容或字段 render prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, CheckboxFieldRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+| `children` | `slot content / scoped slot (CheckboxFieldRenderProps)` | - | 内容或字段 scoped slot |
+| `render` | `as` prop (element or component) | - | 通过 `as` 指定自定义渲染元素/组件 |
 
 ### Checkbox.Content
 
@@ -206,12 +206,12 @@ Checkbox 组件使用以下 CSS 类（[查看源码样式](https://github.com/he
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode \| (values: CheckboxButtonRenderProps) => React.ReactNode` | - | 按钮内容（控件 + 标签）或按钮 render prop |
+| `children` | `slot content / scoped slot (CheckboxButtonRenderProps)` | - | 按钮内容（控件 + 标签）或按钮 scoped slot |
 | `className` | `string \| (values: CheckboxButtonRenderProps) => string` | - | 应用于可点击 label 的类 |
 
 ### CheckboxFieldRenderProps
 
-在根 `Checkbox` 上使用 render prop 时，提供以下字段级值：
+在根 `Checkbox` 上使用 scoped slot 时，提供以下字段级值：
 
 | Prop | 类型 | 描述 |
 |------|------|------|
@@ -224,7 +224,7 @@ Checkbox 组件使用以下 CSS 类（[查看源码样式](https://github.com/he
 
 ### CheckboxButtonRenderProps
 
-`Checkbox.Control` 与 `Checkbox.Indicator` 使用按钮级 render props（`isHovered`、`isPressed`、`isFocusVisible` 等）。将函数作为 `Checkbox.Control` 子节点或传给 `Checkbox.Indicator` 以访问它们。
+`Checkbox.Control` 与 `Checkbox.Indicator` 使用按钮级 scoped slots（`isHovered`、`isPressed`、`isFocusVisible` 等）。将函数作为 `Checkbox.Control` 子节点或传给 `Checkbox.Indicator` 以访问它们。
 
 ## 相关组件
 

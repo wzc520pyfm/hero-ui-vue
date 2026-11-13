@@ -15,3 +15,5 @@ export const Alert = Object.assign(AlertRoot, {
 
 export { AlertContent, AlertDescription, AlertIndicator, AlertRoot, AlertTitle };
 export type { AlertStatus } from "./context";
+export { alertVariants } from "@heroui/styles";
+export type { AlertVariants } from "@heroui/styles";

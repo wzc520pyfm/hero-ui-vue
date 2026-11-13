@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
-| `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
+| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
 | `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
@@ -152,16 +152,16 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 | `download` | `boolean \| string` | - | Prompts file download instead of navigation |
 | `isDisabled` | `boolean` | `false` | Disables pointer and keyboard interaction |
 | `className` | `string` | - | Custom classes merged with the default styles |
-| `children` | `React.ReactNode` | - | Content rendered inside the link |
+| `default slot` | `slot content` | - | Content rendered inside the link |
 | `onPress` | `(e: PressEvent) => void` | - | Fired when the link is activated |
 | `autoFocus` | `boolean` | - | Whether the element should receive focus on render |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, LinkRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Link.Icon
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | - | Custom icon element; defaults to the built-in arrow icon when omitted |
+| `default slot` | `slot content` | - | Custom icon element; defaults to the built-in arrow icon when omitted |
 | `className` | `string` | - | Additional CSS classes |
 
 ### Using with Routing Libraries

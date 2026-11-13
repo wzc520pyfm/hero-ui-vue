@@ -107,35 +107,35 @@ Alert 主要用于信息展示，基础组件本身通常没有交互状态；�
 |------|------|---------|-------------|
 | `status` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | Alert 的视觉状态 |
 | `className` | `string` | - | 附加的 CSS 类 |
-| `children` | `ReactNode` | - | Alert 内容 |
+| `children` | `slot content` | - | Alert 内容 |
 
 ### Alert.Indicator
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
 | `className` | `string` | - | 附加的 CSS 类 |
-| `children` | `ReactNode` | - | 自定义指示图标（默认显示状态图标） |
+| `children` | `slot content` | - | 自定义指示图标（默认显示状态图标） |
 
 ### Alert.Content
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
 | `className` | `string` | - | 附加的 CSS 类 |
-| `children` | `ReactNode` | - | 内容（通常为 Title 与 Description） |
+| `children` | `slot content` | - | 内容（通常为 Title 与 Description） |
 
 ### Alert.Title
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
 | `className` | `string` | - | 附加的 CSS 类 |
-| `children` | `ReactNode` | - | Alert 标题文本 |
+| `children` | `slot content` | - | Alert 标题文本 |
 
 ### Alert.Description
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
 | `className` | `string` | - | 附加的 CSS 类 |
-| `children` | `ReactNode` | - | Alert 说明文本 |
+| `children` | `slot content` | - | Alert 说明文本 |
 
 ## 相关组件
 

@@ -638,3 +638,33 @@ export type {
   TableVariant,
   TableVariants,
 } from "./table";
+
+// Variants (re-exported from @heroui/styles)
+export { tv, cn } from "@heroui/styles";
+export type { VariantProps } from "@heroui/styles";
+export { accordionVariants, alertDialogVariants, alertVariants, autocompleteVariants, avatarGroupVariants, avatarVariants } from "@heroui/styles";
+export { badgeVariants, breadcrumbsVariants, buttonGroupVariants, buttonVariants, calendarVariants, calendarYearPickerVariants, cardVariants } from "@heroui/styles";
+export { checkboxGroupVariants, checkboxVariants, chipVariants, closeButtonVariants, colorAreaVariants, colorFieldVariants, colorInputGroupVariants } from "@heroui/styles";
+export { colorPickerVariants, colorSliderVariants, colorSwatchPickerVariants, colorSwatchVariants, comboBoxVariants, dateFieldVariants } from "@heroui/styles";
+export { dateInputGroupVariants, datePickerVariants, dateRangePickerVariants, descriptionVariants, disclosureGroupVariants, disclosureVariants } from "@heroui/styles";
+export { drawerVariants, dropdownVariants, errorMessageVariants, fieldErrorVariants, fieldsetVariants, headerVariants } from "@heroui/styles";
+export { inputGroupVariants, inputOTPVariants, inputVariants, kbdVariants, labelVariants, linkVariants } from "@heroui/styles";
+export { listboxItemVariants, listboxSectionVariants, listboxVariants, meterVariants, modalVariants, numberFieldVariants, paginationVariants, popoverVariants } from "@heroui/styles";
+export { progressBarVariants, progressCircleVariants, radioGroupVariants, radioVariants, rangeCalendarVariants, scrollShadowVariants, searchFieldVariants } from "@heroui/styles";
+export { selectVariants, separatorVariants, sheetVariants, skeletonVariants, sliderVariants, spinnerVariants } from "@heroui/styles";
+export { surfaceVariants, switchGroupVariants, switchVariants, tableVariants, tabsVariants, tagGroupVariants, tagVariants } from "@heroui/styles";
+export { textAreaVariants, textFieldVariants, timeFieldVariants, toastVariants, toggleButtonGroupVariants, toggleButtonVariants } from "@heroui/styles";
+export { toolbarVariants, tooltipVariants, typographyVariants } from "@heroui/styles";
+export type { AccordionVariants, AlertDialogVariants, AlertVariants, AutocompleteVariants, AvatarGroupVariants, AvatarVariants } from "@heroui/styles";
+export type { BadgeVariants, BreadcrumbsVariants, ButtonGroupVariants, ButtonVariants, CalendarVariants, CalendarYearPickerVariants, CardVariants } from "@heroui/styles";
+export type { CheckboxGroupVariants, CheckboxVariants, ChipVariants, CloseButtonVariants, ColorAreaVariants, ColorFieldVariants, ColorInputGroupVariants } from "@heroui/styles";
+export type { ColorPickerVariants, ColorSliderVariants, ColorSwatchPickerVariants, ColorSwatchVariants, ComboBoxVariants, DateFieldVariants } from "@heroui/styles";
+export type { DateInputGroupVariants, DatePickerVariants, DateRangePickerVariants, DescriptionVariants, DisclosureGroupVariants, DisclosureVariants } from "@heroui/styles";
+export type { DrawerVariants, DropdownVariants, ErrorMessageVariants, FieldErrorVariants, FieldsetVariants } from "@heroui/styles";
+export type { InputGroupVariants, InputOTPVariants, InputVariants, KbdVariants, LabelVariants, LinkVariants } from "@heroui/styles";
+export type { ListBoxItemVariants, ListBoxSectionVariants, ListBoxVariants, MeterVariants, ModalVariants, NumberFieldVariants, PaginationVariants, PopoverVariants } from "@heroui/styles";
+export type { ProgressBarVariants, ProgressCircleVariants, RadioGroupVariants, RadioVariants, RangeCalendarVariants, ScrollShadowVariants, SearchFieldVariants } from "@heroui/styles";
+export type { SelectVariants, SeparatorVariants, SheetVariants, SkeletonVariants, SliderVariants, SpinnerVariants } from "@heroui/styles";
+export type { SurfaceVariants, SwitchGroupVariants, SwitchVariants, TabsVariants, TagGroupVariants, TagVariants } from "@heroui/styles";
+export type { TextAreaVariants, TextFieldVariants, TimeFieldVariants, ToastVariants, ToggleButtonGroupVariants, ToggleButtonVariants } from "@heroui/styles";
+export type { ToolbarVariants, TooltipVariants, TypographyVariants } from "@heroui/styles";

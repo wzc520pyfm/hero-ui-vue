@@ -27,3 +27,5 @@ export {
   AccordionTrigger,
 };
 export type { AccordionItemSlotState, AccordionSlotState, AccordionVariant } from "./Accordion";
+export { accordionVariants } from "@heroui/styles";
+export type { AccordionVariants } from "@heroui/styles";

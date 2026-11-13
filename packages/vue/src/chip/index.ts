@@ -7,3 +7,5 @@ export const Chip = Object.assign(ChipRoot, {
 
 export { ChipLabel };
 export type { ChipColor, ChipSize, ChipVariant } from "./Chip";
+export { chipVariants } from "@heroui/styles";
+export type { ChipVariants } from "@heroui/styles";

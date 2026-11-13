@@ -26,3 +26,5 @@ export {
   DEFAULT_MAX_VISIBLE_TOAST,
   DEFAULT_TOAST_TIMEOUT,
 } from "./constants";
+export { toastVariants } from "@heroui/styles";
+export type { ToastVariants } from "@heroui/styles";

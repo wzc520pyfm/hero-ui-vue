@@ -136,42 +136,42 @@ Card 使用 [BEM](https://bem.info/en/methodology/) 命名以实现可预测的�
 |------|------|--------|------|
 | `variant` | `"transparent" \| "default" \| "secondary" \| "tertiary"` | `"default"` | 表示 prominence 级别的语义变体 |
 | `className` | `string` | - | 附加 CSS 类 |
-| `children` | `React.ReactNode` | - | 卡片内容 |
+| `default slot` | `slot content` | - | 卡片内容 |
 
 ### Card.Header
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 附加 CSS 类 |
-| `children` | `React.ReactNode` | - | 头部内容 |
+| `default slot` | `slot content` | - | 头部内容 |
 
 ### Card.Title
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 附加 CSS 类 |
-| `children` | `React.ReactNode` | - | 标题内容（渲染为 `h3`） |
+| `default slot` | `slot content` | - | 标题内容（渲染为 `h3`） |
 
 ### Card.Description
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 附加 CSS 类 |
-| `children` | `React.ReactNode` | - | 描述内容（渲染为 `p`） |
+| `default slot` | `slot content` | - | 描述内容（渲染为 `p`） |
 
 ### Card.Content
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 附加 CSS 类 |
-| `children` | `React.ReactNode` | - | 主要内容 |
+| `default slot` | `slot content` | - | 主要内容 |
 
 ### Card.Footer
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 附加 CSS 类 |
-| `children` | `React.ReactNode` | - | 页脚内容 |
+| `default slot` | `slot content` | - | 页脚内容 |
 
 ## 无障碍
 

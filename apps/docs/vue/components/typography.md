@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
-| `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
+| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
 | `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
@@ -68,7 +68,7 @@ export default () => (
 <Demo name="typography/RenderProps" />
 
 
-Use the React Aria Components-style `render` prop when you need to customize the rendered element.
+Use the `as` prop when you need to customize the rendered element.
 
 ## Customization
 
@@ -130,6 +130,6 @@ The Typography component uses these CSS classes ([View source styles](https://gi
 | `color`    | `'default' \| 'muted'`                                                                        | `'default'` | Text color.                                    |
 | `weight`   | `'normal' \| 'medium' \| 'semibold' \| 'bold'`                                              | -           | Font weight override.                          |
 | `truncate` | `boolean`                                                                                      | -           | Truncates the text to one line with ellipsis.  |
-| `render`   | `DOMRenderFunction`                                                                            | -           | Custom render function from React Aria.        |
-| `children` | `ReactNode`                                                                                    | -           | Text content.                                  |
+| `render`   | `as` prop                                                                            | -           | Custom rendered element via the `as` prop.        |
+| `children` | `slot content`                                                                                    | -           | Text content.                                  |
 

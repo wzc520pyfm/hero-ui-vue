@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
-| `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
+| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
 | `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
@@ -171,12 +171,12 @@ The button supports both CSS pseudo-classes and data attributes for flexibility:
 | `isPending` | `boolean` | `false` | Whether the button is in a loading state |
 | `isIconOnly` | `boolean` | `false` | Whether the button contains only an icon |
 | `onPress` | `(e: PressEvent) => void` | - | Handler called when the button is pressed |
-| `children` | `React.ReactNode \| (values: ButtonRenderProps) => React.ReactNode` | - | Button content or render prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ButtonRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `children` | `slot content / scoped slot (ButtonRenderProps)` | - | Button content (default slot) or scoped slot |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Render Props
 
-When using the render prop pattern, these values are provided:
+When using the scoped slot pattern, these values are provided:
 
 | Prop | Type | Description |
 |------|------|-------------|

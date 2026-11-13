@@ -171,12 +171,12 @@ Button 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 | `isPending` | `boolean` | `false` | 是否处于加载状态 |
 | `isIconOnly` | `boolean` | `false` | 是否仅包含图标 |
 | `onPress` | `(e: PressEvent) => void` | - | 按下时的回调 |
-| `children` | `React.ReactNode \| (values: ButtonRenderProps) => React.ReactNode` | - | 按钮内容或 render prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ButtonRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+| `children` | `slot content / scoped slot (ButtonRenderProps)` | - | 按钮内容（默认插槽）或作用域插槽 |
+| `render` | `as` prop (element or component) | - | 通过 `as` 指定自定义渲染元素/组件 |
 
 ### Render Props
 
-使用 render prop 模式时，提供以下值：
+使用 scoped slot 模式时，提供以下值：
 
 | Prop | 类型 | 描述 |
 |------|------|------|

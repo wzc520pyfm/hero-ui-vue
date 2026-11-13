@@ -15,3 +15,5 @@ export type {
   HourCycle,
   DateInputGroupVariant,
 } from "./types";
+export { dateInputGroupVariants } from "@heroui/styles";
+export type { DateInputGroupVariants } from "@heroui/styles";

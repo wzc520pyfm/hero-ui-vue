@@ -22,3 +22,5 @@ export {
   SearchFieldSearchIcon,
 };
 export type { SearchFieldSlotState, SearchFieldVariant } from "./SearchField";
+export { searchFieldVariants } from "@heroui/styles";
+export type { SearchFieldVariants } from "@heroui/styles";

@@ -26,3 +26,5 @@ export type {
   TypographyType,
   TypographyWeight,
 } from "./Typography";
+export { typographyVariants } from "@heroui/styles";
+export type { TypographyVariants } from "@heroui/styles";

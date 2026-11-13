@@ -22,3 +22,5 @@ export {
   InputGroupTextArea,
 };
 export type { InputGroupVariant } from "./InputGroup";
+export { inputGroupVariants } from "@heroui/styles";
+export type { InputGroupVariants } from "@heroui/styles";

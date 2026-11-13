@@ -13,7 +13,7 @@ description: 将相关表单控件与图例、描述和操作组合在一起
 | --- | --- |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ## 用法
@@ -102,32 +102,32 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 应用于根元素的 Tailwind CSS 类 |
-| `children` | `React.ReactNode` | - | Fieldset 内容（图例、分组、描述、操作） |
-| `nativeProps` | `React.HTMLAttributes<HTMLFieldSetElement>` | 支持原生 fieldset 属性与事件 |
+| `default slot` | `slot content` | - | Fieldset 内容（图例、分组、描述、操作） |
+| `nativeProps` | `Record<string, unknown>` | 支持原生 fieldset 属性与事件 |
 
 ### Fieldset.Legend
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 图例元素的 Tailwind 类 |
-| `children` | `React.ReactNode` | - | 图例内容，通常为纯文本 |
-| `nativeProps` | `React.HTMLAttributes<HTMLLegendElement>` |  - | 原生 legend 属性 |
+| `default slot` | `slot content` | - | 图例内容，通常为纯文本 |
+| `nativeProps` | `Record<string, unknown>` |  - | 原生 legend 属性 |
 
 ### Fieldset.Group
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 分组字段的布局与间距类 |
-| `children` | `React.ReactNode` | - | fieldset 内要分组的表单控件 |
-| `nativeProps` | `React.HTMLAttributes<HTMLDivElement>` | - | 原生 div 属性 |
+| `default slot` | `slot content` | - | fieldset 内要分组的表单控件 |
+| `nativeProps` | `Record<string, unknown>` | - | 原生 div 属性 |
 
 ### Fieldset.Actions
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 对齐操作按钮或文本的 Tailwind 类 |
-| `children` | `React.ReactNode` | - | 操作按钮或辅助文本 |
-| `nativeProps` | `React.HTMLAttributes<HTMLDivElement>` | - | 原生 div 属性 |
+| `default slot` | `slot content` | - | 操作按钮或辅助文本 |
+| `nativeProps` | `Record<string, unknown>` | - | 原生 div 属性 |
 
 ## 相关案例
 

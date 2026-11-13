@@ -149,7 +149,7 @@ ButtonGroup 组件自动为按钮应用圆角：
 | `fullWidth` | `boolean` | `false` | 是否占满容器宽度 |
 | `isDisabled` | `boolean` | `false` | 是否禁用组内所有按钮（单个按钮可覆盖） |
 | `className` | `string` | - | 附加 CSS 类 |
-| `children` | `React.ReactNode` | - | 要组合的 Button 组件 |
+| `default slot` | `slot content` | - | 要组合的 Button 组件 |
 
 ### ButtonGroup.Separator
 

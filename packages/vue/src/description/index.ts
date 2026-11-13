@@ -5,3 +5,5 @@ export const Description = Object.assign(DescriptionRoot, {
 });
 
 export { DescriptionRoot };
+export { descriptionVariants } from "@heroui/styles";
+export type { DescriptionVariants } from "@heroui/styles";

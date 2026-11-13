@@ -5,3 +5,5 @@ export const Breadcrumbs = Object.assign(BreadcrumbsRoot, {
 });
 
 export { BreadcrumbsItem, BreadcrumbsRoot };
+export { breadcrumbsVariants } from "@heroui/styles";
+export type { BreadcrumbsVariants } from "@heroui/styles";

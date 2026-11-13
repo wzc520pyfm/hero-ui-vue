@@ -131,7 +131,7 @@ ToggleButton 组件使用以下 CSS 类（[查看源码样式](https://github.co
 | `isDisabled` | `boolean` | `false` | 是否禁用切换按钮 |
 | `onChange` | `(isSelected: boolean) => void` | - | 已选中状态变化时调用的处理函数 |
 | `onPress` | `(e: PressEvent) => void` | - | 按钮按下时调用的处理函数 |
-| `children` | `React.ReactNode \| (values: ToggleButtonRenderProps) => React.ReactNode` | - | 按钮内容或渲染 prop |
+| `children` | `slot content / scoped slot (ToggleButtonRenderProps)` | - | 按钮内容或渲染 prop |
 
 ### ToggleButtonRenderProps
 

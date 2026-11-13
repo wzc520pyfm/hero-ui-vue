@@ -5,3 +5,5 @@ export const ErrorMessage = Object.assign(ErrorMessageRoot, {
 });
 
 export { ErrorMessageRoot };
+export { errorMessageVariants } from "@heroui/styles";
+export type { ErrorMessageVariants } from "@heroui/styles";

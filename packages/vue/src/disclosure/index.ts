@@ -37,3 +37,5 @@ export type {
   DisclosureHeadingContext,
 } from "./context";
 export { usePanelHeight } from "./use-panel-height";
+export { disclosureVariants } from "@heroui/styles";
+export type { DisclosureVariants } from "@heroui/styles";

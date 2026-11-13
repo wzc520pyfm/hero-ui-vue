@@ -4,3 +4,5 @@ export type {
   ToggleButtonSlotState,
   ToggleButtonVariant,
 } from "./ToggleButton";
+export { toggleButtonVariants } from "@heroui/styles";
+export type { ToggleButtonVariants } from "@heroui/styles";

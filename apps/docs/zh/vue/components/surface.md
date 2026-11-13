@@ -96,7 +96,7 @@ Surface 组件使用以下 CSS 类（[查看源码样式](https://github.com/her
 |------|------|--------|------|
 | `variant` | ` "transparent" \| "default" \| "secondary" \| "tertiary"` | `"default"` | Surface 的视觉变体。 |
 | `className` | `string` | - | 额外的 CSS 类。 |
-| `children` | `ReactNode` | - | Surface 内容。 |
+| `children` | `slot content` | - | Surface 内容。 |
 
 ## Context API
 

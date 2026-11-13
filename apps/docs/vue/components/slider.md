@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `formatOptions` + locale | `locale` + `Intl.NumberFormat`; direction from `document.dir`; I18nProvider not ported |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ::: tip
@@ -252,31 +252,31 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 | `aria-label` | `string` | - | Accessibility label for the slider |
 | `aria-labelledby` | `string` | - | ID of element that labels the slider |
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode \| RenderFunction` | - | Slider content or render function |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SliderRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `children` | `slot content / scoped slot` | - | Slider content or render function |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Slider.Output
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode \| RenderFunction` | - | Output content or render function |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SliderOutputRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `children` | `slot content / scoped slot` | - | Output content or render function |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Slider.Track
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode \| RenderFunction` | - | Track content or render function |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SliderTrackRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `children` | `slot content / scoped slot` | - | Track content or render function |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Slider.Fill
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes |
-| `style` | `CSSProperties` | - | Inline styles |
+| `style` | `StyleValue` | - | Inline styles |
 
 ### Slider.Thumb
 
@@ -286,8 +286,8 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 | `isDisabled` | `boolean` | - | Whether this thumb is disabled |
 | `name` | `string` | - | The name of the input element, used when submitting an HTML form |
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode \| RenderFunction` | - | Thumb content or render function |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SliderThumbRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `children` | `slot content / scoped slot` | - | Thumb content or render function |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Slider.Steps
 
@@ -296,8 +296,8 @@ Renders decorative dots inside `Slider.Track` using the root slider's bounds and
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes for the container |
-| `style` | `CSSProperties` | - | Inline styles for the container |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, undefined>` | - | Overrides the default DOM element with a custom render function |
+| `style` | `StyleValue` | - | Inline styles for the container |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop |
 
 ### Slider.Marks
 
@@ -305,10 +305,10 @@ Contains `Slider.Mark` children. Place it directly inside `Slider`, after `Slide
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `ReactNode` | - | Mark labels |
+| `children` | `slot content` | - | Mark labels |
 | `className` | `string` | - | Additional CSS classes for the container |
-| `style` | `CSSProperties` | - | Inline styles for the container |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, undefined>` | - | Overrides the default DOM element with a custom render function |
+| `style` | `StyleValue` | - | Inline styles for the container |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop |
 
 ### Slider.Mark
 
@@ -317,10 +317,10 @@ A label positioned at a value within `Slider.Marks`. Accepts standard DOM props 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `value` | `number` | Required | Value at which to position the label; non-finite or out-of-bounds values are not rendered |
-| `children` | `ReactNode` | Formatted value | Custom label content; otherwise uses the slider's locale and `formatOptions` |
+| `children` | `slot content` | Formatted value | Custom label content; otherwise uses the slider's locale and `formatOptions` |
 | `className` | `string` | - | Additional CSS classes |
-| `style` | `CSSProperties` | - | Additional inline styles; value positioning is managed automatically |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, undefined>` | - | Overrides the default DOM element with a custom render function |
+| `style` | `StyleValue` | - | Additional inline styles; value positioning is managed automatically |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop |
 
 ### Render Props
 

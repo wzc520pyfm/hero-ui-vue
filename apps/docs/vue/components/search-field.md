@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSubmit` / `onClear` | `@submit` / `@clear` |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ## Usage
@@ -194,7 +194,7 @@ SearchField automatically manages these data attributes based on its state:
 - **Hovered**: `[data-hovered="true"]` - Applied when hovering over the group
 - **Empty**: `[data-empty="true"]` - Applied when the field is empty (hides clear button)
 
-Additional attributes are available through render props (see SearchFieldRenderProps below).
+Additional attributes are available through scoped slots (see SearchFieldRenderProps below).
 
 ## API Reference
 
@@ -206,13 +206,13 @@ SearchField inherits all props from React Aria's [SearchField](https://react-spe
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode \| (values: SearchFieldRenderProps) => React.ReactNode` | - | Child components (Label, Group, Input, etc.) or render function. |
-| `className` | `string \| (values: SearchFieldRenderProps) => string` | - | CSS classes for styling, supports render props. |
-| `style` | `React.CSSProperties \| (values: SearchFieldRenderProps) => React.CSSProperties` | - | Inline styles, supports render props. |
+| `children` | `slot content / scoped slot (SearchFieldRenderProps)` | - | Child components (Label, Group, Input, etc.) or scoped slot / `as` prop. |
+| `className` | `string \| (values: SearchFieldRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
+| `style` | `StyleValue \| ((values: SearchFieldRenderProps) => StyleValue)` | - | Inline styles, supports scoped slots. |
 | `fullWidth` | `boolean` | `false` | Whether the search field should take full width of its container |
 | `id` | `string` | - | The element's unique identifier. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SearchFieldRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 #### Value Props
 
@@ -295,7 +295,7 @@ SearchField.Group inherits props from React Aria's [Group](https://react-spectru
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode \| (values: GroupRenderProps) => React.ReactNode` | - | Child components (SearchIcon, Input, ClearButton) or render function. |
+| `children` | `slot content / scoped slot (GroupRenderProps)` | - | Child components (SearchIcon, Input, ClearButton) or scoped slot / `as` prop. |
 | `className` | `string \| (values: GroupRenderProps) => string` | - | CSS classes for styling. |
 
 #### SearchField.Input Props
@@ -315,7 +315,7 @@ SearchField.SearchIcon is a custom component that renders the search icon.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | `<IconSearch />` | Custom icon element. Defaults to search icon. |
+| `default slot` | `slot content` | `<IconSearch />` | Custom icon element. Defaults to search icon. |
 | `className` | `string` | - | CSS classes for styling. |
 
 #### SearchField.ClearButton Props
@@ -324,13 +324,13 @@ SearchField.ClearButton inherits props from React Aria's [Button](https://react-
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | `<CloseButton icon />` | Icon or content for the button. Defaults to close icon. |
+| `default slot` | `slot content` | `<CloseButton icon />` | Icon or content for the button. Defaults to close icon. |
 | `className` | `string` | - | CSS classes for styling. |
 | `slot` | `"clear"` | `"clear"` | Must be set to "clear" (automatically set). |
 
 ### Render Props
 
-When using render props with `className`, `style`, or `children`, these values are available:
+When using scoped slots with `className`, `style`, or `children`, these values are available:
 
 | Prop | Type | Description |
 |------|------|-------------|

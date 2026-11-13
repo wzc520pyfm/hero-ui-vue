@@ -143,7 +143,7 @@ Chip 支持组合变体与颜色类（如 `.chip--secondary.chip--accent`）。�
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | - | 标签内显示的内容 |
+| `default slot` | `slot content` | - | 标签内显示的内容 |
 | `className` | `string` | - | 根元素附加 CSS 类 |
 | `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | 标签颜色变体 |
 | `variant` | `"primary" \| "secondary" \| "tertiary" \| "soft"` | `"secondary"` | 视觉样式变体 |
@@ -153,7 +153,7 @@ Chip 支持组合变体与颜色类（如 `.chip--secondary.chip--accent`）。�
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | - | 标签文本内容 |
+| `default slot` | `slot content` | - | 标签文本内容 |
 | `className` | `string` | - | 标签 slot 附加 CSS 类 |
 
 ## 相关组件

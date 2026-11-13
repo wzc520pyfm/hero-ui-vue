@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
-| `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
+| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
 | `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
@@ -167,7 +167,7 @@ Badges support combining variant and color classes (e.g., `.badge--primary.badge
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | - | Content to display inside the badge (text, number, or icon). When omitted, renders as a dot. |
+| `default slot` | `slot content` | - | Content to display inside the badge (text, number, or icon). When omitted, renders as a dot. |
 | `className` | `string` | - | Additional CSS classes for the root element |
 | `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | Color variant of the badge |
 | `variant` | `"primary" \| "secondary" \| "soft"` | `"primary"` | Visual style variant |
@@ -178,13 +178,13 @@ Badges support combining variant and color classes (e.g., `.badge--primary.badge
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | - | The element to anchor the badge to, plus the Badge itself |
+| `default slot` | `slot content` | - | The element to anchor the badge to, plus the Badge itself |
 | `className` | `string` | - | Additional CSS classes for the anchor wrapper |
 
 ### Badge.Label
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | - | Label text content |
+| `default slot` | `slot content` | - | Label text content |
 | `className` | `string` | - | Additional CSS classes for the label slot |
 

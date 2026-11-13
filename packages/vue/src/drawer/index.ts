@@ -13,3 +13,5 @@ export {
   DrawerFooter,
 } from "./Drawer";
 export type { DrawerBackdropVariant, DrawerPlacement } from "./context";
+export { drawerVariants } from "@heroui/styles";
+export type { DrawerVariants } from "@heroui/styles";

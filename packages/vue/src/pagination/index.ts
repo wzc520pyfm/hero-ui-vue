@@ -36,3 +36,5 @@ export {
   PaginationSummary,
 };
 export type { PaginationSize } from "./Pagination";
+export { paginationVariants } from "@heroui/styles";
+export type { PaginationVariants } from "@heroui/styles";

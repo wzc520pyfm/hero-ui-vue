@@ -15,7 +15,7 @@ description: 用于验证码与安全认证的一次性密码输入组件
 | React `input-otp` package | Vue 原生隐藏 input + 插槽 |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ::: tip
@@ -190,7 +190,7 @@ InputOTP 基于 [input-otp](https://github.com/guilhermerodz/input-otp) 库构�
 | `className` | `string` | - | 容器的附加 CSS 类 |
 | `containerClassName` | `string` | - | 内部容器的 CSS 类 |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体。`primary` 为默认带阴影样式；`secondary` 为低强调无阴影，适用于 Surface 内 |
-| `children` | `React.ReactNode` | - | InputOTP.Group、InputOTP.Slot 与 InputOTP.Separator 组件 |
+| `default slot` | `slot content` | - | InputOTP.Group、InputOTP.Slot 与 InputOTP.Separator 组件 |
 
 #### Validation Props
 
@@ -223,7 +223,7 @@ InputOTP 基于 [input-otp](https://github.com/guilhermerodz/input-otp) 库构�
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
 | `className` | `string` | - | 组的附加 CSS 类 |
-| `children` | `React.ReactNode` | - | InputOTP.Slot 组件 |
+| `default slot` | `slot content` | - | InputOTP.Slot 组件 |
 
 ### InputOTP.Slot
 

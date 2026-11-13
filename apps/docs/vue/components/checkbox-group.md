@@ -14,7 +14,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `value` / `onChange` (`string[]`) | `v-model` + `@change` (not `selected-keys`) |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ## Usage
@@ -131,12 +131,12 @@ Inherits from [React Aria CheckboxGroup](https://react-spectrum.adobe.com/react-
 | `isReadOnly` | `boolean` | `false` | Whether the checkbox group is read only |
 | `isInvalid` | `boolean` | `false` | Whether the checkbox group is in an invalid state |
 | `name` | `string` | - | The name of the checkbox group, used when submitting an HTML form |
-| `children` | `React.ReactNode \| (values: CheckboxGroupRenderProps) => React.ReactNode` | - | Checkbox group content or render prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, CheckboxGroupRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `children` | `slot content / scoped slot (CheckboxGroupRenderProps)` | - | Checkbox group content or scoped slot |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Render Props
 
-When using the render prop pattern, these values are provided:
+When using the scoped slot pattern, these values are provided:
 
 | Prop | Type | Description |
 |------|------|-------------|

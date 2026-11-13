@@ -126,7 +126,7 @@ AvatarGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `isGrid` | `boolean` | `false` | 是否使用无叠放的换行网格布局 |
 | `overlap` | `'clip' \| 'ring'` | `'clip'` | 叠放样式：透明缝裁切（默认）或 box-shadow 描边；`isGrid` 时忽略 |
 | `className` | `string` | - | 附加 CSS 类 |
-| `children` | `React.ReactNode` | - | 要组合的 Avatar 组件（以及可选的 `AvatarGroup.Count`） |
+| `default slot` | `slot content` | - | 要组合的 Avatar 组件（以及可选的 `AvatarGroup.Count`） |
 
 ### AvatarGroup.Count
 
@@ -134,7 +134,7 @@ AvatarGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | - | 计数内容（例如 `+3`） |
+| `default slot` | `slot content` | - | 计数内容（例如 `+3`） |
 | `size` | `'sm' \| 'md' \| 'lg'` | - | 覆盖组的尺寸 |
 | `color` | `'default' \| 'accent' \| 'success' \| 'warning' \| 'danger'` | - | 覆盖组的颜色 |
 | `variant` | `'default' \| 'soft'` | - | 覆盖组的变体 |

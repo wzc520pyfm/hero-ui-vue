@@ -30,3 +30,5 @@ export {
   SliderTrack,
 };
 export type { SliderOrientation, SliderRenderProps, SliderValue } from "./Slider";
+export { sliderVariants } from "@heroui/styles";
+export type { SliderVariants } from "@heroui/styles";

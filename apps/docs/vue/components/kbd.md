@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
-| `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
+| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
 | `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
@@ -117,7 +117,7 @@ The Kbd component uses these CSS classes ([View source styles](https://github.co
 
 | Prop        | Type              | Default | Description            |
 | ----------- | ----------------- | ------- | ---------------------- |
-| `children`  | `React.ReactNode` | -       | Content of the key     |
+| `children`  | `slot content` | -       | Content of the key     |
 | `variant`   | `"default" | "light"` | `default`       | Variant of the keyboard key |
 | `className` | `string`          | -       | Custom CSS classes     |
 
@@ -126,7 +126,7 @@ The Kbd component uses these CSS classes ([View source styles](https://github.co
 | Prop        | Type     | Default | Description                                                                                                                               |
 | ----------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `title`     | `string` | -       | Title attribute for accessibility (e.g., "Command" for ⌘)                                                                               |
-| `children`  | `React.ReactNode` | -       | The symbol or text to display (e.g., ⌘, ⌥, ⇧)                                                                                          |
+| `children`  | `slot content` | -       | The symbol or text to display (e.g., ⌘, ⌥, ⇧)                                                                                          |
 | `className` | `string` | -       | Custom CSS classes                                                                                                                       |
 
 ### Kbd.Content
@@ -135,7 +135,7 @@ This port implements `Kbd.Content` only (official source and examples also use `
 
 | Prop        | Type              | Default | Description                        |
 | ----------- | ----------------- | ------- | ---------------------------------- |
-| `children`  | `React.ReactNode` | -       | Text content of the key            |
+| `children`  | `slot content` | -       | Text content of the key            |
 | `className` | `string`          | -       | Custom CSS classes                 |
 
 ### Kbd.Content Type

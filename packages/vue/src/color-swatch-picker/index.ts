@@ -10,3 +10,5 @@ export type {
   ColorSwatchPickerSize,
   ColorSwatchPickerVariant,
 } from "./ColorSwatchPicker";
+export { colorSwatchPickerVariants } from "@heroui/styles";
+export type { ColorSwatchPickerVariants } from "@heroui/styles";

@@ -5,3 +5,5 @@ export const Label = Object.assign(LabelRoot, {
 });
 
 export { LabelRoot };
+export { labelVariants } from "@heroui/styles";
+export type { LabelVariants } from "@heroui/styles";

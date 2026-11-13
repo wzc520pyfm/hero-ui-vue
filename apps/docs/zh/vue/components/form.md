@@ -16,7 +16,7 @@ description: 用于表单校验与提交处理的包裹组件
 | `render` | 额外属性写在 `Form` 上，或使用 `as` |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 
 ## 用法
 
@@ -89,20 +89,20 @@ Form 组件是 React Aria Form 原语的包裹层，提供表单校验与提交�
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
-| `action` | `string \| FormHTMLAttributes['action']` | - | 提交表单数据的 URL |
+| `action` | `string` | - | 提交表单数据的 URL |
 | `className` | `string` | - | 应用于 form 元素的 Tailwind CSS 类 |
-| `children` | `React.ReactNode` | - | 表单内容（字段、按钮等） |
+| `default slot` | `slot content` | - | 表单内容（字段、按钮等） |
 | `encType` | `'application/x-www-form-urlencoded' \| 'multipart/form-data' \| 'text/plain'` | - | 表单数据提交的编码类型 |
 | `method` | `'get' \| 'post'` | - | 提交表单时使用的 HTTP 方法 |
-| `onInvalid` | `(event: SyntheticEvent<HTMLFormElement>) => void` | - | 表单校验失败时调用。默认聚焦第一个无效字段。使用 `preventDefault()` 可自定义聚焦行为 |
-| `onReset` | `(event: SyntheticEvent<HTMLFormElement>) => void` | - | 表单重置时调用 |
-| `onSubmit` | `(event: SyntheticEvent<HTMLFormElement>) => void` | - | 表单提交时调用 |
+| `onInvalid` | `(event: Event) => void` | - | 表单校验失败时调用。默认聚焦第一个无效字段。使用 `preventDefault()` 可自定义聚焦行为 |
+| `onReset` | `(event: Event) => void` | - | 表单重置时调用 |
+| `onSubmit` | `(event: Event) => void` | - | 表单提交时调用 |
 | `target` | `'_self' \| '_blank' \| '_parent' \| '_top'` | - | 提交后显示响应的位置 |
 | `validationBehavior` | `'native' \| 'aria'` | `'native'` | 使用原生 HTML 校验还是 ARIA 校验。`native` 阻止提交，`aria` 实时显示错误 |
 | `validationErrors` | `ValidationErrors` | - | 按字段名映射的服务端校验错误。立即显示，用户修改字段时清除 |
 | `aria-label` | `string` | - | 表单的无障碍标签 |
 | `aria-labelledby` | `string` | - | 标注表单的元素 ID。提供时创建 form landmark |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, undefined>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+| `render` | `as` prop (element or component) | - | 通过 `as` 指定自定义渲染元素/组件 |
 
 ### Form Validation
 
@@ -133,15 +133,15 @@ Form 组件集成 React Aria 校验系统，支持：
 
 FormData 示例：
 
-```tsx
-import type {SyntheticEvent} from "react";
-
-function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
-  e.preventDefault();
-  const formData = new FormData(e.currentTarget);
+```vue
+<script setup lang="ts">
+function handleSubmit(event: SubmitEvent) {
+  event.preventDefault();
+  const formData = new FormData(event.target as HTMLFormElement);
   const data = Object.fromEntries(formData);
-  console.log('Form data:', data);
+  console.log("Form data:", data);
 }
+</script>
 ```
 
 ### Integration with Form Fields

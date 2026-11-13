@@ -15,7 +15,7 @@ description: 搜索输入字段，包含清除按钮与搜索图标。
 | `onSubmit` / `onClear` | `@submit` / `@clear` |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ## 用法
@@ -205,13 +205,13 @@ SearchField 继承 React Aria [SearchField](https://react-spectrum.adobe.com/rea
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode \| (values: SearchFieldRenderProps) => React.ReactNode` | - | 子组件（Label、Group、Input 等）或渲染函数。 |
+| `children` | `slot content / scoped slot (SearchFieldRenderProps)` | - | 子组件（Label、Group、Input 等）或作用域插槽。 |
 | `className` | `string \| (values: SearchFieldRenderProps) => string` | - | 用于样式的 CSS 类，支持渲染 prop。 |
-| `style` | `React.CSSProperties \| (values: SearchFieldRenderProps) => React.CSSProperties` | - | 行内样式，支持渲染 prop。 |
+| `style` | `StyleValue \| ((values: SearchFieldRenderProps) => StyleValue)` | - | 行内样式，支持渲染 prop。 |
 | `fullWidth` | `boolean` | `false` | 搜索字段是否占满容器宽度 |
 | `id` | `string` | - | 元素的唯一标识符。 |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 组件的视觉变体。`primary` 为默认带阴影样式。`secondary` 为低强调、无阴影变体，适合用在 surface 上。 |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SearchFieldRenderProps>` | - | 使用自定义渲染函数覆盖默认 DOM 元素。|
+| `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
 
 #### Value Props
 
@@ -294,7 +294,7 @@ SearchField.Group 继承 React Aria [Group](https://react-spectrum.adobe.com/rea
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode \| (values: GroupRenderProps) => React.ReactNode` | - | 子组件（SearchIcon、Input、ClearButton）或渲染函数。 |
+| `children` | `slot content / scoped slot (GroupRenderProps)` | - | 子组件（SearchIcon、Input、ClearButton）或作用域插槽。 |
 | `className` | `string \| (values: GroupRenderProps) => string` | - | 用于样式的 CSS 类。 |
 
 #### SearchField.Input Props
@@ -314,7 +314,7 @@ SearchField.SearchIcon 是一个用于渲染搜索图标的自定义组件。
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | `<IconSearch />` | 自定义图标元素。默认为搜索图标。 |
+| `default slot` | `slot content` | `<IconSearch />` | 自定义图标元素。默认为搜索图标。 |
 | `className` | `string` | - | 用于样式的 CSS 类。 |
 
 #### SearchField.ClearButton Props
@@ -323,7 +323,7 @@ SearchField.ClearButton 继承 React Aria [Button](https://react-spectrum.adobe.
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | `<CloseButton icon />` | 按钮的图标或内容。默认为关闭图标。 |
+| `default slot` | `slot content` | `<CloseButton icon />` | 按钮的图标或内容。默认为关闭图标。 |
 | `className` | `string` | - | 用于样式的 CSS 类。 |
 | `slot` | `"clear"` | `"clear"` | 必须设置为 `"clear"`（会自动设置）。 |
 

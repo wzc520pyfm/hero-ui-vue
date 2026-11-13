@@ -102,7 +102,7 @@ The FieldError component uses these CSS classes ([View source styles](https://gi
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode \| ((validation: ValidationResult) => ReactNode)` | - | Error message content or render function |
+| `children` | `slot content / scoped slot (validation: ValidationResult)` | - | Error message content or render function |
 
 ## Accessibility
 

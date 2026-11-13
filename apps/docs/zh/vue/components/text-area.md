@@ -119,7 +119,7 @@ TextArea 接受所有标准 HTML `<textarea>` 属性，以及以下属性：
 | `cols` | `number` | - | 文本控件的可见宽度。 |
 | `value` | `string` | - | TextArea 的受控值。 |
 | `defaultValue` | `string` | - | 非受控初始值。 |
-| `onChange` | `(event: React.ChangeEvent<HTMLTextAreaElement>) => void` | - | 变更处理函数。 |
+| `onChange` | `(event: Event) => void` | - | 变更处理函数。 |
 | `placeholder` | `string` | - | 占位符文本。 |
 | `disabled` | `boolean` | `false` | 禁用 TextArea。 |
 | `readOnly` | `boolean` | `false` | 将 TextArea 设为只读。 |

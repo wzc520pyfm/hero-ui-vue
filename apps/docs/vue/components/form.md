@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `render` | extra attrs on `Form` / `as` |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 
 ## Usage
 
@@ -89,20 +89,20 @@ The Form component is a wrapper around React Aria's Form primitive that provides
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `action` | `string \| FormHTMLAttributes['action']` | - | The URL to submit the form data to. |
+| `action` | `string` | - | The URL to submit the form data to. |
 | `className` | `string` | - | Tailwind CSS classes applied to the form element. |
-| `children` | `React.ReactNode` | - | Form content (fields, buttons, etc.). |
+| `default slot` | `slot content` | - | Form content (fields, buttons, etc.). |
 | `encType` | `'application/x-www-form-urlencoded' \| 'multipart/form-data' \| 'text/plain'` | - | The encoding type for form data submission. |
 | `method` | `'get' \| 'post'` | - | The HTTP method to use when submitting the form. |
-| `onInvalid` | `(event: SyntheticEvent<HTMLFormElement>) => void` | - | Handler called when the form validation fails. By default, the first invalid field will be focused. Use `preventDefault()` to customize focus behavior. |
-| `onReset` | `(event: SyntheticEvent<HTMLFormElement>) => void` | - | Handler called when the form is reset. |
-| `onSubmit` | `(event: SyntheticEvent<HTMLFormElement>) => void` | - | Handler called when the form is submitted. |
+| `onInvalid` | `(event: Event) => void` | - | Handler called when the form validation fails. By default, the first invalid field will be focused. Use `preventDefault()` to customize focus behavior. |
+| `onReset` | `(event: Event) => void` | - | Handler called when the form is reset. |
+| `onSubmit` | `(event: Event) => void` | - | Handler called when the form is submitted. |
 | `target` | `'_self' \| '_blank' \| '_parent' \| '_top'` | - | Where to display the response after submitting the form. |
 | `validationBehavior` | `'native' \| 'aria'` | `'native'` | Whether to use native HTML validation or ARIA validation. 'native' blocks form submission, 'aria' displays errors in realtime. |
 | `validationErrors` | `ValidationErrors` | - | Server-side validation errors mapped by field name. Displayed immediately and cleared when user modifies the field. |
 | `aria-label` | `string` | - | Accessibility label for the form. |
 | `aria-labelledby` | `string` | - | ID of element that labels the form. Creates a form landmark when provided. |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, undefined>` | - | Overrides the default DOM element with a custom render function.|
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Form Validation
 
@@ -133,15 +133,15 @@ Forms can be submitted in several ways:
 
 Example with FormData:
 
-```tsx
-import type {SyntheticEvent} from "react";
-
-function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
-  e.preventDefault();
-  const formData = new FormData(e.currentTarget);
+```vue
+<script setup lang="ts">
+function handleSubmit(event: SubmitEvent) {
+  event.preventDefault();
+  const formData = new FormData(event.target as HTMLFormElement);
   const data = Object.fromEntries(formData);
-  console.log('Form data:', data);
+  console.log("Form data:", data);
 }
+</script>
 ```
 
 ### Integration with Form Fields

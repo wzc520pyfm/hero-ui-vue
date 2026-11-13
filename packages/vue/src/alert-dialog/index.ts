@@ -18,3 +18,5 @@ export type {
   AlertDialogSize,
   AlertDialogStatus,
 } from "./context";
+export { alertDialogVariants } from "@heroui/styles";
+export type { AlertDialogVariants } from "@heroui/styles";

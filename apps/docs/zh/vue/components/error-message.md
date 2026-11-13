@@ -103,7 +103,7 @@ ErrorMessage 组件使用以下 CSS 类（[查看源码样式](https://github.co
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 附加 CSS 类 |
-| `children` | `ReactNode` | - | 错误消息内容 |
+| `children` | `slot content` | - | 错误消息内容 |
 
 ## 说明
 

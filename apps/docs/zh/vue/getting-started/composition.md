@@ -24,7 +24,7 @@ HeroUI 的变体函数位于 `@heroui/styles` 包中，可以独立于 React 使
 // Or import from @hero-ui-vue/vue (re-exports the same functions)
 ```
 
-两种导入方式的工作原理完全相同。在为非 React 框架构建，或希望避免引入 React 依赖时，请使用 `@heroui/styles`。
+在 Vue 中，请优先从 `@hero-ui-vue/vue` 导入变体函数。`@heroui/styles` 是底层的样式包。
 
 ## 多态样式
 
@@ -114,7 +114,7 @@ const slots = linkVariants();
 
 ## 使用变体函数
 
-如需更多控制和类型安全，可以使用变体函数将 HeroUI 样式应用到特定框架的组件或自定义元素上。`@heroui/styles`（与框架无关）和 `@hero-ui-vue/vue`（重新导出）都提供了变体函数。
+如需更多控制和类型安全，可以使用变体函数将 HeroUI 样式应用到特定框架的组件或自定义元素上。在 Vue 中，变体函数从 `@hero-ui-vue/vue` 重新导出。
 
 **配合 Next.js Link 使用：**
 
@@ -140,7 +140,7 @@ const slots = linkVariants();
 </Link>
 ```
 
-**可用的变体函数：** 每个组件都从 `@heroui/styles` 导出其变体函数（`buttonVariants`、`chipVariants`、`linkVariants`、`spinnerVariants` 等）。使用它们可以在保持类型安全的同时，将 HeroUI 的设计系统应用到任何元素上。
+**可用的变体函数：** 每个 Vue 组件都从 `@hero-ui-vue/vue` 导出其变体函数（例如 `buttonVariants`、`chipVariants`、`linkVariants`）。使用它们可以在保持类型安全的同时，将 HeroUI 的设计系统应用到任何元素上。
 
 ## 复合组件
 
@@ -340,41 +340,24 @@ type MyAvatarProps = Avatar["RootProps"];
 
 **注意：** 不再支持 `Button.RootProps` 这种命名空间语法。请使用 `Button["RootProps"]` 或命名导入。
 
-## 自定义 DOM 元素
+## 自定义元素
 
-在以下组件上使用 `render` prop，可以渲染自定义组件来代替默认的 DOM 元素。
+在实现了 `as` prop 的组件上（Button、Typography、Separator），可以渲染自定义组件或元素来代替默认的 DOM 元素。
 
-例如，你可以渲染一个 [Motion](https://motion.dev/) 按钮，并利用其状态来驱动动画。
+例如，你可以渲染一个客户端路由链接，同时保留 Button 的行为和状态：
 
 ```vue
-
-<Button
-  render={(domProps, {isPressed}) => (
-    <motion.button
-      {...domProps}
-      animate={{scale: isPressed ? 0.9 : 1}} />
-  )}>
-  Press me
+<Button :as="RouterLink" to="/privacy-policy" #default="{ isPressed }">
+  Privacy Policy
 </Button>
 ```
 
-`render` prop 对于从客户端路由库渲染链接组件，或复用已有的展示型组件也很有用。
-
-```vue
-
-<Link
-  render={({ref, ...domProps}) => (
-    <NextLink {...domProps} ref={ref as React.Ref<HTMLAnchorElement>} href="/privacy-policy" />
-  )}
->
-  Privacy Policy
-</Link>
-```
+`as` prop 对于复用已有的展示型组件也很有用。如果需要获取渲染时的状态，请使用默认的作用域插槽（例如 `#default="{ isPressed }"`），而不是 render prop。另外请注意，本批次中 `Link` 组件并未实现 `render`。
 
 请遵循以下规则，以免破坏组件的行为和无障碍能力：
 - 始终渲染期望的元素类型（例如，如果期望的是 `<button>`，就不要渲染 `<a>`）。如果检测到不匹配，开发期间你会看到警告。
-- 只渲染单个根 DOM 元素（不要使用 fragment）。
-- 始终将传入的 props 传递给底层 DOM 元素，并根据需要通过 `mergeProps` 与你自己的 props 合并。
+- 只渲染单个根 DOM 元素。
+- 始终将传入的 props 和 attributes 传递给底层 DOM 元素，并根据需要与你自己的 props 合并。
 
 
 ## 框架集成

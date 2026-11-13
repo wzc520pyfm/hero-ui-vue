@@ -5,3 +5,5 @@ export const AvatarGroup = Object.assign(AvatarGroupRoot, {
 });
 
 export { AvatarGroupCount, AvatarGroupRoot };
+export { avatarGroupVariants } from "@heroui/styles";
+export type { AvatarGroupVariants } from "@heroui/styles";

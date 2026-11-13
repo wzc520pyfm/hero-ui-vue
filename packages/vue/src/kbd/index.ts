@@ -7,3 +7,5 @@ export const Kbd = Object.assign(KbdRoot, {
 
 export { KbdAbbr, KbdContent, KbdRoot };
 export type { KbdKey, KbdVariant } from "./Kbd";
+export { kbdVariants } from "@heroui/styles";
+export type { KbdVariants } from "@heroui/styles";

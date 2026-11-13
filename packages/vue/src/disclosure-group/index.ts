@@ -8,3 +8,5 @@ export {
   useDisclosureGroupNavigation,
   type UseDisclosureGroupNavigationProps,
 } from "./use-disclosure-group-navigation";
+export { disclosureGroupVariants } from "@heroui/styles";
+export type { DisclosureGroupVariants } from "@heroui/styles";

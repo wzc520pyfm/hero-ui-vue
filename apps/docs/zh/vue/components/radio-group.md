@@ -15,7 +15,7 @@ description: 用于从列表中选择单个选项的单选组。
 | `Radio` `value` | 必填 `value` |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ## 用法
@@ -184,8 +184,8 @@ RadioGroup 使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 组件的视觉变体。`primary` 为默认带阴影样式。`secondary` 为低强调、无阴影变体，适合用在 surface 上。 |
 | `name` | `string` | - | 单选组的名称，用于提交 HTML 表单 |
 | `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | 单选组的排列方向 |
-| `children` | `React.ReactNode \| (values: RadioGroupRenderProps) => React.ReactNode` | - | 单选组内容或渲染 prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, RadioGroupRenderProps>` | - | 使用自定义渲染函数覆盖默认 DOM 元素。|
+| `children` | `slot content / scoped slot (RadioGroupRenderProps)` | - | 单选组内容或渲染 prop |
+| `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
 
 ### Radio
 | Prop | 类型 | 默认值 | 描述 |
@@ -193,29 +193,29 @@ RadioGroup 使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 | `value` | `string` | - | 单选项的值 |
 | `isDisabled` | `boolean` | `false` | 是否禁用该单选项 |
 | `name` | `string` | - | 单选项名称，用于提交 HTML 表单 |
-| `children` | `React.ReactNode \| (values: RadioFieldRenderProps) => React.ReactNode` | - | 单选内容或字段级渲染 prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, RadioFieldRenderProps>` | - | 使用自定义渲染函数覆盖默认 DOM 元素。|
+| `children` | `slot content / scoped slot (RadioFieldRenderProps)` | - | 单选内容或字段级渲染 prop |
+| `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
 
 ### Radio.Control
-继承 `React.HTMLAttributes<HTMLSpanElement>`。
+继承 `Record<string, unknown>`。
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | - | 控件包裹层内要渲染的内容（通常为 Radio.Indicator） |
+| `default slot` | `slot content` | - | 控件包裹层内要渲染的内容（通常为 Radio.Indicator） |
 
 ### Radio.Indicator
-继承 `React.HTMLAttributes<HTMLSpanElement>`。
+继承 `Record<string, unknown>`。
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode \| (values: RadioButtonRenderProps) => React.ReactNode` | - | 可选内容或接收当前单选按钮状态的渲染 prop。 |
+| `children` | `slot content / scoped slot (RadioButtonRenderProps)` | - | 可选内容或接收当前单选按钮状态的渲染 prop。 |
 
 ### Radio.Content
-单选项的可点击区域（包裹隐藏 input 的 `<label>`）。请将 `Radio.Control` 与 `Label` 放在其中。`className` 支持接收 `RadioButtonRenderProps` 的渲染函数。
+单选项的可点击区域（包裹隐藏 input 的 `<label>`）。请将 `Radio.Control` 与 `Label` 放在其中。`className` 支持接收 `RadioButtonRenderProps` 的作用域插槽。
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode \| (values: RadioButtonRenderProps) => React.ReactNode` | - | 可点击内容（通常为 Radio.Control 与 Label） |
+| `children` | `slot content / scoped slot (RadioButtonRenderProps)` | - | 可点击内容（通常为 Radio.Control 与 Label） |
 
 ### RadioFieldRenderProps
 

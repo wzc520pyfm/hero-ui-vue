@@ -151,7 +151,7 @@ ScrollShadow 组件使用 CSS 变量设置渐变遮罩尺寸，并为可见的�
 | `visibility`         | `"auto"` \| `"both"` \| `"top"` \| `"bottom"` \| `"left"` \| `"right"` \| `"none"` | `"auto"`     | 受控的阴影可见性                      |
 | `onVisibilityChange` | `(visibility: ScrollShadowVisibility) => void`                                | -            | 阴影可见性变化时调用的回调         |
 | `className`          | `string`                                                                      | -            | 应用到根元素上的额外 CSS 类     |
-| `children`           | `ReactNode`                                                                   | -            | 可滚动的子内容                                  |
+| `children`           | `slot content`                                                                   | -            | 可滚动的子内容                                  |
 
 ## 相关组件
 

@@ -4,3 +4,5 @@ export type {
   ScrollShadowVariant,
   ScrollShadowVisibility,
 } from "./ScrollShadow";
+export { scrollShadowVariants } from "@heroui/styles";
+export type { ScrollShadowVariants } from "@heroui/styles";

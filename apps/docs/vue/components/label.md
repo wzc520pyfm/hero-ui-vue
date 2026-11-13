@@ -95,7 +95,7 @@ This prevents duplicate asterisks when using group components with required fiel
 | `isDisabled` | `boolean` | `false` | Whether the label is in a disabled state |
 | `isInvalid` | `boolean` | `false` | Whether the label is in an invalid state |
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode` | - | The content of the label |
+| `children` | `slot content` | - | The content of the label |
 
 ## Accessibility
 

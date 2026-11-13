@@ -24,7 +24,7 @@ HeroUI's variant functions are available in the `@heroui/styles` package, which 
 // Or import from @hero-ui-vue/vue (re-exports the same functions)
 ```
 
-Both imports work identically. Use `@heroui/styles` when building for non-React frameworks or when you want to avoid pulling in React dependencies.
+In Vue, prefer importing variant functions from `@hero-ui-vue/vue`. `@heroui/styles` remains the underlying style package.
 
 ## Polymorphic Styling
 
@@ -114,7 +114,7 @@ This approach works because HeroUI uses [BEM](https://bem.info/en/methodology/) 
 
 ## Using Variant Functions
 
-For more control and type safety, use variant functions to apply HeroUI styles to framework-specific components or custom elements. Variant functions are available from both `@heroui/styles` (framework-agnostic) and `@hero-ui-vue/vue` (re-exports).
+For more control and type safety, use variant functions to apply HeroUI styles to framework-specific components or custom elements. Variant functions are re-exported from `@hero-ui-vue/vue` for Vue consumers.
 
 **With Next.js Link:**
 
@@ -140,7 +140,7 @@ const slots = linkVariants();
 </Link>
 ```
 
-**Available variant functions:** Each component exports its variant function (`buttonVariants`, `chipVariants`, `linkVariants`, `spinnerVariants`, and more) from `@heroui/styles`. Use them to apply HeroUI's design system to any element while maintaining type safety.
+**Available variant functions:** Each Vue component exports its variant function (for example `buttonVariants`, `chipVariants`, `linkVariants`) from `@hero-ui-vue/vue`. Use them to apply HeroUI's design system to any element while maintaining type safety.
 
 ## Compound Components
 
@@ -340,41 +340,24 @@ type MyAvatarProps = Avatar["RootProps"];
 
 **Note:** The namespace syntax `Button.RootProps` is no longer supported. Use `Button["RootProps"]` or named imports instead.
 
-## Custom DOM Element
+## Custom Element
 
-Use the `render` prop on the following components to render a custom component in place of the default DOM element.
+Use the `as` prop on components that implement it (Button, Typography, Separator) to render a custom component or element in place of the default DOM element.
 
-For example, you can render a [Motion](https://motion.dev/) button and use the state to drive an animation.
+For example, you can render a client-side router link as a button-styled element while keeping Button's behavior and state:
 
 ```vue
-
-<Button
-  render={(domProps, {isPressed}) => (
-    <motion.button
-      {...domProps}
-      animate={{scale: isPressed ? 0.9 : 1}} />
-  )}>
-  Press me
+<Button :as="RouterLink" to="/privacy-policy" #default="{ isPressed }">
+  Privacy Policy
 </Button>
 ```
 
-The `render` prop is also useful for rendering link components from client-side routers, or reusing existing presentational components.
-
-```vue
-
-<Link
-  render={({ref, ...domProps}) => (
-    <NextLink {...domProps} ref={ref as React.Ref<HTMLAnchorElement>} href="/privacy-policy" />
-  )}
->
-  Privacy Policy
-</Link>
-```
+The `as` prop is also useful for reusing existing presentational components. If you need per-render state, use the default scoped slot (for example `#default="{ isPressed }"`) instead of a render prop. Note that the `Link` component does not implement `render` in this batch.
 
 Follow these rules to avoid breaking the behavior and accessibility of the component:
 - Always render the expected element type (e.g. if `<button>` is expected, do not render an `<a>`). You will see a warning in development if a mismatch is detected.
-- Only render a single root DOM element (no fragments).
-- Always pass the provided props the underlying DOM element, merging with your own props via `mergeProps` as needed.
+- Only render a single root DOM element.
+- Always pass the provided props and attributes through to the underlying DOM element, merging with your own props as needed.
 
 
 ## Framework Integration

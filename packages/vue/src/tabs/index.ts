@@ -27,3 +27,5 @@ export {
   TabsTab,
 };
 export type { TabsAlign, TabsKey, TabsOrientation, TabsSlotState, TabsVariant } from "./Tabs";
+export { tabsVariants } from "@heroui/styles";
+export type { TabsVariants } from "@heroui/styles";

@@ -13,7 +13,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | --- | --- |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ## Usage
@@ -102,32 +102,32 @@ The Fieldset compound component exposes these CSS selectors:
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Tailwind CSS classes applied to the root element. |
-| `children` | `React.ReactNode` | - | Fieldset content (legend, groups, descriptions, actions). |
-| `nativeProps` | `React.HTMLAttributes<HTMLFieldSetElement>` | Supports native fieldset attributes and events. |
+| `default slot` | `slot content` | - | Fieldset content (legend, groups, descriptions, actions). |
+| `nativeProps` | `Record<string, unknown>` | Supports native fieldset attributes and events. |
 
 ### Fieldset.Legend
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Tailwind classes for the legend element. |
-| `children` | `React.ReactNode` | - | Legend content, usually plain text. |
-| `nativeProps` | `React.HTMLAttributes<HTMLLegendElement>` |  - | Native legend attributes. |
+| `default slot` | `slot content` | - | Legend content, usually plain text. |
+| `nativeProps` | `Record<string, unknown>` |  - | Native legend attributes. |
 
 ### Fieldset.Group
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Layout and spacing classes for grouped fields. |
-| `children` | `React.ReactNode` | - | Form controls to group inside the fieldset. |
-| `nativeProps` | `React.HTMLAttributes<HTMLDivElement>` | - | Native div attributes. |
+| `default slot` | `slot content` | - | Form controls to group inside the fieldset. |
+| `nativeProps` | `Record<string, unknown>` | - | Native div attributes. |
 
 ### Fieldset.Actions
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Tailwind classes to align action buttons or text. |
-| `children` | `React.ReactNode` | - | Action buttons or helper text. |
-| `nativeProps` | `React.HTMLAttributes<HTMLDivElement>` | - | Native div attributes. |
+| `default slot` | `slot content` | - | Action buttons or helper text. |
+| `nativeProps` | `Record<string, unknown>` | - | Native div attributes. |
 
 ## Related Showcases
 

@@ -41,6 +41,21 @@ function DefaultCombo(extra: Record<string, unknown> = {}) {
   ]);
 }
 
+function mountCombo(extra: Record<string, unknown> = {}) {
+  return mount(
+    defineComponent({
+      setup() {
+        return () => DefaultCombo(extra);
+      },
+    }),
+    { attachTo: document.body },
+  );
+}
+
+function popoverOpen(): boolean {
+  return document.querySelector("[data-slot='combo-box-popover']") !== null;
+}
+
 describe("ComboBox", () => {
   it("renders official classes and selects a value into the input", async () => {
     const value = ref<string | null>(null);
@@ -98,5 +113,177 @@ describe("ComboBox", () => {
     expect(visible).toHaveLength(1);
     expect(visible[0].textContent).toContain("Kangaroo");
     wrapper.unmount();
+  });
+
+  it("applies the root variant to the combo box input", async () => {
+    const wrapper = mountCombo({ variant: "secondary" });
+    const input = wrapper.get("input");
+    expect(input.classes()).toEqual(expect.arrayContaining(["input", "input--secondary"]));
+    wrapper.unmount();
+  });
+
+  it("defaults the combo box input to the primary variant", async () => {
+    const wrapper = mountCombo({});
+    const input = wrapper.get("input");
+    expect(input.classes()).toEqual(expect.arrayContaining(["input", "input--primary"]));
+    wrapper.unmount();
+  });
+
+  it("does not open when the filtered collection is empty and allowsEmptyCollection is false", async () => {
+    const wrapper = mountCombo({ menuTrigger: "input" });
+    const input = wrapper.get("input");
+    await input.setValue("zzz");
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    expect(popoverOpen()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("opens when allowsEmptyCollection is true even with an empty filtered collection", async () => {
+    const wrapper = mountCombo({ menuTrigger: "input", allowsEmptyCollection: true });
+    const input = wrapper.get("input");
+    await input.setValue("zzz");
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(popoverOpen()).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("closes when an open combo box has an empty filtered collection and allowsEmptyCollection is false", async () => {
+    const wrapper = mountCombo({ defaultOpen: true, defaultInputValue: "zzz" });
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    await flushPromises();
+    // Filtered collection for "zzz" is empty → the open menu must close.
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("keeps an open combo box open when allowsEmptyCollection is true and the filtered collection is empty", async () => {
+    const wrapper = mountCombo({ defaultOpen: true, defaultInputValue: "zzz", allowsEmptyCollection: true });
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(popoverOpen()).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("reopens the full unfiltered list on trigger click after a no-match query (default menuTrigger=focus)", async () => {
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const wrapper = mountCombo();
+    const input = wrapper.get("input");
+    await input.setValue("zzz");
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    expect(popoverOpen()).toBe(false);
+
+    pointerClick(wrapper.get("[data-slot='combo-box-trigger']").element);
+    await nextTick();
+    await flushPromises();
+
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(popoverOpen()).toBe(true);
+    const visible = [...document.querySelectorAll("[data-slot='list-box-item']")].filter(
+      (el) => !(el as HTMLElement).hidden && el.getAttribute("aria-hidden") !== "true",
+    );
+    expect(visible.map((el) => el.textContent)).toEqual(["Cat", "Dog", "Kangaroo"]);
+    wrapper.unmount();
+  });
+
+  it("reopens the full unfiltered list on refocus after a no-match query (default menuTrigger=focus)", async () => {
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const wrapper = mountCombo();
+    const input = wrapper.get("input");
+    await input.setValue("zzz");
+    await nextTick();
+    await flushPromises();
+    expect(popoverOpen()).toBe(false);
+
+    await input.trigger("focus");
+    await nextTick();
+    await flushPromises();
+
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(popoverOpen()).toBe(true);
+    expect((input.element as HTMLInputElement).value).toBe("zzz");
+    const visible = [...document.querySelectorAll("[data-slot='list-box-item']")].filter(
+      (el) => !(el as HTMLElement).hidden && el.getAttribute("aria-hidden") !== "true",
+    );
+    expect(visible.map((el) => el.textContent)).toEqual(["Cat", "Dog", "Kangaroo"]);
+    wrapper.unmount();
+  });
+
+  it("opens the full unfiltered list on ArrowDown/ArrowUp with a no-match input and does not auto-close", async () => {
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const wrapper = mountCombo();
+    const input = wrapper.get("input");
+    await input.setValue("zzz");
+    await nextTick();
+    await flushPromises();
+    expect(popoverOpen()).toBe(false);
+
+    await input.trigger("keydown", { key: "ArrowDown" });
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(popoverOpen()).toBe(true);
+    let visible = [...document.querySelectorAll("[data-slot='list-box-item']")].filter(
+      (el) => !(el as HTMLElement).hidden && el.getAttribute("aria-hidden") !== "true",
+    );
+    expect(visible).toHaveLength(3);
+
+    // Close and try ArrowUp
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    await nextTick();
+    await flushPromises();
+
+    await input.trigger("keydown", { key: "ArrowUp" });
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(popoverOpen()).toBe(true);
+    visible = [...document.querySelectorAll("[data-slot='list-box-item']")].filter(
+      (el) => !(el as HTMLElement).hidden && el.getAttribute("aria-hidden") !== "true",
+    );
+    expect(visible).toHaveLength(3);
+    wrapper.unmount();
+  });
+
+  it("clears showAllItems on input change after a show-all reopen so an empty filter may close", async () => {
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const wrapper = mountCombo();
+    const input = wrapper.get("input");
+    await input.setValue("zzz");
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    expect(popoverOpen()).toBe(false);
+
+    pointerClick(wrapper.get("[data-slot='combo-box-trigger']").element);
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(popoverOpen()).toBe(true);
+    const popover = document.querySelector("[data-slot='combo-box-popover']");
+
+    // Changing the input clears showAllItems; the empty filter then closes the menu.
+    await input.setValue("zzzz");
+    for (let i = 0; i < 20; i++) {
+      await nextTick();
+      await flushPromises();
+      if (wrapper.get("[data-slot='combo-box']").attributes("data-open") !== "true") break;
+    }
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    wrapper.unmount();
+    for (let i = 0; i < 20; i++) {
+      await nextTick();
+      await flushPromises();
+      if (!popoverOpen()) break;
+    }
+    expect(popoverOpen()).toBe(false);
   });
 });

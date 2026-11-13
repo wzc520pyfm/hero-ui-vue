@@ -149,6 +149,7 @@ export const ComboBoxRoot = defineComponent({
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
     const itemText = new Map<Key, string>();
+    const itemCount = ref(0);
     const listId = `combo-list-${Math.random().toString(36).slice(2, 9)}`;
     const inputGroupEl = ref<HTMLElement | null>(null);
     const slotsMap = computed(() => comboBoxVariants({ fullWidth: props.fullWidth }));
@@ -182,8 +183,28 @@ export const ComboBoxRoot = defineComponent({
       isOpen: () => props.isOpen,
       defaultOpen: () => props.defaultOpen,
       onChange: (value) => emitOpen(emit, value),
+      canOpen: () => canOpenComboBox(pendingTrigger),
     });
-    provideOverlayRoot(controller);
+    function openWithTrigger(trigger: ComboBoxMenuTrigger = "focus") {
+      if (displayAllItems(trigger) && !controller.isOpen.value) {
+        showAllItems.value = true;
+      }
+      pendingTrigger = trigger;
+      if (!canOpenComboBox(trigger)) return;
+      controller.setOpen(true);
+    }
+    function toggleWithTrigger(trigger: ComboBoxMenuTrigger = "manual") {
+      if (controller.isOpen.value) {
+        controller.close();
+        return;
+      }
+      openWithTrigger(trigger);
+    }
+    provideOverlayRoot({
+      ...controller,
+      open: () => openWithTrigger("focus"),
+      toggle: () => toggleWithTrigger("manual"),
+    });
     watch(inputGroupEl, (el) => {
       if (el) controller.triggerEl.value = el;
     });
@@ -202,8 +223,46 @@ export const ComboBoxRoot = defineComponent({
       return keys.map((key) => ({ key, textValue: itemText.get(key) ?? String(key) }));
     });
     const filterFn = computed(() => props.defaultFilter ?? defaultContains);
+    const showAllItems = ref(false);
+    let pendingTrigger: ComboBoxMenuTrigger = "focus";
+    const filteredCount = computed(() => {
+      const inputValue = input.current.value;
+      let count = 0;
+      for (const textValue of itemText.values()) {
+        if (filterFn.value(textValue, inputValue)) count += 1;
+      }
+      return count;
+    });
+    function displayAllItems(trigger: ComboBoxMenuTrigger | undefined): boolean {
+      return trigger === "manual" || (trigger === "focus" && props.menuTrigger === "focus");
+    }
+    // Mirrors official `useComboBoxState`: the menu may open when `allowsEmptyCollection` is
+    // set, when the filtered collection has items, or when this open displays the full
+    // (unfiltered) collection and the original collection is not empty. Slot-registered
+    // items only exist while mounted, so allow display-all opens to mount the collection.
+    function canOpenComboBox(trigger: ComboBoxMenuTrigger | undefined = pendingTrigger): boolean {
+      if (props.allowsEmptyCollection) return true;
+      if (filteredCount.value > 0) return true;
+      if (displayAllItems(trigger)) return true;
+      return false;
+    }
+    const closeWhenEmpty = computed(() => {
+      if (!controller.isOpen.value) return false;
+      if (props.allowsEmptyCollection) return false;
+      // While showAllItems is true the unfiltered collection is displayed; do not auto-close
+      // just because the (unused) filter would be empty.
+      if (showAllItems.value) return false;
+      // Items register through the popover content; wait until the collection is populated
+      // before deciding the open menu should close on an empty filtered collection.
+      if (itemCount.value === 0) return false;
+      return filteredCount.value === 0;
+    });
+    watch(closeWhenEmpty, (shouldClose) => {
+      if (shouldClose) controller.close();
+    });
     provide(listFilterContextKey, {
-      isVisible: (textValue: string) => filterFn.value(textValue, input.current.value),
+      isVisible: (textValue: string) =>
+        showAllItems.value || filterFn.value(textValue, input.current.value),
     });
     provide(listBoxHostContextKey, {
       selectionMode: computed(() => props.selectionMode),
@@ -212,6 +271,7 @@ export const ComboBoxRoot = defineComponent({
       setSelectedKeys,
       onItemChosen,
       rememberItem: (item) => {
+        if (!itemText.has(item.key)) itemCount.value += 1;
         itemText.set(item.key, item.textValue);
       },
       listId,
@@ -220,8 +280,24 @@ export const ComboBoxRoot = defineComponent({
       inputValue: input.current,
       setInputValue: (value: string) => {
         input.set(value);
-        if (props.menuTrigger !== "manual" && !props.isReadOnly && !props.isDisabled) {
-          if (props.menuTrigger === "input" || controller.isOpen.value) controller.open();
+        // Official: input value changes clear showAllItems and open with trigger "input".
+        showAllItems.value = false;
+        if (!props.isReadOnly && !props.isDisabled) {
+          if (props.menuTrigger !== "manual") {
+            if (props.menuTrigger === "input" || controller.isOpen.value) openWithTrigger("input");
+          } else if (controller.isOpen.value) {
+            // Keep an already-open manual menu in sync with the filtered collection.
+            openWithTrigger("input");
+          }
+        }
+        // Auto-close when the (now un-displayed) filter is empty.
+        if (
+          controller.isOpen.value &&
+          !showAllItems.value &&
+          !props.allowsEmptyCollection &&
+          filteredCount.value === 0
+        ) {
+          controller.close();
         }
       },
       isDisabled: computed(() => props.isDisabled),
@@ -229,16 +305,25 @@ export const ComboBoxRoot = defineComponent({
       isRequired: computed(() => props.isRequired),
       isInvalid: computed(() => props.isInvalid),
       onFocus: () => {
-        if (props.menuTrigger === "focus" && !props.isReadOnly && !props.isDisabled) controller.open();
+        if (props.menuTrigger === "focus" && !props.isReadOnly && !props.isDisabled) {
+          openWithTrigger("focus");
+        }
       },
       onInput: () => {
-        if (props.menuTrigger === "input" && !props.isReadOnly && !props.isDisabled) controller.open();
+        if (props.menuTrigger === "input" && !props.isReadOnly && !props.isDisabled) {
+          openWithTrigger("input");
+        }
       },
+      open: openWithTrigger,
+      toggle: toggleWithTrigger,
       listId,
       isOpen: controller.isOpen,
     });
     const host: ComboBoxHostContext = {
       slots: slotsMap,
+      // Official mapping: the root `variant` travels through ComboBox context for children
+      // (the inner Input picks it up); it is NOT passed into `comboBoxVariants({ fullWidth })`.
+      variant: computed(() => props.variant),
       isOpen: controller.isOpen,
       isDisabled: computed(() => props.isDisabled),
       isReadOnly: computed(() => props.isReadOnly),
@@ -352,7 +437,7 @@ export const ComboBoxTrigger = defineComponent({
     const { isPressed, pressProps } = usePress({
       isDisabled,
       onPress: () => {
-        if (!isDisabled.value) root?.toggle();
+        if (!isDisabled.value) (root as any)?.toggle?.("manual");
       },
     });
     const { isHovered, hoverProps } = useHover({ isDisabled });

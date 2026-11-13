@@ -1,5 +1,6 @@
 import type { ComputedRef, InjectionKey } from "vue";
 import type { comboBoxVariants } from "@heroui/styles";
+import type { ComboBoxVariant } from "./ComboBox";
 import type { Key } from "../selection/keys";
 import type { SelectValue } from "../select/context";
 
@@ -9,6 +10,8 @@ export type ComboBoxValue = SelectValue;
 
 export type ComboBoxHostContext = {
   slots: ComputedRef<ComboBoxSlots>;
+  /** Visual variant inherited from the ComboBox root; children fall back to it. */
+  variant: ComputedRef<ComboBoxVariant | undefined>;
   isOpen: ComputedRef<boolean>;
   isDisabled: ComputedRef<boolean>;
   isReadOnly: ComputedRef<boolean>;

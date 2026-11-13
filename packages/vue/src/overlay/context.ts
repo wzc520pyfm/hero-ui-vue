@@ -58,6 +58,12 @@ export function createOverlayController(options: {
   defaultOpen?: MaybeRefOrGetter<boolean | undefined>;
   state?: MaybeRefOrGetter<UseOverlayStateReturn | undefined>;
   onChange: (isOpen: boolean) => void;
+  /**
+   * Optional gate before the overlay may open. Returns false to keep the overlay
+   * closed (e.g. an Autocomplete / ComboBox with an empty filtered collection).
+   * Defaults to always allowing the open.
+   */
+  canOpen?: MaybeRefOrGetter<boolean | undefined>;
 }): OverlayController {
   const fallback = useControllableValue<boolean>({
     modelValue: () => {
@@ -74,6 +80,8 @@ export function createOverlayController(options: {
       options.onChange(next);
     },
   });
+
+  const canOpen = computed(() => toValue(options.canOpen ?? (() => true)));
 
   const triggerEl = ref<HTMLElement | null>(null);
 
@@ -96,9 +104,15 @@ export function createOverlayController(options: {
   return {
     isOpen,
     setOpen,
-    open: () => setOpen(true),
+    open: () => {
+      if (canOpen.value) setOpen(true);
+    },
     close: () => setOpen(false),
-    toggle: () => setOpen(!isOpen.value),
+    toggle: () => {
+      // Mirrors official overlay triggers: an overlay that cannot open yet stays closed.
+      if (!isOpen.value && !canOpen.value) return;
+      setOpen(!isOpen.value);
+    },
     triggerEl,
   };
 }

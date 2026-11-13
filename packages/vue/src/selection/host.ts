@@ -34,6 +34,8 @@ export type CollectionInputContext = {
   onInput?: () => void;
   listId?: string;
   isOpen?: ComputedRef<boolean>;
+  open?: (trigger?: "focus" | "input" | "manual") => void;
+  toggle?: (trigger?: "focus" | "input" | "manual") => void;
 };
 
 export const collectionInputContextKey: InjectionKey<CollectionInputContext> = Symbol(

@@ -374,6 +374,12 @@ export default defineConfig({
   ignoreDeadLinks: true,
   lastUpdated: true,
   cleanUrls: true,
+  // The local search index plugin (vitepress:local-search) checks the site-level
+  // themeConfig when generating @localSearchIndex payloads; without this the
+  // generated indexes are empty `{}`. Locale themeConfigs keep their own entries.
+  themeConfig: {
+    search: { provider: "local" },
+  },
   locales: {
     root: {
       label: "English",

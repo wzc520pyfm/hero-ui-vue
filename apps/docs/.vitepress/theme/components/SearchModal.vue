@@ -1,39 +1,69 @@
 <script setup lang="ts">
 import { onMounted, ref, shallowRef, watch } from "vue";
-import { useRouter, withBase } from "vitepress";
+import { useRouter, useData } from "vitepress";
+import localSearchIndex from "@localSearchIndex";
+import MiniSearch from "minisearch";
 
 defineEmits<{ close: [] }>();
 const router = useRouter();
+const { localeIndex } = useData();
 const q = ref("");
 const loading = ref(true);
 const input = ref<HTMLInputElement | null>(null);
-const indexData = shallowRef<Record<string, any>>({});
+const index = shallowRef<ReturnType<typeof MiniSearch.loadJSON> | null>(null);
 const results = ref<any[]>([]);
+
+async function buildIndex(source: typeof localSearchIndex = localSearchIndex) {
+  const payload = (await source[localeIndex.value]?.())?.default;
+  index.value = payload ? MiniSearch.loadJSON(payload, {
+    fields: ["title", "titles", "text"],
+    storeFields: ["title", "titles"],
+    searchOptions: {
+      fuzzy: 0.2,
+      prefix: true,
+      boost: { title: 4, text: 2, titles: 1 },
+    },
+  }) : null;
+}
 
 onMounted(async () => {
   input.value?.focus();
   try {
-    const res = await fetch(withBase("hashmap.json"));
-    if (res.ok) indexData.value = await res.json();
+    await buildIndex();
   } catch {}
   loading.value = false;
 });
 
-watch(q, (val) => {
-  const term = val.trim().toLowerCase();
-  if (!term) { results.value = []; return; }
+// HMR: re-index when the generated local search index changes
+if (import.meta.hot) {
+  import.meta.hot.accept("/@localSearchIndex", async (m: any) => {
+    if (m?.default) await buildIndex(m.default);
+  });
+}
+
+// Run a search against the loaded MiniSearch index.
+// Hit ids are VitePress page paths that already include the site base
+// (e.g. "/docs/vue/components/button"), optionally with a "#anchor".
+function search() {
+  const term = q.value.trim().toLowerCase();
+  if (!term || !index.value) { results.value = []; return; }
   const out: any[] = [];
-  for (const [id, doc] of Object.entries(indexData.value)) {
-    const d: any = doc || {};
-    const hay = [d.title, ...(d.titles || []), d.text || ""].join(" ").toLowerCase();
-    if (hay.includes(term)) {
-      const href = withBase("/" + id.replace(/\.md$/, "").replace(/\/index$/, "/"));
-      out.push({ id, href, title: d.title || id, titles: d.titles || [] });
-    }
+  for (const hit of index.value.search(term)) {
+    const id = String(hit.id ?? "");
+    const [path, anchor] = id.split("#");
+    out.push({
+      id: path,
+      href: anchor ? `${path}#${anchor}` : path,
+      title: hit.title ?? path,
+      titles: Array.isArray(hit.titles) ? hit.titles : [],
+    });
     if (out.length >= 12) break;
   }
   results.value = out;
-});
+}
+
+// re-run search when the query changes or the index finishes loading
+watch([q, index], () => search());
 
 function go(href: string) { router.go(href); }
 </script>

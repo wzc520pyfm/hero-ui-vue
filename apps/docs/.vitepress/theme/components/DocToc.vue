@@ -1,11 +1,18 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, shallowRef } from "vue";
-import { useRoute } from "vitepress";
+import { computed, onMounted, onUnmounted, ref, shallowRef } from "vue";
+import { useData, useRoute } from "vitepress";
 
 interface Heading { level: number; title: string; slug: string }
 const headings = shallowRef<Heading[]>([]);
 const active = ref("");
 const route = useRoute();
+const { theme } = useData();
+
+// Localized via the VitePress locale themeConfig `outline.label`
+// (zh: 「本页大纲」). Never hardcode "On this page".
+const tocLabel = computed(
+  () => (theme.value.outline as { label?: string } | undefined)?.label ?? "On this page",
+);
 let observer: IntersectionObserver | null = null;
 
 function collect() {
@@ -40,7 +47,7 @@ if (typeof window !== "undefined") {
 <template>
   <aside v-if="headings.length" class="doc-toc">
     <div class="doc-toc__inner">
-      <div class="doc-toc__title">On this page</div>
+      <div class="doc-toc__title">{{ tocLabel }}</div>
       <a
         v-for="h in headings"
         :key="h.slug"

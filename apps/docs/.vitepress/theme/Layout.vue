@@ -50,6 +50,7 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
           </article>
           <DocToc v-if="!isHome" />
         </div>
+        <DocFooter v-if="!isHome" />
       </main>
     </div>
     <slot name="layout-bottom" />

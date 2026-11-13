@@ -19,7 +19,7 @@ There is no official `npx heroui skills` (or similar) workflow for Vue. Do not i
 Point the assistant at **this** documentation set and the source in this private monorepo:
 
 - Vue docs on this site (Getting Started and `/vue/components/...`)
-- Public exports from `@hero-ui-vue/vue` (including `I18nProvider`, `useLocale`, `parseColor`, `getColorName()`, `useFilter`, and the compound components already documented)
+- Public exports from `@hero-ui-vue/vue` (including `parseColor`, `I18nProvider`, `useLocale`, and `useFilter`, plus the compound components already documented). `getColorName()` is a method on a `Color` instance, not a named barrel export.
 - Official `@heroui/styles` for class names and `data-*` hooks
 - Official React docs only as a design-language / API-intent reference — then apply the Vue mappings on each component page
 

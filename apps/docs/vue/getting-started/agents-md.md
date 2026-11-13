@@ -22,7 +22,7 @@ If you add an `AGENTS.md` to *your* Vue app, point agents at:
 
 - Packages in this repo stay `private` / `0.0.0` / no `publishConfig`.
 - Public API is `@hero-ui-vue/vue`. Reka is not the stable contract.
-- Date and color utilities already in the public surface include `I18nProvider`, `hideTimeZone` (default `false`), `Color.toString("hex")` (lowercase), and `getColorName()`.
+- Date and color utilities already in the public surface include `I18nProvider`, `hideTimeZone` (default `false`), `Color.toString("hex")` (lowercase), and `getColorName()` as a method on the `Color` instance.
 - Dropdown requires an explicit `Dropdown.Trigger`. Table drag-and-drop is not implemented (`dropIndicatorThickness` is unused).
 
 ## Requirements

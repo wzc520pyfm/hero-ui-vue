@@ -25,6 +25,10 @@ description: AI 助手如何如实阅读 Hero UI Vue 文档
 
 你仍可以把官方 React 索引用于视觉语言，同时明确要求使用 `@hero-ui-vue/vue` 而不是 `@heroui/react`。Vue API 请优先阅读本站 `/zh/vue/components/...` 与 `/zh/vue/getting-started/...`（包括本批次的 `I18nProvider`、小写 `Color.toString("hex")` 和 `getColorName()`）。
 
+## 贡献
+
+官方 React llms.txt 的问题请提交到[官方 Hero UI 仓库](https://github.com/heroui-inc/heroui)。Vue 映射的问题请提交到本私有仓库。
+
 ## 相关文档
 
 - [MCP 服务器](/zh/vue/getting-started/mcp-server)

@@ -22,6 +22,10 @@ description: 为编码代理提供 Hero UI 视觉语言，并附 Vue 说明
 
 官方 DESIGN.md 覆盖默认主题原则、颜色角色和实现提示。视觉规则是共享的。其中的 JSX 是 React，请按各组件页的 Vue 映射改写。
 
+## 默认主题原则
+
+遵循官方令牌（`--background`、`--foreground`、`--accent` 以及主题文档中记录的其余令牌）。除非是有意进行主题定制，否则不要另起一套平行配色方案。
+
 ## 真相来源
 
 - 视觉语言：官方 `@heroui/styles` 与 [DESIGN.md](https://heroui.com/react/DESIGN.md)

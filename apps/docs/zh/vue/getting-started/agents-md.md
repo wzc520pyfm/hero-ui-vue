@@ -22,8 +22,12 @@ description: 面向处理 Hero UI Vue 的 AI 编码代理的说明
 
 - 本仓库的包保持 `private` / `0.0.0` / 无 `publishConfig`。
 - 公共 API 是 `@hero-ui-vue/vue`。Reka 不是稳定合约。
-- 已在公共表面中的能力包括 `I18nProvider`、`hideTimeZone`（默认 `false`）、小写的 `Color.toString("hex")` 以及 `getColorName()`。
+- 已在公共表面中的能力包括 `I18nProvider`、`hideTimeZone`（默认 `false`）、小写的 `Color.toString("hex")`，以及 `Color` 实例上的 `getColorName()`。
 - Dropdown 需要显式的 `Dropdown.Trigger`。尚未实现 Table 拖放（`dropIndicatorThickness` 未使用）。
+
+## 要求
+
+代理应当使用 Vue 3.5+ 与 Tailwind CSS v4，与[快速开始](/zh/vue/getting-started/quick-start)保持一致。
 
 ## 相关文档
 

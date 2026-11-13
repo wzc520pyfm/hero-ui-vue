@@ -1,7 +1,7 @@
 import type { Theme } from "vitepress";
-import DefaultTheme from "vitepress/theme";
 import { Toast } from "@hero-ui-vue/vue";
 import { h, watch } from "vue";
+import Layout from "./Layout.vue";
 import Demo from "./Demo.vue";
 import "./style.css";
 
@@ -14,11 +14,7 @@ function syncHeroTheme() {
 }
 
 export default {
-  extends: DefaultTheme,
-  Layout: () =>
-    h(DefaultTheme.Layout, null, {
-      "layout-bottom": () => h(Toast.Provider),
-    }),
+  Layout: () => h(Layout, null, { "layout-bottom": () => h(Toast.Provider) }),
   enhanceApp({ app, router }) {
     app.component("Demo", Demo);
     if (typeof window !== "undefined") {
@@ -30,7 +26,10 @@ export default {
       });
       watch(
         () => router.route.path,
-        () => syncHeroTheme(),
+        () => {
+          syncHeroTheme();
+          if (typeof window !== "undefined") window.scrollTo(0, 0);
+        },
       );
     }
   },

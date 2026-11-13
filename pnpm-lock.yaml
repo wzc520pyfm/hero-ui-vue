@@ -38,6 +38,9 @@ importers:
       '@heroui/styles':
         specifier: ^3.2.7
         version: 3.2.7(tailwindcss@4.3.5)
+      minisearch:
+        specifier: 7.2.0
+        version: 7.2.0
       vue:
         specifier: ^3.5.22
         version: 3.5.45(typescript@5.9.3)

@@ -2,5 +2,11 @@
   "framework": "vite",
   "installCommand": "pnpm install",
   "buildCommand": "pnpm build",
-  "outputDirectory": "apps/playground/dist"
+  "outputDirectory": "apps/playground/dist",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/docs", "destination": "/docs/index.html" },
+    { "source": "/docs/", "destination": "/docs/index.html" },
+    { "source": "/docs/:path*", "destination": "/docs/:path*.html" }
+  ]
 }

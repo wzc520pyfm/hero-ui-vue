@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watchEffect, type Component } from "vue";
 
-const props = defineProps<{
-  name: string;
-}>();
+const props = defineProps<{ name: string }>();
 
 const modules = import.meta.glob("../components/demos/**/*.vue");
 const sources = import.meta.glob("../components/demos/**/*.vue", {
@@ -23,6 +21,7 @@ const Comp = computed<Component | null>(() => {
 });
 
 const source = ref("");
+const showCode = ref(false);
 
 watchEffect(async () => {
   const key = findKey(sources);
@@ -36,16 +35,18 @@ watchEffect(async () => {
 </script>
 
 <template>
-  <div class="hero-demo">
+  <div class="hero-demo not-prose">
     <div class="hero-demo__preview">
       <component :is="Comp" v-if="Comp" />
       <p v-else class="hero-demo__missing">Missing demo: {{ name }}</p>
     </div>
-    <div v-if="source" class="hero-demo__code">
-      <details open>
-        <summary class="px-4 py-2 text-sm cursor-pointer select-none opacity-80">Vue source</summary>
-        <pre class="px-4 pb-4 text-[13px] leading-5 overflow-auto"><code>{{ source }}</code></pre>
-      </details>
+    <div v-if="source" class="hero-demo__toolbar">
+      <button type="button" class="hero-demo__toggle" @click="showCode = !showCode">
+        {{ showCode ? "Hide code" : "Show code" }}
+      </button>
+    </div>
+    <div v-if="source && showCode" class="hero-demo__code">
+      <pre><code>{{ source }}</code></pre>
     </div>
   </div>
 </template>

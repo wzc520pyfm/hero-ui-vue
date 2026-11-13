@@ -68,7 +68,7 @@ export default () => (
 <Demo name="typography/RenderProps" />
 
 
-需要自定义实际渲染的元素时，可使用 React Aria Components 风格的 `render` prop。
+需要自定义实际渲染的元素时，可使用 `as` prop。
 
 ## 自定义样式
 
@@ -130,8 +130,8 @@ Typography 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | `color`    | `'default' \| 'muted'`                                                                        | `'default'` | 文本颜色。                                    |
 | `weight`   | `'normal' \| 'medium' \| 'semibold' \| 'bold'`                                              | -           | 字重覆盖。                          |
 | `truncate` | `boolean`                                                                                      | -           | 将文本截断为单行并显示省略号。  |
-| `render`   | `DOMRenderFunction`                                                                            | -           | 来自 React Aria 的自定义渲染函数。        |
-| `children` | `ReactNode`                                                                                    | -           | 文本内容。                                  |
+| `render`   | `as` prop                                                                            | -           | 通过 `as` prop 自定义渲染的元素。        |
+| `children` | `slot content`                                                                                    | -           | 文本内容。                                  |
 
 ## 相关组件
 

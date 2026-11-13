@@ -10,3 +10,5 @@ export const Switch = Object.assign(SwitchRoot, {
 
 export { SwitchContent, SwitchControl, SwitchIcon, SwitchRoot, SwitchThumb };
 export type { SwitchFieldRenderProps, SwitchSize } from "./context";
+export { switchVariants } from "@heroui/styles";
+export type { SwitchVariants } from "@heroui/styles";

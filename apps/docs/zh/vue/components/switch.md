@@ -15,7 +15,7 @@ description: 用于布尔状态的开关组件。
 | `SwitchGroup` | 官方文档中的布局容器（`orientation`），不管理选中 |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ## 用法
@@ -215,15 +215,15 @@ SwitchGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `value` | `string` | - | 输入元素值，用于提交 HTML 表单。 |
 | `onChange` | `(isSelected: boolean) => void` | - | Switch 值变化时的事件处理函数。 |
 | `onPress` | `(e: PressEvent) => void` | - | Switch 被按下时的事件处理函数。 |
-| `children` | `React.ReactNode \| (values: SwitchFieldRenderProps) => React.ReactNode` | - | Switch 内容或字段级渲染 prop。 |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SwitchFieldRenderProps>` | - | 使用自定义渲染函数覆盖默认 DOM 元素。|
+| `children` | `slot content / scoped slot (SwitchFieldRenderProps)` | - | Switch 内容或字段级渲染 prop。 |
+| `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
 
 ### Switch.Content
 包裹控件与标签文本的可点击 `<label>`。请把 `Switch.Control` 与 `Label` 放在它内部；`Description`/`FieldError` 作为 `Switch.Content` 的兄弟节点。对于没有标签的 switch，省略 `Label` 并在 `Switch` 上传入 `aria-label`。
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode \| (values: SwitchButtonRenderProps) => React.ReactNode` | - | 按钮内容（控件 + 标签），或按钮级渲染 prop |
+| `children` | `slot content / scoped slot (SwitchButtonRenderProps)` | - | 按钮内容（控件 + 标签），或按钮级渲染 prop |
 | `className` | `string \| (values: SwitchButtonRenderProps) => string` | - | 应用到可点击 label 的类名 |
 
 ### SwitchFieldRenderProps
@@ -247,7 +247,7 @@ SwitchGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | Switch 组方向。 |
-| `children` | `React.ReactNode` | - | 要渲染的 Switch 项。 |
+| `default slot` | `slot content` | - | 要渲染的 Switch 项。 |
 | `className` | `string` | - | 额外的 CSS 类。 |
 
 ## 相关组件

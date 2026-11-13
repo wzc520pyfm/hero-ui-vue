@@ -120,7 +120,7 @@ Input accepts all standard HTML `<input>` attributes plus the following:
 | `type` | `string` | `"text"` | Input type (text, email, password, number, etc.). |
 | `value` | `string` | - | Controlled value. |
 | `defaultValue` | `string` | - | Uncontrolled initial value. |
-| `onChange` | `(event: React.ChangeEvent<HTMLInputElement>) => void` | - | Change handler. |
+| `onChange` | `(event: Event) => void` | - | Change handler. |
 | `placeholder` | `string` | - | Placeholder text. |
 | `disabled` | `boolean` | `false` | Disables the input. |
 | `readOnly` | `boolean` | `false` | Makes the input read-only. |

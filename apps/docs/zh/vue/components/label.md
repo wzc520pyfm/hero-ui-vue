@@ -97,7 +97,7 @@ Label 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/
 | `isDisabled` | `boolean` | `false` | 标签是否处于禁用状态 |
 | `isInvalid` | `boolean` | `false` | 标签是否处于无效状态 |
 | `className` | `string` | - | 附加的 CSS 类 |
-| `children` | `ReactNode` | - | 标签内容 |
+| `children` | `slot content` | - | 标签内容 |
 
 ## 无障碍
 

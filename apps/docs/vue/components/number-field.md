@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `locale` + `formatOptions` | Vue-side `locale` + `Intl.NumberFormat`; I18nProvider not ported |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ::: tip
@@ -204,7 +204,7 @@ NumberField automatically manages these data attributes based on its state:
 - **Focus Visible**: `[data-focus-visible="true"]` - Applied when focus is visible (keyboard navigation)
 - **Hovered**: `[data-hovered="true"]` - Applied when hovering over buttons
 
-Additional attributes are available through render props (see NumberFieldRenderProps below).
+Additional attributes are available through scoped slots (see NumberFieldRenderProps below).
 
 ## API Reference
 
@@ -216,13 +216,13 @@ NumberField inherits all props from React Aria's [NumberField](https://react-spe
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode \| (values: NumberFieldRenderProps) => React.ReactNode` | - | Child components (Label, Group, Input, etc.) or render function. |
-| `className` | `string \| (values: NumberFieldRenderProps) => string` | - | CSS classes for styling, supports render props. |
-| `style` | `React.CSSProperties \| (values: NumberFieldRenderProps) => React.CSSProperties` | - | Inline styles, supports render props. |
+| `children` | `slot content / scoped slot (NumberFieldRenderProps)` | - | Child components (Label, Group, Input, etc.) or scoped slot / `as` prop. |
+| `className` | `string \| (values: NumberFieldRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
+| `style` | `StyleValue \| ((values: NumberFieldRenderProps) => StyleValue)` | - | Inline styles, supports scoped slots. |
 | `fullWidth` | `boolean` | `false` | Whether the number field should take full width of its container |
 | `id` | `string` | - | The element's unique identifier. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, NumberFieldRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 #### Value Props
 
@@ -313,7 +313,7 @@ NumberField.Group inherits props from React Aria's [Group](https://react-spectru
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode \| (values: GroupRenderProps) => React.ReactNode` | - | Child components (Input, Buttons) or render function. |
+| `children` | `slot content / scoped slot (GroupRenderProps)` | - | Child components (Input, Buttons) or scoped slot / `as` prop. |
 | `className` | `string \| (values: GroupRenderProps) => string` | - | CSS classes for styling. |
 
 #### NumberField.Input Props
@@ -331,7 +331,7 @@ NumberField.IncrementButton inherits props from React Aria's [Button](https://re
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | `<IconPlus />` | Icon or content for the button. Defaults to plus icon. |
+| `default slot` | `slot content` | `<IconPlus />` | Icon or content for the button. Defaults to plus icon. |
 | `className` | `string` | - | CSS classes for styling. |
 | `slot` | `"increment"` | `"increment"` | Must be set to "increment" (automatically set). |
 
@@ -341,13 +341,13 @@ NumberField.DecrementButton inherits props from React Aria's [Button](https://re
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | `<IconMinus />` | Icon or content for the button. Defaults to minus icon. |
+| `default slot` | `slot content` | `<IconMinus />` | Icon or content for the button. Defaults to minus icon. |
 | `className` | `string` | - | CSS classes for styling. |
 | `slot` | `"decrement"` | `"decrement"` | Must be set to "decrement" (automatically set). |
 
 ### Render Props
 
-When using render props with `className`, `style`, or `children`, these values are available:
+When using scoped slots with `className`, `style`, or `children`, these values are available:
 
 | Prop | Type | Description |
 |------|------|-------------|

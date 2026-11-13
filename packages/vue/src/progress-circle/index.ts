@@ -10,3 +10,5 @@ export type {
   ProgressCircleSize,
   ProgressCircleRenderProps,
 } from "./ProgressCircle";
+export { progressCircleVariants } from "@heroui/styles";
+export type { ProgressCircleVariants } from "@heroui/styles";

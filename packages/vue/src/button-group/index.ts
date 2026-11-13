@@ -7,3 +7,5 @@ export const ButtonGroup = Object.assign(ButtonGroupRoot, {
 
 export { ButtonGroupRoot, ButtonGroupSeparator };
 export type { ButtonGroupOrientation, ButtonGroupSize, ButtonGroupVariant } from "./ButtonGroup";
+export { buttonGroupVariants } from "@heroui/styles";
+export type { ButtonGroupVariants } from "@heroui/styles";

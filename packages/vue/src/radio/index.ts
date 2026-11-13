@@ -9,3 +9,5 @@ export const Radio = Object.assign(RadioRoot, {
 
 export { RadioContent, RadioControl, RadioIndicator, RadioRoot };
 export type { RadioFieldRenderProps } from "./context";
+export { radioVariants } from "@heroui/styles";
+export type { RadioVariants } from "@heroui/styles";

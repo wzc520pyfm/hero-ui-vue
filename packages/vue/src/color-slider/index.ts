@@ -6,3 +6,5 @@ export {
   ColorSliderThumb,
   getValidColorSpace,
 } from "./ColorSlider";
+export { colorSliderVariants } from "@heroui/styles";
+export type { ColorSliderVariants } from "@heroui/styles";

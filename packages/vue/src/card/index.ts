@@ -17,3 +17,5 @@ export const Card = Object.assign(CardRoot, {
 
 export { CardContent, CardDescription, CardFooter, CardHeader, CardRoot, CardTitle };
 export type { CardVariant } from "./Card";
+export { cardVariants } from "@heroui/styles";
+export type { CardVariants } from "@heroui/styles";

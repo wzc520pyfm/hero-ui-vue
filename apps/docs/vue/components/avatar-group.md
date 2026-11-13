@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
-| `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
+| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
 | `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
@@ -127,7 +127,7 @@ Stacked layout uses negative margin between siblings (`--avatar-group-overlap`, 
 | `isGrid` | `boolean` | `false` | Whether to use a wrapping grid layout without overlap |
 | `overlap` | `'clip' \| 'ring'` | `'clip'` | Stacked overlap style: transparent seam (default) or box-shadow ring; ignored when `isGrid` |
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `React.ReactNode` | - | Avatar components (and optional `AvatarGroup.Count`) to group together |
+| `default slot` | `slot content` | - | Avatar components (and optional `AvatarGroup.Count`) to group together |
 
 ### AvatarGroup.Count
 
@@ -135,7 +135,7 @@ Composes `Avatar` + `Avatar.Fallback` for the overflow indicator. Not truncated 
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | - | Count content (e.g. `+3`) |
+| `default slot` | `slot content` | - | Count content (e.g. `+3`) |
 | `size` | `'sm' \| 'md' \| 'lg'` | - | Override size from the group |
 | `color` | `'default' \| 'accent' \| 'success' \| 'warning' \| 'danger'` | - | Override color from the group |
 | `variant` | `'default' \| 'soft'` | - | Override variant from the group |

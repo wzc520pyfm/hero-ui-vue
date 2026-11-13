@@ -11,3 +11,5 @@ export type {
   ToggleButtonGroupOrientation,
   ToggleButtonGroupSelectionMode,
 } from "./ToggleButtonGroup";
+export { toggleButtonGroupVariants } from "@heroui/styles";
+export type { ToggleButtonGroupVariants } from "@heroui/styles";

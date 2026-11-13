@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `SwitchGroup` | documented layout wrapper only (`orientation`) |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ## Usage
@@ -217,12 +217,12 @@ Inherits from [React Aria Switch](https://react-spectrum.adobe.com/react-aria/Sw
 | `value` | `string` | - | The value of the input element, used when submitting an HTML form |
 | `onChange` | `(isSelected: boolean) => void` | - | Handler called when the switch value changes |
 | `onPress` | `(e: PressEvent) => void` | - | Handler called when the switch is pressed |
-| `children` | `React.ReactNode \| (values: SwitchRenderProps) => React.ReactNode` | - | Switch content or render prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SwitchRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `children` | `slot content / scoped slot (SwitchRenderProps)` | - | Switch content or scoped slot |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Render Props
 
-When using the render prop pattern, these values are provided:
+When using the scoped slot pattern, these values are provided:
 
 | Prop | Type | Description |
 |------|------|-------------|
@@ -242,7 +242,7 @@ When using the render prop pattern, these values are provided:
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | The orientation of the switch group |
-| `children` | `React.ReactNode` | - | The switch items to render |
+| `default slot` | `slot content` | - | The switch items to render |
 | `className` | `string` | - | Additional CSS class names |
 
 ## Related Components

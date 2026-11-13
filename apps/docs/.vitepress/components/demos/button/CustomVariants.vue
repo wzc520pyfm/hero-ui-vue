@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Button } from "@hero-ui-vue/vue";
-import { buttonVariants, tv } from "@heroui/styles";
+import { Button, buttonVariants, tv } from "@hero-ui-vue/vue";
 
 const myButtonVariants = tv({
   extend: buttonVariants,

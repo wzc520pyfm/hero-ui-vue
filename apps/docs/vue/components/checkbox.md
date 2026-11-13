@@ -14,7 +14,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `isSelected` / `onChange` | `v-model:is-selected` + `@change` |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ## Usage
@@ -197,8 +197,8 @@ Inherits from [React Aria CheckboxField](https://react-spectrum.adobe.com/react-
 | `name` | `string` | - | The name of the input element, used when submitting an HTML form |
 | `value` | `string` | - | The value of the input element, used when submitting an HTML form |
 | `onChange` | `(isSelected: boolean) => void` | - | Handler called when the checkbox value changes |
-| `children` | `React.ReactNode \| (values: CheckboxFieldRenderProps) => React.ReactNode` | - | Checkbox content or field render prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, CheckboxFieldRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `children` | `slot content / scoped slot (CheckboxFieldRenderProps)` | - | Checkbox content or field scoped slot |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Checkbox.Content
 
@@ -206,12 +206,12 @@ The clickable `<label>` that wraps the control and label text. Put `Checkbox.Con
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode \| (values: CheckboxButtonRenderProps) => React.ReactNode` | - | Button content (control + label), or a button render prop |
+| `children` | `slot content / scoped slot (CheckboxButtonRenderProps)` | - | Button content (control + label), or a button scoped slot |
 | `className` | `string \| (values: CheckboxButtonRenderProps) => string` | - | Classes applied to the clickable label |
 
 ### CheckboxFieldRenderProps
 
-When using a render prop on the root `Checkbox`, these field-level values are provided:
+When using a scoped slot on the root `Checkbox`, these field-level values are provided:
 
 | Prop | Type | Description |
 |------|------|-------------|
@@ -224,7 +224,7 @@ When using a render prop on the root `Checkbox`, these field-level values are pr
 
 ### CheckboxButtonRenderProps
 
-`Checkbox.Control` and `Checkbox.Indicator` use button-level render props (`isHovered`, `isPressed`, `isFocusVisible`, etc.). Pass a function as `Checkbox.Control` children or to `Checkbox.Indicator` to access them.
+`Checkbox.Control` and `Checkbox.Indicator` use button-level scoped slots (`isHovered`, `isPressed`, `isFocusVisible`, etc.). Pass a function as `Checkbox.Control` children or to `Checkbox.Indicator` to access them.
 
 ## Related Components
 

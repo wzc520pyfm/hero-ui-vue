@@ -56,7 +56,7 @@ Separator 组件会根据不同的表面背景自动适配，以获得更好的�
 
 ### 装饰性分隔线
 
-当分隔线仅用于视觉装饰（例如列表框分区之间的分隔线）时，使用 `isDecorative`。默认渲染带有 `aria-hidden` 和呈现性语义的 `div`，同时保留视觉样式。自定义渲染函数会接收装饰性属性和 ref。
+当分隔线仅用于视觉装饰（例如列表框分区之间的分隔线）时，使用 `isDecorative`。默认渲染带有 `aria-hidden` 和呈现性语义的 `div`，同时保留视觉样式。`as` 属性会接收装饰性属性和 ref。
 
 ```tsx
 <Separator isDecorative />
@@ -117,7 +117,7 @@ Separator 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Separator 的方向 |
 | `variant` | `'default' \| 'secondary' \| 'tertiary'` | `'default'` | Separator 的视觉变体 |
 | `className` | `string` | - | 额外的 CSS 类名 |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, undefined>` | - | 通过自定义渲染函数覆盖默认的 DOM 元素。 |
+| `render` | `as` prop (element or component) | - | 通过`as` 属性覆盖默认的 DOM 元素。 |
 
 ## 相关组件
 

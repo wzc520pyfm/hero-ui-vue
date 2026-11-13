@@ -143,8 +143,8 @@ Avatar 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 | `sizes` | `string` | - | 响应式图片的 `sizes` 属性 |
 | `alt` | `string` | - | 图片替代文本 |
 | `asChild` | `boolean` | `false` | 将属性合并到子元素上（例如 `next/image`），而不是渲染原生 `img` |
-| `onLoad` | `(event: SyntheticEvent<HTMLImageElement>) => void` | - | 图片加载成功时的回调 |
-| `onError` | `(event: SyntheticEvent<HTMLImageElement>) => void` | - | 图片加载失败时的回调 |
+| `onLoad` | `(event: Event) => void` | - | 图片加载成功时的回调 |
+| `onError` | `(event: Event) => void` | - | 图片加载失败时的回调 |
 | `crossOrigin` | `'anonymous' \| 'use-credentials'` | - | 图片请求的 CORS 设置 |
 | `loading` | `'eager' \| 'lazy'` | - | 原生懒加载属性 |
 | `className` | `string` | - | 附加 CSS 类 |

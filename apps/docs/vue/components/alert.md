@@ -107,33 +107,33 @@ The Alert component is primarily informational and doesn't have interactive stat
 |------|------|---------|-------------|
 | `status` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | The visual status of the alert |
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode` | - | The alert content |
+| `children` | `slot content` | - | The alert content |
 
 ### Alert.Indicator
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode` | - | Custom indicator icon (defaults to status icon) |
+| `children` | `slot content` | - | Custom indicator icon (defaults to status icon) |
 
 ### Alert.Content
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode` | - | Content (typically Title and Description) |
+| `children` | `slot content` | - | Content (typically Title and Description) |
 
 ### Alert.Title
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode` | - | The alert title text |
+| `children` | `slot content` | - | The alert title text |
 
 ### Alert.Description
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode` | - | The alert description text |
+| `children` | `slot content` | - | The alert description text |
 

@@ -18,3 +18,5 @@ export type {
   ModalScroll,
   ModalSize,
 } from "./context";
+export { modalVariants } from "@heroui/styles";
+export type { ModalVariants } from "@heroui/styles";

@@ -117,7 +117,7 @@ Kbd 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-
 
 | Prop        | 类型              | 默认值 | 描述            |
 | ----------- | ----------------- | ------- | ---------------------- |
-| `children`  | `React.ReactNode` | -       | 按键内容     |
+| `children`  | `slot content` | -       | 按键内容     |
 | `variant`   | `"default" | "light"` | `default`       | 按键视觉变体 |
 | `className` | `string`          | -       | 自定义 CSS 类     |
 
@@ -126,7 +126,7 @@ Kbd 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-
 | Prop        | 类型     | 默认值 | 描述                                                                                                                               |
 | ----------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `title`     | `string` | -       | 无障碍 title 属性（如 ⌘ 对应 "Command"）                                                                               |
-| `children`  | `React.ReactNode` | -       | 要显示的符号或文本（如 ⌘、⌥、⇧）                                                                                          |
+| `children`  | `slot content` | -       | 要显示的符号或文本（如 ⌘、⌥、⇧）                                                                                          |
 | `className` | `string` | -       | 自定义 CSS 类                                                                                                                       |
 
 ### Kbd.Content
@@ -135,7 +135,7 @@ Kbd 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-
 
 | Prop        | 类型              | 默认值 | 描述                        |
 | ----------- | ----------------- | ------- | ---------------------------------- |
-| `children`  | `React.ReactNode` | -       | 按键文本内容            |
+| `children`  | `slot content` | -       | 按键文本内容            |
 | `className` | `string`          | -       | 自定义 CSS 类                 |
 
 ### Kbd.Content Type

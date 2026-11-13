@@ -110,7 +110,7 @@ FieldError 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `className` | `string` | - | 附加 CSS 类 |
-| `children` | `ReactNode \| ((validation: ValidationResult) => ReactNode)` | - | 错误消息内容或 render 函数 |
+| `children` | `slot content / scoped slot (validation: ValidationResult)` | - | 错误消息内容或 render 函数 |
 
 ## 无障碍
 

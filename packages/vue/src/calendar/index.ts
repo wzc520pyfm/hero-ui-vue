@@ -18,3 +18,5 @@ export {
   CalendarYearPickerCell,
 } from "./Calendar";
 export type { CalendarValue } from "./Calendar";
+export { calendarVariants, calendarYearPickerVariants } from "@heroui/styles";
+export type { CalendarVariants, CalendarYearPickerVariants } from "@heroui/styles";

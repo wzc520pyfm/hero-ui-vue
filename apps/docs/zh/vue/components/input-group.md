@@ -14,7 +14,7 @@ description: 将相关输入控件与前后缀元素组合，以增强表单字�
 | `InputGroup.Input` / `TextArea` / `Prefix` / `Suffix` | 相同的复合部件 |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ::: tip
@@ -300,9 +300,9 @@ InputGroup 继承 React Aria [Group](https://react-spectrum.adobe.com/react-aria
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode \| (values: GroupRenderProps) => React.ReactNode` | - | 子组件（Input、TextArea、Prefix、Suffix）或 render 函数 |
-| `className` | `string \| (values: GroupRenderProps) => string` | - | CSS 类，支持 render props |
-| `style` | `React.CSSProperties \| (values: GroupRenderProps) => React.CSSProperties` | - | 行内样式，支持 render props |
+| `children` | `slot content / scoped slot (GroupRenderProps)` | - | 子组件（Input、TextArea、Prefix、Suffix）或 render 函数 |
+| `className` | `string \| (values: GroupRenderProps) => string` | - | CSS 类，支持 scoped slots |
+| `style` | `StyleValue \| ((values: GroupRenderProps) => StyleValue)` | - | 行内样式，支持 scoped slots |
 | `fullWidth` | `boolean` | `false` | 输入组是否占满容器宽度 |
 | `id` | `string` | - | 元素唯一标识符 |
 
@@ -366,14 +366,14 @@ InputGroup.TextArea 继承 React Aria [TextArea](https://react-spectrum.adobe.co
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | - | 前缀内容（图标、文字等） |
+| `default slot` | `slot content` | - | 前缀内容（图标、文字等） |
 | `className` | `string` | - | CSS 类 |
 
 #### InputGroup.Suffix
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | - | 后缀内容（图标、按钮、徽章等） |
+| `default slot` | `slot content` | - | 后缀内容（图标、按钮、徽章等） |
 | `className` | `string` | - | CSS 类 |
 
 ## 相关案例

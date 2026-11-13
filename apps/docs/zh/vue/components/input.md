@@ -120,7 +120,7 @@ Input 接受所有标准 HTML `<input>` 属性，以及以下 props：
 | `type` | `string` | `"text"` | 输入类型（text、email、password、number 等） |
 | `value` | `string` | - | 受控值 |
 | `defaultValue` | `string` | - | 非受控初始值 |
-| `onChange` | `(event: React.ChangeEvent<HTMLInputElement>) => void` | - | 变化处理函数 |
+| `onChange` | `(event: Event) => void` | - | 变化处理函数 |
 | `placeholder` | `string` | - | 占位文本 |
 | `disabled` | `boolean` | `false` | 是否禁用 |
 | `readOnly` | `boolean` | `false` | 是否只读 |

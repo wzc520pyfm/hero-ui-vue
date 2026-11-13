@@ -167,7 +167,7 @@ Badge 支持组合变体与颜色类（如 `.badge--primary.badge--accent`）。
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | - | 徽章内容（文本、数字或图标）。省略时渲染为点 |
+| `default slot` | `slot content` | - | 徽章内容（文本、数字或图标）。省略时渲染为点 |
 | `className` | `string` | - | 根元素附加 CSS 类 |
 | `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | 徽章颜色变体 |
 | `variant` | `"primary" \| "secondary" \| "soft"` | `"primary"` | 视觉样式变体 |
@@ -178,14 +178,14 @@ Badge 支持组合变体与颜色类（如 `.badge--primary.badge--accent`）。
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | - | 锚定元素及 Badge 本身 |
+| `default slot` | `slot content` | - | 锚定元素及 Badge 本身 |
 | `className` | `string` | - | 锚点包装器附加 CSS 类 |
 
 ### Badge.Label
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | - | 标签文本内容 |
+| `default slot` | `slot content` | - | 标签文本内容 |
 | `className` | `string` | - | 标签 slot 附加 CSS 类 |
 
 ## 相关组件

@@ -73,7 +73,7 @@ The Description component uses these CSS classes ([View source styles](https://g
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode` | - | The content of the description |
+| `children` | `slot content` | - | The content of the description |
 
 ## Accessibility
 

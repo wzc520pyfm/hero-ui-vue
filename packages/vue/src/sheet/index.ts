@@ -16,3 +16,5 @@ export {
 } from "./Sheet";
 export type { SheetBackdropVariant, SheetPlacement, SheetSnapPoint } from "./context";
 export { normalizeSnapPoints } from "./context";
+export { sheetVariants } from "@heroui/styles";
+export type { SheetVariants } from "@heroui/styles";

@@ -14,7 +14,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `InputGroup.Input` / `TextArea` / `Prefix` / `Suffix` | same compound parts |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ::: tip
@@ -300,9 +300,9 @@ InputGroup inherits all props from React Aria's [Group](https://react-spectrum.a
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode \| (values: GroupRenderProps) => React.ReactNode` | - | Child components (Input, TextArea, Prefix, Suffix) or render function. |
-| `className` | `string \| (values: GroupRenderProps) => string` | - | CSS classes for styling, supports render props. |
-| `style` | `React.CSSProperties \| (values: GroupRenderProps) => React.CSSProperties` | - | Inline styles, supports render props. |
+| `children` | `slot content / scoped slot (GroupRenderProps)` | - | Child components (Input, TextArea, Prefix, Suffix) or scoped slot / `as` prop. |
+| `className` | `string \| (values: GroupRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
+| `style` | `StyleValue \| ((values: GroupRenderProps) => StyleValue)` | - | Inline styles, supports scoped slots. |
 | `fullWidth` | `boolean` | `false` | Whether the input group should take full width of its container |
 | `id` | `string` | - | The element's unique identifier. |
 
@@ -366,14 +366,14 @@ InputGroup.TextArea inherits all props from React Aria's [TextArea](https://reac
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | - | Content to display in the prefix (icons, text, etc.). |
+| `default slot` | `slot content` | - | Content to display in the prefix (icons, text, etc.). |
 | `className` | `string` | - | CSS classes for styling. |
 
 #### InputGroup.Suffix Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | - | Content to display in the suffix (icons, buttons, badges, etc.). |
+| `default slot` | `slot content` | - | Content to display in the suffix (icons, buttons, badges, etc.). |
 | `className` | `string` | - | CSS classes for styling. |
 
 ## Related Showcases

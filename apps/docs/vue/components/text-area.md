@@ -120,7 +120,7 @@ TextArea accepts all standard HTML `<textarea>` attributes plus the following:
 | `cols` | `number` | - | Visible width of the text control. |
 | `value` | `string` | - | Controlled value for the textarea. |
 | `defaultValue` | `string` | - | Initial uncontrolled value. |
-| `onChange` | `(event: React.ChangeEvent<HTMLTextAreaElement>) => void` | - | Change handler. |
+| `onChange` | `(event: Event) => void` | - | Change handler. |
 | `placeholder` | `string` | - | Placeholder text. |
 | `disabled` | `boolean` | `false` | Disables the textarea. |
 | `readOnly` | `boolean` | `false` | Makes the textarea read-only. |

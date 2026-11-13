@@ -10,3 +10,5 @@ export {
   DropdownSubmenuIndicator,
   DropdownSubmenuTrigger,
 } from "./Dropdown";
+export { dropdownVariants } from "@heroui/styles";
+export type { DropdownVariants } from "@heroui/styles";

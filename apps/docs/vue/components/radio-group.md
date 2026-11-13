@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `Radio` `value` | required `value` |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ## Usage
@@ -185,8 +185,8 @@ The radio supports both CSS pseudo-classes and data attributes for flexibility:
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
 | `name` | `string` | - | The name of the radio group, used when submitting an HTML form |
 | `orientation` | `'horizontal' \| 'vertical'` | `'vertical'` | The orientation of the radio group |
-| `children` | `React.ReactNode \| (values: RadioGroupRenderProps) => React.ReactNode` | - | Radio group content or render prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, RadioGroupRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `children` | `slot content / scoped slot (RadioGroupRenderProps)` | - | Radio group content or scoped slot |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Radio
 
@@ -195,24 +195,24 @@ The radio supports both CSS pseudo-classes and data attributes for flexibility:
 | `value` | `string` | - | The value of the radio button |
 | `isDisabled` | `boolean` | `false` | Whether the radio button is disabled |
 | `name` | `string` | - | The name of the radio button, used when submitting an HTML form |
-| `children` | `React.ReactNode \| (values: RadioFieldRenderProps) => React.ReactNode` | - | Radio content or field render prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, RadioFieldRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `children` | `slot content / scoped slot (RadioFieldRenderProps)` | - | Radio content or field scoped slot |
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 ### Radio.Control
 
-Extends `React.HTMLAttributes<HTMLSpanElement>`.
+Extends `Record<string, unknown>`.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode` | - | The content to render inside the control wrapper (typically Radio.Indicator) |
+| `default slot` | `slot content` | - | The content to render inside the control wrapper (typically Radio.Indicator) |
 
 ### Radio.Indicator
 
-Extends `React.HTMLAttributes<HTMLSpanElement>`.
+Extends `Record<string, unknown>`.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode \| (values: RadioButtonRenderProps) => React.ReactNode` | - | Optional content or render prop that receives the current radio button state. |
+| `children` | `slot content / scoped slot (RadioButtonRenderProps)` | - | Optional content or scoped slot that receives the current radio button state. |
 
 ### Radio.Content
 
@@ -220,11 +220,11 @@ The clickable area of the radio (the `<label>` wrapping the hidden input). Place
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode \| (values: RadioButtonRenderProps) => React.ReactNode` | - | The clickable content (typically Radio.Control and Label) |
+| `children` | `slot content / scoped slot (RadioButtonRenderProps)` | - | The clickable content (typically Radio.Control and Label) |
 
 ### RadioFieldRenderProps
 
-When using a render prop on the root `Radio`, these field-level values are provided:
+When using a scoped slot on the root `Radio`, these field-level values are provided:
 
 | Prop | Type | Description |
 |------|------|-------------|
@@ -236,7 +236,7 @@ When using a render prop on the root `Radio`, these field-level values are provi
 
 ### RadioButtonRenderProps
 
-`Radio.Control` and `Radio.Indicator` use button-level render props (`isHovered`, `isPressed`, `isFocusVisible`, etc.). Pass a function as `Radio.Control` children or to `Radio.Indicator` to access them.
+`Radio.Control` and `Radio.Indicator` use button-level scoped slots (`isHovered`, `isPressed`, `isFocusVisible`, etc.). Pass a function as `Radio.Control` children or to `Radio.Indicator` to access them.
 
 ## Related Showcases
 

@@ -98,7 +98,7 @@ CloseButton 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `variant` | `"default"` | `"default"` | 按钮视觉变体 |
-| `children` | `ReactNode \| function` | `<CloseIcon />` | 显示内容（默认为关闭图标） |
+| `children` | `slot content / scoped slot` | `<CloseIcon />` | 显示内容（默认为关闭图标） |
 | `onPress` | `() => void` | - | 按下时的回调 |
 | `isDisabled` | `boolean` | `false` | 是否禁用 |
 

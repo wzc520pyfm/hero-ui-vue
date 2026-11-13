@@ -98,7 +98,7 @@ The Surface component uses these CSS classes ([View source styles](https://githu
 |------|------|---------|-------------|
 | `variant` | ` "transparent" \| "default" \| "secondary" \| "tertiary"` | `"default"` | The visual variant of the surface |
 | `className` | `string` | - | Additional CSS classes |
-| `children` | `ReactNode` | - | The surface content |
+| `children` | `slot content` | - | The surface content |
 
 ## Context API
 

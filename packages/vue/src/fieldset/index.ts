@@ -13,3 +13,5 @@ export const Fieldset = Object.assign(FieldsetRoot, {
 });
 
 export { FieldsetActions, FieldsetGroup, FieldsetLegend, FieldsetRoot };
+export { fieldsetVariants } from "@heroui/styles";
+export type { FieldsetVariants } from "@heroui/styles";

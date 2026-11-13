@@ -13,7 +13,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | --- | --- |
 | `value` / `onChange(value: string)` | `v-model` + `@change` |
 | `type` / `minLength` on `TextField` | put on `Input` / `TextArea` |
-| `children` render prop | default scoped slot |
+| `children` scoped slot | default scoped slot |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
 | `render` | `as` when implemented; extra DOM attrs allowed |
@@ -146,7 +146,7 @@ TextField automatically manages these data attributes based on its state:
 - **Focus Within**: `[data-focus-within="true"]` - Applied when any child input is focused
 - **Focus Visible**: `[data-focus-visible="true"]` - Applied when focus is visible (keyboard navigation)
 
-Additional attributes are available through render props (see TextFieldRenderProps below).
+Additional attributes are available through scoped slots (see TextFieldRenderProps below).
 
 ## API Reference
 
@@ -158,12 +158,12 @@ TextField inherits all props from React Aria's [TextField](https://react-spectru
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `children` | `React.ReactNode \| (values: TextFieldRenderProps) => React.ReactNode` | - | Child components (Label, Input, etc.) or render function. |
-| `className` | `string \| (values: TextFieldRenderProps) => string` | - | CSS classes for styling, supports render props. |
-| `style` | `React.CSSProperties \| (values: TextFieldRenderProps) => React.CSSProperties` | - | Inline styles, supports render props. |
+| `children` | `slot content / scoped slot (TextFieldRenderProps)` | - | Child components (Label, Input, etc.) or scoped slot / `as` prop. |
+| `className` | `string \| (values: TextFieldRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
+| `style` | `StyleValue \| ((values: TextFieldRenderProps) => StyleValue)` | - | Inline styles, supports scoped slots. |
 | `fullWidth` | `boolean` | `false` | Whether the text field should take full width of its container |
 | `id` | `string` | - | The element's unique identifier. |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TextFieldRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
 #### Validation Props
 
@@ -229,7 +229,7 @@ Each of these components has its own props API. Use them directly within TextFie
 
 ### Render Props
 
-When using render props with `className`, `style`, or `children`, these values are available:
+When using scoped slots with `className`, `style`, or `children`, these values are available:
 
 | Prop | Type | Description |
 |------|------|-------------|

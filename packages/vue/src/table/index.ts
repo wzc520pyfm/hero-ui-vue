@@ -28,3 +28,4 @@ export type {
   TableVariants,
 } from "./Table";
 export type { TableLayoutKind } from "./Virtualizer";
+export { tableVariants } from "@heroui/styles";

@@ -152,15 +152,15 @@ Link 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/h
 | `download` | `boolean \| string` | - | 触发下载而非导航 |
 | `isDisabled` | `boolean` | `false` | 禁用指针与键盘交互 |
 | `className` | `string` | - | 与默认样式合并的自定义类 |
-| `children` | `React.ReactNode` | - | 渲染在链接内部的内容 |
+| `default slot` | `slot content` | - | 渲染在链接内部的内容 |
 | `onPress` | `(e: PressEvent) => void` | - | 链接被激活时触发 |
 | `autoFocus` | `boolean` | - | 元素挂载时是否应获得焦点 |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, LinkRenderProps>` | - | 使用自定义渲染函数覆盖默认 DOM 元素。 |
+| `render` | - | - | 本批未实现 Link 的 `render`（渲染元素固定为 `<a>`）。 |
 
 ### Link.Icon
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode` | - | 自定义图标元素；省略时使用内置箭头图标 |
+| `default slot` | `slot content` | - | 自定义图标元素；省略时使用内置箭头图标 |
 | `className` | `string` | - | 附加的 CSS 类 |
 
 

@@ -18,3 +18,5 @@ export {
   RangeCalendarYearPickerCell,
 } from "./RangeCalendar";
 export type { RangeCalendarValue } from "./RangeCalendar";
+export { rangeCalendarVariants } from "@heroui/styles";
+export type { RangeCalendarVariants } from "@heroui/styles";

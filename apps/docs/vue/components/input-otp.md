@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | React `input-otp` package | Vue-native hidden input + slots |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ::: tip
@@ -190,7 +190,7 @@ InputOTP is built on top of the [input-otp](https://github.com/guilhermerodz/inp
 | `className` | `string` | - | Additional CSS classes for the container. |
 | `containerClassName` | `string` | - | CSS classes for the inner container. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
-| `children` | `React.ReactNode` | - | InputOTP.Group, InputOTP.Slot, and InputOTP.Separator components. |
+| `default slot` | `slot content` | - | InputOTP.Group, InputOTP.Slot, and InputOTP.Separator components. |
 
 #### Validation Props
 
@@ -223,7 +223,7 @@ InputOTP is built on top of the [input-otp](https://github.com/guilhermerodz/inp
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `className` | `string` | - | Additional CSS classes for the group. |
-| `children` | `React.ReactNode` | - | InputOTP.Slot components. |
+| `default slot` | `slot content` | - | InputOTP.Slot components. |
 
 ### InputOTP.Slot
 

@@ -13,7 +13,7 @@ description: 便于组合的文本字段，包含标签、说明与内联校验�
 | --- | --- |
 | `value` / `onChange(value: string)` | `v-model` + `@change` |
 | `type` / `minLength` on `TextField` | 写在 `Input` / `TextArea` 上 |
-| `children` render prop | 默认作用域插槽 |
+| `children` scoped slot | 默认作用域插槽 |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
@@ -145,7 +145,7 @@ TextField 会根据状态自动管理以下 data 属性：
 - **焦点在内部**：`[data-focus-within="true"]` — 任一子级 input 聚焦时应用
 - **可见焦点**：`[data-focus-visible="true"]` — 键盘导航产生可见焦点时应用
 
-更多属性可通过 render prop 获取（见下文 TextFieldRenderProps）。
+更多属性可通过 scoped slot 获取（见下文 TextFieldRenderProps）。
 
 ## API 参考
 
@@ -156,12 +156,12 @@ TextField 会根据状态自动管理以下 data 属性：
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `children` | `React.ReactNode \| (values: TextFieldRenderProps) => React.ReactNode` | - | 子组件（Label、Input 等）或渲染函数。 |
+| `children` | `slot content / scoped slot (TextFieldRenderProps)` | - | 子组件（Label、Input 等）或作用域插槽。 |
 | `className` | `string \| (values: TextFieldRenderProps) => string` | - | 用于样式的 CSS 类，支持渲染 prop。 |
-| `style` | `React.CSSProperties \| (values: TextFieldRenderProps) => React.CSSProperties` | - | 行内样式，支持渲染 prop。 |
+| `style` | `StyleValue \| ((values: TextFieldRenderProps) => StyleValue)` | - | 行内样式，支持渲染 prop。 |
 | `fullWidth` | `boolean` | `false` | TextField 是否占满容器宽度。 |
 | `id` | `string` | - | 元素的唯一 id。 |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TextFieldRenderProps>` | - | 使用自定义渲染函数覆盖默认 DOM 元素。|
+| `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
 
 #### Validation Props
 

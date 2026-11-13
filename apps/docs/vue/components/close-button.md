@@ -98,7 +98,7 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 | Prop       | Type                    | Default     | Description |
 | ---------- | ----------------------- | ----------- | ----------- |
 | `variant`  | `"default"`             | `"default"` | Visual variant of the button |
-| `children` | `ReactNode \| function` | `<CloseIcon />` | Content to display (defaults to close icon) |
+| `children` | `slot content / scoped slot` | `<CloseIcon />` | Content to display (defaults to close icon) |
 | `onPress`  | `() => void`            | -           | Handler called when the button is pressed |
 | `isDisabled` | `boolean`             | `false`     | Whether the button is disabled |
 

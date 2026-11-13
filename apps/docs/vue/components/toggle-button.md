@@ -15,7 +15,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
-| `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
+| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
 | `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
@@ -130,11 +130,11 @@ Inherits from [React Aria ToggleButton](https://react-spectrum.adobe.com/react-a
 | `isDisabled` | `boolean` | `false` | Whether the toggle button is disabled |
 | `onChange` | `(isSelected: boolean) => void` | - | Handler called when selection changes |
 | `onPress` | `(e: PressEvent) => void` | - | Handler called when the button is pressed |
-| `children` | `React.ReactNode \| (values: ToggleButtonRenderProps) => React.ReactNode` | - | Button content or render prop |
+| `children` | `slot content / scoped slot (ToggleButtonRenderProps)` | - | Button content (default slot) or scoped slot |
 
 ### Render Props
 
-When using the render prop pattern, these values are provided:
+When using the scoped slot pattern, these values are provided:
 
 | Prop | Type | Description |
 |------|------|-------------|

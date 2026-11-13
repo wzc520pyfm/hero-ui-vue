@@ -155,5 +155,5 @@ hydration. Two things to keep in mind when customizing:
 | `visibility`         | `"auto"` \| `"both"` \| `"top"` \| `"bottom"` \| `"left"` \| `"right"` \| `"none"` | `"auto"`     | Controlled shadow visibility state                      |
 | `onVisibilityChange` | `(visibility: ScrollShadowVisibility) => void`                                | -            | Callback invoked when shadow visibility changes         |
 | `className`          | `string`                                                                      | -            | Additional CSS classes to apply to the root element     |
-| `children`           | `ReactNode`                                                                   | -            | The scrollable content                                  |
+| `children`           | `slot content`                                                                   | -            | The scrollable content                                  |
 

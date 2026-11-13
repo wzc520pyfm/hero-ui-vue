@@ -14,7 +14,7 @@ description: 用于管理多个复选框选择的复选框组组件
 | `value` / `onChange` (`string[]`) | `v-model` + `@change`（不是 `selected-keys`） |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ## 用法
@@ -131,12 +131,12 @@ CheckboxGroup 组件使用以下 CSS 类（[查看源码样式](https://github.c
 | `isReadOnly` | `boolean` | `false` | 是否只读 |
 | `isInvalid` | `boolean` | `false` | 是否处于无效状态 |
 | `name` | `string` | - | 提交 HTML 表单时复选框组的名称 |
-| `children` | `React.ReactNode \| (values: CheckboxGroupRenderProps) => React.ReactNode` | - | 内容或 render prop |
-| `render` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, CheckboxGroupRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+| `children` | `slot content / scoped slot (CheckboxGroupRenderProps)` | - | 内容或 scoped slot |
+| `render` | `as` prop (element or component) | - | 通过 `as` 指定自定义渲染元素/组件 |
 
 ### Render Props
 
-使用 render prop 模式时，提供以下值：
+使用 scoped slot 模式时，提供以下值：
 
 | Prop | 类型 | 描述 |
 |------|------|------|

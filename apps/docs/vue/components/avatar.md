@@ -143,8 +143,8 @@ The Avatar component uses these CSS classes ([View source styles](https://github
 | `sizes` | `string` | - | The image `sizes` attribute for responsive images |
 | `alt` | `string` | - | Alternative text for the image |
 | `asChild` | `boolean` | `false` | Merge props onto the child element (e.g. `next/image`) instead of rendering a native `img` |
-| `onLoad` | `(event: SyntheticEvent<HTMLImageElement>) => void` | - | Callback when the image loads successfully |
-| `onError` | `(event: SyntheticEvent<HTMLImageElement>) => void` | - | Callback when there's an error loading the image |
+| `onLoad` | `(event: Event) => void` | - | Callback when the image loads successfully |
+| `onError` | `(event: Event) => void` | - | Callback when there's an error loading the image |
 | `crossOrigin` | `'anonymous' \| 'use-credentials'` | - | CORS setting for the image request |
 | `loading` | `'eager' \| 'lazy'` | - | Native lazy loading attribute |
 | `className` | `string` | - | Additional CSS classes |

@@ -4,6 +4,7 @@ import { Content, useData, useRoute, useRouter } from "vitepress";
 import DocSidebar from "./components/DocSidebar.vue";
 import DocHeader from "./components/DocHeader.vue";
 import DocToc from "./components/DocToc.vue";
+import DocFooter from "./components/DocFooter.vue";
 import SearchModal from "./components/SearchModal.vue";
 
 const { page, frontmatter, theme, site, lang } = useData();

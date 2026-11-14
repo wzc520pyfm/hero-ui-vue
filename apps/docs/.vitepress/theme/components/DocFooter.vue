@@ -26,7 +26,9 @@ function flatten(items: any[]): SidebarLeaf[] {
 
 const leaves = computed<SidebarLeaf[]>(() => {
   const sidebar = (theme.value.sidebar as any[]) || [];
-  return flatten(sidebar.map((group) => group?.items ?? []));
+  // Sidebar entries are groups (`{ text, items }`), including nested subgroups.
+  // `flatten` already walks `item.items`, so pass the groups themselves.
+  return flatten(sidebar);
 });
 
 const index = computed(() => {

@@ -24,7 +24,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 
 ## Usage
 
-```tsx
+```vue
 ```
 
 <Demo name="link/Basic" />
@@ -32,14 +32,13 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 
 ## Anatomy
 
-```tsx
-
-export default () => (
+```vue
+<template>
   <Link href="#">
     Call to action
     <Link.Icon />
   </Link>
-);
+</template>
 ```
 
 ## Examples
@@ -166,45 +165,43 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 
 ### Using with Routing Libraries
 
-Use variant functions to style framework-specific links like Next.js:
+Pass Vue Router's `RouterLink` through `as`, and forward `to` instead of `href`. Variant classes still come from `linkVariants()`.
 
-```tsx
+```vue
+<script setup lang="ts">
+import { Link, linkVariants } from "@hero-ui-vue/vue";
+import { RouterLink } from "vue-router";
 
-export default function Demo() {
-  const slots = linkVariants();
+const slots = linkVariants();
+</script>
 
-  return (
-    <NextLink className={slots.base()} href="/about">
-      About Page
-      <Link.Icon className={slots.icon()} />
-    </NextLink>
-  );
-}
+<template>
+  <Link :as="RouterLink" :class="slots.base()" to="/about">
+    About Page
+    <Link.Icon :class="slots.icon()" />
+  </Link>
+</template>
 ```
 
 ### Direct Class Application
 
-Since HeroUI uses [BEM](https://bem.info/en/methodology/) classes, you can apply Link styles directly to any link element:
+Since HeroUI uses [BEM](https://bem.info/en/methodology/) classes, you can apply Link styles directly to a router link or a native anchor:
 
-```tsx
+```vue
+<script setup lang="ts">
+import { Link } from "@hero-ui-vue/vue";
+import { RouterLink } from "vue-router";
+</script>
 
-// Apply classes directly with Tailwind utilities
-export default function Demo() {
-  return (
-    <NextLink href="/about" className="link hover:underline underline-offset-2">
-      About Page
-    </NextLink>
-  );
-}
+<template>
+  <RouterLink to="/about" class="link hover:underline underline-offset-2">
+    About Page
+  </RouterLink>
 
-// Or with a native anchor
-export default function NativeLink() {
-  return (
-    <a href="/about" className="link underline decoration-accent underline-offset-4">
-      About Page
-      <Link.Icon className="link__icon" />
-    </a>
-  );
-}
+  <a href="/about" class="link underline decoration-accent underline-offset-4">
+    About Page
+    <Link.Icon class="link__icon" />
+  </a>
+</template>
 ```
 

@@ -184,6 +184,10 @@ export const Button = defineComponent({
     return () => {
       const state = slotState.value;
       const disabled = inherited.value.isDisabled;
+      // Intrinsic non-button tags must not receive `type` or `disabled`.
+      // Component hosts may render a native <button>, whose HTML default type
+      // is submit, so forward the default `button` type plus submit/reset.
+      const forwardsButtonProps = typeof props.as !== "string" || props.as === "button";
       return h(
         BehaviorElement,
         {
@@ -196,10 +200,10 @@ export const Button = defineComponent({
             focusProps.onBlur(event);
           },
           as: props.as,
-          type: props.as === "button" ? props.type : undefined,
+          type: forwardsButtonProps ? props.type : undefined,
           class: className.value,
           ...dataAttrs.value,
-          disabled: props.as === "button" ? disabled || undefined : undefined,
+          disabled: forwardsButtonProps ? disabled || undefined : undefined,
           "aria-disabled": disabled ? "true" : undefined,
           "aria-busy": props.isPending ? "true" : undefined,
           "aria-expanded":

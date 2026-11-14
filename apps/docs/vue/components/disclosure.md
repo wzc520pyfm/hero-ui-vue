@@ -141,7 +141,7 @@ Emits: `update:isExpanded`, `expanded-change`.
 | --- | --- | --- | --- |
 | `isDisabled` | `boolean` | - | Whether the trigger is disabled |
 | `class` | `string` | - | Additional CSS classes |
-| `@press` / `@press` | `(e: PressEvent) => void` | - | Additional press handler |
+| `@press` | `(e: PressEvent) => void` | - | Additional press handler |
 
 ### Disclosure.Content
 

@@ -35,22 +35,22 @@ HeroUI 的变体函数位于 `@heroui/styles` 包中，可以独立于 React 使
 你可以使用 `buttonVariants` 为 Link 组件应用按钮样式：
 
 ```vue
+<script setup lang="ts">
+import { Link, buttonVariants } from "@hero-ui-vue/vue";
+import { RouterLink } from "vue-router";
+</script>
 
-// 将 Vue Router 的 `RouterLink` 设置为按钮样式
-<Link
-  class={buttonVariants({ variant: "primary" })}
-  href="/about"
->
-  About
-</Link>
+<template>
+  <!-- 将 Vue Router 的 RouterLink 设置为按钮样式 -->
+  <Link :as="RouterLink" :class="buttonVariants({ variant: 'primary' })" to="/about">
+    About
+  </Link>
 
-// Style a native anchor as a secondary button with custom size
-<a
-  class={buttonVariants({ variant: "secondary", size: "lg" })}
-  href="https://example.com"
->
-  External Link
-</a>
+  <!-- 将原生锚点设置为大号次要按钮 -->
+  <a :class="buttonVariants({ variant: 'secondary', size: 'lg' })" href="https://example.com">
+    External Link
+  </a>
+</template>
 ```
 
 **直接使用 BEM 类：**
@@ -68,19 +68,24 @@ HeroUI 的变体函数位于 `@heroui/styles` 包中，可以独立于 React 使
 当使用自定义根元素而非 HeroUI 的 Root 组件时，子组件无法访问 context slot。你可以使用变体函数或 BEM 类，手动将 `class` 传递给子组件：
 
 ```vue
+<script setup lang="ts">
+import { Link, linkVariants } from "@hero-ui-vue/vue";
+import { RouterLink } from "vue-router";
 
-// With custom root - pass class manually
 const slots = linkVariants();
+</script>
 
-<RouterLink class={slots.base()} to="/about">
-  About Page
-  <Link.Icon class={slots.icon()} />
-</RouterLink>
+<template>
+  <RouterLink :class="slots.base()" to="/about">
+    About Page
+    <Link.Icon :class="slots.icon()" />
+  </RouterLink>
 
-<RouterLink class="link" to="/about">
-  About Page
-  <Link.Icon class="link__icon" />
-</RouterLink>
+  <RouterLink class="link" to="/about">
+    About Page
+    <Link.Icon class="link__icon" />
+  </RouterLink>
+</template>
 ```
 
 这种方法之所以可行，是因为 HeroUI 的变体函数和 BEM 类可以应用到任何元素上，让你能够灵活地用 HeroUI 的设计系统为框架组件、原生元素或自定义组件设置样式。
@@ -91,10 +96,15 @@ const slots = linkVariants();
 
 **配合 Vue Router 的 `RouterLink` 使用：**
 ```vue
+<script setup lang="ts">
+import { RouterLink } from "vue-router";
+</script>
 
-<Link class="button button--tertiary" href="/">
-  Return Home
-</Link>
+<template>
+  <RouterLink class="button button--tertiary" to="/">
+    Return Home
+  </RouterLink>
+</template>
 ```
 
 **配合原生 anchor 使用：**
@@ -119,25 +129,33 @@ const slots = linkVariants();
 **配合 Vue Router 的 `RouterLink` 使用：**
 
 ```vue
+<script setup lang="ts">
+import { Link, linkVariants } from "@hero-ui-vue/vue";
+import { RouterLink } from "vue-router";
 
 const slots = linkVariants();
+</script>
 
-<RouterLink class={slots.base()} to="/about">
-  About Page
-  <Link.Icon class={slots.icon()} />
-</RouterLink>
+<template>
+  <RouterLink :class="slots.base()" to="/about">
+    About Page
+    <Link.Icon :class="slots.icon()" />
+  </RouterLink>
+</template>
 ```
 
 **配合 Button 样式：**
 
 ```vue
+<script setup lang="ts">
+import { Link, buttonVariants } from "@hero-ui-vue/vue";
+</script>
 
-<Link
-  class={buttonVariants({ variant: "primary", size: "md" })}
-  href="/dashboard"
->
-  Dashboard
-</Link>
+<template>
+  <Link :class="buttonVariants({ variant: 'primary', size: 'md' })" href="/dashboard">
+    Dashboard
+  </Link>
+</template>
 ```
 
 **可用的变体函数：** 每个 Vue 组件都从 `@hero-ui-vue/vue` 导出其变体函数（例如 `buttonVariants`、`chipVariants`、`linkVariants`）。使用它们可以在保持类型安全的同时，将 HeroUI 的设计系统应用到任何元素上。
@@ -230,50 +248,48 @@ HeroUI 组件以复合组件的方式构建 —— 它们会导出多个协同�
 你可以组合来自不同组件的变体函数，以创建独特的样式：
 
 ```vue
+<script setup lang="ts">
+import { Link, buttonVariants } from "@hero-ui-vue/vue";
 
-// Link styled with button variants
 const buttonStyles = buttonVariants({ variant: "tertiary", size: "md" });
+</script>
 
-<Link
-  class={buttonStyles}
-  href="https://heroui.com"
->
-  HeroUI
-</Link>
+<template>
+  <Link :class="buttonStyles" href="https://heroui.com">
+    HeroUI
+  </Link>
+</template>
 ```
 
 ## 自定义组件
 
 通过组合 HeroUI 原语，创建你自己的组件：
 
-```tsx
+```vue
+<script setup lang="ts">
+import { Button, Tooltip, buttonVariants } from "@hero-ui-vue/vue";
 
-// Link button component using variant functions
-function LinkButton({ href, children, variant = "primary", ...props }) {
-  return (
-    <a
-      href={href}
-      class={buttonVariants({ variant, ...props })}
-      {...props}
-    >
-      {children}
-    </a>
-  );
-}
+defineProps<{
+  href: string;
+  variant?: string;
+  label: string;
+}>();
+</script>
 
-// Icon button with tooltip
-function IconButton({ icon, label, ...props }) {
-  return (
-    <Tooltip>
-      <Tooltip.Trigger>
-        <Button isIconOnly aria-label={label} {...props}>
-          <Icon icon={icon} />
-        </Button>
-      </Tooltip.Trigger>
-      <Tooltip.Content>{label}</Tooltip.Content>
-    </Tooltip>
-  );
-}
+<template>
+  <a :href="href" :class="buttonVariants({ variant })">
+    <slot />
+  </a>
+
+  <Tooltip>
+    <Tooltip.Trigger>
+      <Button is-icon-only :aria-label="label">
+        <slot name="icon" />
+      </Button>
+    </Tooltip.Trigger>
+    <Tooltip.Content>{{ label }}</Tooltip.Content>
+  </Tooltip>
+</template>
 ```
 
 ## 自定义变体
@@ -281,7 +297,9 @@ function IconButton({ icon, label, ...props }) {
 通过扩展组件的变体函数来创建自定义变体：
 
 ```vue
-
+<script setup lang="ts">
+import type { VariantProps } from "tailwind-variants";
+import { Button, buttonVariants, tv } from "@hero-ui-vue/vue";
 
 const myButtonVariants = tv({
   extend: buttonVariants,
@@ -310,16 +328,13 @@ const myButtonVariants = tv({
 });
 
 type MyButtonVariants = VariantProps<typeof myButtonVariants>;
-export type MyButtonProps = Omit<ButtonRootProps, "class"> &
-  MyButtonVariants & { class?: string };
+</script>
 
-function CustomButton({ class, radius, variant, ...props }: MyButtonProps) {
-  return <Button class={myButtonVariants({ class, radius, variant })} {...props} />;
-}
-
-export function CustomVariants() {
-  return <CustomButton>Custom Button</CustomButton>;
-}
+<template>
+  <Button :class="myButtonVariants({ radius: 'full', variant: 'primary' })">
+    Custom Button
+  </Button>
+</template>
 ```
 
 **类型引用：** 在使用组件类型时，可以使用命名类型导入或对象样式语法。
@@ -366,13 +381,16 @@ type MyAvatarProps = Avatar["RootProps"];
 
 使用变体函数获得类型安全的样式：
 ```vue
+<script setup lang="ts">
+import { buttonVariants } from "@hero-ui-vue/vue";
+import { RouterLink } from "vue-router";
+</script>
 
-<RouterLink
-  class={buttonVariants({ variant: "primary" })}
-  to="/dashboard"
->
-  Dashboard
-</RouterLink>
+<template>
+  <RouterLink :class="buttonVariants({ variant: 'primary' })" to="/dashboard">
+    Dashboard
+  </RouterLink>
+</template>
 ```
 
 或者直接应用 BEM 类（最简单）：
@@ -387,13 +405,16 @@ type MyAvatarProps = Avatar["RootProps"];
 
 使用变体函数：
 ```vue
+<script setup lang="ts">
+import { buttonVariants } from "@hero-ui-vue/vue";
+import { RouterLink } from "vue-router";
+</script>
 
-<RouterLink
-  class={buttonVariants({ variant: "primary" })}
-  to="/dashboard"
->
-  Dashboard
-</RouterLink>
+<template>
+  <RouterLink :class="buttonVariants({ variant: 'primary' })" to="/dashboard">
+    Dashboard
+  </RouterLink>
+</template>
 ```
 
 或者直接应用 BEM 类（最简单）：

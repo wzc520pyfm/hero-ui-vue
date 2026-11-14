@@ -139,7 +139,7 @@ Disclosure 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | --- | --- | --- | --- |
 | `isDisabled` | `boolean` | - | 是否禁用触发器 |
 | `class` | `string` | - | 附加 CSS 类 |
-| `@press` / `@press` | `(e: PressEvent) => void` | - | 额外的按压处理 |
+| `@press` | `(e: PressEvent) => void` | - | 额外的按压处理 |
 
 ### Disclosure.Content / Body / Indicator
 

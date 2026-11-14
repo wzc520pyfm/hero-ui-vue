@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onUnmounted, ref } from "vue";
 import { Button } from "@hero-ui-vue/vue";
 
 /**
@@ -17,6 +17,7 @@ interface Ripple {
 const host = ref<{ $el?: HTMLElement } | null>(null);
 const ripples = ref<Ripple[]>([]);
 let nextId = 0;
+const rippleTimers = new Set<ReturnType<typeof setTimeout>>();
 
 function spawnRipple(event: {
   x?: number;
@@ -27,21 +28,27 @@ function spawnRipple(event: {
   const dom = (host.value?.$el ?? event.currentTarget) as HTMLElement | null;
   if (!dom) return;
   const rect = dom.getBoundingClientRect();
-  // Pointer coordinates are relative to the viewport; keyboard presses have
-  // no coordinates and ripple from the center.
-  const x = Number.isFinite(event.x as number)
-    ? (event.x as number) - rect.left
-    : rect.width / 2;
-  const y = Number.isFinite(event.y as number)
-    ? (event.y as number) - rect.top
-    : rect.height / 2;
+  // Keyboard activation reports x/y as 0 (not "missing"), which would place
+  // the origin at -rect.left/-rect.top. Only pointer and touch use coordinates.
+  const fromPointer = event.pointerType !== "keyboard"
+    && Number.isFinite(event.x)
+    && Number.isFinite(event.y);
+  const x = fromPointer ? (event.x as number) - rect.left : rect.width / 2;
+  const y = fromPointer ? (event.y as number) - rect.top : rect.height / 2;
   const diameter = Math.max(rect.width, rect.height) * 2.2;
   const id = nextId++;
   ripples.value = [...ripples.value, { id, x, y, diameter }];
-  window.setTimeout(() => {
+  const timer = window.setTimeout(() => {
+    rippleTimers.delete(timer);
     ripples.value = ripples.value.filter((ripple) => ripple.id !== id);
   }, 650);
+  rippleTimers.add(timer);
 }
+
+onUnmounted(() => {
+  for (const timer of rippleTimers) window.clearTimeout(timer);
+  rippleTimers.clear();
+});
 </script>
 
 <template>

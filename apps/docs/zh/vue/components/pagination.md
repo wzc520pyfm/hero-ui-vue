@@ -168,7 +168,7 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | --- | --- | --- | --- |
 | `isActive` | `boolean` | `false` | 是否为当前页 |
 | `isDisabled` | `boolean` | `false` | 是否禁用 |
-| `onPress` / `@press` | `(e: PressEvent) => void` | - | 按压处理 |
+| `@press` | `(e: PressEvent) => void` | - | 按压处理 |
 | `class` | `string` | - | 附加 CSS 类 |
 
 ### Pagination.Previous / Next

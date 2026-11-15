@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { defineComponent, nextTick, ref } from "vue";
+import { defineComponent, h, markRaw, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { Button } from "./Button";
 
@@ -131,5 +131,146 @@ describe("Button", () => {
     expect(wrapper.get("button").attributes("data-focused")).toBe("true");
     expect(wrapper.get("button").attributes("data-focus-visible")).toBe("true");
     wrapper.unmount();
+  });
+
+  it("renders a custom `as` host (official `render` mapping)", async () => {
+    // Mirrors the official render-function demo: a custom host element that
+    // keeps Button styles, state and press behavior.
+    const wrapper = mount(Button, {
+      props: { as: "a", href: "https://heroui.com" },
+      slots: { default: "Press me" },
+    });
+    const el = wrapper.get("a");
+    expect(el.classes()).toContain("button");
+    expect(el.attributes("href")).toBe("https://heroui.com");
+    // Anchor hosts must not receive an invalid `type` attribute.
+    expect(el.attributes("type")).toBeUndefined();
+    pointerDown(el.element);
+    await nextTick();
+    expect(el.attributes("data-pressed")).toBe("true");
+    pointerUp(el.element);
+    await nextTick();
+    expect(el.attributes("data-pressed")).toBeUndefined();
+  });
+
+  it("renders a custom `as` component host with attrs and scoped state", async () => {
+    const RouterLink = defineComponent({
+      name: "RouterLink",
+      props: { to: { type: String, default: undefined } },
+      inheritAttrs: false,
+      setup(props, { slots, attrs }) {
+        return () =>
+          h("a", { href: props.to, "data-testid": "router-link", ...attrs }, slots.default?.());
+      },
+    });
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Button,
+            { as: RouterLink as unknown as object, to: "/privacy-policy" },
+            {
+              default: ({ isPressed }: { isPressed: boolean }) =>
+                `{{ isPressed }: ${isPressed ? "pressed" : "idle"}}`,
+            },
+          );
+      },
+    });
+    const wrapper = mount(Host);
+    const el = wrapper.get('[data-testid="router-link"]');
+    expect(el.element.tagName).toBe("A");
+    expect(el.attributes("href")).toBe("/privacy-policy");
+    expect(el.classes()).toContain("button");
+    expect(el.text()).toBe("{{ isPressed }: idle}");
+    pointerDown(el.element);
+    await nextTick();
+    expect(el.text()).toBe("{{ isPressed }: pressed}");
+  });
+
+  it("forwards type and disabled to a component host that renders a button", async () => {
+    const NativeButton = defineComponent({
+      name: "NativeButton",
+      inheritAttrs: false,
+      setup(_, { attrs, slots }) {
+        return () => h("button", { ...attrs, "data-testid": "inner" }, slots.default?.());
+      },
+    });
+    const wrapper = mount(Button, {
+      props: { as: markRaw(NativeButton), isDisabled: true },
+      slots: { default: "Save" },
+    });
+    const el = wrapper.get('[data-testid="inner"]');
+    expect(el.element.tagName).toBe("BUTTON");
+    expect(el.attributes("type")).toBe("button");
+    expect(el.attributes("disabled")).toBeDefined();
+    expect(el.attributes("aria-disabled")).toBe("true");
+  });
+
+  it("does not submit a form from a component host unless type is submit", async () => {
+    const NativeButton = defineComponent({
+      name: "NativeButton",
+      inheritAttrs: false,
+      setup(_, { attrs, slots }) {
+        return () => h("button", { ...attrs }, slots.default?.());
+      },
+    });
+    const submitted = { count: 0 };
+    const wrapper = mount(defineComponent({
+      setup() {
+        return () => h("form", {
+          onSubmit: (event: Event) => {
+            event.preventDefault();
+            submitted.count += 1;
+          },
+        }, [
+          h("input", { name: "title", value: "initial" }),
+          h(Button, { as: markRaw(NativeButton) }, () => "Save"),
+        ]);
+      },
+    }));
+    const button = wrapper.get("button").element as HTMLButtonElement;
+    expect(button.type).toBe("button");
+    button.click();
+    await nextTick();
+    expect(submitted.count).toBe(0);
+
+    await wrapper.get("button").trigger("click");
+    expect(submitted.count).toBe(0);
+  });
+
+  it("forwards submit and reset to a component host inside a form", async () => {
+    const NativeButton = markRaw(defineComponent({
+      name: "NativeButton",
+      inheritAttrs: false,
+      setup(_, { attrs, slots }) {
+        return () => h("button", { ...attrs }, slots.default?.());
+      },
+    }));
+    const submitHost = mount(defineComponent({
+      setup() {
+        return () => h("form", {}, [
+          h(Button, { as: NativeButton, type: "submit" }, () => "Send"),
+        ]);
+      },
+    }));
+    const submitButton = submitHost.get("button").element as HTMLButtonElement;
+    expect(submitButton.getAttribute("type")).toBe("submit");
+    expect(submitButton.form).toBe(submitHost.get("form").element);
+
+    const resetHost = mount(defineComponent({
+      setup() {
+        return () => h("form", {}, [
+          h("input", { value: "initial" }),
+          h(Button, { as: NativeButton, type: "reset" }, () => "Reset"),
+        ]);
+      },
+    }));
+    const input = resetHost.get("input").element as HTMLInputElement;
+    const resetButton = resetHost.get("button").element as HTMLButtonElement;
+    expect(resetButton.getAttribute("type")).toBe("reset");
+    expect(resetButton.form).toBe(resetHost.get("form").element);
+    input.value = "changed";
+    resetButton.click();
+    expect(input.form).toBe(resetButton.form);
   });
 });

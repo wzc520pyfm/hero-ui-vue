@@ -173,7 +173,7 @@ Emits: `update:expandedKeys`, `expanded-change`.
 | --- | --- | --- | --- |
 | `class` | `string` | - | Additional CSS classes |
 | `isDisabled` | `boolean` | - | Whether the trigger is disabled |
-| `onPress` / `@press` | `(e: PressEvent) => void` | - | Additional press handler |
+| `@press` | `(e: PressEvent) => void` | - | Additional press handler |
 
 ### Accordion.Panel / Accordion.Body / Accordion.Indicator / Accordion.Heading
 

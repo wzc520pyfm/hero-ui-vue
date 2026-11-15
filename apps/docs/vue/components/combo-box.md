@@ -72,6 +72,8 @@ export default () => (
 
 When used inside a [Surface](/vue/components/surface), use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
 
+<Demo name="combo-box/InSurface" />
+
 ### Deferred official examples
 
 Asynchronous loading, custom collection `items` render, and Gravity UI icons are omitted or rewritten with already-exported components.

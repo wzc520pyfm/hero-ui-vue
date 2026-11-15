@@ -251,7 +251,7 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 | `isDisabled` | `boolean` | - | Whether the slider is disabled |
 | `aria-label` | `string` | - | Accessibility label for the slider |
 | `aria-labelledby` | `string` | - | ID of element that labels the slider |
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `children` | `slot content / scoped slot` | - | Slider content or render function |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
@@ -259,7 +259,7 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `children` | `slot content / scoped slot` | - | Output content or render function |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
@@ -267,7 +267,7 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `children` | `slot content / scoped slot` | - | Track content or render function |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
@@ -275,7 +275,7 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `style` | `StyleValue` | - | Inline styles |
 
 ### Slider.Thumb
@@ -285,7 +285,7 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 | `index` | `number` | `0` | Index of the thumb within the slider |
 | `isDisabled` | `boolean` | - | Whether this thumb is disabled |
 | `name` | `string` | - | The name of the input element, used when submitting an HTML form |
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `children` | `slot content / scoped slot` | - | Thumb content or render function |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
@@ -295,7 +295,7 @@ Renders decorative dots inside `Slider.Track` using the root slider's bounds and
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Additional CSS classes for the container |
+| `class` | `string` | - | Additional CSS classes for the container |
 | `style` | `StyleValue` | - | Inline styles for the container |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop |
 
@@ -306,7 +306,7 @@ Contains `Slider.Mark` children. Place it directly inside `Slider`, after `Slide
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `slot content` | - | Mark labels |
-| `className` | `string` | - | Additional CSS classes for the container |
+| `class` | `string` | - | Additional CSS classes for the container |
 | `style` | `StyleValue` | - | Inline styles for the container |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop |
 
@@ -318,7 +318,7 @@ A label positioned at a value within `Slider.Marks`. Accepts standard DOM props 
 |------|------|---------|-------------|
 | `value` | `number` | Required | Value at which to position the label; non-finite or out-of-bounds values are not rendered |
 | `children` | `slot content` | Formatted value | Custom label content; otherwise uses the slider's locale and `formatOptions` |
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `style` | `StyleValue` | - | Additional inline styles; value positioning is managed automatically |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop |
 

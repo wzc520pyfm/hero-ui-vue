@@ -187,7 +187,7 @@ InputOTP is built on top of the [input-otp](https://github.com/guilhermerodz/inp
 | `value` | `string` | - | Controlled value (uncontrolled if not provided). |
 | `onChange` | `(value: string) => void` | - | Handler called when the value changes. |
 | `onComplete` | `(value: string) => void` | - | Handler called when all slots are filled. |
-| `className` | `string` | - | Additional CSS classes for the container. |
+| `class` | `string` | - | Additional CSS classes for the container. |
 | `containerClassName` | `string` | - | CSS classes for the inner container. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
 | `default slot` | `slot content` | - | InputOTP.Group, InputOTP.Slot, and InputOTP.Separator components. |
@@ -222,7 +222,7 @@ InputOTP is built on top of the [input-otp](https://github.com/guilhermerodz/inp
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Additional CSS classes for the group. |
+| `class` | `string` | - | Additional CSS classes for the group. |
 | `default slot` | `slot content` | - | InputOTP.Slot components. |
 
 ### InputOTP.Slot
@@ -230,13 +230,13 @@ InputOTP is built on top of the [input-otp](https://github.com/guilhermerodz/inp
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `index` | `number` | - | **Required.** Zero-based index of the slot. |
-| `className` | `string` | - | Additional CSS classes for the slot. |
+| `class` | `string` | - | Additional CSS classes for the slot. |
 
 ### InputOTP.Separator
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Additional CSS classes for the separator. |
+| `class` | `string` | - | Additional CSS classes for the separator. |
 
 ### Exported Patterns
 

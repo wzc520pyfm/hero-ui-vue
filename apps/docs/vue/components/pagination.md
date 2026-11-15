@@ -172,7 +172,7 @@ These parts accept `class` and the default slot.
 | --- | --- | --- | --- |
 | `isActive` | `boolean` | `false` | Whether this is the current page |
 | `isDisabled` | `boolean` | `false` | Whether the link is disabled |
-| `onPress` / `@press` | `(e: PressEvent) => void` | - | Press handler |
+| `@press` | `(e: PressEvent) => void` | - | Press handler |
 | `class` | `string` | - | Additional CSS classes |
 
 ### Pagination.Previous / Pagination.Next
@@ -180,7 +180,7 @@ These parts accept `class` and the default slot.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `isDisabled` | `boolean` | `false` | Whether the button is disabled |
-| `onPress` / `@press` | `(e: PressEvent) => void` | - | Press handler |
+| `@press` | `(e: PressEvent) => void` | - | Press handler |
 | `class` | `string` | - | Additional CSS classes |
 
 ### Pagination.PreviousIcon / Pagination.NextIcon

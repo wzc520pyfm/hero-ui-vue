@@ -301,7 +301,7 @@ InputGroup inherits all props from React Aria's [Group](https://react-spectrum.a
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `slot content / scoped slot (GroupRenderProps)` | - | Child components (Input, TextArea, Prefix, Suffix) or scoped slot / `as` prop. |
-| `className` | `string \| (values: GroupRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
+| `class` | `string \| (values: GroupRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
 | `style` | `StyleValue \| ((values: GroupRenderProps) => StyleValue)` | - | Inline styles, supports scoped slots. |
 | `fullWidth` | `boolean` | `false` | Whether the input group should take full width of its container |
 | `id` | `string` | - | The element's unique identifier. |
@@ -338,7 +338,7 @@ InputGroup.Input inherits all props from React Aria's [Input](https://react-spec
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | CSS classes for styling. |
+| `class` | `string` | - | CSS classes for styling. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the input. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
 | `type` | `string` | `'text'` | Input type (text, password, email, etc.). |
 | `value` | `string` | - | Current value (controlled). |
@@ -353,7 +353,7 @@ InputGroup.TextArea inherits all props from React Aria's [TextArea](https://reac
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | CSS classes for styling. |
+| `class` | `string` | - | CSS classes for styling. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the textarea. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
 | `value` | `string` | - | Current value (controlled). |
 | `defaultValue` | `string` | - | Default value (uncontrolled). |
@@ -367,14 +367,14 @@ InputGroup.TextArea inherits all props from React Aria's [TextArea](https://reac
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `default slot` | `slot content` | - | Content to display in the prefix (icons, text, etc.). |
-| `className` | `string` | - | CSS classes for styling. |
+| `class` | `string` | - | CSS classes for styling. |
 
 #### InputGroup.Suffix Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `default slot` | `slot content` | - | Content to display in the suffix (icons, buttons, badges, etc.). |
-| `className` | `string` | - | CSS classes for styling. |
+| `class` | `string` | - | CSS classes for styling. |
 
 ## Related Showcases
 

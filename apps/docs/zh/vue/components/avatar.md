@@ -16,7 +16,7 @@ description: 显示用户头像，支持自定义 fallback 内容
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -132,7 +132,7 @@ Avatar 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 头像尺寸 |
 | `color` | `'default' \| 'accent' \| 'success' \| 'warning' \| 'danger'` | `'default'` | Fallback 颜色主题 |
 | `variant` | `'default' \| 'soft'` | `'default'` | 视觉样式变体 |
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 
 ### Avatar.Image
 
@@ -147,7 +147,7 @@ Avatar 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 | `onError` | `(event: Event) => void` | - | 图片加载失败时的回调 |
 | `crossOrigin` | `'anonymous' \| 'use-credentials'` | - | 图片请求的 CORS 设置 |
 | `loading` | `'eager' \| 'lazy'` | - | 原生懒加载属性 |
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 
 ### Avatar.Fallback
 
@@ -155,7 +155,7 @@ Avatar 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 |------|------|--------|------|
 | `delayMs` | `number` | - | 显示 fallback 前的延迟（防止闪烁） |
 | `color` | `'default' \| 'accent' \| 'success' \| 'warning' \| 'danger'` | - | 覆盖父级颜色 |
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 
 ## 相关组件
 

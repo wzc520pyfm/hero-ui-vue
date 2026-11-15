@@ -102,7 +102,7 @@ The ErrorMessage component uses these CSS classes ([View source styles](https://
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `children` | `slot content` | - | The error message content |
 
 ## Note

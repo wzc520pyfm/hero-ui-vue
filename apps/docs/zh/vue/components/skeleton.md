@@ -16,7 +16,7 @@ description: Skeleton 用于展示加载状态，并预览组件的预期形状�
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -217,7 +217,7 @@ Skeleton 支持三种动画类型，视觉效果各不相同：
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `animationType` | `"shimmer" \| "pulse" \| "none"` | `"shimmer"` 或 CSS 变量 | Skeleton 的动画类型；也可通过 `--skeleton-animation` CSS 变量进行全局配置 |
-| `className` | `string` | - | 额外的 CSS 类名 |
+| `class` | `string` | - | 额外的 CSS 类名 |
 
 ## 相关组件
 

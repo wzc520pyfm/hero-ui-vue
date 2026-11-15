@@ -90,7 +90,7 @@ Form 组件是 React Aria Form 原语的包裹层，提供表单校验与提交�
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|---------|-------------|
 | `action` | `string` | - | 提交表单数据的 URL |
-| `className` | `string` | - | 应用于 form 元素的 Tailwind CSS 类 |
+| `class` | `string` | - | 应用于 form 元素的 Tailwind CSS 类 |
 | `default slot` | `slot content` | - | 表单内容（字段、按钮等） |
 | `encType` | `'application/x-www-form-urlencoded' \| 'multipart/form-data' \| 'text/plain'` | - | 表单数据提交的编码类型 |
 | `method` | `'get' \| 'post'` | - | 提交表单时使用的 HTTP 方法 |

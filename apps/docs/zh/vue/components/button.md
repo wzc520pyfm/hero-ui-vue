@@ -16,7 +16,7 @@ description: 可点击的按钮组件，支持多种变体与状态
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -91,7 +91,7 @@ description: 可点击的按钮组件，支持多种变体与状态
 
 ### 添加涟漪效果
 
-Button 组件通过组合支持 ripple 效果，可将 ripple 组件作为子节点嵌套。本示例使用 [m3-ripple](https://github.com/saltyaom/m3-ripple)。
+官方 React 示例在 `Button` 内嵌套 `m3-ripple`（仅限 React）。Vue 移植版用一个小型 Vue 组件实现相同的墨水涟漪，并嵌套在 Button 默认插槽中——按下（或键盘激活）即可看到涟漪从按压点扩散。
 
 <Demo name="button/RippleEffect" />
 
@@ -170,7 +170,7 @@ Button 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 | `isDisabled` | `boolean` | `false` | 是否禁用 |
 | `isPending` | `boolean` | `false` | 是否处于加载状态 |
 | `isIconOnly` | `boolean` | `false` | 是否仅包含图标 |
-| `onPress` | `(e: PressEvent) => void` | - | 按下时的回调 |
+| `@press` | `(e: PressEvent) => void` | - | 按下时的回调 |
 | `children` | `slot content / scoped slot (ButtonRenderProps)` | - | 按钮内容（默认插槽）或作用域插槽 |
 | `render` | `as` prop (element or component) | - | 通过 `as` 指定自定义渲染元素/组件 |
 

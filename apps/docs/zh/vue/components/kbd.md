@@ -16,7 +16,7 @@ description: 展示键盘快捷键与按键组合
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -119,7 +119,7 @@ Kbd 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-
 | ----------- | ----------------- | ------- | ---------------------- |
 | `children`  | `slot content` | -       | 按键内容     |
 | `variant`   | `"default" | "light"` | `default`       | 按键视觉变体 |
-| `className` | `string`          | -       | 自定义 CSS 类     |
+| `class` | `string`          | -       | 自定义 CSS 类     |
 
 ### Kbd.Abbr
 
@@ -127,7 +127,7 @@ Kbd 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-
 | ----------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `title`     | `string` | -       | 无障碍 title 属性（如 ⌘ 对应 "Command"）                                                                               |
 | `children`  | `slot content` | -       | 要显示的符号或文本（如 ⌘、⌥、⇧）                                                                                          |
-| `className` | `string` | -       | 自定义 CSS 类                                                                                                                       |
+| `class` | `string` | -       | 自定义 CSS 类                                                                                                                       |
 
 ### Kbd.Content
 
@@ -136,7 +136,7 @@ Kbd 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-
 | Prop        | 类型              | 默认值 | 描述                        |
 | ----------- | ----------------- | ------- | ---------------------------------- |
 | `children`  | `slot content` | -       | 按键文本内容            |
-| `className` | `string`          | -       | 自定义 CSS 类                 |
+| `class` | `string`          | -       | 自定义 CSS 类                 |
 
 ### Kbd.Content Type
 

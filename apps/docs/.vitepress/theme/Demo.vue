@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref, watchEffect, type Component } from "vue";
+import { computed, defineAsyncComponent, onUnmounted, ref, watchEffect, type Component } from "vue";
 import { useData } from "vitepress";
 import { highlightCode } from "./highlight";
 
@@ -49,10 +49,12 @@ watchEffect(async () => {
 
 async function copySource() {
   if (!source.value) return;
+  let copiedOk = false;
   try {
     await navigator.clipboard.writeText(source.value);
+    copiedOk = true;
   } catch {
-    // Fallback for non-secure contexts.
+    // Fallback for non-secure contexts. A false return is a failed copy.
     const area = document.createElement("textarea");
     area.value = source.value;
     area.style.position = "fixed";
@@ -60,18 +62,25 @@ async function copySource() {
     document.body.appendChild(area);
     area.select();
     try {
-      document.execCommand("copy");
+      copiedOk = document.execCommand("copy") === true;
     } catch {
-      /* ignore */
+      copiedOk = false;
     }
     area.remove();
   }
+  if (!copiedOk) return;
   copied.value = true;
   if (copiedTimer) clearTimeout(copiedTimer);
   copiedTimer = setTimeout(() => {
     copied.value = false;
+    copiedTimer = null;
   }, 1600);
 }
+
+onUnmounted(() => {
+  if (copiedTimer) clearTimeout(copiedTimer);
+  copiedTimer = null;
+});
 </script>
 
 <template>

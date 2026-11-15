@@ -101,7 +101,7 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 应用于根元素的 Tailwind CSS 类 |
+| `class` | `string` | - | 应用于根元素的 Tailwind CSS 类 |
 | `default slot` | `slot content` | - | Fieldset 内容（图例、分组、描述、操作） |
 | `nativeProps` | `Record<string, unknown>` | 支持原生 fieldset 属性与事件 |
 
@@ -109,7 +109,7 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 图例元素的 Tailwind 类 |
+| `class` | `string` | - | 图例元素的 Tailwind 类 |
 | `default slot` | `slot content` | - | 图例内容，通常为纯文本 |
 | `nativeProps` | `Record<string, unknown>` |  - | 原生 legend 属性 |
 
@@ -117,7 +117,7 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 分组字段的布局与间距类 |
+| `class` | `string` | - | 分组字段的布局与间距类 |
 | `default slot` | `slot content` | - | fieldset 内要分组的表单控件 |
 | `nativeProps` | `Record<string, unknown>` | - | 原生 div 属性 |
 
@@ -125,7 +125,7 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 对齐操作按钮或文本的 Tailwind 类 |
+| `class` | `string` | - | 对齐操作按钮或文本的 Tailwind 类 |
 | `default slot` | `slot content` | - | 操作按钮或辅助文本 |
 | `nativeProps` | `Record<string, unknown>` | - | 原生 div 属性 |
 

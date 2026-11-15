@@ -16,7 +16,7 @@ description: 用于在开启/关闭或已选中/未选中状态之间切换的�
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -130,7 +130,7 @@ ToggleButton 组件使用以下 CSS 类（[查看源码样式](https://github.co
 | `defaultSelected` | `boolean` | `false` | 默认已选中状态（非受控） |
 | `isDisabled` | `boolean` | `false` | 是否禁用切换按钮 |
 | `onChange` | `(isSelected: boolean) => void` | - | 已选中状态变化时调用的处理函数 |
-| `onPress` | `(e: PressEvent) => void` | - | 按钮按下时调用的处理函数 |
+| `@press` | `(e: PressEvent) => void` | - | 按钮按下时调用的处理函数 |
 | `children` | `slot content / scoped slot (ToggleButtonRenderProps)` | - | 按钮内容或渲染 prop |
 
 ### ToggleButtonRenderProps

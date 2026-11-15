@@ -96,7 +96,7 @@ Label 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/
 | `isRequired` | `boolean` | `false` | 是否显示必填指示符 |
 | `isDisabled` | `boolean` | `false` | 标签是否处于禁用状态 |
 | `isInvalid` | `boolean` | `false` | 标签是否处于无效状态 |
-| `className` | `string` | - | 附加的 CSS 类 |
+| `class` | `string` | - | 附加的 CSS 类 |
 | `children` | `slot content` | - | 标签内容 |
 
 ## 无障碍

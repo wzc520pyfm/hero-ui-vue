@@ -157,7 +157,7 @@ TextField 会根据状态自动管理以下 data 属性：
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `children` | `slot content / scoped slot (TextFieldRenderProps)` | - | 子组件（Label、Input 等）或作用域插槽。 |
-| `className` | `string \| (values: TextFieldRenderProps) => string` | - | 用于样式的 CSS 类，支持渲染 prop。 |
+| `class` | `string \| (values: TextFieldRenderProps) => string` | - | 用于样式的 CSS 类，支持渲染 prop。 |
 | `style` | `StyleValue \| ((values: TextFieldRenderProps) => StyleValue)` | - | 行内样式，支持渲染 prop。 |
 | `fullWidth` | `boolean` | `false` | TextField 是否占满容器宽度。 |
 | `id` | `string` | - | 元素的唯一 id。 |

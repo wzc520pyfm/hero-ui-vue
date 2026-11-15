@@ -16,7 +16,7 @@ description: 将相关按钮组合在一起，保持一致的样式与间距
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -148,14 +148,14 @@ ButtonGroup 组件自动为按钮应用圆角：
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 按钮组方向 |
 | `fullWidth` | `boolean` | `false` | 是否占满容器宽度 |
 | `isDisabled` | `boolean` | `false` | 是否禁用组内所有按钮（单个按钮可覆盖） |
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `slot content` | - | 要组合的 Button 组件 |
 
 ### ButtonGroup.Separator
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 
 ## 说明
 

@@ -116,7 +116,7 @@ Input 接受所有标准 HTML `<input>` 属性，以及以下 props：
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 与组件样式合并的 Tailwind 类 |
+| `class` | `string` | - | 与组件样式合并的 Tailwind 类 |
 | `type` | `string` | `"text"` | 输入类型（text、email、password、number 等） |
 | `value` | `string` | - | 受控值 |
 | `defaultValue` | `string` | - | 非受控初始值 |

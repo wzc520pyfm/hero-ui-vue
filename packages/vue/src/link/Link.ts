@@ -12,6 +12,21 @@ import { ExternalLinkIcon } from "../icons";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { linkContextKey } from "./context";
 
+function invokeHandler(handler: unknown, event: Event) {
+  if (typeof handler === "function") {
+    handler(event);
+    return;
+  }
+  if (Array.isArray(handler)) {
+    for (const entry of handler) invokeHandler(entry, event);
+  }
+}
+
+/** Native anchors already expose link semantics. Every other host does not. */
+function isNativeAnchor(as: unknown): boolean {
+  return as === "a";
+}
+
 export type LinkSlotState = {
   isPressed: boolean;
   isHovered: boolean;
@@ -30,6 +45,15 @@ export const LinkRoot = defineComponent({
     download: { type: [Boolean, String] as PropType<boolean | string>, default: undefined },
     isDisabled: { type: Boolean, default: false },
     autoFocus: { type: Boolean, default: false },
+    /**
+     * Official React `render` maps to the Vue `as` prop. `"a"` renders the
+     * default anchor host; a string tag or component overrides it (props
+     * like `href`/`target`/`rel`/`download` are forwarded to the host).
+     */
+    as: {
+      type: [String, Object] as PropType<string | object>,
+      default: "a",
+    },
   },
   emits: {
     press: (_event: PressEvent) => true,
@@ -61,11 +85,42 @@ export const LinkRoot = defineComponent({
       }),
     );
 
-    return () =>
-      h(
+    return () => {
+      const rawAttrs = omitClass(attrs as Record<string, unknown>);
+      const callerTabIndex = rawAttrs.tabindex ?? rawAttrs.tabIndex;
+      delete rawAttrs.tabindex;
+      delete rawAttrs.tabIndex;
+      const callerRole = rawAttrs.role;
+      delete rawAttrs.role;
+      const userClick = rawAttrs.onClick ?? rawAttrs.onclick;
+      delete rawAttrs.onClick;
+      delete rawAttrs.onclick;
+      const attrHref = rawAttrs.href;
+      delete rawAttrs.href;
+
+      const nativeAnchor = isNativeAnchor(props.as);
+      if (props.isDisabled) {
+        // RouterLink navigates from `to`; a leftover click would too.
+        delete rawAttrs.to;
+      }
+
+      const tabIndex = props.isDisabled
+        ? -1
+        : callerTabIndex !== undefined
+          ? callerTabIndex
+          : nativeAnchor
+            ? undefined
+            : 0;
+      const role = callerRole != null && callerRole !== ""
+        ? callerRole
+        : nativeAnchor
+          ? undefined
+          : "link";
+
+      return h(
         BehaviorElement,
         {
-          ...omitClass(attrs as Record<string, unknown>),
+          ...rawAttrs,
           ...pressProps,
           ...hoverProps,
           ...focusProps,
@@ -73,16 +128,26 @@ export const LinkRoot = defineComponent({
             pressProps.onBlur(event);
             focusProps.onBlur(event);
           },
-          as: "a",
-          href: props.isDisabled ? undefined : props.href,
+          onClick: (event: MouseEvent) => {
+            pressProps.onClick?.(event);
+            if (props.isDisabled) {
+              event.preventDefault();
+              event.stopPropagation();
+              return;
+            }
+            invokeHandler(userClick, event);
+          },
+          as: props.as,
+          href: props.isDisabled ? undefined : (props.href ?? (attrHref as string | undefined)),
           target: props.target,
           rel: props.rel,
           download: props.download === false ? undefined : props.download,
           autofocus: props.autoFocus || undefined,
           class: className.value,
           ...dataAttrs.value,
+          role,
           "aria-disabled": props.isDisabled ? "true" : undefined,
-          tabindex: props.isDisabled ? -1 : undefined,
+          tabindex: tabIndex,
         },
         () => slots.default?.({
           isPressed: isPressed.value,
@@ -92,6 +157,7 @@ export const LinkRoot = defineComponent({
           isDisabled: props.isDisabled,
         } satisfies LinkSlotState) ?? slots.default?.(),
       );
+    };
   },
 });
 

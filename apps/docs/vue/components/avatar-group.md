@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
 | `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
@@ -126,7 +126,7 @@ Stacked layout uses negative margin between siblings (`--avatar-group-overlap`, 
 | `max` | `number` | - | Maximum number of avatar children to render; omit to show all |
 | `isGrid` | `boolean` | `false` | Whether to use a wrapping grid layout without overlap |
 | `overlap` | `'clip' \| 'ring'` | `'clip'` | Stacked overlap style: transparent seam (default) or box-shadow ring; ignored when `isGrid` |
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `default slot` | `slot content` | - | Avatar components (and optional `AvatarGroup.Count`) to group together |
 
 ### AvatarGroup.Count
@@ -139,7 +139,7 @@ Composes `Avatar` + `Avatar.Fallback` for the overflow indicator. Not truncated 
 | `size` | `'sm' \| 'md' \| 'lg'` | - | Override size from the group |
 | `color` | `'default' \| 'accent' \| 'success' \| 'warning' \| 'danger'` | - | Override color from the group |
 | `variant` | `'default' \| 'soft'` | - | Override variant from the group |
-| `className` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 
 ## Note
 

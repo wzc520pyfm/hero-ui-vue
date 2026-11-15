@@ -216,7 +216,7 @@ NumberField 继承 React Aria [NumberField](https://react-spectrum.adobe.com/rea
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `children` | `slot content / scoped slot (NumberFieldRenderProps)` | - | 子组件（Label、Group、Input 等）或作用域插槽。 |
-| `className` | `string \| (values: NumberFieldRenderProps) => string` | - | 用于样式的 CSS 类，支持渲染 prop。 |
+| `class` | `string \| (values: NumberFieldRenderProps) => string` | - | 用于样式的 CSS 类，支持渲染 prop。 |
 | `style` | `StyleValue \| ((values: NumberFieldRenderProps) => StyleValue)` | - | 行内样式，支持渲染 prop。 |
 | `fullWidth` | `boolean` | `false` | 数字字段是否占满容器宽度 |
 | `id` | `string` | - | 元素的唯一标识符。 |
@@ -313,7 +313,7 @@ NumberField.Group 继承 React Aria [Group](https://react-spectrum.adobe.com/rea
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `children` | `slot content / scoped slot (GroupRenderProps)` | - | 子组件（Input、Buttons）或作用域插槽。 |
-| `className` | `string \| (values: GroupRenderProps) => string` | - | 用于样式的 CSS 类。 |
+| `class` | `string \| (values: GroupRenderProps) => string` | - | 用于样式的 CSS 类。 |
 
 #### NumberField.Input Props
 
@@ -321,7 +321,7 @@ NumberField.Input 继承 React Aria [Input](https://react-spectrum.adobe.com/rea
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 用于样式的 CSS 类。 |
+| `class` | `string` | - | 用于样式的 CSS 类。 |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 输入的视觉变体。`primary` 为默认带阴影样式。`secondary` 为低强调、无阴影变体，适合用在 surface 上。 |
 
 #### NumberField.IncrementButton Props
@@ -331,7 +331,7 @@ NumberField.IncrementButton 继承 React Aria [Button](https://react-spectrum.ad
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `default slot` | `slot content` | `<IconPlus />` | 按钮的图标或内容。默认为加号图标。 |
-| `className` | `string` | - | 用于样式的 CSS 类。 |
+| `class` | `string` | - | 用于样式的 CSS 类。 |
 | `slot` | `"increment"` | `"increment"` | 必须设置为 `"increment"`（会自动设置）。 |
 
 #### NumberField.DecrementButton Props
@@ -341,7 +341,7 @@ NumberField.DecrementButton 继承 React Aria [Button](https://react-spectrum.ad
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `default slot` | `slot content` | `<IconMinus />` | 按钮的图标或内容。默认为减号图标。 |
-| `className` | `string` | - | 用于样式的 CSS 类。 |
+| `class` | `string` | - | 用于样式的 CSS 类。 |
 | `slot` | `"decrement"` | `"decrement"` | 必须设置为 `"decrement"`（会自动设置）。 |
 
 ### NumberFieldRenderProps

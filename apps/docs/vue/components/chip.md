@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
 | `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
@@ -144,7 +144,7 @@ Chips support combining variant and color classes (e.g., `.chip--secondary.chip-
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `default slot` | `slot content` | - | Content to display inside the chip |
-| `className` | `string` | - | Additional CSS classes for the root element |
+| `class` | `string` | - | Additional CSS classes for the root element |
 | `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | Color variant of the chip |
 | `variant` | `"primary" \| "secondary" \| "tertiary" \| "soft"` | `"secondary"` | Visual style variant |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size of the chip |
@@ -154,5 +154,5 @@ Chips support combining variant and color classes (e.g., `.chip--secondary.chip-
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `default slot` | `slot content` | - | Label text content |
-| `className` | `string` | - | Additional CSS classes for the label slot |
+| `class` | `string` | - | Additional CSS classes for the label slot |
 

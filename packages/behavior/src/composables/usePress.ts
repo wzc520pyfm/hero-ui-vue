@@ -61,6 +61,7 @@ export function usePress(options: UsePressOptions = {}): {
     onKeydown: (event: KeyboardEvent) => void;
     onKeyup: (event: KeyboardEvent) => void;
     onBlur: (event: FocusEvent) => void;
+    onClick: (event: MouseEvent) => void;
   };
 } {
   const isPressed = ref(false);
@@ -152,6 +153,14 @@ export function usePress(options: UsePressOptions = {}): {
     cleanupCapture();
   });
 
+  function onClick(event: MouseEvent) {
+    // Disabled hosts are not natively inert (span, router component, anchor
+    // whose href was removed). Swallow the click so it cannot navigate.
+    if (!isDisabledLike(options)) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
   return {
     isPressed,
     pressProps: {
@@ -162,6 +171,7 @@ export function usePress(options: UsePressOptions = {}): {
       onKeydown: onKeyDown,
       onKeyup: onKeyUp,
       onBlur,
+      onClick,
     },
   };
 }

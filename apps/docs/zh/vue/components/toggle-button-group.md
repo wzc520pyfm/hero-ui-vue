@@ -16,7 +16,7 @@ description: 将多个 ToggleButton 组合为统一控件，允许用户选择�
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -164,13 +164,13 @@ ToggleButtonGroup 组件使用以下 CSS 类（[查看源码样式](https://gith
 | `isDetached` | `boolean` | `false` | 按钮是否以间隔分离显示 |
 | `fullWidth` | `boolean` | `false` | 按钮组是否占满可用宽度 |
 | `isDisabled` | `boolean` | `false` | 是否禁用组内全部按钮 |
-| `className` | `string` | - | 额外的 CSS 类 |
+| `class` | `string` | - | 额外的 CSS 类 |
 
 ### ToggleButtonGroup.Separator
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 额外的 CSS 类 |
+| `class` | `string` | - | 额外的 CSS 类 |
 
 ## 说明
 

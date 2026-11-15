@@ -72,6 +72,8 @@ export default () => (
 
 当组合框放在[Surface](/zh/vue/components/surface)内时，使用 `variant="secondary"` 应用适合表面背景的较低强调样式。
 
+<Demo name="combo-box/InSurface" />
+
 ### 推迟的官方示例
 
 异步加载、自定义 `items` 集合渲染以及 Gravity UI 图标已省略或改写为已导出组件。

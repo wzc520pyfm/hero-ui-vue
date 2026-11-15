@@ -16,7 +16,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator). Link `render` is not implemented in this batch. |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
 | Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
 | `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
@@ -119,7 +119,7 @@ The Kbd component uses these CSS classes ([View source styles](https://github.co
 | ----------- | ----------------- | ------- | ---------------------- |
 | `children`  | `slot content` | -       | Content of the key     |
 | `variant`   | `"default" | "light"` | `default`       | Variant of the keyboard key |
-| `className` | `string`          | -       | Custom CSS classes     |
+| `class` | `string`          | -       | Custom CSS classes     |
 
 ### Kbd.Abbr
 
@@ -127,7 +127,7 @@ The Kbd component uses these CSS classes ([View source styles](https://github.co
 | ----------- | -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `title`     | `string` | -       | Title attribute for accessibility (e.g., "Command" for ⌘)                                                                               |
 | `children`  | `slot content` | -       | The symbol or text to display (e.g., ⌘, ⌥, ⇧)                                                                                          |
-| `className` | `string` | -       | Custom CSS classes                                                                                                                       |
+| `class` | `string` | -       | Custom CSS classes                                                                                                                       |
 
 ### Kbd.Content
 
@@ -136,7 +136,7 @@ This port implements `Kbd.Content` only (official source and examples also use `
 | Prop        | Type              | Default | Description                        |
 | ----------- | ----------------- | ------- | ---------------------------------- |
 | `children`  | `slot content` | -       | Text content of the key            |
-| `className` | `string`          | -       | Custom CSS classes                 |
+| `class` | `string`          | -       | Custom CSS classes                 |
 
 ### Kbd.Content Type
 

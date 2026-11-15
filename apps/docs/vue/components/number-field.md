@@ -217,7 +217,7 @@ NumberField inherits all props from React Aria's [NumberField](https://react-spe
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `slot content / scoped slot (NumberFieldRenderProps)` | - | Child components (Label, Group, Input, etc.) or scoped slot / `as` prop. |
-| `className` | `string \| (values: NumberFieldRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
+| `class` | `string \| (values: NumberFieldRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
 | `style` | `StyleValue \| ((values: NumberFieldRenderProps) => StyleValue)` | - | Inline styles, supports scoped slots. |
 | `fullWidth` | `boolean` | `false` | Whether the number field should take full width of its container |
 | `id` | `string` | - | The element's unique identifier. |
@@ -314,7 +314,7 @@ NumberField.Group inherits props from React Aria's [Group](https://react-spectru
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `slot content / scoped slot (GroupRenderProps)` | - | Child components (Input, Buttons) or scoped slot / `as` prop. |
-| `className` | `string \| (values: GroupRenderProps) => string` | - | CSS classes for styling. |
+| `class` | `string \| (values: GroupRenderProps) => string` | - | CSS classes for styling. |
 
 #### NumberField.Input Props
 
@@ -322,7 +322,7 @@ NumberField.Input inherits props from React Aria's [Input](https://react-spectru
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | CSS classes for styling. |
+| `class` | `string` | - | CSS classes for styling. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the input. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
 
 #### NumberField.IncrementButton Props
@@ -332,7 +332,7 @@ NumberField.IncrementButton inherits props from React Aria's [Button](https://re
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `default slot` | `slot content` | `<IconPlus />` | Icon or content for the button. Defaults to plus icon. |
-| `className` | `string` | - | CSS classes for styling. |
+| `class` | `string` | - | CSS classes for styling. |
 | `slot` | `"increment"` | `"increment"` | Must be set to "increment" (automatically set). |
 
 #### NumberField.DecrementButton Props
@@ -342,7 +342,7 @@ NumberField.DecrementButton inherits props from React Aria's [Button](https://re
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `default slot` | `slot content` | `<IconMinus />` | Icon or content for the button. Defaults to minus icon. |
-| `className` | `string` | - | CSS classes for styling. |
+| `class` | `string` | - | CSS classes for styling. |
 | `slot` | `"decrement"` | `"decrement"` | Must be set to "decrement" (automatically set). |
 
 ### Render Props

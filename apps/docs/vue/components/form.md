@@ -90,7 +90,7 @@ The Form component is a wrapper around React Aria's Form primitive that provides
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `action` | `string` | - | The URL to submit the form data to. |
-| `className` | `string` | - | Tailwind CSS classes applied to the form element. |
+| `class` | `string` | - | Tailwind CSS classes applied to the form element. |
 | `default slot` | `slot content` | - | Form content (fields, buttons, etc.). |
 | `encType` | `'application/x-www-form-urlencoded' \| 'multipart/form-data' \| 'text/plain'` | - | The encoding type for form data submission. |
 | `method` | `'get' \| 'post'` | - | The HTTP method to use when submitting the form. |

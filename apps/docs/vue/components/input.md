@@ -116,7 +116,7 @@ Input accepts all standard HTML `<input>` attributes plus the following:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Tailwind classes merged with the component styles. |
+| `class` | `string` | - | Tailwind classes merged with the component styles. |
 | `type` | `string` | `"text"` | Input type (text, email, password, number, etc.). |
 | `value` | `string` | - | Controlled value. |
 | `defaultValue` | `string` | - | Uncontrolled initial value. |

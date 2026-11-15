@@ -16,7 +16,7 @@ description: 通过阴影提示可滚动溢出内容，并根据滚动位置自�
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -150,7 +150,7 @@ ScrollShadow 组件使用 CSS 变量设置渐变遮罩尺寸，并为可见的�
 | `isEnabled`          | `boolean`                                                                     | `true`       | 是否启用滚动阴影检测              |
 | `visibility`         | `"auto"` \| `"both"` \| `"top"` \| `"bottom"` \| `"left"` \| `"right"` \| `"none"` | `"auto"`     | 受控的阴影可见性                      |
 | `onVisibilityChange` | `(visibility: ScrollShadowVisibility) => void`                                | -            | 阴影可见性变化时调用的回调         |
-| `className`          | `string`                                                                      | -            | 应用到根元素上的额外 CSS 类     |
+| `class`          | `string`                                                                      | -            | 应用到根元素上的额外 CSS 类     |
 | `children`           | `slot content`                                                                   | -            | 可滚动的子内容                                  |
 
 ## 相关组件

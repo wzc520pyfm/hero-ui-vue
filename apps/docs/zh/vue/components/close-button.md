@@ -16,7 +16,7 @@ description: 用于关闭对话框、模态框或 dismiss 内容的按钮组件
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -99,7 +99,7 @@ CloseButton 组件使用以下 CSS 类（[查看源码样式](https://github.com
 |------|------|--------|------|
 | `variant` | `"default"` | `"default"` | 按钮视觉变体 |
 | `children` | `slot content / scoped slot` | `<CloseIcon />` | 显示内容（默认为关闭图标） |
-| `onPress` | `() => void` | - | 按下时的回调 |
+| `@press` | `() => void` | - | 按下时的回调 |
 | `isDisabled` | `boolean` | `false` | 是否禁用 |
 
 ### React Aria Button Props

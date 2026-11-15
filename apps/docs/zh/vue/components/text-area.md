@@ -114,7 +114,7 @@ TextArea 接受所有标准 HTML `<textarea>` 属性，以及以下属性：
 
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| `className` | `string` | - | 与基础样式合并的 Tailwind 类。 |
+| `class` | `string` | - | 与基础样式合并的 Tailwind 类。 |
 | `rows` | `number` | `3` | 可见文本行数。 |
 | `cols` | `number` | - | 文本控件的可见宽度。 |
 | `value` | `string` | - | TextArea 的受控值。 |

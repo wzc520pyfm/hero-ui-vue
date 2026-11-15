@@ -207,7 +207,7 @@ SearchField inherits all props from React Aria's [SearchField](https://react-spe
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `slot content / scoped slot (SearchFieldRenderProps)` | - | Child components (Label, Group, Input, etc.) or scoped slot / `as` prop. |
-| `className` | `string \| (values: SearchFieldRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
+| `class` | `string \| (values: SearchFieldRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
 | `style` | `StyleValue \| ((values: SearchFieldRenderProps) => StyleValue)` | - | Inline styles, supports scoped slots. |
 | `fullWidth` | `boolean` | `false` | Whether the search field should take full width of its container |
 | `id` | `string` | - | The element's unique identifier. |
@@ -296,7 +296,7 @@ SearchField.Group inherits props from React Aria's [Group](https://react-spectru
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `slot content / scoped slot (GroupRenderProps)` | - | Child components (SearchIcon, Input, ClearButton) or scoped slot / `as` prop. |
-| `className` | `string \| (values: GroupRenderProps) => string` | - | CSS classes for styling. |
+| `class` | `string \| (values: GroupRenderProps) => string` | - | CSS classes for styling. |
 
 #### SearchField.Input Props
 
@@ -304,7 +304,7 @@ SearchField.Input inherits props from React Aria's [Input](https://react-spectru
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | CSS classes for styling. |
+| `class` | `string` | - | CSS classes for styling. |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the input. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
 | `placeholder` | `string` | - | Placeholder text displayed when the input is empty. |
 | `type` | `string` | `"search"` | Input type (automatically set to "search"). |
@@ -316,7 +316,7 @@ SearchField.SearchIcon is a custom component that renders the search icon.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `default slot` | `slot content` | `<IconSearch />` | Custom icon element. Defaults to search icon. |
-| `className` | `string` | - | CSS classes for styling. |
+| `class` | `string` | - | CSS classes for styling. |
 
 #### SearchField.ClearButton Props
 
@@ -325,7 +325,7 @@ SearchField.ClearButton inherits props from React Aria's [Button](https://react-
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `default slot` | `slot content` | `<CloseButton icon />` | Icon or content for the button. Defaults to close icon. |
-| `className` | `string` | - | CSS classes for styling. |
+| `class` | `string` | - | CSS classes for styling. |
 | `slot` | `"clear"` | `"clear"` | Must be set to "clear" (automatically set). |
 
 ### Render Props

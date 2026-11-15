@@ -115,7 +115,7 @@ TextArea accepts all standard HTML `<textarea>` attributes plus the following:
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `className` | `string` | - | Tailwind classes merged with the base styles. |
+| `class` | `string` | - | Tailwind classes merged with the base styles. |
 | `rows` | `number` | `3` | Number of visible text lines. |
 | `cols` | `number` | - | Visible width of the text control. |
 | `value` | `string` | - | Controlled value for the textarea. |

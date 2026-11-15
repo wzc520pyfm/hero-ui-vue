@@ -159,7 +159,7 @@ TextField inherits all props from React Aria's [TextField](https://react-spectru
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `slot content / scoped slot (TextFieldRenderProps)` | - | Child components (Label, Input, etc.) or scoped slot / `as` prop. |
-| `className` | `string \| (values: TextFieldRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
+| `class` | `string \| (values: TextFieldRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
 | `style` | `StyleValue \| ((values: TextFieldRenderProps) => StyleValue)` | - | Inline styles, supports scoped slots. |
 | `fullWidth` | `boolean` | `false` | Whether the text field should take full width of its container |
 | `id` | `string` | - | The element's unique identifier. |

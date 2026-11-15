@@ -16,7 +16,7 @@ description: 以叠放或网格展示多个头像，并支持溢出计数
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -125,7 +125,7 @@ AvatarGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `max` | `number` | - | 最多渲染的头像子项数量；省略则显示全部 |
 | `isGrid` | `boolean` | `false` | 是否使用无叠放的换行网格布局 |
 | `overlap` | `'clip' \| 'ring'` | `'clip'` | 叠放样式：透明缝裁切（默认）或 box-shadow 描边；`isGrid` 时忽略 |
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `slot content` | - | 要组合的 Avatar 组件（以及可选的 `AvatarGroup.Count`） |
 
 ### AvatarGroup.Count
@@ -138,7 +138,7 @@ AvatarGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `size` | `'sm' \| 'md' \| 'lg'` | - | 覆盖组的尺寸 |
 | `color` | `'default' \| 'accent' \| 'success' \| 'warning' \| 'danger'` | - | 覆盖组的颜色 |
 | `variant` | `'default' \| 'soft'` | - | 覆盖组的变体 |
-| `className` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 附加 CSS 类 |
 
 ## 注意事项
 

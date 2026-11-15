@@ -207,7 +207,7 @@ The clickable `<label>` that wraps the control and label text. Put `Checkbox.Con
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `slot content / scoped slot (CheckboxButtonRenderProps)` | - | Button content (control + label), or a button scoped slot |
-| `className` | `string \| (values: CheckboxButtonRenderProps) => string` | - | Classes applied to the clickable label |
+| `class` | `string \| (values: CheckboxButtonRenderProps) => string` | - | Classes applied to the clickable label |
 
 ### CheckboxFieldRenderProps
 

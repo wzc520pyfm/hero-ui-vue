@@ -16,7 +16,7 @@ description: 在内容区块之间进行视觉分隔。
 | `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
 | `onVisibilityChange` | `@visibility-change` |
 | `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator）。本批未实现 Link 的 `render`。 |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
@@ -116,7 +116,7 @@ Separator 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-
 | `isDecorative` | `boolean` | `false` | 对辅助技术隐藏纯装饰性分隔线，并移除分隔符语义 |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Separator 的方向 |
 | `variant` | `'default' \| 'secondary' \| 'tertiary'` | `'default'` | Separator 的视觉变体 |
-| `className` | `string` | - | 额外的 CSS 类名 |
+| `class` | `string` | - | 额外的 CSS 类名 |
 | `render` | `as` prop (element or component) | - | 通过`as` 属性覆盖默认的 DOM 元素。 |
 
 ## 相关组件

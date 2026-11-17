@@ -25,16 +25,21 @@ describe("placeAnchoredOverlay", () => {
   it("measures the popover only after it is position:fixed, then aligns to the trigger", () => {
     const trigger = document.createElement("div");
     const floating = document.createElement("div");
-    let measuredMinWidth = "";
     let measuredFixed = false;
     trigger.getBoundingClientRect = () => asRect(box(480, 334, 256, 36));
     floating.getBoundingClientRect = () => asRect(box(6, 0, 243, 236));
+    floating.dataset.floor = "trigger";
     Object.defineProperty(floating, "offsetWidth", {
       get() {
         measuredFixed = floating.style.position === "fixed";
-        measuredMinWidth = floating.style.minWidth;
         const natural = floating.style.position === "fixed" ? 243 : 1280;
-        return Math.max(natural, Number.parseFloat(floating.style.minWidth) || 0);
+        // Stand-in for combo-box.css / select.css `min-width: var(--trigger-width)`.
+        const triggerFloor =
+          floating.dataset.floor === "trigger"
+            ? Number.parseFloat(floating.style.getPropertyValue("--trigger-width")) || 0
+            : 0;
+        const ownFloor = Number.parseFloat(floating.style.minWidth) || 0;
+        return Math.max(natural, triggerFloor, ownFloor);
       },
     });
     Object.defineProperty(floating, "offsetHeight", { get: () => 248 });
@@ -48,12 +53,40 @@ describe("placeAnchoredOverlay", () => {
     });
 
     expect(measuredFixed).toBe(true);
-    expect(measuredMinWidth).toBe("256px");
+    expect(floating.style.minWidth).toBe("");
     expect(placement).toBe("bottom");
     expect(floating.style.position).toBe("fixed");
     expect(Number.parseFloat(floating.style.left)).toBe(480);
     expect(Number.parseFloat(floating.style.top)).toBe(378);
     expect(floating.style.getPropertyValue("--trigger-width")).toBe("256px");
+  });
+
+  it("does not replace a tooltip, popover, or dropdown min-width with the trigger width", () => {
+    const trigger = document.createElement("div");
+    const floating = document.createElement("div");
+    trigger.getBoundingClientRect = () => asRect(box(480, 334, 256, 36));
+    floating.getBoundingClientRect = () => asRect(box(0, 0, 160, 40));
+    floating.style.minWidth = "220px";
+    Object.defineProperty(floating, "offsetWidth", {
+      get() {
+        const ownFloor = Number.parseFloat(floating.style.minWidth) || 0;
+        return Math.max(160, ownFloor);
+      },
+    });
+    Object.defineProperty(floating, "offsetHeight", { get: () => 40 });
+
+    placeAnchoredOverlay({
+      trigger,
+      floating,
+      placement: "bottom",
+      offset: 8,
+      shouldFlip: false,
+    });
+
+    expect(floating.style.minWidth).toBe("220px");
+    expect(floating.style.minWidth).not.toBe("256px");
+    // 480 + 256/2 - 220/2: centered on the component's own floor, not the trigger.
+    expect(Number.parseFloat(floating.style.left)).toBe(498);
   });
 
   it("follows the trigger when its viewport rect moves, as on scroll", () => {
@@ -91,9 +124,7 @@ describe("useAnchorPosition scroll", () => {
     let top = 300;
     trigger.getBoundingClientRect = () => asRect(box(120, top, 200, 36));
     floating.getBoundingClientRect = () => asRect(box(0, 0, 1280, 80));
-    Object.defineProperty(floating, "offsetWidth", {
-      get: () => Math.max(200, Number.parseFloat(floating.style.minWidth) || 0),
-    });
+    Object.defineProperty(floating, "offsetWidth", { get: () => 200 });
     Object.defineProperty(floating, "offsetHeight", { get: () => 80 });
 
     const Host = defineComponent({

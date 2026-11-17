@@ -21,8 +21,16 @@ export function placeAnchoredOverlay(options: {
   offset: number;
   shouldFlip: boolean;
 }): OverlayPlacement {
+  const floatingEl = options.floating;
+  // Measure after switching to fixed. A static block is as wide as its parent,
+  // so the first rect would center a viewport-wide box and leave the popover
+  // pinned to the left of the trigger once it shrinks to its content.
+  floatingEl.style.position = "fixed";
+  floatingEl.style.zIndex = "50";
   const tr = options.trigger.getBoundingClientRect();
-  const fl = options.floating.getBoundingClientRect();
+  // Official overlay CSS sizes the panel with min-width: var(--trigger-width).
+  floatingEl.style.setProperty("--trigger-width", `${tr.width}px`);
+  const fl = floatingEl.getBoundingClientRect();
   const { offset } = options;
   let placement = options.placement;
   const [main, cross] = placement.split(" ") as [string, string | undefined];

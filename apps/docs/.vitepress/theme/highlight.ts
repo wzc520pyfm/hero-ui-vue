@@ -6,8 +6,8 @@
  * so we tokenize the (small) SFC/TSX snippets with a tiny scanner instead of
  * pulling a full Shiki bundle into the client.
  *
- * Token colors follow the GitHub-dark-ish palette the official docs use for
- * their dark code blocks.
+ * Token classes are colored in the docs theme so the same markup reads on the
+ * light demo panel and in dark mode.
  */
 
 const KEYWORDS = new Set([

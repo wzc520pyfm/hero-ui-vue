@@ -394,7 +394,8 @@ export default defineConfig({
         socialLinks: [
           { icon: "github", link: "https://github.com/wzc520pyfm/hero-ui-vue" },
         ],
-        outline: { level: [2, 3] },
+        outline: { level: [2, 3], label: "On this page" },
+        docFooter: { prev: "Previous", next: "Next" },
         search: { provider: "local" },
       },
     },

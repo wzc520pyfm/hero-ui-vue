@@ -3,34 +3,7 @@ title: ComboBox
 description: A combo box combines a text input with a listbox, allowing users to filter a list of options
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/combo-box) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-Official ComboBox documents both `value` / `onChange` and the single-select alias `selectedKey` / `onSelectionChange`, plus a separate `inputValue` / `onInputChange`. Anatomy uses the already-exported `Input` inside `ComboBox.InputGroup`. `ComboBox.Value` is mainly for showing multiple selection.
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change` |
-| `selectedKey` / `onSelectionChange` | `v-model:selected-key` + `@selection-change` |
-| `inputValue` / `onInputChange` | `v-model:input-value` + `@input-change` |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
-| `menuTrigger` | `menu-trigger` (`"focus" \| "input" \| "manual"`, default `"focus"`) |
-| `defaultFilter` | `default-filter` (default case-insensitive contains) |
-| `allowsCustomValue` / `formValue` | `allows-custom-value` / `form-value` |
-| `allowsEmptyCollection` | `allows-empty-collection` (`false` by default) |
-| `variant` | `variant` (`"primary" \| "secondary"`, default `"primary"`) |
-| `fullWidth` | `full-width` (default `false`) |
-
-The RAC `items` collection render API is not ported as a separate layer — compose `ListBox` children. Full native `validate` / `validationBehavior` is not fully ported; `isRequired` / `isInvalid` / `name` are supported.
-
 ## Usage
-
-```tsx
-import { ComboBox, Input, ListBox } from "@hero-ui-vue/vue";
-```
 
 <Demo name="combo-box/Basic" />
 
@@ -64,7 +37,7 @@ export default () => (
 
 ### Menu Trigger
 
-`menuTrigger="input"` opens the list while typing instead of on focus.
+Use the `menu-trigger` prop to control when the popover opens. `focus` (the default) opens it when the input is focused, `input` opens it while typing, and `manual` opens it from the trigger button or arrow keys.
 
 <Demo name="combo-box/MenuTrigger" />
 
@@ -84,6 +57,29 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([combo-
 
 - `.combo-box`, `.combo-box__input-group`, `.combo-box__value`, `.combo-box__trigger`, `.combo-box__popover`
 - States: `[data-invalid]`, `[data-disabled]`, `[data-open]`, `[data-focus-visible]`
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/combo-box) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+Official ComboBox documents both `value` / `onChange` and the single-select alias `selectedKey` / `onSelectionChange`, plus a separate `inputValue` / `onInputChange`. Anatomy uses the already-exported `Input` inside `ComboBox.InputGroup`. `ComboBox.Value` is mainly for showing multiple selection.
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` |
+| `selectedKey` / `onSelectionChange` | `v-model:selected-key` + `@selection-change` |
+| `inputValue` / `onInputChange` | `v-model:input-value` + `@input-change` |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `menuTrigger` | `menu-trigger` (`"focus" \| "input" \| "manual"`, default `"focus"`) |
+| `defaultFilter` | `default-filter` (default case-insensitive contains) |
+| `allowsCustomValue` / `formValue` | `allows-custom-value` / `form-value` |
+| `allowsEmptyCollection` | `allows-empty-collection` (`false` by default) |
+| `variant` | `variant` (`"primary" \| "secondary"`, default `"primary"`) |
+| `fullWidth` | `full-width` (default `false`) |
+
+The RAC `items` collection render API is not ported as a separate layer — compose `ListBox` children. Full native `validate` / `validationBehavior` is not fully ported; `isRequired` / `isInvalid` / `name` are supported.
 
 ## API Reference
 

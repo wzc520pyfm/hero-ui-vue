@@ -10,9 +10,10 @@ const route = useRoute();
 const isZh = computed(() => route.path.includes("/zh/") || props.lang.startsWith("zh"));
 const homeHref = computed(() => withBase(isZh.value ? "/zh/vue/" : "/vue/"));
 const altLocale = computed(() => {
-  const p = route.path;
-  if (p.startsWith("/zh/")) return { label: "EN", href: withBase(p.replace(/^\/zh\//, "/")) };
-  return { label: "中文", href: withBase("/zh" + p) };
+  // route.path includes the site base (`/docs/vue/...` or `/docs/zh/vue/...`).
+  const bare = route.path.replace(/^\/docs(?=\/)/, "") || "/";
+  if (bare.startsWith("/zh/")) return { label: "EN", href: withBase(bare.replace(/^\/zh\//, "/")) };
+  return { label: "中文", href: withBase(`/zh${bare}`) };
 });
 const localeLabel = computed(() => (isZh.value ? "ZH" : "EN"));
 
@@ -35,6 +36,11 @@ function toggleTheme() {
     <div class="doc-mobile-bar__actions">
       <button class="docs-pill" type="button" aria-label="Search" @click="$emit('toggle-search')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <a class="docs-pill docs-pill--label" :href="altLocale.href" :aria-label="altLocale.label">{{ localeLabel }}</a>
+      <button class="docs-pill" type="button" aria-label="Toggle theme" @click="toggleTheme">
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
       </button>
       <button class="docs-pill" type="button" aria-label="Menu" @click="$emit('toggle-sidebar')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>

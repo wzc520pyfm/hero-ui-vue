@@ -29,8 +29,14 @@ export function placeAnchoredOverlay(options: {
   floatingEl.style.zIndex = "50";
   const tr = options.trigger.getBoundingClientRect();
   // Official overlay CSS sizes the panel with min-width: var(--trigger-width).
+  // Set it inline before measuring so a still-narrow popover is not centered
+  // as a smaller box and left a few pixels off the trigger.
   floatingEl.style.setProperty("--trigger-width", `${tr.width}px`);
-  const fl = floatingEl.getBoundingClientRect();
+  floatingEl.style.minWidth = `${tr.width}px`;
+  // offsetWidth ignores the enter animation's scale transform. Measuring the
+  // transformed border box centers a slightly smaller menu and leaves it
+  // a few pixels to the right of the trigger after the animation ends.
+  const fl = { width: floatingEl.offsetWidth, height: floatingEl.offsetHeight };
   const { offset } = options;
   let placement = options.placement;
   const [main, cross] = placement.split(" ") as [string, string | undefined];

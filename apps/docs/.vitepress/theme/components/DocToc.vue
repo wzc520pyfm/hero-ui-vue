@@ -1,60 +1,109 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, shallowRef } from "vue";
+import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from "vue";
 import { useData, useRoute } from "vitepress";
 
-interface Heading { level: number; title: string; slug: string }
+interface Heading {
+  level: number;
+  title: string;
+  slug: string;
+}
+
 const headings = shallowRef<Heading[]>([]);
 const active = ref("");
+const open = ref(false);
 const route = useRoute();
 const { theme } = useData();
 
-// Localized via the VitePress locale themeConfig `outline.label`
-// (zh: 「本页大纲」). Never hardcode "On this page".
 const tocLabel = computed(
   () => (theme.value.outline as { label?: string } | undefined)?.label ?? "On this page",
 );
-let observer: IntersectionObserver | null = null;
+
+const activeTitle = computed(
+  () => headings.value.find((heading) => heading.slug === active.value)?.title ?? tocLabel.value,
+);
 
 function collect() {
   const els = Array.from(document.querySelectorAll(".vp-doc h2, .vp-doc h3"));
-  headings.value = els.map((el) => ({
-    level: Number(el.tagName[1]),
-    title: (el.textContent || "").replace(/#$/, "").trim(),
-    slug: el.id,
-  })).filter(h => h.slug);
-  setupObserver(els);
+  headings.value = els
+    .map((el) => ({
+      level: Number(el.tagName[1]),
+      title: (el.textContent || "").replace(/#$/, "").trim(),
+      slug: el.id,
+    }))
+    .filter((heading) => heading.slug);
+  onScroll();
 }
 
-function setupObserver(els: Element[]) {
-  observer?.disconnect();
-  const visible = new Map<string, boolean>();
-  observer = new IntersectionObserver((entries) => {
-    for (const e of entries) visible.set((e.target as HTMLElement).id, e.isIntersecting);
-    const first = headings.value.find(h => visible.get(h.slug));
-    if (first) active.value = first.slug;
-  }, { rootMargin: "0px 0px -70% 0px", threshold: 0.1 });
-  els.forEach(el => observer!.observe(el));
+/** Last heading whose top has reached the scroll margin, matching the official scroll-spy. */
+function onScroll() {
+  const margin = 112;
+  let current = headings.value[0]?.slug ?? "";
+  for (const heading of headings.value) {
+    const el = document.getElementById(heading.slug);
+    if (!el) continue;
+    if (el.getBoundingClientRect().top <= margin) current = heading.slug;
+  }
+  active.value = current;
 }
 
-onMounted(() => setTimeout(collect, 50));
-onUnmounted(() => observer?.disconnect());
-if (typeof window !== "undefined") {
-  // re-collect on route change
-  import("vue").then(({ watch }) => watch(() => route.path, () => setTimeout(collect, 100)));
+let frame = 0;
+function scheduleScroll() {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(onScroll);
+}
+
+onMounted(() => {
+  setTimeout(collect, 50);
+  window.addEventListener("scroll", scheduleScroll, { passive: true });
+});
+onUnmounted(() => {
+  window.removeEventListener("scroll", scheduleScroll);
+  cancelAnimationFrame(frame);
+});
+
+watch(
+  () => route.path,
+  () => {
+    open.value = false;
+    setTimeout(collect, 80);
+  },
+);
+
+function jump(slug: string) {
+  open.value = false;
+  const el = document.getElementById(slug);
+  el?.scrollIntoView({ block: "start" });
 }
 </script>
 
 <template>
+  <div v-if="headings.length" class="doc-toc-bar">
+    <button type="button" class="doc-toc-bar__trigger" :aria-expanded="open" @click="open = !open">
+      <span class="doc-toc-bar__label">{{ open ? tocLabel : activeTitle }}</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" :class="{ open }"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div v-if="open" class="doc-toc-bar__panel">
+      <a
+        v-for="heading in headings"
+        :key="heading.slug"
+        :href="`#${heading.slug}`"
+        class="doc-toc__link"
+        :class="{ active: active === heading.slug, sub: heading.level === 3 }"
+        @click.prevent="jump(heading.slug)"
+      >{{ heading.title }}</a>
+    </div>
+  </div>
+
   <aside v-if="headings.length" class="doc-toc">
     <div class="doc-toc__inner">
-      <div class="doc-toc__title">{{ tocLabel }}</div>
+      <div class="doc-toc__title" id="toc-title">{{ tocLabel }}</div>
       <a
-        v-for="h in headings"
-        :key="h.slug"
-        :href="`#${h.slug}`"
+        v-for="heading in headings"
+        :key="heading.slug"
+        :href="`#${heading.slug}`"
         class="doc-toc__link"
-        :class="{ active: active === h.slug, sub: h.level === 3 }"
-      >{{ h.title }}</a>
+        :class="{ active: active === heading.slug, sub: heading.level === 3 }"
+      >{{ heading.title }}</a>
     </div>
   </aside>
 </template>

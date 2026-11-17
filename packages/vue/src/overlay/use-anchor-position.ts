@@ -21,8 +21,21 @@ export function placeAnchoredOverlay(options: {
   offset: number;
   shouldFlip: boolean;
 }): OverlayPlacement {
+  const floatingEl = options.floating;
+  // Measure after switching to fixed. A static block is as wide as its parent,
+  // so the first rect would center a viewport-wide box and leave the popover
+  // pinned to the left of the trigger once it shrinks to its content.
+  floatingEl.style.position = "fixed";
+  floatingEl.style.zIndex = "50";
   const tr = options.trigger.getBoundingClientRect();
-  const fl = options.floating.getBoundingClientRect();
+  // ComboBox, Select, and Autocomplete read this variable in their own CSS
+  // (`min-w-(--trigger-width)` or `w-(--trigger-width)`). Tooltip, Popover, and
+  // Dropdown do not, and an inline min-width here would replace their floors.
+  floatingEl.style.setProperty("--trigger-width", `${tr.width}px`);
+  // offsetWidth ignores the enter animation's scale transform. Measuring the
+  // transformed border box centers a slightly smaller menu and leaves it
+  // a few pixels to the right of the trigger after the animation ends.
+  const fl = { width: floatingEl.offsetWidth, height: floatingEl.offsetHeight };
   const { offset } = options;
   let placement = options.placement;
   const [main, cross] = placement.split(" ") as [string, string | undefined];

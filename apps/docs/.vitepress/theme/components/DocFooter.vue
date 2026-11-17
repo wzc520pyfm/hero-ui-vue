@@ -1,55 +1,8 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { useData, useRoute, withBase } from "vitepress";
+import { withBase } from "vitepress";
+import { useDocNav } from "../useDocNav";
 
-interface SidebarLeaf { text: string; link: string }
-
-const { theme, lang } = useData();
-const route = useRoute();
-
-function normalize(path: string): string {
-  const cleaned = path
-    .replace(/\/index\.html$/, "/")
-    .replace(/\.html$/, "")
-    .replace(/\/+$/, "");
-  return cleaned || "/";
-}
-
-function flatten(items: any[]): SidebarLeaf[] {
-  const out: SidebarLeaf[] = [];
-  for (const item of items ?? []) {
-    if (Array.isArray(item.items) && item.items.length) out.push(...flatten(item.items));
-    else if (item.link) out.push({ text: item.text, link: item.link });
-  }
-  return out;
-}
-
-const leaves = computed<SidebarLeaf[]>(() => {
-  const sidebar = (theme.value.sidebar as any[]) || [];
-  // Sidebar entries are groups (`{ text, items }`), including nested subgroups.
-  // `flatten` already walks `item.items`, so pass the groups themselves.
-  return flatten(sidebar);
-});
-
-const index = computed(() => {
-  const current = normalize(route.path);
-  // With `base: "/docs/"`, route.path carries the site base while sidebar
-  // links do not — strip it for comparison.
-  return leaves.value.findIndex((leaf) => current === normalize(withBase(leaf.link)));
-});
-
-const prev = computed(() => (index.value > 0 ? leaves.value[index.value - 1] : null));
-const next = computed(() =>
-  index.value >= 0 && index.value < leaves.value.length - 1 ? leaves.value[index.value + 1] : null,
-);
-
-const isZh = computed(() => lang.value.startsWith("zh"));
-const labels = computed(() => {
-  const docFooter = (theme.value as any).docFooter as
-    | { prev?: string; next?: string }
-    | undefined;
-  return { prev: docFooter?.prev ?? "Previous", next: docFooter?.next ?? "Next" };
-});
+const { prev, next, isZh, labels } = useDocNav();
 </script>
 
 <template>
@@ -59,20 +12,20 @@ const labels = computed(() => {
       class="doc-footer__link"
       :href="withBase(prev.link)"
       rel="prev"
+      :aria-label="`${labels.prev}: ${prev.text}`"
     >
-      <span class="doc-footer__label">← {{ labels.prev }}</span>
-      <span class="doc-footer__title">{{ prev.text }}</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+      <span>{{ prev.text }}</span>
     </a>
-    <span v-else class="doc-footer__spacer" />
     <a
       v-if="next"
       class="doc-footer__link is-next"
       :href="withBase(next.link)"
       rel="next"
+      :aria-label="`${labels.next}: ${next.text}`"
     >
-      <span class="doc-footer__label">{{ labels.next }} →</span>
-      <span class="doc-footer__title">{{ next.text }}</span>
+      <span>{{ next.text }}</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
     </a>
-    <span v-else class="doc-footer__spacer" />
   </nav>
 </template>

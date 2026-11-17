@@ -73,10 +73,6 @@ onUnmounted(() => {
       />
       Click me
     </Button>
-    <p class="text-sm opacity-70 max-w-sm text-center">
-      Press (or keyboard-activate) the button — the ripple ink expands from the press point, like the
-      official <code>m3-ripple</code> demo, but implemented in Vue with no React runtime.
-    </p>
   </div>
 </template>
 

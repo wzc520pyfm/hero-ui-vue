@@ -1,24 +1,31 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
-import { Content, useData, useRoute, useRouter } from "vitepress";
+import { Content, useData, useRoute } from "vitepress";
 import DocSidebar from "./components/DocSidebar.vue";
 import DocHeader from "./components/DocHeader.vue";
 import DocToc from "./components/DocToc.vue";
 import DocFooter from "./components/DocFooter.vue";
+import DocPageNav from "./components/DocPageNav.vue";
 import SearchModal from "./components/SearchModal.vue";
+import { withBase } from "vitepress";
 
-const { page, frontmatter, theme, site, lang } = useData();
+const { page, frontmatter, theme, lang } = useData();
 const route = useRoute();
-const router = useRouter();
 
-const isHome = computed(() => !!frontmatter.value.home || route.path === "/" || route.path.endsWith("/docs/"));
+const isHome = computed(
+  () => !!frontmatter.value.home || route.path === "/" || route.path === "/docs" || route.path.endsWith("/docs/"),
+);
+const showPageHead = computed(() => !isHome.value && Boolean(frontmatter.value.description));
 const sidebarOpen = ref(false);
 const searchOpen = ref(false);
 
 const sidebar = computed(() => (theme.value.sidebar as any) || []);
-const nav = computed(() => (theme.value.nav as any[]) || []);
+const isZh = computed(() => route.path.includes("/zh/") || lang.value.startsWith("zh"));
+const homeHref = computed(() => withBase(isZh.value ? "/zh/vue/" : "/vue/"));
 
-function closeMobile() { sidebarOpen.value = false; }
+function closeMobile() {
+  sidebarOpen.value = false;
+}
 
 watch(() => route.path, closeMobile);
 
@@ -36,17 +43,31 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
 
 <template>
   <div class="docs-shell" :class="{ 'is-home': isHome }">
-    <DocHeader
-      :nav="nav"
-      :lang="lang"
-      @toggle-sidebar="sidebarOpen = !sidebarOpen"
-      @toggle-search="searchOpen = true"
-    />
+    <DocHeader variant="mobile" :lang="lang" @toggle-sidebar="sidebarOpen = !sidebarOpen" @toggle-search="searchOpen = true" />
     <div class="docs-body">
-      <DocSidebar v-if="!isHome" :items="sidebar" :open="sidebarOpen" @close="sidebarOpen = false" />
+      <DocSidebar
+        v-if="!isHome"
+        :items="sidebar"
+        :open="sidebarOpen"
+        :home-href="homeHref"
+        @close="sidebarOpen = false"
+      />
       <main class="docs-main">
+        <DocHeader
+          v-if="!isHome"
+          variant="actions"
+          :lang="lang"
+          @toggle-search="searchOpen = true"
+        />
         <div class="docs-content-wrap" :class="{ 'has-toc': !isHome }">
           <article class="docs-content vp-doc">
+            <header v-if="showPageHead" class="doc-page-head">
+              <div class="doc-page-head__text">
+                <h1>{{ page.title }}</h1>
+                <p class="doc-page-desc">{{ frontmatter.description }}</p>
+              </div>
+              <DocPageNav />
+            </header>
             <Content />
           </article>
           <DocToc v-if="!isHome" />

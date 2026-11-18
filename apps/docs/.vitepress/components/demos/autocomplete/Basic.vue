@@ -1,27 +1,75 @@
 <script setup lang="ts">
-import { Autocomplete, Label, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
+import { ref } from "vue";
+import { Autocomplete, Label, ListBox, SearchField, Tag, TagGroup, useFilter } from "@hero-ui-vue/vue";
 
 const { contains } = useFilter({ sensitivity: "base" });
+
+const items = [
+  { id: "florida", name: "Florida" },
+  { id: "delaware", name: "Delaware" },
+  { id: "california", name: "California" },
+  { id: "texas", name: "Texas" },
+  { id: "new-york", name: "New York" },
+  { id: "washington", name: "Washington" },
+];
+
+const selected = ref<string[]>([]);
+
+function onRemove(keys: Set<string | number>) {
+  selected.value = selected.value.filter((key) => !keys.has(key));
+}
+
+function hasMatch(inputValue: string) {
+  return items.some((item) => contains(item.name, inputValue));
+}
 </script>
 <template>
-  <Autocomplete class="w-56">
-    <Label>Animal</Label>
+  <Autocomplete
+    v-model="selected"
+    class="w-64"
+    placeholder="Select states"
+    selection-mode="multiple"
+  >
+    <Label>States to Visit</Label>
     <Autocomplete.Trigger>
-      <Autocomplete.Value />
+      <Autocomplete.Value>
+        <template #default="{ defaultChildren, isPlaceholder, selectedItems }">
+          <template v-if="isPlaceholder || selectedItems.length === 0">
+            {{ defaultChildren }}
+          </template>
+          <TagGroup v-else size="sm" @remove="onRemove">
+            <TagGroup.List>
+              <Tag v-for="item in selectedItems" :id="item.key" :key="String(item.key)">
+                {{ item.textValue }}
+              </Tag>
+            </TagGroup.List>
+          </TagGroup>
+        </template>
+      </Autocomplete.Value>
       <Autocomplete.Indicator />
     </Autocomplete.Trigger>
     <Autocomplete.Popover>
-      <Autocomplete.Filter :filter="contains">
-        <SearchField aria-label="Filter">
+      <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+        <SearchField auto-focus aria-label="Search options" name="search" variant="secondary">
           <SearchField.Group>
             <SearchField.SearchIcon />
             <SearchField.Input placeholder="Search..." />
+            <SearchField.ClearButton />
           </SearchField.Group>
         </SearchField>
         <ListBox>
-          <ListBox.Item id="cat">Cat<ListBox.ItemIndicator /></ListBox.Item>
-          <ListBox.Item id="dog">Dog<ListBox.ItemIndicator /></ListBox.Item>
-          <ListBox.Item id="kangaroo">Kangaroo<ListBox.ItemIndicator /></ListBox.Item>
+          <ListBox.Item
+            v-for="item in items"
+            :id="item.id"
+            :key="item.id"
+            :text-value="item.name"
+          >
+            {{ item.name }}
+            <ListBox.ItemIndicator />
+          </ListBox.Item>
+          <div v-if="!hasMatch(inputValue)" class="empty-state" data-slot="empty-state">
+            No results found
+          </div>
         </ListBox>
       </Autocomplete.Filter>
     </Autocomplete.Popover>

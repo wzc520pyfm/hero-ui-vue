@@ -3,24 +3,6 @@ title: Pagination
 description: Page navigation with composable page links, previous/next buttons, and ellipsis indicators
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/pagination) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-Official Pagination is a **composable** control: the root does not own the current page. Callers keep the page in local state and pass `isActive` / `isDisabled` / `@press`.
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `onPress` | `@press` |
-| `isActive` / `isDisabled` / `size` | same names |
-| `className` | `class` |
-
-There is no `v-model` on `Pagination` itself, matching the official API.
-
-Official Iconify custom-icon examples are rewritten with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
-
 ## Usage
 
 ```tsx
@@ -152,6 +134,24 @@ The Pagination component uses these CSS classes ([View source styles](https://gi
 - Focus: `:focus-visible` or `[data-focus-visible="true"]`
 - Disabled: `:disabled` or `[aria-disabled="true"]`
 - Pressed: `:active` or `[data-pressed="true"]`
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/pagination) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+Official Pagination is a **composable** control: the root does not own the current page. Callers keep the page in local state and pass `isActive` / `isDisabled` / `@press`.
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `isActive` / `isDisabled` / `size` | same names |
+| `className` | `class` |
+
+There is no `v-model` on `Pagination` itself, matching the official API.
+
+Official Iconify custom-icon examples are rewritten with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

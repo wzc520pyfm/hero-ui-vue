@@ -3,6 +3,16 @@ title: ErrorMessage 错误消息
 description: 用于展示错误的底层错误消息组件
 ---
 
+## 用法
+
+```tsx
+import { ErrorMessage } from "@hero-ui-vue/vue";
+```
+
+<Demo name="error-message/Basic" />
+
+`ErrorMessage` 是基于 React Aria `Text` 组件、`errorMessage` slot 的底层组件，用于在 **非表单组件**（如 `TagGroup`、`Calendar` 及其他集合类组件）中展示错误消息。
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/error-message) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -20,16 +30,6 @@ description: 用于展示错误的底层错误消息组件
 ::: warning
 官方示例中的 `TagGroup` 不在本批范围，下方演示改为 `TextField`。
 :::
-
-## 用法
-
-```tsx
-import { ErrorMessage } from "@hero-ui-vue/vue";
-```
-
-<Demo name="error-message/Basic" />
-
-`ErrorMessage` 是基于 React Aria `Text` 组件、`errorMessage` slot 的底层组件，用于在 **非表单组件**（如 `TagGroup`、`Calendar` 及其他集合类组件）中展示错误消息。
 
 ## 组件结构
 
@@ -120,7 +120,6 @@ ErrorMessage 组件通过以下方式增强无障碍性：
 
 ## 相关组件
 
-## 相关组件
 
 - [FieldError](/zh/vue/components/field-error)
 - [Description](/zh/vue/components/description)

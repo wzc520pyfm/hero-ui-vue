@@ -3,21 +3,6 @@ title: TextField
 description: Composition-friendly text fields with labels, descriptions, and inline validation
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/text-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange(value: string)` | `v-model` + `@change` |
-| `type` / `minLength` on `TextField` | put on `Input` / `TextArea` |
-| `children` scoped slot | default scoped slot |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -41,14 +26,14 @@ export default () => (
 )
 ```
 
->  **TextField** combines label, input, description, and error into a single accessible component.
-For standalone inputs, use **[Input](/docs/react/components/input)** or **[TextArea](/docs/react/components/text-area)**.
+> **TextField** combines label, input, description, and error into a single accessible component.
+> For standalone inputs, use **[Input](/vue/components/input)** or **[TextArea](/vue/components/text-area)**.
 
 ## Examples
 
 ### In Surface
 
-When used inside a [Surface](/docs/react/components/surface) component, use `variant="secondary"` on Input or TextArea components to apply the lower emphasis variant suitable for surface backgrounds.
+When used inside a [Surface](/vue/components/surface) component, use `variant="secondary"` on Input or TextArea components to apply the lower emphasis variant suitable for surface backgrounds.
 
 <Demo name="textfield/OnSurface" />
 
@@ -86,7 +71,7 @@ Control the value to synchronize counters, previews, or formatting.
 
 ### TextArea
 
-Use [TextArea](/docs/react/components/text-area) instead of [Input](/docs/react/components/input) for multiline content.
+Use [TextArea](/vue/components/text-area) instead of [Input](/vue/components/input) for multiline content.
 
 <Demo name="textfield/TextArea" />
 
@@ -135,7 +120,7 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 - `.textfield` – Root container with minimal styling (`flex flex-col gap-1`)
 
-> **Note:** Child components ([Label](/docs/react/components/label), [Input](/docs/react/components/input), [TextArea](/docs/react/components/text-area), [Description](/docs/react/components/description), [FieldError](/docs/react/components/field-error)) have their own CSS classes and styling. See their respective documentation for customization options.
+> **Note:** Child components ([Label](/vue/components/label), [Input](/vue/components/input), [TextArea](/vue/components/text-area), [Description](/vue/components/description), [FieldError](/vue/components/field-error)) have their own CSS classes and styling. See their respective documentation for customization options.
 
 ### Interactive States
 
@@ -147,6 +132,21 @@ TextField automatically manages these data attributes based on its state:
 - **Focus Visible**: `[data-focus-visible="true"]` - Applied when focus is visible (keyboard navigation)
 
 Additional attributes are available through scoped slots (see TextFieldRenderProps below).
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/text-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange(value: string)` | `v-model` + `@change` |
+| `type` / `minLength` on `TextField` | put on `Input` / `TextArea` |
+| `children` scoped slot | default scoped slot |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `render` | `as` when implemented; extra DOM attrs allowed |
 
 ## API Reference
 
@@ -210,18 +210,18 @@ TextField inherits all props from React Aria's [TextField](https://react-spectru
 
 TextField works with these separate components that should be imported and used directly:
 
-- **Label** - Field label component from `@heroui/react`
-- **Input** - Single-line text input from `@heroui/react`
-- **TextArea** - Multi-line text input from `@heroui/react`
-- **Description** - Helper text component from `@heroui/react`
-- **FieldError** - Validation error message from `@heroui/react`
+- **Label** - Field label component from `@hero-ui-vue/vue`
+- **Input** - Single-line text input from `@hero-ui-vue/vue`
+- **TextArea** - Multi-line text input from `@hero-ui-vue/vue`
+- **Description** - Helper text component from `@hero-ui-vue/vue`
+- **FieldError** - Validation error message from `@hero-ui-vue/vue`
 
 Each of these components has its own props API. Use them directly within TextField for composition:
 
-```tsx
-<TextField isRequired isInvalid={hasError}>
+```vue
+<TextField is-required :is-invalid="hasError">
   <Label>Email Address</Label>
-  <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+  <Input v-model="email" type="email" />
   <Description>We'll never share your email.</Description>
   <FieldError>Please enter a valid email address.</FieldError>
 </TextField>
@@ -241,11 +241,18 @@ When using scoped slots with `className`, `style`, or `children`, these values a
 | `isFocusWithin` | `boolean` | Whether any child element is focused. |
 | `isFocusVisible` | `boolean` | Whether focus is visible (keyboard navigation). |
 
+### Not yet ported
+
+The usage and example sections match the official TextField page. Still out of this wave:
+
+- `type`, `minLength`, `maxLength`, and `pattern` on `TextField` itself (put them on `Input` / `TextArea`; the official root forwards them through React Aria)
+- `class` and `style` as functions of render props (pass a string `class`, or read the scoped slot)
+- `I18nProvider` / locale-aware input
+
 ## Related Showcases
 
 ## Related Components
 
-## Related Components
 
 - [Input](/vue/components/input)
 - [TextArea](/vue/components/text-area)

@@ -3,20 +3,6 @@ title: Input
 description: Primitive single-line text input component that accepts standard HTML attributes
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/input) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` + DOM `onChange` | `v-model` (no custom string `@change`) |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -26,7 +12,7 @@ import { Input } from "@hero-ui-vue/vue";
 <Demo name="input/Basic" />
 
 <Callout>
-  For validation, labels, and error messages, see **[TextField](/docs/react/components/text-field)**.
+  For validation, labels, and error messages, see **[TextField](/vue/components/text-field)**.
 </Callout>
 
 ## Examples
@@ -42,7 +28,7 @@ The Input component supports two visual variants:
 
 ### In Surface
 
-When used inside a [Surface](/docs/react/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
+When used inside a [Surface](/vue/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
 
 <Demo name="input/OnSurface" />
 
@@ -108,6 +94,20 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 - **Disabled**: `:disabled` or `[aria-disabled="true"]`
 - **Read Only**: `[aria-readonly="true"]`
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/input) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` + DOM `onChange` | `v-model` (no custom string `@change`) |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### Input
@@ -136,11 +136,14 @@ Input accepts all standard HTML `<input>` attributes plus the following:
 | `fullWidth` | `boolean` | `false` | Whether the input should take full width of its container |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
 
-> For validation props like `isInvalid`, `isRequired`, and error handling, use **[TextField](/docs/react/components/text-field)** with Input as a child component.
+> For validation props like `isInvalid`, `isRequired`, and error handling, use **[TextField](/vue/components/text-field)** with Input as a child component.
+
+### Not yet ported
+
+The usage and example sections match the official Input page. Still out of this wave: React Aria `Input` render-prop children (use the default slot or `as` where a host supports it), and field validation props on `Input` itself (`isInvalid` / `isRequired` stay on `TextField`).
 
 ## Related Components
 
-## Related Components
 
 - [TextField](/vue/components/text-field)
 - [TextArea](/vue/components/text-area)

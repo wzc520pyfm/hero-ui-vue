@@ -3,6 +3,14 @@ title: Table 表格
 description: 表格以行和列展示结构化数据，支持排序、选择、列宽调整与无限滚动。
 ---
 
+## 用法
+
+```tsx
+import { Table } from "@hero-ui-vue/vue";
+```
+
+<Demo name="table/Basic" />
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/table)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/table)。
 :::
@@ -26,14 +34,6 @@ description: 表格以行和列展示结构化数据，支持排序、选择、�
 | `className` | `class` |
 
 官方示例中的 Iconify / Gravity 图标已替换为已导出组件（`Avatar`、`Chip`、`Button`、`Spinner`）或展开按钮上的 `›` 文本，以保证示例只从 `@hero-ui-vue/vue` 导入符号。官方 TanStack Table 示例未移植（见下文），因此不会把 `@tanstack/vue-table` 加为运行时依赖。
-
-## 用法
-
-```tsx
-import { Table } from "@hero-ui-vue/vue";
-```
-
-<Demo name="table/Basic" />
 
 ## 组件结构
 

@@ -3,6 +3,14 @@ title: Popover 弹出框
 description: 在由按钮或任意自定义元素触发后，于 portal 中展示丰富内容。
 ---
 
+## 用法
+
+```tsx
+import { Popover } from "@hero-ui-vue/vue";
+```
+
+<Demo name="popover/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/popover) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -19,14 +27,6 @@ description: 在由按钮或任意自定义元素触发后，于 portal 中展�
 | `render` | `as` 与额外 DOM 属性（官方 render 回调未移植） |
 
 Popover 是非模态的：不会锁定页面滚动。Escape 与外部指针会关闭它。官方 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
-
-## 用法
-
-```tsx
-import { Popover } from "@hero-ui-vue/vue";
-```
-
-<Demo name="popover/Basic" />
 
 ## 组件结构
 

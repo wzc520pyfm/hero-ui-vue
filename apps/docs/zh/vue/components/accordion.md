@@ -3,6 +3,14 @@ title: Accordion 手风琴
 description: 在紧凑空间中组织信息的可折叠内容面板
 ---
 
+## 用法
+
+```tsx
+import { Accordion } from "@hero-ui-vue/vue";
+```
+
+<Demo name="accordion/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/accordion) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -21,14 +29,6 @@ description: 在紧凑空间中组织信息的可折叠内容面板
 | `className` | `class` |
 
 官方 React 示例中的 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
-
-## 用法
-
-```tsx
-import { Accordion } from "@hero-ui-vue/vue";
-```
-
-<Demo name="accordion/Basic" />
 
 ## 组件结构
 

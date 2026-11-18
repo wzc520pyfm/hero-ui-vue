@@ -3,20 +3,6 @@ title: DisclosureGroup
 description: Container that manages multiple Disclosure items with coordinated expanded states
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/disclosure-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `expandedKeys` / `defaultExpandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change` (value is a `Set`, input also accepts `Iterable`) |
-| `allowsMultipleExpanded` | same, default `false` (exclusive expansion) |
-| `useDisclosureGroupNavigation` | same composable; returns computed refs plus `onPrevious` / `onNext` |
-| `onPress` | `@press` |
-| `className` | `class` |
-
 ## Usage
 
 ```tsx
@@ -90,6 +76,20 @@ The DisclosureGroup component uses these CSS classes ([View source styles](https
 
 - Disabled: `:disabled` or `[aria-disabled="true"]` on the entire group
 - Expanded Management: Automatically manages expanded state on child Disclosure items
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/disclosure-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `expandedKeys` / `defaultExpandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change` (value is a `Set`, input also accepts `Iterable`) |
+| `allowsMultipleExpanded` | same, default `false` (exclusive expansion) |
+| `useDisclosureGroupNavigation` | same composable; returns computed refs plus `onPrevious` / `onNext` |
+| `onPress` | `@press` |
+| `className` | `class` |
 
 ## API Reference
 

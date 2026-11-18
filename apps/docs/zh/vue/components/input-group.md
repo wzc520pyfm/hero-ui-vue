@@ -3,6 +3,14 @@ title: InputGroup 输入框组
 description: 将相关输入控件与前后缀元素组合，以增强表单字段
 ---
 
+## 用法
+
+```tsx
+import { InputGroup } from "@hero-ui-vue/vue";
+```
+
+<Demo name="input-group/Default" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/input-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -20,14 +28,6 @@ description: 将相关输入控件与前后缀元素组合，以增强表单字�
 ::: tip
 官方 TextArea 示例用 `Tooltip` 包裹后缀操作。Tooltip 不在本批范围，Vue 示例改用 `title`，并显示发送快捷键 `Kbd`。
 :::
-
-## 用法
-
-```tsx
-import { InputGroup } from "@hero-ui-vue/vue";
-```
-
-<Demo name="input-group/Default" />
 
 ## 组件结构
 
@@ -380,7 +380,6 @@ InputGroup.TextArea 继承 React Aria [TextArea](https://react-spectrum.adobe.co
 
 ## 相关组件
 
-## 相关组件
 
 - [TextField](/zh/vue/components/text-field)
 - [Input](/zh/vue/components/input)

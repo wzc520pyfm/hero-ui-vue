@@ -3,20 +3,6 @@ title: Tabs
 description: Tabs organize content into multiple sections and allow users to navigate between them.
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/tabs) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `selectedKey` / `defaultSelectedKey` / `onSelectionChange` | `v-model:selected-key` + `@selection-change` |
-| `variant` / `orientation` / `align` | same names |
-| `onPress` | `@press` |
-| `render` + Next.js `Link` | `href` (and optional `as`) on `Tabs.Tab`. The Next.js `Link` render example is deferred; this port does not depend on Next.js |
-| `className` | `class` |
-
 ## Usage
 
 ```tsx
@@ -148,6 +134,20 @@ The Tabs component uses these CSS classes ([View source styles](https://github.c
 - Hover: `:hover` or `[data-hovered="true"]`
 - Focus: `:focus-visible` or `[data-focus-visible="true"]`
 - Disabled: `[aria-disabled="true"]`
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/tabs) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `selectedKey` / `defaultSelectedKey` / `onSelectionChange` | `v-model:selected-key` + `@selection-change` |
+| `variant` / `orientation` / `align` | same names |
+| `onPress` | `@press` |
+| `render` + Next.js `Link` | `href` (and optional `as`) on `Tabs.Tab`. The Next.js `Link` render example is deferred; this port does not depend on Next.js |
+| `className` | `class` |
 
 ## API Reference
 

@@ -195,3 +195,20 @@ export function useOverlayForceTrigger(): boolean {
 export function provideOverlayForceTrigger() {
   provide(overlayForceTriggerContextKey, true);
 }
+
+/**
+ * Set by an explicit trigger host (Dropdown.Trigger, and the same pattern)
+ * that already toggles the overlay. A Button rendered inside that host must
+ * not also call `open()`, or the bubbled press toggles the menu shut.
+ */
+export const overlayExplicitTriggerContextKey = Symbol(
+  "hero-ui-vue-overlay-explicit-trigger",
+) as InjectionKey<true>;
+
+export function useOverlayExplicitTrigger(): boolean {
+  return inject(overlayExplicitTriggerContextKey, false);
+}
+
+export function provideOverlayExplicitTrigger() {
+  provide(overlayExplicitTriggerContextKey, true);
+}

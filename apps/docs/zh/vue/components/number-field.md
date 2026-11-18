@@ -3,6 +3,14 @@ title: NumberField 数字输入框
 description: 数字输入字段，包含增减按钮、校验与国际化格式化能力。
 ---
 
+## 用法
+
+```tsx
+import { NumberField } from "@hero-ui-vue/vue";
+```
+
+<Demo name="number-field/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/number-field) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -21,14 +29,6 @@ description: 数字输入字段，包含增减按钮、校验与国际化格式�
 ::: tip
 数字格式化使用浏览器 `Intl.NumberFormat` 与可选 `locale`；尚未移植官方 `I18nProvider`。
 :::
-
-## 用法
-
-```tsx
-import { NumberField } from "@hero-ui-vue/vue";
-```
-
-<Demo name="number-field/Basic" />
 
 ## 组件结构
 
@@ -366,7 +366,6 @@ NumberField.DecrementButton 继承 React Aria [Button](https://react-spectrum.ad
 
 ## 相关组件
 
-## 相关组件
 
 - [TextField](/zh/vue/components/text-field)
 - [InputGroup](/zh/vue/components/input-group)

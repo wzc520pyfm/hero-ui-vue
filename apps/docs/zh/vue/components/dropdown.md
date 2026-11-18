@@ -3,28 +3,6 @@ title: Dropdown
 description: 下拉菜单展示一组用户可选择的操作或选项
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/dropdown)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
-:::
-
-## Vue API 映射
-
-根组件只管理打开状态。选择与动作在 `Dropdown.Menu` 上，官方 API 为 **key-based**。`selectionMode` 默认 `"none"`（动作菜单，而不是选择器）。
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
-| `trigger` | `"press" \| "longPress"`（默认 `"press"`） |
-| Menu `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` |
-| Menu `onAction` | `@action` |
-| `Dropdown.ItemIndicator` `type` | `"checkmark" \| "dot"`（默认 `"checkmark"`） |
-
-`longPress` 为约 500ms 的简化长按。官方 Gravity / Iconify 图标示例已改写为文本项。Section 级独立受控的 `selectedKeys` 未做成完全独立的模型。
-
-官方 `Dropdown.Popover` 的 `placement` 默认为 `"bottom"`（Vue 先前默认为 `"bottom start"`）。官方 React 可以把非 Item 子节点当作隐式 Trigger；由于 Vue 默认插槽无法区分触发器与菜单内容，本移植保留显式的 `Dropdown.Trigger`，请不要省略。
-
-`Dropdown.Menu` 在选择模式不是 `"none"` 时会输出官方的 `data-selection-mode`。菜单项也会输出 `data-selection-mode`（`@heroui/styles` 的 `.menu-item[data-selection-mode="multiple"]` 需要）以及存在子菜单时的 `data-has-submenu="true"`。
-
 ## 用法
 
 ```tsx
@@ -81,6 +59,38 @@ export default () => (
 ### 子菜单
 
 <Demo name="dropdown/Submenu" />
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/dropdown)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+根组件只管理打开状态。选择与动作在 `Dropdown.Menu` 上，官方 API 为 **key-based**。`selectionMode` 默认 `"none"`（动作菜单，而不是选择器）。
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `trigger` | `"press" \| "longPress"`（默认 `"press"`） |
+| Menu `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` |
+| Menu `onAction` | `@action` |
+| `Dropdown.ItemIndicator` `type` | `"checkmark" \| "dot"`（默认 `"checkmark"`） |
+
+`longPress` 为约 500ms 的简化长按。官方 Gravity / Iconify 图标示例未移植。Section 级独立受控的 `selectedKeys` 不是单独的模型。
+
+`Dropdown.Trigger` 保持显式。当它只包一个 `Button` 时，触发器宿主使用 `display: contents`，这样画出的控件只有按钮本身（官方用法把该按钮直接放进菜单触发器）。按钮上会带 `aria-haspopup="menu"` 与 `aria-expanded`。
+
+### 尚未移植
+
+用法、单选、子菜单示例已对齐官方。本轮不做：
+
+- 示例：图标、描述、禁用项、分组、多选、受控、受控打开、自定义单选指示器、分组级选择、快捷键、自定义子菜单指示器、自定义触发器、长按示例（`trigger="longPress"` 属性已有，文档示例未写）、Tailwind 自定义样式
+- 菜单项里的 Iconify / Gravity 图标
+- 与菜单 `selectedKeys` 无关的分组选择状态
+
+官方 `Dropdown.Popover` 的 `placement` 默认为 `"bottom"`（Vue 先前默认为 `"bottom start"`）。官方 React 可以把非 Item 子节点当作隐式 Trigger；由于 Vue 默认插槽无法区分触发器与菜单内容，本移植保留显式的 `Dropdown.Trigger`，请不要省略。
+
+`Dropdown.Menu` 在选择模式不是 `"none"` 时会输出官方的 `data-selection-mode`。菜单项也会输出 `data-selection-mode`（`@heroui/styles` 的 `.menu-item[data-selection-mode="multiple"]` 需要）以及存在子菜单时的 `data-has-submenu="true"`。
 
 ## 相关组件
 

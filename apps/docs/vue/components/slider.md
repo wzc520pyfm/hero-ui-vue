@@ -3,25 +3,6 @@ title: Slider
 description: A slider allows a user to select one or more values within a range
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/slider) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` / `onChangeEnd` | `v-model` + `@change` / `@change-end` |
-| `formatOptions` + locale | `locale` + `Intl.NumberFormat`; direction from `document.dir`; I18nProvider not ported |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
-::: tip
-Mark and fill direction follow `document.documentElement.dir`. Formatting uses `Intl.NumberFormat` and an optional `locale` prop. `I18nProvider` / `isRTL` are not ported.
-:::
-
 ## Usage
 
 ```tsx
@@ -233,6 +214,25 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 - **Dragging**: `[data-dragging="true"]` on thumb
 - **Disabled**: `:disabled` or `[data-disabled="true"]` on slider or thumb
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/slider) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` / `onChangeEnd` | `v-model` + `@change` / `@change-end` |
+| `formatOptions` + locale | `locale` + `Intl.NumberFormat`; direction from `document.dir`; I18nProvider not ported |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
+::: tip
+Mark and fill direction follow `document.documentElement.dir`. Formatting uses `Intl.NumberFormat` and an optional `locale` prop. `I18nProvider` / `isRTL` are not ported.
+:::
+
 ## API Reference
 
 ### Slider
@@ -352,6 +352,5 @@ For more information, see the [React Aria Slider documentation](https://react-sp
 
 ## Related Components
 
-## Related Components
 
 - [NumberField](/vue/components/number-field)

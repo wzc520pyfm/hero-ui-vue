@@ -3,19 +3,6 @@ title: Description 描述
 description: 为表单字段及其他组件提供补充说明文本
 ---
 
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/description) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `className` | `class` |
-| `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
-| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
 ## 用法
 
 ```tsx
@@ -82,6 +69,19 @@ Description 组件使用以下 CSS 类（[查看源码样式](https://github.com
 
 - `.description` - 基础描述样式，使用 `muted` 文本颜色
 
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/description) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `className` | `class` |
+| `htmlFor` | `for` 或 `htmlFor` |
+| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
+
 ## API 参考
 
 ### Description
@@ -101,7 +101,6 @@ Description 组件通过以下方式增强无障碍性：
 
 ## 相关组件
 
-## 相关组件
 
 - [Label](/zh/vue/components/label)
 - [TextField](/zh/vue/components/text-field)

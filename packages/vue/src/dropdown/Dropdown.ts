@@ -1,6 +1,7 @@
 import {
   computed,
   defineComponent,
+  cloneVNode,
   h,
   inject,
   onBeforeUnmount,
@@ -26,12 +27,14 @@ import { ChevronRightIcon } from "../icons";
 import {
   createOverlayController,
   provideOverlayContent,
+  provideOverlayExplicitTrigger,
   provideOverlayRoot,
   useAnchorPosition,
   useExitHold,
   useOverlayRoot,
   type OverlayPlacement,
 } from "../overlay";
+import { flattenVNodes } from "../utils/vnode";
 import {
   isKeySelected,
   normalizeSelection,
@@ -138,6 +141,7 @@ export const DropdownTrigger = defineComponent({
     const mode = inject(dropdownTriggerModeKey, computed(() => "press" as const));
     const isDisabled = computed(() => false);
     let longPressTimer: ReturnType<typeof setTimeout> | undefined;
+    provideOverlayExplicitTrigger();
     const { isPressed, pressProps } = usePress({
       isDisabled,
       onPress: () => {
@@ -153,8 +157,28 @@ export const DropdownTrigger = defineComponent({
       (pressProps as { onPointerup: (event: PointerEvent) => void }).onPointerup(event);
       clearTimeout(longPressTimer);
     }
-    return () =>
-      h(
+    return () => {
+      const children = slots.default?.() ?? [];
+      // Official usage puts the HeroUI Button itself in the menu trigger, so the
+      // trigger box and the button are the same element. Vue keeps an explicit
+      // Trigger, but a wrapper box would scale on :active in addition to the
+      // button. `display: contents` leaves one painted control.
+      const flat = flattenVNodes(children);
+      const wrapsButton =
+        flat.length === 1 &&
+        (flat[0].type === "button" ||
+          (typeof flat[0].type === "object" &&
+            (flat[0].type as { name?: string }).name === "HeroButton"));
+      const expanded = root?.isOpen.value ? "true" : "false";
+      const rendered = wrapsButton
+        ? flat.map((node) =>
+            cloneVNode(node, {
+              "aria-haspopup": "menu",
+              "aria-expanded": expanded,
+            }),
+          )
+        : children;
+      return h(
         "div",
         {
           ...omitClass(attrs as Record<string, unknown>),
@@ -163,8 +187,11 @@ export const DropdownTrigger = defineComponent({
           onPointerup,
           onPointercancel: () => clearTimeout(longPressTimer),
           class: slotsRoot.trigger({ class: normalizeClass(attrs.class) }),
+          style: wrapsButton ? { display: "contents" } : undefined,
           "data-slot": "dropdown-trigger",
-          "data-pressed": isPressed.value || undefined,
+          "data-pressed": isPressed.value ? "true" : undefined,
+          "aria-haspopup": wrapsButton ? undefined : "menu",
+          "aria-expanded": wrapsButton ? undefined : expanded,
           ref: (el: unknown) => {
             const node = el as HTMLElement | null;
             if (node instanceof HTMLElement && root) {
@@ -173,8 +200,9 @@ export const DropdownTrigger = defineComponent({
             }
           },
         },
-        slots.default?.(),
+        rendered,
       );
+    };
   },
 });
 

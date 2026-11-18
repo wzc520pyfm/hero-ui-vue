@@ -3,6 +3,14 @@ title: Breadcrumbs 面包屑
 description: 显示当前页面在层级结构中位置的导航面包屑
 ---
 
+## 用法
+
+```tsx
+import { Breadcrumbs } from "@hero-ui-vue/vue";
+```
+
+<Demo name="breadcrumbs/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/breadcrumbs) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -17,14 +25,6 @@ description: 显示当前页面在层级结构中位置的导航面包屑
 | `className` | `class` |
 
 最后一项 `Breadcrumbs.Item` 会成为当前页（`data-current="true"`、`aria-current="page"`）。与官方示例一样，当前页通常省略 `href`。
-
-## 用法
-
-```tsx
-import { Breadcrumbs } from "@hero-ui-vue/vue";
-```
-
-<Demo name="breadcrumbs/Basic" />
 
 ## 组件结构
 

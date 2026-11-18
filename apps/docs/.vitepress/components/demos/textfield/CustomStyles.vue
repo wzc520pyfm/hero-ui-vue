@@ -6,6 +6,6 @@ import { Input, Label, TextField } from "@hero-ui-vue/vue";
       <Label class="font-medium text-neutral-800 dark:text-neutral-100">
         Email
       </Label>
-      <Input type="email" :class="`text-sm text-neutral-800 placeholder:text-neutral-400 dark:text-neutral-100 dark:placeholder:text-neutral-500 ${fieldClass}`" placeholder="you@email.com" />
+      <Input type="email" class="text-sm text-neutral-800 placeholder:text-neutral-400 dark:text-neutral-100 dark:placeholder:text-neutral-500" placeholder="you@email.com" />
     </TextField>
 </template>

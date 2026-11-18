@@ -3,19 +3,6 @@ title: Description
 description: Provides supplementary text for form fields and other components
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/description) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -66,6 +53,19 @@ The Description component uses these CSS classes ([View source styles](https://g
 
 - `.description` - Base description styles with `muted` text color
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/description) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### Description
@@ -85,7 +85,6 @@ The Description component enhances accessibility by:
 
 ## Related Components
 
-## Related Components
 
 - [Label](/vue/components/label)
 - [TextField](/vue/components/text-field)

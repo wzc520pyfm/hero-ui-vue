@@ -3,6 +3,14 @@ title: DisclosureGroup 折叠面板组
 description: 统一管理多个 Disclosure 展开状态的容器
 ---
 
+## 用法
+
+```tsx
+import { DisclosureGroup } from "@hero-ui-vue/vue";
+```
+
+<Demo name="disclosure-group/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/disclosure-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -16,14 +24,6 @@ description: 统一管理多个 Disclosure 展开状态的容器
 | `useDisclosureGroupNavigation` | 同名 composable，返回 computed refs 以及 `onPrevious` / `onNext` |
 | `onPress` | `@press` |
 | `className` | `class` |
-
-## 用法
-
-```tsx
-import { DisclosureGroup } from "@hero-ui-vue/vue";
-```
-
-<Demo name="disclosure-group/Basic" />
 
 ## 组件结构
 

@@ -3,23 +3,6 @@ title: ColorPicker
 description: A composable color picker that synchronizes color value between multiple color components
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-picker) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-picker).
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change` |
-| `isOpen` / `onOpenChange` (overlay) | `v-model:is-open` + `@open-change` on the root (also `openChange`) |
-| `ColorPicker.Popover` `placement` | default `"bottom left"` (mapped to the existing overlay `bottom start`) |
-| composed `ColorArea` / `ColorSlider` / `ColorField` / `ColorSwatch` / `ColorSwatchPicker` | inherit the shared color when they do not pass a local value |
-
-`ColorPicker.Popover` reuses the already-shipped overlay primitives (anchor position, exit-hold, Teleport). The official Iconify shuffle icon in the controlled demo is replaced with a tertiary [Button](/vue/components/button) labeled "Shuffle".
-
-The in-tree `Color` object matches the official method surface: `toString(format)` (`"hex"` / `"hexa"` are lowercase, e.g. `"#3b82f6"`), `toFormat`, `getChannelValue`, `withChannelValue`, plus `getColorName()`, `getChannelName()`, and `getHueName()` from the RAC Color API that official docs point to for the full surface.
-
 ## Usage
 
 ```tsx
@@ -80,3 +63,19 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-
 - `.color-picker`, `.color-picker__trigger`, `.color-picker__popover`
 
 Related: [ColorArea](/vue/components/color-area), [ColorSlider](/vue/components/color-slider), [ColorField](/vue/components/color-field), [ColorSwatch](/vue/components/color-swatch), [ColorSwatchPicker](/vue/components/color-swatch-picker).
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-picker) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-picker).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` |
+| `isOpen` / `onOpenChange` (overlay) | `v-model:is-open` + `@open-change` on the root (also `openChange`) |
+| `ColorPicker.Popover` `placement` | default `"bottom left"` (mapped to the existing overlay `bottom start`) |
+| composed `ColorArea` / `ColorSlider` / `ColorField` / `ColorSwatch` / `ColorSwatchPicker` | inherit the shared color when they do not pass a local value |
+
+`ColorPicker.Popover` reuses the already-shipped overlay primitives (anchor position, exit-hold, Teleport). The official Iconify shuffle icon in the controlled demo is replaced with a tertiary [Button](/vue/components/button) labeled "Shuffle".
+
+The in-tree `Color` object matches the official method surface: `toString(format)` (`"hex"` / `"hexa"` are lowercase, e.g. `"#3b82f6"`), `toFormat`, `getChannelValue`, `withChannelValue`, plus `getColorName()`, `getChannelName()`, and `getHueName()` from the RAC Color API that official docs point to for the full surface.

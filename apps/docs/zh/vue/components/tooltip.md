@@ -3,6 +3,14 @@ title: Tooltip 工具提示
 description: 当用户悬停或聚焦某个元素时，展示提示性文本。
 ---
 
+## 用法
+
+```tsx
+import { Tooltip } from "@hero-ui-vue/vue";
+```
+
+<Demo name="tooltip/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/tooltip) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -19,14 +27,6 @@ description: 当用户悬停或聚焦某个元素时，展示提示性文本。
 | `render` | `as` 与额外 DOM 属性（官方 render 回调未移植） |
 
 官方 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
-
-## 用法
-
-```tsx
-import { Tooltip } from "@hero-ui-vue/vue";
-```
-
-<Demo name="tooltip/Basic" />
 
 ## 组件结构
 

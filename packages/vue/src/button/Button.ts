@@ -3,7 +3,7 @@ import {
   disclosureContextKey,
   disclosureHeadingContextKey,
 } from "../disclosure/context";
-import { useOverlayClose, useOverlayContent, useOverlayForceTrigger, useOverlayPressClose, useOverlayRoot } from "../overlay/context";
+import { useOverlayClose, useOverlayContent, useOverlayExplicitTrigger, useOverlayForceTrigger, useOverlayPressClose, useOverlayRoot } from "../overlay/context";
 import {
   BehaviorElement,
   toHeroDataAttrs,
@@ -94,6 +94,7 @@ export const Button = defineComponent({
     const overlayClose = useOverlayClose();
     const overlayPressClose = useOverlayPressClose();
     const overlayForceTrigger = useOverlayForceTrigger();
+    const insideExplicitTrigger = useOverlayExplicitTrigger();
     const tableRow = inject(tableRowContextKey, null);
     const slotName = computed(
       () => props.slot ?? (attrs.slot as string | undefined),
@@ -102,7 +103,7 @@ export const Button = defineComponent({
       () => Boolean(overlayClose) && slotName.value === "close",
     );
     const isOverlayTrigger = computed(() => {
-      if (!overlayRoot || isOverlayClose.value) return false;
+      if (!overlayRoot || isOverlayClose.value || insideExplicitTrigger) return false;
       if (overlayInContent && !overlayForceTrigger) return false;
       // Official DialogTrigger: a Button sibling of the backdrop opens the overlay.
       // Sheet.Trigger may wrap a Button even inside a parent sheet body.
@@ -206,18 +207,15 @@ export const Button = defineComponent({
           disabled: forwardsButtonProps ? disabled || undefined : undefined,
           "aria-disabled": disabled ? "true" : undefined,
           "aria-busy": props.isPending ? "true" : undefined,
-          "aria-expanded":
-            slotName.value === "chevron" && tableRow
-              ? tableRow.isExpanded.value
-                ? "true"
-                : "false"
-              : isDisclosureTrigger.value
-                ? disclosure?.isExpanded.value
-                  ? "true"
-                  : "false"
-                : undefined,
-          "aria-controls": isDisclosureTrigger.value ? disclosure?.panelId.value : undefined,
-          id: isDisclosureTrigger.value ? disclosure?.triggerId.value : undefined,
+          ...(slotName.value === "chevron" && tableRow
+            ? { "aria-expanded": tableRow.isExpanded.value ? "true" : "false" }
+            : isDisclosureTrigger.value
+              ? {
+                  "aria-expanded": disclosure?.isExpanded.value ? "true" : "false",
+                  "aria-controls": disclosure?.panelId.value,
+                  id: disclosure?.triggerId.value,
+                }
+              : {}),
           ref: (el: unknown) => {
             if (!isOverlayTrigger.value || !overlayRoot) return;
             const node = el as { $el?: HTMLElement } | HTMLElement | null;

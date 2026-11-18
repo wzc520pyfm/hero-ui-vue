@@ -3,19 +3,6 @@ title: Label 标签
 description: 渲染与表单控件关联的无障碍标签。
 ---
 
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/label) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `htmlFor` | `for` 或 `htmlFor`（字段内会继承上下文） |
-| `className` | `class` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
-| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
 ## 用法
 
 ```tsx
@@ -87,6 +74,19 @@ Label 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/
 
 从而在分组组件与必填字段组合时避免重复星号。
 
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/label) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `htmlFor` | `for` 或 `htmlFor`（字段内会继承上下文） |
+| `className` | `class` |
+| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
+
 ## API 参考
 
 ### Label
@@ -111,7 +111,6 @@ Label 基于原生 HTML `<label>`（[MDN 参考](https://developer.mozilla.org/e
 
 ## 相关组件
 
-## 相关组件
 
 - [Description](/zh/vue/components/description)
 - [TextField](/zh/vue/components/text-field)

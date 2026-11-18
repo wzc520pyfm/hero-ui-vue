@@ -3,24 +3,6 @@ title: InputGroup
 description: Group related input controls with prefix and suffix elements for enhanced form fields
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/input-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `InputGroup.Input` / `TextArea` / `Prefix` / `Suffix` | same compound parts |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
-::: tip
-The official TextArea usage example wraps suffix actions in `Tooltip`. Tooltip is out of scope for this batch, so the Vue demo uses `title` plus a visible `Kbd` for the send shortcut.
-:::
-
 ## Usage
 
 ```tsx
@@ -290,6 +272,24 @@ InputGroup automatically manages these data attributes based on its state:
 - **Invalid**: `[data-invalid]` - Applied when parent TextField is invalid
 - **Disabled**: `[data-disabled]` or `[aria-disabled]` - Applied when parent TextField is disabled
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/input-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `InputGroup.Input` / `TextArea` / `Prefix` / `Suffix` | same compound parts |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
+::: tip
+The official TextArea usage example wraps suffix actions in `Tooltip`. Tooltip is out of scope for this batch, so the Vue demo uses `title` plus a visible `Kbd` for the send shortcut.
+:::
+
 ## API Reference
 
 ### InputGroup
@@ -380,7 +380,6 @@ InputGroup.TextArea inherits all props from React Aria's [TextArea](https://reac
 
 ## Related Components
 
-## Related Components
 
 - [TextField](/vue/components/text-field)
 - [Input](/vue/components/input)

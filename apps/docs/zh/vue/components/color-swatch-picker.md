@@ -3,25 +3,6 @@ title: ColorSwatchPicker
 description: 允许用户从预置调色板中选择颜色的 swatch 列表
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-swatch-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-swatch-picker)。
-:::
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change`（回调参数为 `Color`） |
-| `defaultValue` | `default-value` |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`（默认 `"md"`） |
-| `variant` | `"circle"`（默认）或 `"square"` |
-| `layout` | `"grid"`（默认）或 `"stack"` |
-| `ColorSwatchPicker.Item` `color` | 必填 `color` |
-| `isDisabled`（Item） | `is-disabled` |
-| `parseColor` | 从 `@hero-ui-vue/vue` 重新导出 |
-
-在 [ColorPicker](/zh/vue/components/color-picker) 内，未传入本地值的选择器会继承共享颜色。官方自定义指示器 / 渲染函数示例略过（使用默认对勾，或向 Indicator 传入子节点）。
-
 ## 用法
 
 ```tsx
@@ -89,3 +70,21 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-swatch-
 - `.color-swatch-picker__item`、`.color-swatch-picker__swatch`、`.color-swatch-picker__indicator`
 
 相关：[ColorSwatch](/zh/vue/components/color-swatch)、[ColorPicker](/zh/vue/components/color-picker)。
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-swatch-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-swatch-picker)。
+:::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change`（回调参数为 `Color`） |
+| `defaultValue` | `default-value` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`（默认 `"md"`） |
+| `variant` | `"circle"`（默认）或 `"square"` |
+| `layout` | `"grid"`（默认）或 `"stack"` |
+| `ColorSwatchPicker.Item` `color` | 必填 `color` |
+| `isDisabled`（Item） | `is-disabled` |
+| `parseColor` | 从 `@hero-ui-vue/vue` 重新导出 |
+
+在 [ColorPicker](/zh/vue/components/color-picker) 内，未传入本地值的选择器会继承共享颜色。官方自定义指示器 / 渲染函数示例略过（使用默认对勾，或向 Indicator 传入子节点）。

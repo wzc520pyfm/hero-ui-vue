@@ -1,26 +1,7 @@
 ---
 title: Select
-description: 选择器展示可折叠的选项列表，并允许用户选择其中一项或多项
+description: 选择器展示可折叠的选项列表，并允许用户选择其中一项
 ---
-
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/select)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
-:::
-
-## Vue API 映射
-
-官方 Select 使用 **value** 模型（`value` / `onChange`，类型为 `Key | Key[] | null`），不是 `selectedKeys`。
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model`（同时接受官方 `value`）+ `@change` |
-| `defaultValue` | `default-value` |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
-| `onClear` | `onClear` + `@clear` |
-| `selectionMode` | `selection-mode`（默认 `"single"`） |
-| `placeholder` | 默认 `"Select an item"` |
-
-`Select.Popover` 复用已有 overlay 定位。嵌套的 `ListBox` 会继承 Select 的 value、`selectionMode` 与 `disabledKeys`。官方异步加载 / `EmptyState` / `Virtualizer` 示例已省略。
 
 ## 用法
 
@@ -78,6 +59,34 @@ export default () => (
 
 - `.select`、`.select__trigger`、`.select__value`、`.select__clear-button`、`.select__indicator`、`.select__popover`
 - 变体：`.select--primary`、`.select--secondary`
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/select)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+官方 Select 使用 **value** 模型（`value` / `onChange`，类型为 `Key | Key[] | null`），不是 `selectedKeys`。
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model`（同时接受官方 `value`）+ `@change` |
+| `defaultValue` | `default-value` |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `onClear` | `onClear` + `@clear` |
+| `selectionMode` | `selection-mode`（默认 `"single"`） |
+| `placeholder` | 默认 `"Select an item"` |
+
+`Select.Popover` 复用已有 overlay 定位。嵌套的 `ListBox` 会继承 Select 的 value、`selectionMode` 与 `disabledKeys`。
+
+### 尚未移植
+
+用法、多选、清除按钮示例已对齐官方。以下官方能力本轮不做：
+
+- 示例：变体、全宽、描述、必填、禁用、禁用选项、分组、受控、受控多选、受控打开、异步加载、自定义指示器、自定义值、渲染函数、Surface、Tailwind 自定义样式
+- `EmptyState` 组件与集合虚拟化
+- 异步加载选项
+- `children` 渲染函数（Vue 使用作用域插槽；支持的宿主上 `render` 映射为 `as`）
 
 ## API 参考
 

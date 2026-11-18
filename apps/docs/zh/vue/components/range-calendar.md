@@ -3,22 +3,6 @@ title: RangeCalendar
 description: 范围日历展示一个或多个日期网格，并允许用户选择一段连续日期
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/range-calendar)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
-:::
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange`（`{ start, end } \| null`） | `v-model` + `@change` |
-| `focusedValue` / `onFocusChange` | `v-model:focused-value` + `@focus-change` |
-| `isYearPickerOpen` / `onYearPickerOpenChange` | `v-model:is-year-picker-open` + `@year-picker-open-change` |
-| GridHeader / GridBody children | 作用域插槽 `{ day }` / `{ date }` |
-| `allowsNonContiguousRanges` | `allows-non-contiguous-ranges` |
-
-范围单元格使用官方内部的 `range-calendar__cell-button`。`data-selection-start` / `data-selection-end` 位于单元格上；内部按钮仅在起止日期设置 `data-selected`。周视图与日视图会加上官方 `.range-calendar--week-view` / `.range-calendar--day-view` 类。可通过 `locale` 或继承自 `I18nProvider` 设置区域。`YearPickerGrid` 的 `visibleYears` 默认规则与 Calendar 官方行为一致。
-
 ## 用法
 
 ```tsx
@@ -64,3 +48,18 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[range-calenda
 - `.range-calendar`、`.range-calendar--week-view`、`.range-calendar--day-view`、`.range-calendar__cell`、`.range-calendar__cell-button`
 
 相关：[Calendar](/zh/vue/components/calendar)、[DateRangePicker](/zh/vue/components/date-range-picker)。
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/range-calendar)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange`（`{ start, end } \| null`） | `v-model` + `@change` |
+| `focusedValue` / `onFocusChange` | `v-model:focused-value` + `@focus-change` |
+| `isYearPickerOpen` / `onYearPickerOpenChange` | `v-model:is-year-picker-open` + `@year-picker-open-change` |
+| GridHeader / GridBody children | 作用域插槽 `{ day }` / `{ date }` |
+| `allowsNonContiguousRanges` | `allows-non-contiguous-ranges` |
+
+范围单元格使用官方内部的 `range-calendar__cell-button`。`data-selection-start` / `data-selection-end` 位于单元格上；内部按钮仅在起止日期设置 `data-selected`。周视图与日视图会加上官方 `.range-calendar--week-view` / `.range-calendar--day-view` 类。可通过 `locale` 或继承自 `I18nProvider` 设置区域。`YearPickerGrid` 的 `visibleYears` 默认规则与 Calendar 官方行为一致。

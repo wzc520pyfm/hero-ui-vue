@@ -3,6 +3,14 @@ title: CheckboxGroup 复选框组
 description: 用于管理多个复选框选择的复选框组组件
 ---
 
+## 用法
+
+```tsx
+import { CheckboxGroup, Checkbox, Label, Description } from "@hero-ui-vue/vue";
+```
+
+<Demo name="checkbox-group/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/checkbox-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -16,14 +24,6 @@ description: 用于管理多个复选框选择的复选框组组件
 | `htmlFor` | `for` 或 `htmlFor` |
 | `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
-## 用法
-
-```tsx
-import { CheckboxGroup, Checkbox, Label, Description } from "@hero-ui-vue/vue";
-```
-
-<Demo name="checkbox-group/Basic" />
 
 ## 组件结构
 
@@ -148,7 +148,6 @@ CheckboxGroup 组件使用以下 CSS 类（[查看源码样式](https://github.c
 
 ## 相关组件
 
-## 相关组件
 
 - [Checkbox](/zh/vue/components/checkbox)
 - [RadioGroup](/zh/vue/components/radio-group)

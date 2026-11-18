@@ -3,20 +3,6 @@ title: Input 输入框
 description: 接受标准 HTML 属性的原生单行文本输入组件
 ---
 
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/input) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` + DOM `onChange` | `v-model`（不另发字符串 `@change`） |
-| `className` | `class` |
-| `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
-| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
 ## 用法
 
 ```tsx
@@ -26,7 +12,7 @@ import { Input } from "@hero-ui-vue/vue";
 <Demo name="input/Basic" />
 
 <Callout>
-  校验、标签与错误消息请参阅 **[TextField](/docs/react/components/text-field)**。
+  校验、标签与错误消息请参阅 **[TextField](/zh/vue/components/text-field)**。
 </Callout>
 
 ## 示例
@@ -42,7 +28,7 @@ Input 组件支持两种视觉变体：
 
 ### 表面样式
 
-在 [Surface](/docs/react/components/surface) 内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
+在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
 
 <Demo name="input/OnSurface" />
 
@@ -108,6 +94,20 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 - **Disabled**：`:disabled` 或 `[aria-disabled="true"]`
 - **Read Only**：`[aria-readonly="true"]`
 
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/input) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` + DOM `onChange` | `v-model`（不另发字符串 `@change`） |
+| `className` | `class` |
+| `htmlFor` | `for` 或 `htmlFor` |
+| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
+
 ## API 参考
 
 ### Input
@@ -136,11 +136,14 @@ Input 接受所有标准 HTML `<input>` 属性，以及以下 props：
 | `fullWidth` | `boolean` | `false` | 是否占满容器宽度 |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体。`primary` 为默认带阴影样式；`secondary` 为低强调无阴影，适用于 Surface 内 |
 
-> 校验 props 如 `isInvalid`、`isRequired` 与错误处理，请使用 **[TextField](/docs/react/components/text-field)** 并将 Input 作为子组件。
+> 校验 props 如 `isInvalid`、`isRequired` 与错误处理，请使用 **[TextField](/zh/vue/components/text-field)** 并将 Input 作为子组件。
+
+### 尚未移植
+
+用法与示例章节已对齐官方 Input 页。本轮仍不做：React Aria `Input` 的渲染 prop 子节点（用默认插槽，或在支持的宿主上用 `as`），以及直接写在 `Input` 上的校验 props（`isInvalid` / `isRequired` 留在 `TextField`）。
 
 ## 相关组件
 
-## 相关组件
 
 - [TextField](/zh/vue/components/text-field)
 - [TextArea](/zh/vue/components/text-area)

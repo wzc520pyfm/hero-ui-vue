@@ -3,6 +3,14 @@ title: Tabs 标签页
 description: 将内容组织为多个区块，并允许用户在其间切换
 ---
 
+## 用法
+
+```tsx
+import { Tabs } from "@hero-ui-vue/vue";
+```
+
+<Demo name="tabs/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/tabs) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -16,14 +24,6 @@ description: 将内容组织为多个区块，并允许用户在其间切换
 | `onPress` | `@press` |
 | `render` + Next.js `Link` | `Tabs.Tab` 上的 `href`（以及可选的 `as`）。Next.js `Link` 的 render 示例已推迟，本移植不依赖 Next.js |
 | `className` | `class` |
-
-## 用法
-
-```tsx
-import { Tabs } from "@hero-ui-vue/vue";
-```
-
-<Demo name="tabs/Basic" />
 
 ## 组件结构
 

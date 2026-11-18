@@ -3,26 +3,6 @@ title: ColorField
 description: Color input field with labels, descriptions, and validation
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-field).
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change` (`Color \| null`) |
-| `channel` / `colorSpace` | `channel` / `color-space`. Without `channel`, the input edits hex |
-| `isRequired` / `isDisabled` / `isReadOnly` / `isInvalid` | `is-required` / `is-disabled` / `is-read-only` / `is-invalid` |
-| `isWheelDisabled` | `is-wheel-disabled` (channel fields only) |
-| `validate` | `validate` |
-| `fullWidth` | `full-width` |
-| `ColorField.Group` `variant` | `"primary"` (default) or `"secondary"` |
-
-Works with already-shipped [Label](/vue/components/label), [Description](/vue/components/description), [FieldError](/vue/components/field-error), and [ColorSwatch](/vue/components/color-swatch). A prefix swatch with no `color` inherits the field value. Inside [ColorPicker](/vue/components/color-picker), the field inherits the shared color when no local value is passed.
-
-The official form-example and render-function demos are omitted here. `color.toString("hex")` is lowercase, matching official examples such as `const hex = color.toString('hex'); // "#3b82f6"`.
-
 ## Usage
 
 ```tsx
@@ -98,3 +78,22 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-
 - `.color-input-group--primary`, `.color-input-group--secondary`, `.color-input-group--full-width`
 
 Related: [ColorSwatch](/vue/components/color-swatch), [ColorPicker](/vue/components/color-picker), [Label](/vue/components/label).
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-field).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` (`Color \| null`) |
+| `channel` / `colorSpace` | `channel` / `color-space`. Without `channel`, the input edits hex |
+| `isRequired` / `isDisabled` / `isReadOnly` / `isInvalid` | `is-required` / `is-disabled` / `is-read-only` / `is-invalid` |
+| `isWheelDisabled` | `is-wheel-disabled` (channel fields only) |
+| `validate` | `validate` |
+| `fullWidth` | `full-width` |
+| `ColorField.Group` `variant` | `"primary"` (default) or `"secondary"` |
+
+Works with already-shipped [Label](/vue/components/label), [Description](/vue/components/description), [FieldError](/vue/components/field-error), and [ColorSwatch](/vue/components/color-swatch). A prefix swatch with no `color` inherits the field value. Inside [ColorPicker](/vue/components/color-picker), the field inherits the shared color when no local value is passed.
+
+The official form-example and render-function demos are omitted here. `color.toString("hex")` is lowercase, matching official examples such as `const hex = color.toString('hex'); // "#3b82f6"`.

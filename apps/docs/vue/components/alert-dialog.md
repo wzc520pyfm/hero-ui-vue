@@ -3,26 +3,6 @@ title: AlertDialog
 description: Modal dialog for critical confirmations requiring user attention and explicit action
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/alert-dialog) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` (also emits `openChange`) on Root or Backdrop |
-| `useOverlayState` / `state` | already exported / same |
-| `onPress` | `@press` |
-| `Button slot="close"` | same; implicit Button trigger under Root |
-| Dialog `children({ close })` | Dialog scoped slot `{ close }` |
-| `UNSTABLE_portalContainer` | `portalContainer` |
-| `AlertDialog.Icon` `status` | same, default `"danger"` |
-| `className` | `class` |
-| `render` | `as` plus extra DOM attributes (not ported) |
-
-Unlike Modal, AlertDialog defaults to `isDismissable=false`, `isKeyboardDismissDisabled=true`, and `role="alertdialog"`. Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
-
 ## Usage
 
 ```tsx
@@ -150,6 +130,26 @@ The AlertDialog component uses these CSS classes ([View source styles](https://g
 ### Interactive States
 
 Focus, hover, pressed, `[data-entering]`, `[data-exiting]`, and `[data-placement="*"]` match the official reference.
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/alert-dialog) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` (also emits `openChange`) on Root or Backdrop |
+| `useOverlayState` / `state` | already exported / same |
+| `onPress` | `@press` |
+| `Button slot="close"` | same; implicit Button trigger under Root |
+| Dialog `children({ close })` | Dialog scoped slot `{ close }` |
+| `UNSTABLE_portalContainer` | `portalContainer` |
+| `AlertDialog.Icon` `status` | same, default `"danger"` |
+| `className` | `class` |
+| `render` | `as` plus extra DOM attributes (not ported) |
+
+Unlike Modal, AlertDialog defaults to `isDismissable=false`, `isKeyboardDismissDisabled=true`, and `role="alertdialog"`. Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

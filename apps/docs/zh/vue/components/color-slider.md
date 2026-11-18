@@ -3,25 +3,6 @@ title: ColorSlider
 description: 颜色滑块允许用户调整颜色值的单个通道
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-slider)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-slider)。
-:::
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `channel` | 必填 `channel` |
-| `colorSpace` | `color-space`。非法组合会按官方 Hero 自动纠正（`red`/`green`/`blue` → `rgb`，`lightness` → `hsl`，`brightness` → `hsb`，`hue`/`saturation` 搭配 `rgb` → `hsl`） |
-| `value` / `onChange` | `v-model` + `@change` |
-| `onChangeEnd` | `@change-end` |
-| `orientation` | 默认 `"horizontal"` |
-| `isDisabled` | `is-disabled` |
-| `ColorSlider.Output` | 默认展示格式化后的通道值 |
-| `name` | `name` — 渲染隐藏表单字段，值为当前通道数值，对应官方的表单集成 |
-
-可与已提供的 [Label](/zh/vue/components/label) 组合。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。官方渲染函数示例略过。
-
 ## 用法
 
 ```tsx
@@ -80,3 +61,21 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-slider.
 - `--track-start-color`、`--track-end-color`
 
 相关：[ColorArea](/zh/vue/components/color-area)、[ColorPicker](/zh/vue/components/color-picker)、[Label](/zh/vue/components/label)。
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-slider)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-slider)。
+:::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `channel` | 必填 `channel` |
+| `colorSpace` | `color-space`。非法组合会按官方 Hero 自动纠正（`red`/`green`/`blue` → `rgb`，`lightness` → `hsl`，`brightness` → `hsb`，`hue`/`saturation` 搭配 `rgb` → `hsl`） |
+| `value` / `onChange` | `v-model` + `@change` |
+| `onChangeEnd` | `@change-end` |
+| `orientation` | 默认 `"horizontal"` |
+| `isDisabled` | `is-disabled` |
+| `ColorSlider.Output` | 默认展示格式化后的通道值 |
+| `name` | `name` — 渲染隐藏表单字段，值为当前通道数值，对应官方的表单集成 |
+
+可与已提供的 [Label](/zh/vue/components/label) 组合。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。官方渲染函数示例略过。

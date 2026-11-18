@@ -3,6 +3,14 @@ title: Checkbox 复选框
 description: 复选框允许用户从列表中选择多项，或标记单个项目为选中状态
 ---
 
+## 用法
+
+```tsx
+import { Checkbox } from "@hero-ui-vue/vue";
+```
+
+<Demo name="checkbox/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/checkbox) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -16,14 +24,6 @@ description: 复选框允许用户从列表中选择多项，或标记单个项�
 | `htmlFor` | `for` 或 `htmlFor` |
 | `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
-## 用法
-
-```tsx
-import { Checkbox } from "@hero-ui-vue/vue";
-```
-
-<Demo name="checkbox/Basic" />
 
 ## 组件结构
 
@@ -228,7 +228,6 @@ Checkbox 组件使用以下 CSS 类（[查看源码样式](https://github.com/he
 
 ## 相关组件
 
-## 相关组件
 
 - [CheckboxGroup](/zh/vue/components/checkbox-group)
 - [Switch](/zh/vue/components/switch)

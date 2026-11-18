@@ -3,6 +3,14 @@ title: SearchField 搜索框
 description: 搜索输入字段，包含清除按钮与搜索图标。
 ---
 
+## 用法
+
+```tsx
+import { SearchField } from "@hero-ui-vue/vue";
+```
+
+<Demo name="search-field/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/search-field) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -17,14 +25,6 @@ description: 搜索输入字段，包含清除按钮与搜索图标。
 | `htmlFor` | `for` 或 `htmlFor` |
 | `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
-## 用法
-
-```tsx
-import { SearchField } from "@hero-ui-vue/vue";
-```
-
-<Demo name="search-field/Basic" />
 
 ## 组件结构
 
@@ -347,7 +347,6 @@ SearchField.ClearButton 继承 React Aria [Button](https://react-spectrum.adobe.
 
 ## 相关组件
 
-## 相关组件
 
 - [TextField](/zh/vue/components/text-field)
 - [InputGroup](/zh/vue/components/input-group)

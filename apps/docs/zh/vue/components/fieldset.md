@@ -3,6 +3,14 @@ title: Fieldset 字段组
 description: 将相关表单控件与图例、描述和操作组合在一起
 ---
 
+## 用法
+
+```tsx
+import { Fieldset } from "@hero-ui-vue/vue";
+```
+
+<Demo name="fieldset/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/fieldset) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -15,14 +23,6 @@ description: 将相关表单控件与图例、描述和操作组合在一起
 | `htmlFor` | `for` 或 `htmlFor` |
 | `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
-## 用法
-
-```tsx
-import { Fieldset } from "@hero-ui-vue/vue";
-```
-
-<Demo name="fieldset/Basic" />
 
 ## 组件结构
 
@@ -133,7 +133,6 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 
 ## 相关组件
 
-## 相关组件
 
 - [Form](/zh/vue/components/form)
 - [Label](/zh/vue/components/label)

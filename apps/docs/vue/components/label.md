@@ -3,19 +3,6 @@ title: Label
 description: Renders an accessible label associated with form controls
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/label) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `htmlFor` | `for` or `htmlFor` |
-| `className` | `class` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -84,6 +71,19 @@ The Label component uses these CSS classes ([View source styles](https://github.
 
 This prevents duplicate asterisks when using group components with required fields.
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/label) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `htmlFor` | `for` or `htmlFor` |
+| `className` | `class` |
+| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### Label
@@ -109,7 +109,6 @@ The Label component is built on the native HTML `<label>` element ([MDN Referenc
 
 ## Related Components
 
-## Related Components
 
 - [Description](/vue/components/description)
 - [TextField](/vue/components/text-field)

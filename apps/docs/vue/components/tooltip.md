@@ -3,23 +3,6 @@ title: Tooltip
 description: Displays informative text when users hover over or focus on an element
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/tooltip) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `delay` / `closeDelay` | same (defaults `1500` / `500`, or CSS `--tooltip-delay` / `--tooltip-close-delay`) |
-| `trigger` | `"hover" \| "focus"` (hover also listens to focus for accessibility) |
-| `Tooltip.Content` `placement` / `offset` / `showArrow` | same (default placement `top`, offset `3`, or `7` with `showArrow`) |
-| `isDisabled` | same |
-| `className` | `class` |
-| `render` | `as` plus extra DOM attributes (the official render callback is not ported) |
-
-Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
-
 ## Usage
 
 ```tsx
@@ -121,6 +104,23 @@ The Tooltip component uses these CSS classes ([View source styles](https://githu
 - Entering: `[data-entering]`
 - Exiting: `[data-exiting]`
 - Placement: `[data-placement="*"]`
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/tooltip) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `delay` / `closeDelay` | same (defaults `1500` / `500`, or CSS `--tooltip-delay` / `--tooltip-close-delay`) |
+| `trigger` | `"hover" \| "focus"` (hover also listens to focus for accessibility) |
+| `Tooltip.Content` `placement` / `offset` / `showArrow` | same (default placement `top`, offset `3`, or `7` with `showArrow`) |
+| `isDisabled` | same |
+| `className` | `class` |
+| `render` | `as` plus extra DOM attributes (the official render callback is not ported) |
+
+Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

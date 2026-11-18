@@ -3,20 +3,6 @@ title: CheckboxGroup
 description: A checkbox group component for managing multiple checkbox selections
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/checkbox-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` (`string[]`) | `v-model` + `@change` (not `selected-keys`) |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -115,6 +101,20 @@ The CheckboxGroup component uses these CSS classes ([View source styles](https:/
 
 - `.checkbox-group` - Base checkbox group container
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/checkbox-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` (`string[]`) | `v-model` + `@change` (not `selected-keys`) |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### CheckboxGroup
@@ -148,7 +148,6 @@ When using the scoped slot pattern, these values are provided:
 
 ## Related Components
 
-## Related Components
 
 - [Checkbox](/vue/components/checkbox)
 - [RadioGroup](/vue/components/radio-group)

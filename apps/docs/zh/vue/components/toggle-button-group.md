@@ -3,6 +3,14 @@ title: ToggleButtonGroup 切换按钮组
 description: 将多个 ToggleButton 组合为统一控件，允许用户选择单个或多个选项。
 ---
 
+## 用法
+
+```tsx
+```
+
+<Demo name="toggle-button-group/Basic" />
+
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/toggle-button-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -20,15 +28,6 @@ description: 将多个 ToggleButton 组合为统一控件，允许用户选择�
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
-
-
-## 用法
-
-```tsx
-```
-
-<Demo name="toggle-button-group/Basic" />
-
 
 ## 组件结构
 

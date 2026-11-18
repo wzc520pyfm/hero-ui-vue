@@ -3,25 +3,6 @@ title: Accordion
 description: A collapsible content panel for organizing information in a compact space
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/accordion) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `expandedKeys` / `defaultExpandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change` (`Set`, also accepts `Iterable`) |
-| `Accordion.Item` `isExpanded` / `onExpandedChange` | `v-model:is-expanded` + `@expanded-change` |
-| `allowsMultipleExpanded` | same, default `false` |
-| `hideSeparator` | `hide-separator` / `hideSeparator` |
-| `onPress` | `@press` |
-| `useDisclosureGroupNavigation` | already exported from `@hero-ui-vue/vue` |
-| `render` | `as` plus extra DOM attributes (the official render-function callback is not ported) |
-| `className` | `class` |
-
-Official Gravity UI icons in the React demos are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
-
 ## Usage
 
 ```tsx
@@ -140,6 +121,25 @@ The Accordion component uses these CSS classes ([View source styles](https://git
 - Focus: `:focus-visible` or `[data-focus-visible="true"]` on trigger
 - Disabled: `:disabled` or `[aria-disabled="true"]` on trigger
 - Expanded: `[aria-expanded="true"]` on trigger
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/accordion) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `expandedKeys` / `defaultExpandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change` (`Set`, also accepts `Iterable`) |
+| `Accordion.Item` `isExpanded` / `onExpandedChange` | `v-model:is-expanded` + `@expanded-change` |
+| `allowsMultipleExpanded` | same, default `false` |
+| `hideSeparator` | `hide-separator` / `hideSeparator` |
+| `onPress` | `@press` |
+| `useDisclosureGroupNavigation` | already exported from `@hero-ui-vue/vue` |
+| `render` | `as` plus extra DOM attributes (the official render-function callback is not ported) |
+| `className` | `class` |
+
+Official Gravity UI icons in the React demos are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

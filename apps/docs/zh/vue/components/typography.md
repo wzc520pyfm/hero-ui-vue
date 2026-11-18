@@ -3,6 +3,14 @@ title: Typography 排版
 description: 面向标题、正文与行内代码的语义化排版原语，基于 React Aria Components 的 Text 构建。
 ---
 
+## 用法
+
+```tsx
+```
+
+<Demo name="typography/Default" />
+
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/typography) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -20,15 +28,6 @@ description: 面向标题、正文与行内代码的语义化排版原语，基�
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
-
-
-## 用法
-
-```tsx
-```
-
-<Demo name="typography/Default" />
-
 
 ## 组件结构
 

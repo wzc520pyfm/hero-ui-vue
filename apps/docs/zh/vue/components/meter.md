@@ -3,6 +3,14 @@ title: Meter 计量条
 description: Meter 表示已知范围内的数量，或一个比例值。
 ---
 
+## 用法
+
+```tsx
+import { Meter, Label } from "@hero-ui-vue/vue";
+```
+
+<Demo name="meter/Basic" />
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/meter)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/meter)。
 :::
@@ -20,14 +28,6 @@ description: Meter 表示已知范围内的数量，或一个比例值。
 | children / render props | 默认作用域插槽（`percentage`、`valueText`） |
 
 官方 Meter / ProgressBar / ProgressCircle 只提供 `value`（没有 `onChange`），因此本移植使用 props，而不使用 `v-model`。可见的 `Label` 通过 field context 关联（`aria-labelledby`）。没有可见标签时请传入 `aria-label`。
-
-## 用法
-
-```tsx
-import { Meter, Label } from "@hero-ui-vue/vue";
-```
-
-<Demo name="meter/Basic" />
 
 ## 组件结构
 

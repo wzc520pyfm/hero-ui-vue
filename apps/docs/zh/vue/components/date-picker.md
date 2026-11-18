@@ -3,20 +3,6 @@ title: DatePicker
 description: 组合 DateField、Calendar 与弹出层的日期选择器
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/date-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
-:::
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change` |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
-| `DatePicker.TriggerIndicator` | 无子节点时渲染官方日历图标 |
-
-`DatePicker` 负责字段与弹出层状态。请组合 `DateField.Group` / `DateField.Input` / `DateField.Suffix`，并在 `DatePicker.Popover` 中放入 `Calendar` —— 日历会自动绑定选择器的值，并在选定日期后关闭弹出层。`DatePicker.Popover` 复用已有 overlay 定位（默认 `placement="bottom"`）。`hideTimeZone` 默认值为 `false`。可传入 `locale`，或用 `I18nProvider` 包裹。DateField.Input 使用官方 `{ segment }` 作用域插槽（旧的 `v-slot="segment"` 仍然兼容）。
-
 ## 用法
 
 ```tsx
@@ -85,3 +71,16 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[date-picker.c
 - `.date-picker`、`.date-picker__trigger`、`.date-picker__trigger-indicator`、`.date-picker__popover`
 
 相关：[DateField](/zh/vue/components/date-field)、[Calendar](/zh/vue/components/calendar)、[DateRangePicker](/zh/vue/components/date-range-picker)、[Popover](/zh/vue/components/popover)。
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/date-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `DatePicker.TriggerIndicator` | 无子节点时渲染官方日历图标 |
+
+`DatePicker` 负责字段与弹出层状态。请组合 `DateField.Group` / `DateField.Input` / `DateField.Suffix`，并在 `DatePicker.Popover` 中放入 `Calendar` —— 日历会自动绑定选择器的值，并在选定日期后关闭弹出层。`DatePicker.Popover` 复用已有 overlay 定位（默认 `placement="bottom"`）。`hideTimeZone` 默认值为 `false`。可传入 `locale`，或用 `I18nProvider` 包裹。DateField.Input 使用官方 `{ segment }` 作用域插槽（旧的 `v-slot="segment"` 仍然兼容）。

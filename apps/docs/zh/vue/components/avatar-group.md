@@ -3,6 +3,14 @@ title: AvatarGroup 头像组
 description: 以叠放或网格展示多个头像，并支持溢出计数
 ---
 
+## 用法
+
+```tsx
+```
+
+<Demo name="avatar-group/Basic" />
+
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/avatar-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -20,15 +28,6 @@ description: 以叠放或网格展示多个头像，并支持溢出计数
 | Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
 | 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
-
-
-## 用法
-
-```tsx
-```
-
-<Demo name="avatar-group/Basic" />
-
 
 ## 组件结构
 

@@ -3,25 +3,6 @@ title: ProgressBar
 description: A progress bar shows either determinate or indeterminate progress of an operation over time.
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/progress-bar) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/progress-bar).
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `minValue` / `maxValue` | `value` (default `0`) / `min-value` (default `0`) / `max-value` (default `100`) |
-| `isIndeterminate` | `is-indeterminate` (default `false`). Omits `aria-valuenow` so official CSS animations apply; `ProgressBar.Fill` does not set `width` |
-| `formatOptions` | `format-options` (default `{style: 'percent'}`) |
-| `valueLabel` | `value-label` (string or number). `ProgressBar.Output` defaults to the formatted value text |
-| `size` | `"sm" \| "md" \| "lg"` (default `"md"`) |
-| `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` (default `"accent"`) |
-| `isDisabled` | `is-disabled` |
-| children / render props | default scoped slot (`percentage`, `valueText`, `isIndeterminate`) |
-
-Official Meter / ProgressBar / ProgressCircle expose `value` only (no `onChange`), so this port uses props rather than `v-model`. A visible `Label` is associated via field context (`aria-labelledby`). When there is no visible label, pass `aria-label`.
-
 ## Usage
 
 ```tsx
@@ -127,6 +108,25 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 - `.progress-bar--success` - Success color variant
 - `.progress-bar--warning` - Warning color variant
 - `.progress-bar--danger` - Danger color variant
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/progress-bar) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/progress-bar).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `minValue` / `maxValue` | `value` (default `0`) / `min-value` (default `0`) / `max-value` (default `100`) |
+| `isIndeterminate` | `is-indeterminate` (default `false`). Omits `aria-valuenow` so official CSS animations apply; `ProgressBar.Fill` does not set `width` |
+| `formatOptions` | `format-options` (default `{style: 'percent'}`) |
+| `valueLabel` | `value-label` (string or number). `ProgressBar.Output` defaults to the formatted value text |
+| `size` | `"sm" \| "md" \| "lg"` (default `"md"`) |
+| `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` (default `"accent"`) |
+| `isDisabled` | `is-disabled` |
+| children / render props | default scoped slot (`percentage`, `valueText`, `isIndeterminate`) |
+
+Official Meter / ProgressBar / ProgressCircle expose `value` only (no `onChange`), so this port uses props rather than `v-model`. A visible `Label` is associated via field context (`aria-labelledby`). When there is no visible label, pass `aria-label`.
 
 ## API Reference
 

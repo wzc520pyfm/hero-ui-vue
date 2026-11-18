@@ -3,24 +3,6 @@ title: Meter
 description: A meter represents a quantity within a known range, or a fractional value.
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/meter) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/meter).
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `minValue` / `maxValue` | `value` (default `0`) / `min-value` (default `0`) / `max-value` (default `100`) |
-| `formatOptions` | `format-options` (default `{style: 'percent'}`). Percent style formats the 0–1 ratio; other styles format the raw `value` |
-| `valueLabel` | `value-label` (string or number). `Output` defaults to the formatted value text |
-| `size` | `"sm" \| "md" \| "lg"` (default `"md"`) |
-| `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` (default `"accent"`) |
-| `isDisabled` | `is-disabled` |
-| children / render props | default scoped slot (`percentage`, `valueText`) |
-
-Official Meter / ProgressBar / ProgressCircle expose `value` only (no `onChange`), so this port uses props rather than `v-model`. A visible `Label` is associated via field context (`aria-labelledby`). When there is no visible label, pass `aria-label`.
-
 ## Usage
 
 ```tsx
@@ -122,6 +104,24 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 - `.meter--success` - Success color variant
 - `.meter--warning` - Warning color variant
 - `.meter--danger` - Danger color variant
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/meter) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/meter).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `minValue` / `maxValue` | `value` (default `0`) / `min-value` (default `0`) / `max-value` (default `100`) |
+| `formatOptions` | `format-options` (default `{style: 'percent'}`). Percent style formats the 0–1 ratio; other styles format the raw `value` |
+| `valueLabel` | `value-label` (string or number). `Output` defaults to the formatted value text |
+| `size` | `"sm" \| "md" \| "lg"` (default `"md"`) |
+| `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` (default `"accent"`) |
+| `isDisabled` | `is-disabled` |
+| children / render props | default scoped slot (`percentage`, `valueText`) |
+
+Official Meter / ProgressBar / ProgressCircle expose `value` only (no `onChange`), so this port uses props rather than `v-model`. A visible `Label` is associated via field context (`aria-labelledby`). When there is no visible label, pass `aria-label`.
 
 ## API Reference
 

@@ -3,6 +3,14 @@ title: Slider 滑块
 description: Slider 允许用户在范围内选择一个或多个值。
 ---
 
+## 用法
+
+```tsx
+import { Slider } from "@hero-ui-vue/vue";
+```
+
+<Demo name="slider/Default" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/slider) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -21,14 +29,6 @@ description: Slider 允许用户在范围内选择一个或多个值。
 ::: tip
 刻度与填充方向读取 `document.documentElement.dir`；格式化走 `Intl.NumberFormat` 与可选 `locale`。尚未移植 `I18nProvider` / `isRTL`。
 :::
-
-## 用法
-
-```tsx
-import { Slider } from "@hero-ui-vue/vue";
-```
-
-<Demo name="slider/Default" />
 
 ## 组件结构
 
@@ -346,6 +346,5 @@ Slider 组件实现 ARIA slider 模式，并提供：
 
 ## 相关组件
 
-## 相关组件
 
 - [NumberField](/zh/vue/components/number-field)

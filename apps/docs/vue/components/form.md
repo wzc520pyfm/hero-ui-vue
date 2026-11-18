@@ -3,21 +3,6 @@ title: Form
 description: Wrapper component for form validation and submission handling
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/form) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `onSubmit` / `onInvalid` / `onReset` | `@submit` / `@invalid` / `@reset` |
-| `validationBehavior` | `validationBehavior` (`native` | `aria`) |
-| `render` | extra attrs on `Form` / `as` |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-
 ## Usage
 
 ```tsx
@@ -80,6 +65,21 @@ For grouped fields with shared layout, use [Fieldset](./fieldset) and target `.f
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology for components that ship styles in `@heroui/styles`.
 
 `Form` renders a native `<form>` element without dedicated BEM classes. Apply layout, spacing, and surface styles through `className`. Field appearance and validation states come from child components such as `TextField`, `Input`, `Label`, `Description`, and `FieldError`. For structured multi-field layouts, compose with [Fieldset](./fieldset).
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/form) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `onSubmit` / `onInvalid` / `onReset` | `@submit` / `@invalid` / `@reset` |
+| `validationBehavior` | `validationBehavior` (`native` | `aria`) |
+| `render` | extra attrs on `Form` / `as` |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 
 ## API Reference
 
@@ -179,7 +179,6 @@ Forms are accessible by default when using React Aria components. Key features i
 
 ## Related Components
 
-## Related Components
 
 - [Fieldset](/vue/components/fieldset)
 - [TextField](/vue/components/text-field)

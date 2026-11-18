@@ -44,6 +44,60 @@ export default () => (
 )
 ```
 
+## 示例
+
+### 变体
+
+<Demo name="autocomplete/Variants" />
+
+### 全宽
+
+<Demo name="autocomplete/FullWidth" />
+
+### 带描述
+
+<Demo name="autocomplete/WithDescription" />
+
+### 必填
+
+<Demo name="autocomplete/Required" />
+
+### 禁用
+
+<Demo name="autocomplete/Disabled" />
+
+### 禁用选项
+
+<Demo name="autocomplete/DisabledOptions" />
+
+### 允许空集合
+
+`allowsEmptyCollection` 让列表为空时字段仍然可用。没有公开的 `EmptyState` 组件，空结果使用 `.empty-state`。
+
+<Demo name="autocomplete/AllowsEmpty" />
+
+### 分组
+
+<Demo name="autocomplete/Sections" />
+
+### 多选
+
+<Demo name="autocomplete/Multiple" />
+
+多选时，单独的 `Autocomplete.Value` 会用所选项目的 `textValue` 拼接显示。作用域插槽还提供 `selectedText`、`defaultChildren`、`isPlaceholder` 与 `selectedItems`。
+
+### 受控
+
+<Demo name="autocomplete/Controlled" />
+
+### 受控多选
+
+<Demo name="autocomplete/ControlledMultiple" />
+
+### 受控打开
+
+<Demo name="autocomplete/ControlledOpen" />
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/autocomplete)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
 :::
@@ -65,12 +119,11 @@ Autocomplete 的触发器更接近 Select（`Trigger` / `Value` / `ClearButton` 
 
 ### 尚未移植
 
-用法示例对齐官方多选（值里的标签、secondary 搜索框、空结果文案）。还没有公开的 `EmptyState` 组件；示例使用官方 `.empty-state` / `data-slot="empty-state"`。本轮不做：
+变体到受控打开，以及 `allowsEmptyCollection`，已对齐当前 HeroUI 页面。空集合使用 `.empty-state`（`data-slot="empty-state"`）。本轮仍不做：
 
-- 用法以外的示例：变体、全宽、描述、必填、禁用、禁用选项、允许空集合、分组、受控、受控多选、受控打开、异步过滤、自定义指示器、自定义值、Surface、虚拟化，以及用户 / 地点 / 标签 / 邮件展示
-- 公开 `EmptyState` 组件与集合虚拟化
-- 异步过滤
-- `allowsEmptyCollection`
+- 异步过滤、自定义指示器、自定义值、Surface、虚拟化
+- 用户、地点、标签、邮件展示
+- 公开的 `EmptyState` 组件
 
 ## 相关组件
 

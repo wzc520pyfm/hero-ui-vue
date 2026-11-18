@@ -44,6 +44,72 @@ export default () => (
 )
 ```
 
+## Examples
+
+### Variants
+
+Autocomplete supports `primary` (default, with shadow) and `secondary` (lower emphasis, for surfaces). Multiple values render as tags.
+
+<Demo name="autocomplete/Variants" />
+
+### Full Width
+
+<Demo name="autocomplete/FullWidth" />
+
+### With Description
+
+<Demo name="autocomplete/WithDescription" />
+
+### Required
+
+<Demo name="autocomplete/Required" />
+
+### Disabled
+
+<Demo name="autocomplete/Disabled" />
+
+### With Disabled Options
+
+<Demo name="autocomplete/DisabledOptions" />
+
+### Allows Empty Collection
+
+`allowsEmptyCollection` keeps the field usable when the list is empty. There is no public `EmptyState` component; the empty message uses `.empty-state`.
+
+<Demo name="autocomplete/AllowsEmpty" />
+
+### With Sections
+
+<Demo name="autocomplete/Sections" />
+
+### Multiple Select
+
+<Demo name="autocomplete/Multiple" />
+
+In multiple mode, a bare `Autocomplete.Value` joins each selected item's `textValue`. The scoped slot also receives `selectedText` (that joined string), `defaultChildren`, `isPlaceholder`, and `selectedItems`.
+
+```vue
+<Autocomplete.Value>
+  <template #default="{ isPlaceholder, defaultChildren, selectedText }">
+    {{ isPlaceholder ? defaultChildren : selectedText }}
+  </template>
+</Autocomplete.Value>
+```
+
+For removable tags, render `selectedItems` yourself, as in the example above.
+
+### Controlled
+
+<Demo name="autocomplete/Controlled" />
+
+### Controlled Multiple
+
+<Demo name="autocomplete/ControlledMultiple" />
+
+### Controlled Open State
+
+<Demo name="autocomplete/ControlledOpen" />
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([autocomplete.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/autocomplete.css))
@@ -72,16 +138,15 @@ Autocomplete is closer to Select on the trigger (`Trigger` / `Value` / `ClearBut
 
 ### Not yet ported
 
-The usage demo follows the official multiple-selection example (tags in the value, secondary search field, empty message). There is still no public `EmptyState` component; the demo uses the official `.empty-state` / `data-slot="empty-state"` classes. These official pieces are not in this wave:
+Variants through controlled open state, plus `allowsEmptyCollection`, follow the live HeroUI page. Empty collections use `.empty-state` (`data-slot="empty-state"`). Still out of this wave:
 
-- Example pages beyond the usage demo: Variants, Full Width, With Description, Required, Disabled, With Disabled Options, Allows Empty Collection, With Sections, Controlled, Controlled Multiple, Controlled Open State, Asynchronous Filtering, Custom Indicator, Custom Value, In Surface, Virtualization, and the user / location / tag / email showcases
-- A public `EmptyState` component and collection virtualization
-- Asynchronous filtering
-- `allowsEmptyCollection`
+- Asynchronous filtering, Custom Indicator, Custom Value, In Surface, Virtualization
+- User, location, tag, and email showcases
+- A public `EmptyState` component
 
 ## API Reference
 
-Root props match Select's value / open / field-state model (`v-model`, `v-model:is-open`, `selectionMode`, `disabledKeys`, `fullWidth`, `variant`). `useFilter({ sensitivity: "base" })` returns `{ contains, startsWith, endsWith }` for `Autocomplete.Filter`.
+Root props match Select's value / open / field-state model (`v-model`, `v-model:is-open`, `selectionMode`, `disabledKeys`, `fullWidth`, `variant`, `isRequired`, `isDisabled`, `name`). `allowsEmptyCollection` is accepted so an empty list can stay open; Vue already opens whatever `ListBox` renders. `useFilter({ sensitivity: "base" })` returns `{ contains, startsWith, endsWith }` for `Autocomplete.Filter`.
 
 ## Related Components
 

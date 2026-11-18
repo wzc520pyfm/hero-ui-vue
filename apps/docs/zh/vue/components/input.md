@@ -105,7 +105,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 | `value` + DOM `onChange` | `v-model`（不另发字符串 `@change`） |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `className` / `style` 渲染函数 | `className` 与 `renderStyle`（Vue 会规范化函数形式的 `class` 和 `style`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ## API 参考
@@ -135,12 +135,16 @@ Input 接受所有标准 HTML `<input>` 属性，以及以下 props：
 | `step` | `number \| string` | - | 步进间隔（number 输入） |
 | `fullWidth` | `boolean` | `false` | 是否占满容器宽度 |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体。`primary` 为默认带阴影样式；`secondary` 为低强调无阴影，适用于 Surface 内 |
+| `isInvalid` | `boolean` | - | 将输入标为无效（`data-invalid`、`aria-invalid`）。设置后覆盖 TextField 上下文 |
+| `isRequired` | `boolean` | - | 将输入标为必填。设置后覆盖 `required` 与 TextField 上下文 |
+| `className` | `string \| (state: InputRenderProps) => string` | - | 官方 `className`，可以是渲染函数。Vue 会先规范化函数形式的 `class` |
+| `style` | `StyleValue` | - | Vue 内联样式 |
+| `renderStyle` | `(state: InputRenderProps) => StyleValue` | - | 官方函数形式的 `style`。Vue 会先规范化函数形式的 `style` |
+| `as` | `string \| Component` | `"input"` | 替换渲染元素。默认 `<input>` 是空元素，默认作用域插槽只在 `as` 能容纳子节点时渲染 |
 
-> 校验 props 如 `isInvalid`、`isRequired` 与错误处理，请使用 **[TextField](/zh/vue/components/text-field)** 并将 Input 作为子组件。
+`InputRenderProps`：`isHovered`、`isFocused`、`isFocusVisible`、`isDisabled`、`isInvalid`、`isReadOnly`、`isRequired`。
 
-### 尚未移植
-
-用法与示例章节已对齐官方 Input 页。本轮仍不做：React Aria `Input` 的渲染 prop 子节点（用默认插槽，或在支持的宿主上用 `as`），以及直接写在 `Input` 上的校验 props（`isInvalid` / `isRequired` 留在 `TextField`）。
+> 错误文案仍放在 **[TextField](/zh/vue/components/text-field)** 的 `FieldError` 上。`isInvalid` 与 `isRequired` 也可以直接写在 `Input` 上。当前 HeroUI Input API 表把这两项指向 TextField；React Aria 的 `Input` 接受它们，本移植同样接受。
 
 ## 相关组件
 

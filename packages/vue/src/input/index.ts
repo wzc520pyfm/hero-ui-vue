@@ -5,6 +5,6 @@ export const Input = Object.assign(InputRoot, {
 });
 
 export { InputRoot };
-export type { InputVariant } from "./Input";
+export type { InputRenderProps, InputVariant } from "./Input";
 export { inputVariants } from "@heroui/styles";
 export type { InputVariants } from "@heroui/styles";

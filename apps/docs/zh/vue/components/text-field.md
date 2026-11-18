@@ -141,7 +141,7 @@ TextField 会根据状态自动管理以下 data 属性：
 | 官方 React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange(value: string)` | `v-model` + `@change` |
-| `type` / `minLength` on `TextField` | 写在 `Input` / `TextArea` 上 |
+| `type` / `minLength` / `maxLength` / `pattern` 写在 `TextField` 上 | 转发给 `Input`（`minLength` / `maxLength` 也转发给 `TextArea`），控件自己设置时以其为准 |
 | `children` scoped slot | 默认作用域插槽 |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
@@ -157,8 +157,10 @@ TextField 会根据状态自动管理以下 data 属性：
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `children` | `slot content / scoped slot (TextFieldRenderProps)` | - | 子组件（Label、Input 等）或作用域插槽。 |
-| `class` | `string \| (values: TextFieldRenderProps) => string` | - | 用于样式的 CSS 类，支持渲染 prop。 |
-| `style` | `StyleValue \| ((values: TextFieldRenderProps) => StyleValue)` | - | 行内样式，支持渲染 prop。 |
+| `class` | `string` | - | 与组件样式合并的 Vue class。 |
+| `className` | `string \| (values: TextFieldRenderProps) => string` | - | 官方 `className`，可以是渲染函数。Vue 会先规范化函数形式的 `class`。 |
+| `style` | `StyleValue` | - | Vue 行内样式。 |
+| `renderStyle` | `(values: TextFieldRenderProps) => StyleValue` | - | 官方函数形式的 `style`。Vue 会先规范化函数形式的 `style`。 |
 | `fullWidth` | `boolean` | `false` | TextField 是否占满容器宽度。 |
 | `id` | `string` | - | 元素的唯一 id。 |
 | `render` | `as` prop (element or component) | - | 使用`as` 属性覆盖默认 DOM 元素。|
@@ -194,6 +196,10 @@ TextField 会根据状态自动管理以下 data 属性：
 |------|------|--------|------|
 | `name` | `string` | - | 用于 HTML 表单提交的 input 名称。 |
 | `autoFocus` | `boolean` | - | 是否在挂载时自动聚焦。 |
+| `type` | `string` | - | `Input` 未设置 `type` 时转发给它。 |
+| `minLength` | `number` | - | `Input` / `TextArea` 未设置时转发。 |
+| `maxLength` | `number` | - | `Input` / `TextArea` 未设置时转发。 |
+| `pattern` | `string` | - | `Input` 未设置时转发。 |
 
 #### Accessibility Props
 
@@ -239,13 +245,9 @@ TextField 与以下独立组件配合使用，请直接按需引入并组合：
 | `isFocusWithin` | `boolean` | 是否有任一子元素聚焦。 |
 | `isFocusVisible` | `boolean` | 是否为可见键盘焦点。 |
 
-### 尚未移植
+`className` 与 `renderStyle` 可以是 `TextFieldRenderProps` 的函数。默认作用域插槽收到同一组状态。Vue 会规范化函数形式的 `class` 和 `style`，因此这两个渲染 prop 使用 `className` 与 `renderStyle`。
 
-用法与示例章节已对齐官方 TextField 页。本轮仍不做：
-
-- 写在 `TextField` 根上的 `type`、`minLength`、`maxLength`、`pattern`（请写在 `Input` / `TextArea` 上；官方根组件通过 React Aria 转发）
-- 作为渲染 prop 函数的 `class` / `style`（传字符串 `class`，或读取作用域插槽）
-- `I18nProvider` / 按语言环境格式化输入
+当前 TextField 文档没有 `I18nProvider` 示例，因此本移植不加该示例。
 
 ## 相关案例
 

@@ -12,11 +12,11 @@ import { Description, Input, Label, Surface, TextArea, TextField } from "@hero-u
           We'll never share this with anyone else
         </Description>
       </TextField>
-      <TextField name="email" variant="secondary">
+      <TextField name="email" type="email" variant="secondary">
         <Label>
           Email
         </Label>
-        <Input type="email" class="w-full" placeholder="john@example.com" />
+        <Input class="w-full" placeholder="john@example.com" />
       </TextField>
       <TextField name="bio" variant="secondary">
         <Label>

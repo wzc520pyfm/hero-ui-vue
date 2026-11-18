@@ -37,4 +37,22 @@ describe("Input", () => {
     expect(wrapper.get("input").attributes("data-disabled")).toBe("true");
     expect(wrapper.get("input").attributes("disabled")).toBeDefined();
   });
+
+  it("applies isInvalid and isRequired without a TextField", () => {
+    const wrapper = mount(Input, {
+      props: {
+        isInvalid: true,
+        isRequired: true,
+        className: (state: { isInvalid: boolean }) => (state.isInvalid ? "is-bad" : ""),
+        renderStyle: (state: { isInvalid: boolean }) => (state.isInvalid ? { outline: "1px solid red" } : undefined),
+      },
+    });
+    const el = wrapper.get("input");
+    expect(el.attributes("data-invalid")).toBe("true");
+    expect(el.attributes("aria-invalid")).toBe("true");
+    expect(el.attributes("aria-required")).toBe("true");
+    expect(el.attributes("required")).toBeDefined();
+    expect(el.classes()).toContain("is-bad");
+    expect((el.element as HTMLElement).style.outline).toContain("red");
+  });
 });

@@ -1,4 +1,15 @@
-import { computed, defineComponent, h, inject, onBeforeUnmount, onMounted, ref, useAttrs, type PropType } from "vue";
+import {
+  computed,
+  defineComponent,
+  h,
+  inject,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  useAttrs,
+  type PropType,
+  type StyleValue,
+} from "vue";
 import {
   BehaviorElement,
   toHeroDataAttrs,
@@ -9,11 +20,22 @@ import { inputVariants, type InputVariants } from "@heroui/styles";
 import { useInheritedDisabled, useOptionalField } from "../field";
 import { textFieldContextKey } from "../textfield/context";
 import { comboBoxHostContextKey } from "../combo-box/context";
-import { normalizeClass, omitClass } from "../utils/class-name";
+import { omitClass, resolveUserClass } from "../utils/class-name";
 import { useControllableValue } from "../field";
 import { collectionInputContextKey } from "../selection/host";
 
 export type InputVariant = NonNullable<InputVariants["variant"]>;
+
+/** React Aria `Input` render props, exposed to function `class` / `style` and a non-void `as` slot. */
+export type InputRenderProps = {
+  isHovered: boolean;
+  isFocused: boolean;
+  isFocusVisible: boolean;
+  isDisabled: boolean;
+  isInvalid: boolean;
+  isReadOnly: boolean;
+  isRequired: boolean;
+};
 
 export const Input = defineComponent({
   name: "HeroInput",
@@ -29,7 +51,7 @@ export const Input = defineComponent({
     },
     type: {
       type: String,
-      default: "text",
+      default: undefined,
     },
     modelValue: {
       type: String,
@@ -95,12 +117,48 @@ export const Input = defineComponent({
       type: [Number, String],
       default: undefined,
     },
+    /** Field invalid state. Overrides TextField / collection context when set. */
+    isInvalid: {
+      type: Boolean as PropType<boolean | undefined>,
+      default: undefined,
+    },
+    /** Field required state. Overrides `required` and field context when set. */
+    isRequired: {
+      type: Boolean as PropType<boolean | undefined>,
+      default: undefined,
+    },
+    /**
+     * Official `className`, including a render-prop function.
+     * Vue normalizes a function passed as `class`, so functions use `className`.
+     */
+    className: {
+      type: [String, Array, Object, Function] as PropType<
+        string | unknown[] | Record<string, boolean> | ((state: InputRenderProps) => string)
+      >,
+      default: undefined,
+    },
+    /**
+     * Official function `style`. Object `style` still uses Vue's `style` attribute.
+     * Vue normalizes a function `style` before the component sees it.
+     */
+    renderStyle: {
+      type: Function as PropType<(state: InputRenderProps) => StyleValue>,
+      default: undefined,
+    },
+    /**
+     * Element override. The default `input` is void, so a default slot is only
+     * rendered when `as` accepts children.
+     */
+    as: {
+      type: [String, Object] as PropType<string | object>,
+      default: "input",
+    },
   },
   emits: {
     "update:modelValue": (_value: string) => true,
     "update:value": (_value: string) => true,
   },
-  setup(props, { emit, expose }) {
+  setup(props, { emit, expose, slots }) {
     const attrs = useAttrs();
     const field = useOptionalField();
     const textField = inject(textFieldContextKey, null);
@@ -131,12 +189,18 @@ export const Input = defineComponent({
     const isReadOnly = computed(
       () => props.readOnly ?? collectionInput?.isReadOnly.value ?? field?.isReadOnly.value ?? false,
     );
-    const isRequired = computed(
-      () => props.required ?? collectionInput?.isRequired?.value ?? field?.isRequired.value ?? false,
-    );
-    const isInvalid = computed(
-      () => collectionInput?.isInvalid?.value ?? field?.isInvalid.value ?? false,
-    );
+    const isRequired = computed(() => {
+      if (props.isRequired !== undefined) return props.isRequired;
+      return props.required ?? collectionInput?.isRequired?.value ?? field?.isRequired.value ?? false;
+    });
+    const isInvalid = computed(() => {
+      if (props.isInvalid !== undefined) return props.isInvalid;
+      return collectionInput?.isInvalid?.value ?? field?.isInvalid.value ?? false;
+    });
+    const type = computed(() => props.type ?? textField?.type.value ?? "text");
+    const minLength = computed(() => props.minLength ?? textField?.minLength.value);
+    const maxLength = computed(() => props.maxLength ?? textField?.maxLength.value);
+    const pattern = computed(() => props.pattern ?? textField?.pattern.value);
     // Official fallback order: explicit Input variant, then TextField context, then the
     // ComboBox context variant set on the ComboBox root.
     const variant = computed(
@@ -149,13 +213,29 @@ export const Input = defineComponent({
     const { isHovered, hoverProps } = useHover({ isDisabled });
     const { isFocused, isFocusVisible, focusProps } = useFocusVisible({ isDisabled });
 
+    const renderProps = computed<InputRenderProps>(() => ({
+      isHovered: isHovered.value,
+      isFocused: isFocused.value,
+      isFocusVisible: isFocusVisible.value,
+      isDisabled: isDisabled.value,
+      isInvalid: isInvalid.value,
+      isReadOnly: isReadOnly.value,
+      isRequired: isRequired.value,
+    }));
+
     const className = computed(() =>
       inputVariants({
         variant: variant.value,
         fullWidth: props.fullWidth,
-        class: normalizeClass(attrs.class),
+        class: [resolveUserClass(attrs.class), resolveUserClass(props.className, renderProps.value)]
+          .filter(Boolean)
+          .join(" "),
       }),
     );
+    const style = computed(() => {
+      const extra = props.renderStyle?.(renderProps.value);
+      return extra == null ? attrs.style : [attrs.style, extra];
+    });
 
     const dataAttrs = computed(() =>
       toHeroDataAttrs({
@@ -208,23 +288,28 @@ export const Input = defineComponent({
       focus: () => elRef.value?.focus(),
     });
 
-    return () =>
-      h(BehaviorElement, {
+    return () => {
+      const state = renderProps.value;
+      const acceptsChildren = props.as !== "input";
+      return h(
+        BehaviorElement,
+        {
         ...omitClass(attrs as Record<string, unknown>),
         ...hoverProps,
         ...focusProps,
         ref: setElement,
-        as: "input",
+        as: props.as,
         id: id.value,
         name: name.value,
-        type: props.type,
+        type: type.value,
         class: className.value,
+        style: style.value as StyleValue | undefined,
         value: value.value,
         placeholder: props.placeholder,
         autocomplete: props.autoComplete,
-        maxlength: props.maxLength,
-        minlength: props.minLength,
-        pattern: props.pattern,
+        maxlength: maxLength.value,
+        minlength: minLength.value,
+        pattern: pattern.value,
         min: props.min,
         max: props.max,
         step: props.step,
@@ -248,6 +333,9 @@ export const Input = defineComponent({
           const native = attrs.onFocus as ((event: FocusEvent) => void) | undefined;
           native?.(event);
         },
-      });
+      },
+        acceptsChildren ? () => slots.default?.(state) : undefined,
+      );
+    };
   },
 });

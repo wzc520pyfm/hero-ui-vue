@@ -2,10 +2,10 @@
 import { Input, Label, TextField } from "@hero-ui-vue/vue";
 </script>
 <template>
-    <TextField class="w-full max-w-64" name="email">
+    <TextField class="w-full max-w-64" name="email" type="email">
       <Label>
         Email
       </Label>
-      <Input type="email" placeholder="Enter your email" />
+      <Input placeholder="Enter your email" />
     </TextField>
 </template>

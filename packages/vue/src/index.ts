@@ -113,7 +113,7 @@ export { I18nProvider, useLocale, useI18n, resolveLocale, localeDirection } from
 export type { I18nContext, TextDirection } from "./i18n";
 
 export { Input } from "./input";
-export type { InputVariant } from "./input";
+export type { InputRenderProps, InputVariant } from "./input";
 
 export { TextArea } from "./textarea";
 export type { TextAreaVariant } from "./textarea";

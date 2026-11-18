@@ -9,11 +9,11 @@ import { FieldError, Input, Label, TextField } from "@hero-ui-vue/vue";
         </Label>
         <Input placeholder="John" />
       </TextField>
-      <TextField full-width is-invalid is-required name="password">
+      <TextField full-width is-invalid is-required name="password" type="password">
         <Label>
           Password
         </Label>
-        <Input type="password" />
+        <Input />
         <FieldError>
           Password must be longer than 8 characters
         </FieldError>

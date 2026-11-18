@@ -5,10 +5,6 @@ description: 可组合的颜色选择器，在多个颜色组件间同步颜色�
 
 ## 用法
 
-```tsx
-import { ColorArea, ColorPicker, ColorSlider, ColorSwatch, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-picker/Basic" />
 
 ## 解剖结构

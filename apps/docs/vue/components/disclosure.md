@@ -5,10 +5,6 @@ description: A disclosure is a collapsible section with a header containing a he
 
 ## Usage
 
-```tsx
-import { Disclosure } from "@hero-ui-vue/vue";
-```
-
 <Demo name="disclosure/Basic" />
 
 ## Anatomy

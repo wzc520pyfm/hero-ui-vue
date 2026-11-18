@@ -5,10 +5,6 @@ description: Displays validation error messages for form fields
 
 ## Usage
 
-```tsx
-import { FieldError } from "@hero-ui-vue/vue";
-```
-
 <Demo name="field-error/Basic" />
 
 The FieldError component displays validation error messages for form fields. It automatically appears when the parent field is marked as invalid and provides smooth opacity transitions.

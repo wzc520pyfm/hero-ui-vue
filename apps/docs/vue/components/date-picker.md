@@ -5,10 +5,6 @@ description: A composable date picker that combines DateField, Calendar, and a p
 
 ## Usage
 
-```tsx
-import { Calendar, DateField, DatePicker, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="date-picker/Basic" />
 
 ## Anatomy

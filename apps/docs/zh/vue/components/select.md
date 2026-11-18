@@ -5,10 +5,6 @@ description: 选择器展示可折叠的选项列表，并允许用户选择其�
 
 ## 用法
 
-```tsx
-import { ListBox, Select } from "@hero-ui-vue/vue";
-```
-
 <Demo name="select/Basic" />
 
 ## 解剖结构

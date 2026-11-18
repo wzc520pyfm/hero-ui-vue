@@ -5,10 +5,6 @@ description: 列表框展示一组选项，并允许用户选择其中一项或�
 
 ## 用法
 
-```tsx
-import { Avatar, Description, Label, ListBox } from "@hero-ui-vue/vue";
-```
-
 <Demo name="list-box/Basic" />
 
 ## 解剖结构

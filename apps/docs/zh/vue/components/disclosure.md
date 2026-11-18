@@ -5,10 +5,6 @@ description: 可折叠区块，包含标题、触发按钮与内容面板
 
 ## 用法
 
-```tsx
-import { Disclosure } from "@hero-ui-vue/vue";
-```
-
 <Demo name="disclosure/Basic" />
 
 ::: info

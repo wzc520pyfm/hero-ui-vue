@@ -5,10 +5,6 @@ description: A visual preview of a color value with accessibility support
 
 ## Usage
 
-```tsx
-import { ColorSwatch } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-swatch/Basic" />
 
 ## Examples

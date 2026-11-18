@@ -5,10 +5,6 @@ description: A tag group is a focusable list of labels, categories, keywords, or
 
 ## Usage
 
-```tsx
-import { Tag, TagGroup } from "@hero-ui-vue/vue";
-```
-
 <Demo name="tag-group/Basic" />
 
 ## Anatomy

@@ -5,10 +5,6 @@ description: 下拉菜单展示一组用户可选择的操作或选项
 
 ## 用法
 
-```tsx
-import { Button, Dropdown } from "@hero-ui-vue/vue";
-```
-
 <Demo name="dropdown/Basic" />
 
 ## 解剖结构

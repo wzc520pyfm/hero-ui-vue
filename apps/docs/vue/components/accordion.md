@@ -5,10 +5,6 @@ description: A collapsible content panel for organizing information in a compact
 
 ## Usage
 
-```tsx
-import { Accordion } from "@hero-ui-vue/vue";
-```
-
 <Demo name="accordion/Basic" />
 
 ## Anatomy

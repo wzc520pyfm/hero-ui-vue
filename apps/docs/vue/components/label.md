@@ -5,10 +5,6 @@ description: Renders an accessible label associated with form controls
 
 ## Usage
 
-```tsx
-import { Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="label/Basic" />
 
 ## Examples

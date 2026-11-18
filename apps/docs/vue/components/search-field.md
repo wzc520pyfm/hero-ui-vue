@@ -5,10 +5,6 @@ description: Search input field with clear button and search icon
 
 ## Usage
 
-```tsx
-import { SearchField } from "@hero-ui-vue/vue";
-```
-
 <Demo name="search-field/Basic" />
 
 ## Anatomy

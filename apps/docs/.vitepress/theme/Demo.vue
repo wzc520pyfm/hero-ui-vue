@@ -1,7 +1,19 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onUnmounted, ref, watchEffect, type Component } from "vue";
+import { computed, defineAsyncComponent, onUnmounted, ref, shallowRef, watch, watchEffect, type Component } from "vue";
 import { useData } from "vitepress";
 import { highlightCode } from "./highlight";
+import { copyText } from "./chrome/copy-text";
+import { demoControlCatalog } from "./chrome/demo-control-catalog";
+import {
+  applyPropsToSource,
+  getChangedProps,
+  getInitialControlValues,
+  setControlValue,
+  type DemoControlValue,
+  type DemoControlValues,
+} from "./chrome/demo-controls";
+import { chromeCopy } from "./chrome/chrome-copy";
+import DemoControlsPanel from "./components/DemoControlsPanel.vue";
 
 const props = defineProps<{ name: string }>();
 
@@ -16,15 +28,13 @@ function findKey(record: Record<string, unknown>): string | undefined {
   return Object.keys(record).find((key) => key.endsWith(suffix));
 }
 
-const Comp = computed<Component | null>(() => {
-  const key = findKey(modules);
-  if (!key) return null;
-  return defineAsyncComponent(modules[key] as () => Promise<{ default: Component }>);
-});
+const Comp = shallowRef<Component | null>(null);
 
 const source = ref("");
 const expanded = ref(false);
 const copied = ref(false);
+const controlsOpen = ref(false);
+const controlValues = ref<DemoControlValues>({});
 let copiedTimer: ReturnType<typeof setTimeout> | null = null;
 
 const { lang } = useData();
@@ -34,6 +44,30 @@ const labels = computed(() =>
     ? { view: "查看代码", hide: "收起代码", copy: "复制", copied: "已复制" }
     : { view: "View code", hide: "Hide code", copy: "Copy", copied: "Copied" },
 );
+const controlsCopy = computed(() => chromeCopy(isZh.value));
+const controls = computed(() => demoControlCatalog[props.name]);
+const controlsId = computed(() => `demo-controls-${props.name.replace(/[^a-z0-9]+/gi, "-")}`);
+const changedProps = computed(() =>
+  controls.value ? getChangedProps(controls.value, controlValues.value) : {},
+);
+const displayedSource = computed(() =>
+  controls.value ? applyPropsToSource(source.value, changedProps.value) : source.value,
+);
+const controlsDirty = computed(() => {
+  if (!controls.value) return false;
+  const initial = getInitialControlValues(controls.value);
+  return Object.keys(controlValues.value).some((name) => controlValues.value[name] !== initial[name]);
+});
+
+function setControl(name: string, value: DemoControlValue) {
+  if (!controls.value) return;
+  controlValues.value = setControlValue(controls.value, controlValues.value, name, value);
+}
+
+function resetControls() {
+  if (!controls.value) return;
+  controlValues.value = getInitialControlValues(controls.value);
+}
 
 function blockPlaceholderHash(event: MouseEvent) {
   const anchor = (event.target as HTMLElement | null)?.closest?.("a");
@@ -43,12 +77,23 @@ function blockPlaceholderHash(event: MouseEvent) {
 const lineCount = computed(() => (source.value ? source.value.split("\n").length : 0));
 const collapsible = computed(() => lineCount.value > 5);
 const highlighted = computed(() => {
-  if (!source.value) return "";
-  return highlightCode(source.value)
+  if (!displayedSource.value) return "";
+  return highlightCode(displayedSource.value)
     .split("\n")
     .map((line) => `<span class="line">${line || " "}</span>`)
     .join("");
 });
+
+watch(
+  () => props.name,
+  (name) => {
+    const key = Object.keys(modules).find((item) => item.endsWith(`/${name}.vue`));
+    Comp.value = key ? defineAsyncComponent(modules[key] as () => Promise<{ default: Component }>) : null;
+    const controls = demoControlCatalog[name];
+    controlValues.value = controls ? getInitialControlValues(controls) : {};
+  },
+  { immediate: true },
+);
 
 watchEffect(async () => {
   const key = findKey(sources);
@@ -61,27 +106,8 @@ watchEffect(async () => {
 });
 
 async function copySource() {
-  if (!source.value) return;
-  let copiedOk = false;
-  try {
-    await navigator.clipboard.writeText(source.value);
-    copiedOk = true;
-  } catch {
-    // Fallback for non-secure contexts. A false return is a failed copy.
-    const area = document.createElement("textarea");
-    area.value = source.value;
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    try {
-      copiedOk = document.execCommand("copy") === true;
-    } catch {
-      copiedOk = false;
-    }
-    area.remove();
-  }
-  if (!copiedOk) return;
+  if (!displayedSource.value) return;
+  if (!(await copyText(displayedSource.value))) return;
   copied.value = true;
   if (copiedTimer) clearTimeout(copiedTimer);
   copiedTimer = setTimeout(() => {
@@ -100,9 +126,45 @@ onUnmounted(() => {
   <!-- Official demo frame: tinted stage, page-colored preview, peeking source. -->
   <div class="hero-demo not-prose">
     <div class="hero-demo__frame">
-      <div class="hero-demo__preview" @click.capture="blockPlaceholderHash">
-        <component :is="Comp" v-if="Comp" />
-        <p v-else class="hero-demo__missing">Missing demo: {{ name }}</p>
+      <div
+        class="hero-demo__preview"
+        :data-controls-open="controls && controlsOpen ? 'true' : undefined"
+        @click.capture="blockPlaceholderHash"
+      >
+        <template v-if="controls">
+          <div class="docs-demo-stage">
+            <div class="docs-demo-stage__demo">
+              <component :is="Comp" v-if="Comp" v-bind="changedProps" />
+              <p v-else class="hero-demo__missing">Missing demo: {{ name }}</p>
+            </div>
+            <DemoControlsPanel
+              class="docs-demo-stage__panel"
+              :controls="controls"
+              :values="controlValues"
+              :is-open="controlsOpen"
+              :is-dirty="controlsDirty"
+              :is-zh="isZh"
+              :id="controlsId"
+              @change="setControl"
+              @reset="resetControls"
+            />
+          </div>
+          <button
+            type="button"
+            class="docs-demo-controls-toggle"
+            :aria-controls="controlsId"
+            :aria-expanded="controlsOpen"
+            :aria-label="controlsOpen ? controlsCopy.controlsHide : controlsCopy.controlsShow"
+            :data-open="controlsOpen || undefined"
+            @click="controlsOpen = !controlsOpen"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h16"/><circle cx="18" cy="12" r="2"/></svg>
+          </button>
+        </template>
+        <template v-else>
+          <component :is="Comp" v-if="Comp" />
+          <p v-else class="hero-demo__missing">Missing demo: {{ name }}</p>
+        </template>
       </div>
       <div v-if="source" class="hero-demo__code" :class="{ collapsed: collapsible && !expanded }">
         <div class="hero-demo__code-actions">

@@ -5,10 +5,6 @@ description: Modal dialog for critical confirmations requiring user attention an
 
 ## Usage
 
-```tsx
-import { AlertDialog } from "@hero-ui-vue/vue";
-```
-
 <Demo name="alert-dialog/Default" />
 
 ## Anatomy

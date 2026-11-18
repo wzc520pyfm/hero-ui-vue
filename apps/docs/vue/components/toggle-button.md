@@ -5,9 +5,6 @@ description: An interactive toggle control for on/off or selected/unselected sta
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="toggle-button/Basic" />
 
 

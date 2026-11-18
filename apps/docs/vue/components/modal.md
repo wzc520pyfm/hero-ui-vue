@@ -5,10 +5,6 @@ description: Dialog overlay for focused user interactions and important content
 
 ## Usage
 
-```tsx
-import { Modal } from "@hero-ui-vue/vue";
-```
-
 <Demo name="modal/Default" />
 
 ## Anatomy

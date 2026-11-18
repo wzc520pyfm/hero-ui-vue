@@ -5,10 +5,6 @@ description: A list of color swatches that allows users to select a color from a
 
 ## Usage
 
-```tsx
-import { ColorSwatchPicker, parseColor } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-swatch-picker/Basic" />
 
 ## Anatomy

@@ -7,6 +7,8 @@ import DocToc from "./components/DocToc.vue";
 import DocFooter from "./components/DocFooter.vue";
 import DocPageNav from "./components/DocPageNav.vue";
 import SearchModal from "./components/SearchModal.vue";
+import PageActions from "./components/PageActions.vue";
+import ResourceLinks from "./components/ResourceLinks.vue";
 import { withBase } from "vitepress";
 
 const { page, frontmatter, theme, lang } = useData();
@@ -65,8 +67,12 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
               <div class="doc-page-head__text">
                 <h1>{{ page.title }}</h1>
                 <p class="doc-page-desc">{{ frontmatter.description }}</p>
+                <ResourceLinks variant="chips" :is-zh="isZh" />
               </div>
-              <DocPageNav />
+              <div class="doc-page-tools">
+                <PageActions />
+                <DocPageNav />
+              </div>
             </header>
             <Content />
           </article>

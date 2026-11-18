@@ -5,10 +5,6 @@ description: 将相关输入控件与前后缀元素组合，以增强表单字�
 
 ## 用法
 
-```tsx
-import { InputGroup } from "@hero-ui-vue/vue";
-```
-
 <Demo name="input-group/Default" />
 
 ::: info

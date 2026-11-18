@@ -5,9 +5,6 @@ description: Display a stacked or grid group of avatars with overflow counting
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="avatar-group/Basic" />
 
 

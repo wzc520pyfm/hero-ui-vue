@@ -5,10 +5,6 @@ description: A 2D color picker that allows users to select colors from a gradien
 
 ## Usage
 
-```tsx
-import { ColorArea } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-area/Basic" />
 
 ## Anatomy

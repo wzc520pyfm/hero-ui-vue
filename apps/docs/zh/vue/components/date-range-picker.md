@@ -5,10 +5,6 @@ description: 组合 DateField、RangeCalendar 与弹出层的日期范围选择�
 
 ## 用法
 
-```tsx
-import { DateField, DateRangePicker, Label, RangeCalendar } from "@hero-ui-vue/vue";
-```
-
 <Demo name="date-range-picker/Basic" />
 
 ## 解剖结构

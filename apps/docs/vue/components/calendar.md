@@ -5,10 +5,6 @@ description: A calendar displays one or more date grids and allows a user to sel
 
 ## Usage
 
-```tsx
-import { Calendar } from "@hero-ui-vue/vue";
-```
-
 <Demo name="calendar/Basic" />
 
 ## Anatomy

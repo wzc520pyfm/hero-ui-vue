@@ -5,9 +5,6 @@ description: 用于展示等待或处理中状态的加载指示组件。
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="spinner/Basic" />
 
 

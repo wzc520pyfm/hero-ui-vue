@@ -5,9 +5,6 @@ description: Displays a small indicator positioned relative to another element, 
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="badge/Basic" />
 
 

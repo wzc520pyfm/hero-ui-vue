@@ -5,10 +5,6 @@ description: A dropdown displays a list of actions or options that a user can ch
 
 ## Usage
 
-```tsx
-import { Button, Dropdown } from "@hero-ui-vue/vue";
-```
-
 <Demo name="dropdown/Basic" />
 
 ## Anatomy

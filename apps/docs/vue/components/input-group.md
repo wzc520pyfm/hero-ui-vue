@@ -5,10 +5,6 @@ description: Group related input controls with prefix and suffix elements for en
 
 ## Usage
 
-```tsx
-import { InputGroup } from "@hero-ui-vue/vue";
-```
-
 <Demo name="input-group/Default" />
 
 ## Anatomy

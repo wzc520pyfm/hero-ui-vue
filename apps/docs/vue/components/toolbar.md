@@ -5,10 +5,6 @@ description: A container for interactive controls with arrow key navigation.
 
 ## Usage
 
-```tsx
-import { Toolbar } from "@hero-ui-vue/vue";
-```
-
 <Demo name="toolbar/Basic" />
 
 ## Examples

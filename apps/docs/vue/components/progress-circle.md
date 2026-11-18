@@ -5,10 +5,6 @@ description: A circular progress indicator that shows determinate or indetermina
 
 ## Usage
 
-```tsx
-import { ProgressCircle } from "@hero-ui-vue/vue";
-```
-
 <Demo name="progress-circle/Basic" />
 
 ## Anatomy

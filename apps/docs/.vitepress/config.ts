@@ -1,4 +1,5 @@
 import { defineConfig, type DefaultTheme } from "vitepress";
+import { appearanceBootScript } from "./theme/chrome/boot-script";
 
 const enSidebar: DefaultTheme.Sidebar = [
   {
@@ -371,6 +372,7 @@ export default defineConfig({
   description: "Vue 3 port of Hero UI v3, using official @heroui/styles",
   base: "/docs/",
   lang: "en-US",
+  head: [["script", {}, appearanceBootScript]],
   ignoreDeadLinks: true,
   lastUpdated: true,
   cleanUrls: true,

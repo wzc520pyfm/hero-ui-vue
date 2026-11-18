@@ -5,9 +5,6 @@ description: 提供表面级样式与子组件上下文的容器组件。
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="surface/Basic" />
 
 

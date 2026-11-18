@@ -5,10 +5,6 @@ description: 在由按钮或任意自定义元素触发后，于 portal 中展�
 
 ## 用法
 
-```tsx
-import { Popover } from "@hero-ui-vue/vue";
-```
-
 <Demo name="popover/Basic" />
 
 ::: info

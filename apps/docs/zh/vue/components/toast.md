@@ -5,10 +5,6 @@ description: 向用户展示临时通知与消息，支持自动消失与可定�
 
 ## 用法
 
-```tsx
-import { toast, Toast } from "@hero-ui-vue/vue";
-```
-
 <Demo name="toast/Default" />
 
 ::: info

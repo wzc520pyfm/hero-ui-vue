@@ -5,10 +5,6 @@ description: 日历展示一个或多个日期网格，并允许用户选择一�
 
 ## 用法
 
-```tsx
-import { Calendar } from "@hero-ui-vue/vue";
-```
-
 <Demo name="calendar/Basic" />
 
 ## 解剖结构

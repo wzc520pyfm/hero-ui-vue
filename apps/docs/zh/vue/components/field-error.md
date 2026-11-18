@@ -5,10 +5,6 @@ description: 展示表单字段校验错误消息
 
 ## 用法
 
-```tsx
-import { FieldError } from "@hero-ui-vue/vue";
-```
-
 <Demo name="field-error/Basic" />
 
 FieldError 组件展示表单字段的校验错误消息。当父字段标记为无效时自动显示，并提供平滑的透明度过渡。

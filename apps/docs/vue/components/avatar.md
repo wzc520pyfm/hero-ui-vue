@@ -5,9 +5,6 @@ description: Display user profile images with customizable fallback content
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="avatar/Basic" />
 
 

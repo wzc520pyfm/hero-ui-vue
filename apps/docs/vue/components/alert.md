@@ -5,9 +5,6 @@ description: Display important messages and notifications to users with status i
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="alert/Basic" />
 
 

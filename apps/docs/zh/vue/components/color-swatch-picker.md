@@ -5,10 +5,6 @@ description: 允许用户从预置调色板中选择颜色的 swatch 列表
 
 ## 用法
 
-```tsx
-import { ColorSwatchPicker, parseColor } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-swatch-picker/Basic" />
 
 ## 解剖结构

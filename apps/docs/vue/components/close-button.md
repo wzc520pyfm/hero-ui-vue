@@ -5,9 +5,6 @@ description: Button component for closing dialogs, modals, or dismissing content
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="close-button/Default" />
 
 

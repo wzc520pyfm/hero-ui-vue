@@ -5,10 +5,6 @@ description: A checkbox group component for managing multiple checkbox selection
 
 ## Usage
 
-```tsx
-import { CheckboxGroup, Checkbox, Label, Description } from "@hero-ui-vue/vue";
-```
-
 <Demo name="checkbox-group/Basic" />
 
 ## Anatomy

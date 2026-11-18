@@ -5,10 +5,6 @@ description: A color slider allows users to adjust an individual channel of a co
 
 ## Usage
 
-```tsx
-import { ColorSlider, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-slider/Basic" />
 
 ## Anatomy

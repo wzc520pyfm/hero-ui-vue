@@ -5,10 +5,6 @@ description: 将相关表单控件与图例、描述和操作组合在一起
 
 ## 用法
 
-```tsx
-import { Fieldset } from "@hero-ui-vue/vue";
-```
-
 <Demo name="fieldset/Basic" />
 
 ::: info

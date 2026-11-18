@@ -5,10 +5,6 @@ description: 日期字段允许用户通过分段输入来输入和编辑日期�
 
 ## 用法
 
-```tsx
-import { DateField, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="date-field/Basic" />
 
 ## 解剖结构

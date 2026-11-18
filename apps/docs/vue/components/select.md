@@ -5,10 +5,6 @@ description: A select displays a collapsible list of options and allows a user t
 
 ## Usage
 
-```tsx
-import { ListBox, Select } from "@hero-ui-vue/vue";
-```
-
 <Demo name="select/Basic" />
 
 ## Anatomy

@@ -5,10 +5,6 @@ description: 用于从列表中选择单个选项的单选组。
 
 ## 用法
 
-```tsx
-import { RadioGroup, Radio } from "@hero-ui-vue/vue";
-```
-
 <Demo name="radio-group/Basic" />
 
 ::: info

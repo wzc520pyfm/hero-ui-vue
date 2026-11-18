@@ -5,10 +5,6 @@ description: 颜色输入字段，支持标签、描述与验证
 
 ## 用法
 
-```tsx
-import { ColorField, ColorSwatch, parseColor } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-field/Basic" />
 
 ## 解剖结构

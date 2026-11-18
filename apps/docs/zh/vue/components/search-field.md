@@ -5,10 +5,6 @@ description: 搜索输入字段，包含清除按钮与搜索图标。
 
 ## 用法
 
-```tsx
-import { SearchField } from "@hero-ui-vue/vue";
-```
-
 <Demo name="search-field/Basic" />
 
 ::: info

@@ -5,10 +5,6 @@ description: 环形进度指示器，用于展示确定或不确定的进度。
 
 ## 用法
 
-```tsx
-import { ProgressCircle } from "@hero-ui-vue/vue";
-```
-
 <Demo name="progress-circle/Basic" />
 
 ::: info

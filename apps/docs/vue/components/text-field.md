@@ -5,10 +5,6 @@ description: Composition-friendly text fields with labels, descriptions, and inl
 
 ## Usage
 
-```tsx
-import { TextField } from "@hero-ui-vue/vue";
-```
-
 <Demo name="textfield/Basic" />
 
 ## Anatomy

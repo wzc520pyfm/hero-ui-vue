@@ -5,9 +5,6 @@ description: Small informational badges for displaying labels, statuses, and cat
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="chip/Basic" />
 
 

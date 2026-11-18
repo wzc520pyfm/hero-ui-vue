@@ -5,10 +5,6 @@ description: 用于管理多个复选框选择的复选框组组件
 
 ## 用法
 
-```tsx
-import { CheckboxGroup, Checkbox, Label, Description } from "@hero-ui-vue/vue";
-```
-
 <Demo name="checkbox-group/Basic" />
 
 ::: info

@@ -5,10 +5,6 @@ description: Displays informative text when users hover over or focus on an elem
 
 ## Usage
 
-```tsx
-import { Tooltip } from "@hero-ui-vue/vue";
-```
-
 <Demo name="tooltip/Basic" />
 
 ## Anatomy

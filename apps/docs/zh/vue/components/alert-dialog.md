@@ -5,10 +5,6 @@ description: 用于关键确认操作的模态对话框，需要用户关注并�
 
 ## 用法
 
-```tsx
-import { AlertDialog } from "@hero-ui-vue/vue";
-```
-
 <Demo name="alert-dialog/Default" />
 
 ::: info

@@ -5,10 +5,6 @@ description: 二维颜色选择器，允许用户从渐变区域中选择颜色
 
 ## 用法
 
-```tsx
-import { ColorArea } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-area/Basic" />
 
 ## 解剖结构

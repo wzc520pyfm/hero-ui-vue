@@ -5,10 +5,6 @@ description: Primitive multiline text input component that accepts standard HTML
 
 ## Usage
 
-```tsx
-import { TextArea } from "@hero-ui-vue/vue";
-```
-
 <Demo name="textarea/Basic" />
 
 <Callout>

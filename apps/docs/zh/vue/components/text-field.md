@@ -5,10 +5,6 @@ description: 便于组合的文本字段，包含标签、说明与内联校验�
 
 ## 用法
 
-```tsx
-import { TextField } from "@hero-ui-vue/vue";
-```
-
 <Demo name="textfield/Basic" />
 
 ## 组件结构

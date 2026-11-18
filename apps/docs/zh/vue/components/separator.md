@@ -5,9 +5,6 @@ description: 在内容区块之间进行视觉分隔。
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="separator/Basic" />
 
 

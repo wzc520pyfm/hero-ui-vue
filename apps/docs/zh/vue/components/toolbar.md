@@ -5,10 +5,6 @@ description: 用于承载可交互控件的容器，并支持方向键导航。
 
 ## 用法
 
-```tsx
-import { Toolbar } from "@hero-ui-vue/vue";
-```
-
 <Demo name="toolbar/Basic" />
 
 ## 示例

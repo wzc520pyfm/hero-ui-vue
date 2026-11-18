@@ -5,10 +5,6 @@ description: Radio group for selecting a single option from a list
 
 ## Usage
 
-```tsx
-import { RadioGroup, Radio } from "@hero-ui-vue/vue";
-```
-
 <Demo name="radio-group/Basic" />
 
 ## Anatomy

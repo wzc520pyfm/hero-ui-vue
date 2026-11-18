@@ -5,10 +5,6 @@ description: 支持原生滚动吸附、分段展开和嵌套的滑动面板
 
 ## 用法
 
-```tsx
-import { Sheet } from "@hero-ui-vue/vue";
-```
-
 <Demo name="sheet/Basic" />
 
 ::: info

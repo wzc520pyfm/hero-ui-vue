@@ -5,10 +5,6 @@ description: A composable color picker that synchronizes color value between mul
 
 ## Usage
 
-```tsx
-import { ColorArea, ColorPicker, ColorSlider, ColorSwatch, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-picker/Basic" />
 
 ## Anatomy

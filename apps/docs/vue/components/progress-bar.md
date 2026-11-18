@@ -5,10 +5,6 @@ description: A progress bar shows either determinate or indeterminate progress o
 
 ## Usage
 
-```tsx
-import { ProgressBar, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="progress-bar/Basic" />
 
 ## Anatomy

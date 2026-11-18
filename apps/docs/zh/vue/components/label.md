@@ -5,10 +5,6 @@ description: 渲染与表单控件关联的无障碍标签。
 
 ## 用法
 
-```tsx
-import { Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="label/Basic" />
 
 ## 示例

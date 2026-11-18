@@ -5,9 +5,6 @@ description: Flexible container component for grouping related content and actio
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="card/Default" />
 
 

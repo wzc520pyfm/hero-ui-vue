@@ -5,9 +5,6 @@ description: Groups multiple ToggleButtons into a unified control, allowing user
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="toggle-button-group/Basic" />
 
 

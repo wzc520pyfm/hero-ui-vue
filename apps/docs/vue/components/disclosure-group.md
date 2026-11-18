@@ -5,10 +5,6 @@ description: Container that manages multiple Disclosure items with coordinated e
 
 ## Usage
 
-```tsx
-import { DisclosureGroup } from "@hero-ui-vue/vue";
-```
-
 <Demo name="disclosure-group/Basic" />
 
 ## Anatomy

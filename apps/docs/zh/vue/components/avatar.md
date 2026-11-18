@@ -5,9 +5,6 @@ description: 显示用户头像，支持自定义 fallback 内容
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="avatar/Basic" />
 
 

@@ -5,10 +5,6 @@ description: Group related form controls with legends, descriptions, and actions
 
 ## Usage
 
-```tsx
-import { Fieldset } from "@hero-ui-vue/vue";
-```
-
 <Demo name="fieldset/Basic" />
 
 ## Anatomy

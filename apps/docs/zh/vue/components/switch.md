@@ -5,10 +5,6 @@ description: 用于布尔状态的开关组件。
 
 ## 用法
 
-```tsx
-import { Switch, SwitchGroup, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="switch/Basic" />
 
 ::: info

@@ -5,9 +5,6 @@ description: 通过阴影提示可滚动溢出内容，并根据滚动位置自�
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="scroll-shadow/Default" />
 
 

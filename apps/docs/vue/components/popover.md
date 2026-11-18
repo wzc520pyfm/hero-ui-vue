@@ -5,10 +5,6 @@ description: Displays rich content in a portal triggered by a button or any cust
 
 ## Usage
 
-```tsx
-import { Popover } from "@hero-ui-vue/vue";
-```
-
 <Demo name="popover/Basic" />
 
 ## Anatomy

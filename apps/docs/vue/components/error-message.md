@@ -5,10 +5,6 @@ description: A low-level error message component for displaying errors
 
 ## Usage
 
-```tsx
-import { ErrorMessage } from "@hero-ui-vue/vue";
-```
-
 <Demo name="error-message/Basic" />
 
 `ErrorMessage` is a low-level component built on React Aria's `Text` component with an `errorMessage` slot. It's designed for displaying error messages in **non-form components** such as `TagGroup`, `Calendar`, and other collection-based components.

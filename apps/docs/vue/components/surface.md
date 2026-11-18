@@ -5,9 +5,6 @@ description: Container component that provides surface-level styling and context
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="surface/Basic" />
 
 

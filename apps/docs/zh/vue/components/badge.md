@@ -5,9 +5,6 @@ description: 相对其他元素定位的小型指示器，常用于通知数量�
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="badge/Basic" />
 
 

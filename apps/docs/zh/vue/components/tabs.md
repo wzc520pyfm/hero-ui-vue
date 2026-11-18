@@ -5,10 +5,6 @@ description: 将内容组织为多个区块，并允许用户在其间切换
 
 ## 用法
 
-```tsx
-import { Tabs } from "@hero-ui-vue/vue";
-```
-
 <Demo name="tabs/Basic" />
 
 ::: info

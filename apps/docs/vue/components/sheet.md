@@ -5,10 +5,6 @@ description: Swipeable overlay with native scroll snapping, partial positions, a
 
 ## Usage
 
-```tsx
-import { Sheet } from "@hero-ui-vue/vue";
-```
-
 <Demo name="sheet/Basic" />
 
 ## Anatomy

@@ -5,10 +5,6 @@ description: A slider allows a user to select one or more values within a range
 
 ## Usage
 
-```tsx
-import { Slider } from "@hero-ui-vue/vue";
-```
-
 <Demo name="slider/Default" />
 
 ## Anatomy

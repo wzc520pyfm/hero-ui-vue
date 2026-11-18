@@ -5,10 +5,6 @@ description: Slide-out panel for supplementary content and actions
 
 ## Usage
 
-```tsx
-import { Drawer } from "@hero-ui-vue/vue";
-```
-
 <Demo name="drawer/Basic" />
 
 ## Anatomy

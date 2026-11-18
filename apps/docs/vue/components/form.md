@@ -5,10 +5,6 @@ description: Wrapper component for form validation and submission handling
 
 ## Usage
 
-```tsx
-import { Form } from "@hero-ui-vue/vue";
-```
-
 <Demo name="form/Basic" />
 
 ## Anatomy

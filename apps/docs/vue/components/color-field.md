@@ -5,10 +5,6 @@ description: Color input field with labels, descriptions, and validation
 
 ## Usage
 
-```tsx
-import { ColorField, ColorSwatch, parseColor } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-field/Basic" />
 
 ## Anatomy

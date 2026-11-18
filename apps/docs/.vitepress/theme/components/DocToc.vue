@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from "vue";
 import { useData, useRoute } from "vitepress";
+import ResourceLinks from "./ResourceLinks.vue";
+import ProCard from "./ProCard.vue";
 
 interface Heading {
   level: number;
@@ -12,7 +14,8 @@ const headings = shallowRef<Heading[]>([]);
 const active = ref("");
 const open = ref(false);
 const route = useRoute();
-const { theme } = useData();
+const { theme, lang } = useData();
+const isZh = computed(() => route.path.includes("/zh/") || lang.value.startsWith("zh"));
 
 const tocLabel = computed(
   () => (theme.value.outline as { label?: string } | undefined)?.label ?? "On this page",
@@ -91,12 +94,14 @@ function jump(slug: string) {
         :class="{ active: active === heading.slug, sub: heading.level === 3 }"
         @click.prevent="jump(heading.slug)"
       >{{ heading.title }}</a>
+      <ResourceLinks variant="list" :is-zh="isZh" />
+      <ProCard :is-zh="isZh" />
     </div>
   </div>
 
-  <aside v-if="headings.length" class="doc-toc">
+  <aside class="doc-toc">
     <div class="doc-toc__inner">
-      <div class="doc-toc__title" id="toc-title">{{ tocLabel }}</div>
+      <div v-if="headings.length" class="doc-toc__title" id="toc-title">{{ tocLabel }}</div>
       <a
         v-for="heading in headings"
         :key="heading.slug"
@@ -104,6 +109,8 @@ function jump(slug: string) {
         class="doc-toc__link"
         :class="{ active: active === heading.slug, sub: heading.level === 3 }"
       >{{ heading.title }}</a>
+      <ResourceLinks variant="list" :is-zh="isZh" />
+      <ProCard :is-zh="isZh" />
     </div>
   </aside>
 </template>

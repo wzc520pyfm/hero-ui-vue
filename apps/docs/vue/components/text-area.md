@@ -8,7 +8,7 @@ description: Primitive multiline text input component that accepts standard HTML
 <Demo name="textarea/Basic" />
 
 <Callout>
-  For validation, labels, and error messages, see **[TextField](/docs/react/components/text-field)**.
+  <p>For validation, labels, and error messages, see <a href="./text-field"><strong>TextField</strong></a>.</p>
 </Callout>
 
 ## Examples

@@ -1,5 +1,6 @@
 import { defineConfig, type DefaultTheme } from "vitepress";
 import { appearanceBootScript } from "./theme/chrome/boot-script";
+import { docsDarkTheme, docsLightTheme } from "./theme/chrome/docs-shiki-theme";
 
 const enSidebar: DefaultTheme.Sidebar = [
   {
@@ -373,6 +374,10 @@ export default defineConfig({
   base: "/docs/",
   lang: "en-US",
   head: [["script", {}, appearanceBootScript]],
+  markdown: {
+    // Same muted palette as the live HeroUI docs highlighter (not GitHub's theme).
+    theme: { light: docsLightTheme, dark: docsDarkTheme },
+  },
   ignoreDeadLinks: true,
   lastUpdated: true,
   cleanUrls: true,

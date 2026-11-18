@@ -10,6 +10,8 @@ import SearchModal from "./components/SearchModal.vue";
 import PageActions from "./components/PageActions.vue";
 import ResourceLinks from "./components/ResourceLinks.vue";
 import { withBase } from "vitepress";
+import { chromeCopy } from "./chrome/chrome-copy";
+import { sidebarStatus } from "./chrome/sidebar-meta";
 
 const { page, frontmatter, theme, lang } = useData();
 const route = useRoute();
@@ -24,6 +26,8 @@ const searchOpen = ref(false);
 const sidebar = computed(() => (theme.value.sidebar as any) || []);
 const isZh = computed(() => route.path.includes("/zh/") || lang.value.startsWith("zh"));
 const homeHref = computed(() => withBase(isZh.value ? "/zh/vue/" : "/vue/"));
+const copy = computed(() => chromeCopy(isZh.value));
+const pageStatus = computed(() => sidebarStatus(route.path));
 
 function closeMobile() {
   sidebarOpen.value = false;
@@ -64,15 +68,18 @@ onUnmounted(() => window.removeEventListener("keydown", onKey));
         <div class="docs-content-wrap" :class="{ 'has-toc': !isHome }">
           <article class="docs-content vp-doc">
             <header v-if="showPageHead" class="doc-page-head">
-              <div class="doc-page-head__text">
-                <h1>{{ page.title }}</h1>
-                <p class="doc-page-desc">{{ frontmatter.description }}</p>
-                <ResourceLinks variant="chips" :is-zh="isZh" />
+              <div class="doc-page-head__row">
+                <h1>
+                  {{ page.title }}
+                  <span v-if="pageStatus" class="doc-page-status" :data-status="pageStatus">{{ copy.status[pageStatus] }}</span>
+                </h1>
+                <div class="doc-page-tools">
+                  <PageActions />
+                  <DocPageNav />
+                </div>
               </div>
-              <div class="doc-page-tools">
-                <PageActions />
-                <DocPageNav />
-              </div>
+              <p class="doc-page-desc">{{ frontmatter.description }}</p>
+              <ResourceLinks variant="chips" :is-zh="isZh" />
             </header>
             <Content />
           </article>

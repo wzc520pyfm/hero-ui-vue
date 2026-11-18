@@ -5,10 +5,6 @@ description: 范围日历展示一个或多个日期网格，并允许用户选�
 
 ## 用法
 
-```tsx
-import { RangeCalendar } from "@hero-ui-vue/vue";
-```
-
 <Demo name="range-calendar/Basic" />
 
 ## 解剖结构

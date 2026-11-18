@@ -5,10 +5,6 @@ description: 表格以行和列展示结构化数据，支持排序、选择、�
 
 ## 用法
 
-```tsx
-import { Table } from "@hero-ui-vue/vue";
-```
-
 <Demo name="table/Basic" />
 
 ::: info

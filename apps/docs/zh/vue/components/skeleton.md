@@ -5,9 +5,6 @@ description: Skeleton 用于展示加载状态，并预览组件的预期形状�
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="skeleton/Basic" />
 
 

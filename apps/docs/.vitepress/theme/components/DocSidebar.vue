@@ -1,11 +1,18 @@
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
-import { useRoute, withBase } from "vitepress";
+import { useData, useRoute, withBase } from "vitepress";
 import HeroLogo from "./HeroLogo.vue";
+import VersionMenu from "./VersionMenu.vue";
+import FrameworkNote from "./FrameworkNote.vue";
+import { sidebarIcon, sidebarStatus } from "../chrome/sidebar-meta";
+import { chromeCopy } from "../chrome/chrome-copy";
 
 const props = defineProps<{ items: any[]; open: boolean; homeHref: string }>();
 defineEmits<{ close: [] }>();
 const route = useRoute();
+const { lang } = useData();
+const isZh = computed(() => route.path.includes("/zh/") || lang.value.startsWith("zh"));
+const copy = computed(() => chromeCopy(isZh.value));
 
 function normalize(p: string) {
   return p.replace(/\.html$/, "").replace(/\/$/, "/");
@@ -31,9 +38,13 @@ onMounted(() => {
 
 <template>
   <aside class="doc-sidebar" :class="{ open }">
-    <a class="doc-sidebar__logo" :href="homeHref" aria-label="HeroUI home">
-      <HeroLogo :height="22" />
-    </a>
+    <div class="doc-sidebar__brand">
+      <a class="doc-sidebar__logo" :href="homeHref" aria-label="HeroUI home">
+        <HeroLogo :height="22" />
+      </a>
+      <VersionMenu :is-zh="isZh" />
+    </div>
+    <FrameworkNote :is-zh="isZh" />
     <div class="doc-sidebar__viewport" data-docs-sidebar-viewport="">
       <div class="doc-sidebar__inner">
         <div v-for="group in items" :key="group.text" class="sidebar-group">
@@ -49,7 +60,13 @@ onMounted(() => {
                 :class="{ active: isActive(child.link) }"
                 :data-active="isActive(child.link) ? 'true' : undefined"
                 @click="$emit('close')"
-              >{{ child.text }}</a>
+              >
+                <svg v-if="sidebarIcon(child.link)" class="sidebar-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <path v-for="(d, index) in sidebarIcon(child.link)" :key="index" :d="d" fill="currentColor" />
+                </svg>
+                <span>{{ child.text }}</span>
+                <span v-if="sidebarStatus(child.link)" class="sidebar-status">{{ copy.status[sidebarStatus(child.link)!] }}</span>
+              </a>
             </div>
             <a
               v-else
@@ -58,7 +75,13 @@ onMounted(() => {
               :class="{ active: isActive(item.link) }"
               :data-active="isActive(item.link) ? 'true' : undefined"
               @click="$emit('close')"
-            >{{ item.text }}</a>
+            >
+              <svg v-if="sidebarIcon(item.link)" class="sidebar-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path v-for="(d, index) in sidebarIcon(item.link)" :key="index" :d="d" fill="currentColor" />
+              </svg>
+              <span>{{ item.text }}</span>
+              <span v-if="sidebarStatus(item.link)" class="sidebar-status">{{ copy.status[sidebarStatus(item.link)!] }}</span>
+            </a>
           </template>
         </div>
       </div>

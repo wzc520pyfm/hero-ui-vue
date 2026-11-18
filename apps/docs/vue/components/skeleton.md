@@ -5,9 +5,6 @@ description: Skeleton is a placeholder to show a loading state and the expected 
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="skeleton/Basic" />
 
 

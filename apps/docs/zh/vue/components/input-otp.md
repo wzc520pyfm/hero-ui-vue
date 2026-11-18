@@ -5,10 +5,6 @@ description: 用于验证码与安全认证的一次性密码输入组件
 
 ## 用法
 
-```tsx
-import { InputOTP } from "@hero-ui-vue/vue";
-```
-
 <Demo name="input-otp/Basic" />
 
 ::: info

@@ -5,10 +5,6 @@ description: Tables display structured data in rows and columns with support for
 
 ## Usage
 
-```tsx
-import { Table } from "@hero-ui-vue/vue";
-```
-
 <Demo name="table/Basic" />
 
 ## Anatomy

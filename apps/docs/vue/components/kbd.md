@@ -5,9 +5,6 @@ description: Display keyboard shortcuts and key combinations
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="kbd/Basic" />
 
 

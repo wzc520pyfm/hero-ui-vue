@@ -5,9 +5,6 @@ description: 将多个 ToggleButton 组合为统一控件，允许用户选择�
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="toggle-button-group/Basic" />
 
 

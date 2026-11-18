@@ -5,9 +5,6 @@ description: Group related buttons together with consistent styling and spacing
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="button-group/Basic" />
 
 

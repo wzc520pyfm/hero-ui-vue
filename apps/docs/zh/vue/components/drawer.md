@@ -5,10 +5,6 @@ description: 用于补充内容与操作的滑出面板
 
 ## 用法
 
-```tsx
-import { Drawer } from "@hero-ui-vue/vue";
-```
-
 <Demo name="drawer/Basic" />
 
 ::: info

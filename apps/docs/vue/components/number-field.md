@@ -5,10 +5,6 @@ description: Number input fields with increment/decrement buttons, validation, a
 
 ## Usage
 
-```tsx
-import { NumberField } from "@hero-ui-vue/vue";
-```
-
 <Demo name="number-field/Basic" />
 
 ## Anatomy

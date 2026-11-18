@@ -5,10 +5,6 @@ description: Meter 表示已知范围内的数量，或一个比例值。
 
 ## 用法
 
-```tsx
-import { Meter, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="meter/Basic" />
 
 ::: info

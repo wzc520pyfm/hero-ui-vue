@@ -5,10 +5,6 @@ description: Navigation breadcrumbs showing the current page's location within a
 
 ## Usage
 
-```tsx
-import { Breadcrumbs } from "@hero-ui-vue/vue";
-```
-
 <Demo name="breadcrumbs/Basic" />
 
 ## Anatomy

@@ -5,10 +5,6 @@ description: Checkboxes allow users to select multiple items from a list of indi
 
 ## Usage
 
-```tsx
-import { Checkbox } from "@hero-ui-vue/vue";
-```
-
 <Demo name="checkbox/Basic" />
 
 ## Anatomy

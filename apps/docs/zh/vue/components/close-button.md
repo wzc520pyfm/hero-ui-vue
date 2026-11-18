@@ -5,9 +5,6 @@ description: 用于关闭对话框、模态框或 dismiss 内容的按钮组件
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="close-button/Default" />
 
 

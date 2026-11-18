@@ -5,10 +5,6 @@ description: 可组合的页码链接、上一页 / 下一页按钮与省略号�
 
 ## 用法
 
-```tsx
-import { Pagination } from "@hero-ui-vue/vue";
-```
-
 <Demo name="pagination/Basic" />
 
 ::: info

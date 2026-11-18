@@ -5,10 +5,6 @@ description: A date field allows a user to enter and edit a date value using seg
 
 ## Usage
 
-```tsx
-import { DateField, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="date-field/Basic" />
 
 ## Anatomy

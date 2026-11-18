@@ -5,10 +5,6 @@ description: 时间字段允许用户通过分段输入来输入和编辑时间�
 
 ## 用法
 
-```tsx
-import { Label, TimeField } from "@hero-ui-vue/vue";
-```
-
 <Demo name="time-field/Basic" />
 
 ## 解剖结构

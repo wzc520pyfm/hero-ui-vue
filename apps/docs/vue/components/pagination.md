@@ -5,10 +5,6 @@ description: Page navigation with composable page links, previous/next buttons, 
 
 ## Usage
 
-```tsx
-import { Pagination } from "@hero-ui-vue/vue";
-```
-
 <Demo name="pagination/Basic" />
 
 ## Anatomy

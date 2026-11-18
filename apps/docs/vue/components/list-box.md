@@ -5,10 +5,6 @@ description: A listbox displays a list of options and allows a user to select on
 
 ## Usage
 
-```tsx
-import { Avatar, Description, Label, ListBox } from "@hero-ui-vue/vue";
-```
-
 <Demo name="list-box/Basic" />
 
 ## Anatomy

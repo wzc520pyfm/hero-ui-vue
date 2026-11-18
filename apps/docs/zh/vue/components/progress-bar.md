@@ -5,10 +5,6 @@ description: 进度条用于展示某项操作随时间变化的确定或不确�
 
 ## 用法
 
-```tsx
-import { ProgressBar, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="progress-bar/Basic" />
 
 ::: info

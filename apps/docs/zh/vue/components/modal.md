@@ -5,10 +5,6 @@ description: 用于聚焦用户交互与重要内容的对话框遮罩层。
 
 ## 用法
 
-```tsx
-import { Modal } from "@hero-ui-vue/vue";
-```
-
 <Demo name="modal/Default" />
 
 ::: info

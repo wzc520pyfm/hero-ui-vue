@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { Label, Meter } from "@hero-ui-vue/vue";
+defineOptions({ inheritAttrs: false });
 </script>
 
 <template>
-  <Meter :value="60" class="w-96">
+  <Meter class="w-96" :value="60" v-bind="$attrs">
     <Label>Storage</Label>
     <Meter.Output />
     <Meter.Track>

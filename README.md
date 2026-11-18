@@ -51,7 +51,18 @@ Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/sty
 
 Select、Autocomplete、Dropdown、日期时间、颜色、浮层和 Table 已有后续实现。本批表单控件的中英文档见 `/docs/vue/components/` 与 `/docs/zh/vue/components/`。
 
-Wave 16（Input、TextField、Select、Autocomplete、Dropdown）对照的是 live [heroui.com](https://heroui.com/docs/react/components/input) 页面，样式/文档结构参考 `heroui-inc/heroui` `c4b045c36fc6fd7e052eca1142e55c96eebcadc5`（其后的 `e195c930` 只有依赖变更）。live 站点不是那个 SHA。各组件页的 “Not yet ported” 列出了还没做的官方能力和示例。文档壳仍故意不做：版本号、Web/Native、Copy prompt、星标数、Ask AI、Pro 卡片、资源芯片（Figma / Storybook / React Aria / Source / Styles）、侧栏图标与 NEW/UPDATED、高级搜索筛选、交互式 props 面板、设计主题（亮/暗以外）、以及官方把 import 收进同一个预览代码框（本站保持 Usage 代码块 + 预览框）。
+Wave 16（Input、TextField、Select、Autocomplete、Dropdown）对照的是 live [heroui.com](https://heroui.com/docs/react/components/input) 页面，样式/文档结构参考 `heroui-inc/heroui` `c4b045c36fc6fd7e052eca1142e55c96eebcadc5`（其后的 `e195c930` 只有依赖变更）。live 站点不是那个 SHA。各组件页的 “Not yet ported” 列出了还没做的官方能力和示例。
+
+文档壳已尽量对齐官方 docs chrome，并保持 VitePress。下面这些不是本站的产品，只做了诚实的近似：
+
+- 版本菜单显示本移植所跟踪的 HeroUI 样式 `v3.2.7`，并链到官方 React v3 / v2 文档。这里没有第二套 Vue 版本。
+- Web 是当前表面。Native 不会切到一个空的 Vue Native 产品；它说明本仓库没有 Native 表面，并链到官方 HeroUI Native 文档。
+- Copy prompt 复制的是面向本 Vue 移植的提示词。Ask AI 不托管 HeroUI 文档助手，只提供复制提示词，或在 ChatGPT / Claude 中打开本页。不安装 `@heroui/react-mcp`。
+- GitHub 星标指向本仓库。仓库保持 private 时，公开 API 读不到星标，按钮只显示图标，不编造数字。
+- Pro 卡片和搜索里的 Pro 筛选都链到官方 HeroUI Pro / React 文档，本站不提供结账、注册或邮件收集。
+- 资源芯片里的 Figma、Storybook、React Aria、样式源码链到官方；Source 链到本仓库的 Vue 实现。
+- 设计主题使用官方预设的 CSS 变量。鲜艳调色板是提高饱和度的近似；完整主题编辑器在 heroui.com。
+- 带 props 面板的示例与官方注册了 controls 的示例一致。Usage 里单独的 import 代码块已收进预览框。
 
 社区移植（[rysinal/hero-ui-vue](https://github.com/rysinal/hero-ui-vue)、[heroui-vue/heroui-vue](https://github.com/heroui-vue/heroui-vue)）仅作参考，不是本仓基线。
 

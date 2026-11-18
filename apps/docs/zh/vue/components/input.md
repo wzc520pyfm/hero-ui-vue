@@ -5,10 +5,6 @@ description: 接受标准 HTML 属性的原生单行文本输入组件
 
 ## 用法
 
-```tsx
-import { Input } from "@hero-ui-vue/vue";
-```
-
 <Demo name="input/Basic" />
 
 <Callout>

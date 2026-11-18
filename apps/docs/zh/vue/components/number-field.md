@@ -5,10 +5,6 @@ description: 数字输入字段，包含增减按钮、校验与国际化格式�
 
 ## 用法
 
-```tsx
-import { NumberField } from "@hero-ui-vue/vue";
-```
-
 <Demo name="number-field/Basic" />
 
 ::: info

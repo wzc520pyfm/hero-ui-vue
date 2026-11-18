@@ -5,10 +5,6 @@ description: A composable date range picker that combines DateField, RangeCalend
 
 ## Usage
 
-```tsx
-import { DateField, DateRangePicker, Label, RangeCalendar } from "@hero-ui-vue/vue";
-```
-
 <Demo name="date-range-picker/Basic" />
 
 ## Anatomy

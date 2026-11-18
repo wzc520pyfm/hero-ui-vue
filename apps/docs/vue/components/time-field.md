@@ -5,10 +5,6 @@ description: A time field allows a user to enter and edit a time value using seg
 
 ## Usage
 
-```tsx
-import { Label, TimeField } from "@hero-ui-vue/vue";
-```
-
 <Demo name="time-field/Basic" />
 
 ## Anatomy

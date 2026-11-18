@@ -5,10 +5,6 @@ description: 用于表单校验与提交处理的包裹组件
 
 ## 用法
 
-```tsx
-import { Form } from "@hero-ui-vue/vue";
-```
-
 <Demo name="form/Basic" />
 
 ::: info

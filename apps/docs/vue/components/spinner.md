@@ -5,9 +5,6 @@ description: A loading indicator component to show pending states
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="spinner/Basic" />
 
 

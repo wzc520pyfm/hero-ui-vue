@@ -5,10 +5,6 @@ description: A toggle switch component for boolean states
 
 ## Usage
 
-```tsx
-import { Switch, SwitchGroup, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="switch/Basic" />
 
 ## Anatomy

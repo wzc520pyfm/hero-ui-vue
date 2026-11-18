@@ -5,9 +5,6 @@ description: 灵活容器组件，用于分组相关内容与操作
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="card/Default" />
 
 

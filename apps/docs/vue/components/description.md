@@ -5,10 +5,6 @@ description: Provides supplementary text for form fields and other components
 
 ## Usage
 
-```tsx
-import { Description } from "@hero-ui-vue/vue";
-```
-
 <Demo name="description/Basic" />
 
 ## Examples

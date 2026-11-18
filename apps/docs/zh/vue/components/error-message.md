@@ -5,10 +5,6 @@ description: 用于展示错误的底层错误消息组件
 
 ## 用法
 
-```tsx
-import { ErrorMessage } from "@hero-ui-vue/vue";
-```
-
 <Demo name="error-message/Basic" />
 
 `ErrorMessage` 是基于 React Aria `Text` 组件、`errorMessage` slot 的底层组件，用于在 **非表单组件**（如 `TagGroup`、`Calendar` 及其他集合类组件）中展示错误消息。

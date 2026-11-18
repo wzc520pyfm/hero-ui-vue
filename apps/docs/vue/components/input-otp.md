@@ -5,10 +5,6 @@ description: A one-time password input component for verification codes and secu
 
 ## Usage
 
-```tsx
-import { InputOTP } from "@hero-ui-vue/vue";
-```
-
 <Demo name="input-otp/Basic" />
 
 ## Anatomy

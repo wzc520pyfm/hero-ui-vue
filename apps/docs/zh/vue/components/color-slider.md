@@ -5,10 +5,6 @@ description: 颜色滑块允许用户调整颜色值的单个通道
 
 ## 用法
 
-```tsx
-import { ColorSlider, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-slider/Basic" />
 
 ## 解剖结构

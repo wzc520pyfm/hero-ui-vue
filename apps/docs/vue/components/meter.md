@@ -5,10 +5,6 @@ description: A meter represents a quantity within a known range, or a fractional
 
 ## Usage
 
-```tsx
-import { Meter, Label } from "@hero-ui-vue/vue";
-```
-
 <Demo name="meter/Basic" />
 
 ## Anatomy

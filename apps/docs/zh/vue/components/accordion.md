@@ -5,10 +5,6 @@ description: 在紧凑空间中组织信息的可折叠内容面板
 
 ## 用法
 
-```tsx
-import { Accordion } from "@hero-ui-vue/vue";
-```
-
 <Demo name="accordion/Basic" />
 
 ::: info

@@ -5,10 +5,6 @@ description: 标签组是一组可聚焦的标签、分类、关键词或过滤�
 
 ## 用法
 
-```tsx
-import { Tag, TagGroup } from "@hero-ui-vue/vue";
-```
-
 <Demo name="tag-group/Basic" />
 
 ## 解剖结构

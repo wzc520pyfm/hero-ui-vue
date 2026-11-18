@@ -5,10 +5,6 @@ description: Primitive single-line text input component that accepts standard HT
 
 ## Usage
 
-```tsx
-import { Input } from "@hero-ui-vue/vue";
-```
-
 <Demo name="input/Basic" />
 
 <Callout>

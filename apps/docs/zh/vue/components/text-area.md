@@ -5,10 +5,6 @@ description: 原语级多行文本输入组件，可接受标准 HTML 属性。
 
 ## 用法
 
-```tsx
-import { TextArea } from "@hero-ui-vue/vue";
-```
-
 <Demo name="textarea/Basic" />
 
 <Callout>

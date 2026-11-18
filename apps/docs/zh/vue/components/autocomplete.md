@@ -5,10 +5,6 @@ description: 自动完成是可搜索的选择器，会从列表中过滤选项
 
 ## 用法
 
-```tsx
-import { Autocomplete, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
-```
-
 <Demo name="autocomplete/Basic" />
 
 ## 解剖结构

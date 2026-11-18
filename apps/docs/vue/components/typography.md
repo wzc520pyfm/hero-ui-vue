@@ -5,9 +5,6 @@ description: A semantic typography primitive for headings, body copy, and inline
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="typography/Default" />
 
 

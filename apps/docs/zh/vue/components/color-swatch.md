@@ -5,10 +5,6 @@ description: 颜色值的视觉预览，并提供无障碍支持
 
 ## 用法
 
-```tsx
-import { ColorSwatch } from "@hero-ui-vue/vue";
-```
-
 <Demo name="color-swatch/Basic" />
 
 ## 示例

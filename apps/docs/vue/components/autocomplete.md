@@ -5,10 +5,6 @@ description: An autocomplete is a searchable select that filters options from a 
 
 ## Usage
 
-```tsx
-import { Autocomplete, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
-```
-
 <Demo name="autocomplete/Basic" />
 
 ## Anatomy

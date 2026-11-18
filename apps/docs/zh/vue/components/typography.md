@@ -5,9 +5,6 @@ description: 面向标题、正文与行内代码的语义化排版原语，基�
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="typography/Default" />
 
 

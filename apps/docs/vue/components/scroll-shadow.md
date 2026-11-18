@@ -5,9 +5,6 @@ description: Apply visual shadows to indicate scrollable content overflow with a
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="scroll-shadow/Default" />
 
 

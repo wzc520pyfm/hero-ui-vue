@@ -5,9 +5,6 @@ description: Visually divide content sections
 
 ## Usage
 
-```tsx
-```
-
 <Demo name="separator/Basic" />
 
 

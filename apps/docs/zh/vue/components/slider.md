@@ -5,10 +5,6 @@ description: Slider 允许用户在范围内选择一个或多个值。
 
 ## 用法
 
-```tsx
-import { Slider } from "@hero-ui-vue/vue";
-```
-
 <Demo name="slider/Default" />
 
 ::: info

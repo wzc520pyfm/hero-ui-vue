@@ -5,9 +5,6 @@ description: 将相关按钮组合在一起，保持一致的样式与间距
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="button-group/Basic" />
 
 

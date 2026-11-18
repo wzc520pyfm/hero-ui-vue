@@ -5,10 +5,6 @@ description: 当用户悬停或聚焦某个元素时，展示提示性文本。
 
 ## 用法
 
-```tsx
-import { Tooltip } from "@hero-ui-vue/vue";
-```
-
 <Demo name="tooltip/Basic" />
 
 ::: info

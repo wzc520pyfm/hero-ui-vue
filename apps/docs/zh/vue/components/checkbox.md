@@ -5,10 +5,6 @@ description: 复选框允许用户从列表中选择多项，或标记单个项�
 
 ## 用法
 
-```tsx
-import { Checkbox } from "@hero-ui-vue/vue";
-```
-
 <Demo name="checkbox/Basic" />
 
 ::: info

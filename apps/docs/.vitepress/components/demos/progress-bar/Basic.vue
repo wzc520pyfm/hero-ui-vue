@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { Label, ProgressBar } from "@hero-ui-vue/vue";
+defineOptions({ inheritAttrs: false });
 </script>
 
 <template>
-  <ProgressBar :value="60" class="w-96">
+  <ProgressBar class="w-96" :value="60" v-bind="$attrs">
     <Label>Loading</Label>
     <ProgressBar.Output />
     <ProgressBar.Track>

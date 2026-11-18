@@ -5,9 +5,6 @@ description: 展示键盘快捷键与按键组合
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="kbd/Basic" />
 
 

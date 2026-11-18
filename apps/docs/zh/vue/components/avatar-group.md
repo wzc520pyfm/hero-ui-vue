@@ -5,9 +5,6 @@ description: 以叠放或网格展示多个头像，并支持溢出计数
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="avatar-group/Basic" />
 
 

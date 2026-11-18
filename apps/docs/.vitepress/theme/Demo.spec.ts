@@ -64,6 +64,19 @@ describe("Demo copy", () => {
     wrapper.unmount();
   });
 
+  it("writes the selected prop into the printed source", async () => {
+    const wrapper = mount(Demo, { props: { name: "button/Basic" }, attachTo: document.body });
+    await flushPromises();
+    await vi.waitFor(() => {
+      expect(wrapper.get(".hero-demo__copy").exists()).toBe(true);
+    });
+    await wrapper.get(".docs-demo-controls-toggle").trigger("click");
+    await wrapper.get("select[aria-label='variant']").setValue("secondary");
+    await flushPromises();
+    expect(wrapper.get(".hero-demo__code").text()).toContain('variant="secondary"');
+    wrapper.unmount();
+  });
+
   it("clears the copied timer on unmount", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });

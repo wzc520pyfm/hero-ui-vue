@@ -5,9 +5,6 @@ description: 用于在开启/关闭或已选中/未选中状态之间切换的�
 
 ## 用法
 
-```tsx
-```
-
 <Demo name="toggle-button/Basic" />
 
 

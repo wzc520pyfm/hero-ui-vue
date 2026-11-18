@@ -5,10 +5,6 @@ description: 统一管理多个 Disclosure 展开状态的容器
 
 ## 用法
 
-```tsx
-import { DisclosureGroup } from "@hero-ui-vue/vue";
-```
-
 <Demo name="disclosure-group/Basic" />
 
 ::: info

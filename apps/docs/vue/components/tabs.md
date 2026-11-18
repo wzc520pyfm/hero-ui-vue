@@ -5,10 +5,6 @@ description: Tabs organize content into multiple sections and allow users to nav
 
 ## Usage
 
-```tsx
-import { Tabs } from "@hero-ui-vue/vue";
-```
-
 <Demo name="tabs/Basic" />
 
 ## Anatomy

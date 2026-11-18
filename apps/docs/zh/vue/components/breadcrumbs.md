@@ -5,10 +5,6 @@ description: 显示当前页面在层级结构中位置的导航面包屑
 
 ## 用法
 
-```tsx
-import { Breadcrumbs } from "@hero-ui-vue/vue";
-```
-
 <Demo name="breadcrumbs/Basic" />
 
 ::: info

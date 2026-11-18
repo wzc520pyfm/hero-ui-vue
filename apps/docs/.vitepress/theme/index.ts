@@ -3,6 +3,7 @@ import { Toast } from "@hero-ui-vue/vue";
 import { h, watch } from "vue";
 import Layout from "./Layout.vue";
 import Demo from "./Demo.vue";
+import { applyStoredAppearance } from "./chrome/appearance";
 import "./style.css";
 
 function syncHeroTheme() {
@@ -18,6 +19,7 @@ export default {
   enhanceApp({ app, router }) {
     app.component("Demo", Demo);
     if (typeof window !== "undefined") {
+      applyStoredAppearance();
       syncHeroTheme();
       const observer = new MutationObserver(syncHeroTheme);
       observer.observe(document.documentElement, {

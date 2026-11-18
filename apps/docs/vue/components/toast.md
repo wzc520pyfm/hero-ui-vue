@@ -5,10 +5,6 @@ description: Display temporary notifications and messages to users with automati
 
 ## Usage
 
-```tsx
-import { toast, Toast } from "@hero-ui-vue/vue";
-```
-
 <Demo name="toast/Default" />
 
 ## Anatomy

@@ -5,10 +5,6 @@ description: A range calendar displays one or more date grids and allows a user 
 
 ## Usage
 
-```tsx
-import { RangeCalendar } from "@hero-ui-vue/vue";
-```
-
 <Demo name="range-calendar/Basic" />
 
 ## Anatomy

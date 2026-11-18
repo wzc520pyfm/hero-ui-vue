@@ -5,6 +5,8 @@ import {
   h,
   inject,
   onBeforeUnmount,
+  onMounted,
+  onUpdated,
   provide,
   ref,
   Teleport,
@@ -54,6 +56,7 @@ type MenuItemRecord = {
   textValue: string;
   disabled: boolean;
   el: HTMLElement | null;
+  activate: () => void;
 };
 
 type DropdownMenuContext = {
@@ -64,7 +67,7 @@ type DropdownMenuContext = {
   isSelected: (key: Key) => boolean;
   isItemDisabled: (key: Key) => boolean;
   select: (key: Key) => void;
-  action: (key: Key) => void;
+  action: (key: Key, options?: { close?: boolean }) => void;
   focusItem: (key: Key) => void;
   registerItem: (item: MenuItemRecord) => () => void;
   items: () => MenuItemRecord[];
@@ -148,15 +151,74 @@ export const DropdownTrigger = defineComponent({
         if (mode.value === "press") root?.toggle();
       },
     });
+    const { isFocusVisible, focusProps } = useFocusVisible({ isDisabled });
+    // A `display: contents` wrapper is not a reliable event target: happy-dom
+    // sometimes does not bubble pointer events through it, so a Button trigger
+    // never opens. Listen on the button element itself.
+    let wrapsButton = false;
+    let hostEl: HTMLElement | null = null;
+    let bound: HTMLElement | null = null;
+    let detachPress = () => {};
+    function handledOnButton(event: Event) {
+      // The button listener already ran. Ignore the bubbled copy so the menu
+      // toggles once. A press whose target is the contents wrapper itself
+      // (tests, or a hit on the host) still runs here.
+      if (!wrapsButton || bound == null || event.currentTarget === bound) return false;
+      const target = event.target;
+      return target instanceof Node && bound.contains(target);
+    }
     function onPointerdown(event: PointerEvent) {
+      if (handledOnButton(event)) return;
       (pressProps as { onPointerdown: (event: PointerEvent) => void }).onPointerdown(event);
       if (mode.value !== "longPress") return;
       longPressTimer = setTimeout(() => root?.open(), 500);
     }
     function onPointerup(event: PointerEvent) {
+      if (handledOnButton(event)) return;
       (pressProps as { onPointerup: (event: PointerEvent) => void }).onPointerup(event);
       clearTimeout(longPressTimer);
     }
+    function detachButtonPress() {
+      detachPress();
+      detachPress = () => {};
+      bound = null;
+    }
+    function attachButtonPress(target: HTMLElement) {
+      if (bound === target) return;
+      detachButtonPress();
+      const cancel = (event: PointerEvent) => {
+        clearTimeout(longPressTimer);
+        pressProps.onPointercancel(event);
+      };
+      target.addEventListener("pointerdown", onPointerdown);
+      target.addEventListener("pointerup", onPointerup);
+      target.addEventListener("pointercancel", cancel);
+      target.addEventListener("keydown", pressProps.onKeydown);
+      target.addEventListener("keyup", pressProps.onKeyup);
+      bound = target;
+      detachPress = () => {
+        target.removeEventListener("pointerdown", onPointerdown);
+        target.removeEventListener("pointerup", onPointerup);
+        target.removeEventListener("pointercancel", cancel);
+        target.removeEventListener("keydown", pressProps.onKeydown);
+        target.removeEventListener("keyup", pressProps.onKeyup);
+      };
+    }
+    function syncPressTarget() {
+      const node = hostEl;
+      if (!(node instanceof HTMLElement)) return;
+      const button = wrapsButton ? node.querySelector("button") : null;
+      const target = button instanceof HTMLElement ? button : node;
+      if (root) root.triggerEl.value = target;
+      if (wrapsButton && button instanceof HTMLElement) attachButtonPress(button);
+      else detachButtonPress();
+    }
+    onMounted(syncPressTarget);
+    onUpdated(syncPressTarget);
+    onBeforeUnmount(() => {
+      clearTimeout(longPressTimer);
+      detachButtonPress();
+    });
     return () => {
       const children = slots.default?.() ?? [];
       // Official usage puts the HeroUI Button itself in the menu trigger, so the
@@ -164,7 +226,7 @@ export const DropdownTrigger = defineComponent({
       // Trigger, but a wrapper box would scale on :active in addition to the
       // button. `display: contents` leaves one painted control.
       const flat = flattenVNodes(children);
-      const wrapsButton =
+      wrapsButton =
         flat.length === 1 &&
         (flat[0].type === "button" ||
           (typeof flat[0].type === "object" &&
@@ -183,21 +245,34 @@ export const DropdownTrigger = defineComponent({
         {
           ...omitClass(attrs as Record<string, unknown>),
           ...pressProps,
+          ...(wrapsButton ? {} : focusProps),
           onPointerdown,
           onPointerup,
-          onPointercancel: () => clearTimeout(longPressTimer),
+          onPointercancel: (event: PointerEvent) => {
+            if (handledOnButton(event)) return;
+            clearTimeout(longPressTimer);
+            pressProps.onPointercancel(event);
+          },
+          onKeydown: (event: KeyboardEvent) => {
+            if (handledOnButton(event)) return;
+            pressProps.onKeydown(event);
+          },
+          onKeyup: (event: KeyboardEvent) => {
+            if (handledOnButton(event)) return;
+            pressProps.onKeyup(event);
+          },
           class: slotsRoot.trigger({ class: normalizeClass(attrs.class) }),
           style: wrapsButton ? { display: "contents" } : undefined,
+          role: wrapsButton ? undefined : "button",
+          tabindex: wrapsButton ? undefined : 0,
           "data-slot": "dropdown-trigger",
-          "data-pressed": isPressed.value ? "true" : undefined,
+          "data-pressed": !wrapsButton && isPressed.value ? "true" : undefined,
+          "data-focus-visible": !wrapsButton && isFocusVisible.value ? "true" : undefined,
           "aria-haspopup": wrapsButton ? undefined : "menu",
           "aria-expanded": wrapsButton ? undefined : expanded,
           ref: (el: unknown) => {
-            const node = el as HTMLElement | null;
-            if (node instanceof HTMLElement && root) {
-              const button = node.querySelector("button") ?? node;
-              root.triggerEl.value = button instanceof HTMLElement ? button : node;
-            }
+            hostEl = el instanceof HTMLElement ? el : null;
+            syncPressTarget();
           },
         },
         rendered,
@@ -358,10 +433,12 @@ export const DropdownMenu = defineComponent({
         else next.add(key);
         selectedKeys.value = next;
       },
-      action(key: Key) {
+      action(key: Key, options?: { close?: boolean }) {
         if (ctx.isItemDisabled(key)) return;
         emit("action", key);
-        if (props.selectionMode === "none" || props.selectionMode === "single") overlay?.close();
+        const close =
+          options?.close ?? (props.selectionMode === "none" || props.selectionMode === "single");
+        if (close) overlay?.close();
       },
       focusItem(key: Key) {
         focusedKey.value = key;
@@ -408,8 +485,12 @@ export const DropdownMenu = defineComponent({
       } else if (event.key === "Enter" || event.key === " ") {
         if (focusedKey.value != null) {
           event.preventDefault();
-          ctx.select(focusedKey.value);
-          ctx.action(focusedKey.value);
+          const item = items.find((entry) => entry.key === focusedKey.value);
+          if (item) item.activate();
+          else {
+            ctx.select(focusedKey.value);
+            ctx.action(focusedKey.value);
+          }
         }
       } else if (event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
         typeahead += event.key.toLowerCase();
@@ -470,6 +551,10 @@ export const DropdownItem = defineComponent({
       textValue: textValue.value,
       disabled: isDisabled.value,
       el: null,
+      activate: () => {
+        menu?.select(key.value);
+        menu?.action(key.value);
+      },
     };
     const unregister = menu?.registerItem(record);
     onBeforeUnmount(() => unregister?.());
@@ -694,8 +779,91 @@ export const DropdownSubmenuTrigger = defineComponent({
 export const DropdownSection = defineComponent({
   name: "HeroDropdownSection",
   inheritAttrs: false,
-  setup(_props, { slots }) {
+  props: {
+    selectionMode: {
+      type: String as PropType<SelectionMode | undefined>,
+      default: undefined,
+    },
+    selectedKeys: {
+      type: [Array, Set, String, Object] as PropType<Selection | Iterable<Key> | undefined>,
+      default: undefined,
+    },
+    defaultSelectedKeys: {
+      type: [Array, Set, String, Object] as PropType<Selection | Iterable<Key> | undefined>,
+      default: undefined,
+    },
+  },
+  emits: {
+    "update:selectedKeys": (_value: Selection) => true,
+    "selection-change": (_value: Selection) => true,
+    selectionChange: (_value: Selection) => true,
+  },
+  setup(props, { emit, slots }) {
     const attrs = useAttrs();
+    const parent = inject(dropdownMenuContextKey, null);
+    const internal = ref<Selection>(normalizeSelection(props.defaultSelectedKeys));
+    const selectedKeys = computed<Selection>({
+      get() {
+        return props.selectedKeys !== undefined
+          ? normalizeSelection(props.selectedKeys)
+          : internal.value;
+      },
+      set(value) {
+        if (props.selectedKeys === undefined) internal.value = value;
+        emit("update:selectedKeys", value);
+        emit("selection-change", value);
+        emit("selectionChange", value);
+      },
+    });
+    // Section selection is independent of Dropdown.Menu selectedKeys.
+    if (parent && props.selectionMode) {
+      const sectionItems: MenuItemRecord[] = [];
+      const mode = computed(() => props.selectionMode as SelectionMode);
+      const section: DropdownMenuContext = {
+        selectionMode: mode,
+        selectedKeys,
+        disabledKeys: parent.disabledKeys,
+        focusedKey: parent.focusedKey,
+        isSelected: (key) =>
+          isKeySelected(
+            selectedKeys.value,
+            key,
+            sectionItems.map((item) => item.key),
+          ),
+        isItemDisabled: parent.isItemDisabled,
+        select(key) {
+          if (parent.isItemDisabled(key) || mode.value === "none") return;
+          if (mode.value === "single") {
+            selectedKeys.value = new Set([key]);
+            return;
+          }
+          const next = new Set(
+            selectedKeys.value === "all"
+              ? sectionItems.map((item) => item.key)
+              : selectedKeys.value,
+          );
+          if (next.has(key)) next.delete(key);
+          else next.add(key);
+          selectedKeys.value = next;
+        },
+        action(key, options) {
+          parent.action(key, { close: false, ...options });
+        },
+        focusItem: parent.focusItem,
+        registerItem(item) {
+          sectionItems.push(item);
+          const unregister = parent.registerItem(item);
+          return () => {
+            const index = sectionItems.indexOf(item);
+            if (index >= 0) sectionItems.splice(index, 1);
+            unregister();
+          };
+        },
+        items: parent.items,
+        closeRoot: parent.closeRoot,
+      };
+      provide(dropdownMenuContextKey, section);
+    }
     return () =>
       h(
         "div",
@@ -704,6 +872,7 @@ export const DropdownSection = defineComponent({
           class: menuSectionVariants({ class: normalizeClass(attrs.class) }),
           "data-slot": "menu-section",
           role: "group",
+          "data-selection-mode": props.selectionMode || undefined,
         },
         slots.default?.(),
       );

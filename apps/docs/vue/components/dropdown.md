@@ -95,6 +95,40 @@ Icon paths match the official Gravity UI glyphs. Vue keeps an explicit `Dropdown
 
 <Demo name="dropdown/LongPress" />
 
+### Single With Custom Indicator
+
+`Dropdown.ItemIndicator`'s scoped slot receives `{ isSelected }`.
+
+<Demo name="dropdown/SingleWithCustomIndicator" />
+
+### With Section Level Selection
+
+`Dropdown.Section` `selection-mode` and `v-model:selected-keys` are independent of `Dropdown.Menu`. Choosing a row in one section does not change the other section, and the menu stays open.
+
+<Demo name="dropdown/WithSectionLevelSelection" />
+
+### With Keyboard Shortcuts
+
+Official `slot="keyboard"` is a React Aria collection slot, not a Vue slot. Render `Kbd` as a normal child of the item. `class="ms-auto"` keeps it on the inline end.
+
+<Demo name="dropdown/WithKeyboardShortcuts" />
+
+### With Custom Submenu Indicator
+
+<Demo name="dropdown/WithCustomSubmenuIndicator" />
+
+### Custom Trigger
+
+A trigger that is not a single `Button` stays a real box (`role="button"`, `tabindex="0"`) so an avatar can open the menu. Icon paths are the Gravity UI glyphs, inlined.
+
+<Demo name="dropdown/CustomTrigger" />
+
+## Customization
+
+### Tailwind CSS
+
+<Demo name="dropdown/CustomStyles" />
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([dropdown.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/dropdown.css), [menu-item.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/menu-item.css))
@@ -119,17 +153,15 @@ The root only manages open state. Selection and actions live on `Dropdown.Menu`,
 | Menu `onAction` | `@action` |
 | `Dropdown.ItemIndicator` `type` | `"checkmark" \| "dot"` (default `"checkmark"`) |
 
-`longPress` is a simplified ~500ms press. The long-press example is on this page. Section-level independently controlled `selectedKeys` is not a separate model. Iconify icon packs are not a dependency; the icon example inlines the Gravity UI paths the official docs use.
+`longPress` is a simplified ~500ms press. The long-press example is on this page. `Dropdown.Section` can own `selectionMode` and `selectedKeys` without writing them onto `Dropdown.Menu`. Iconify is not a dependency; icon examples inline the Gravity UI paths.
 
 `Dropdown.Trigger` stays explicit. When it wraps a single `Button`, the trigger host uses `display: contents` so the button is the only painted control (official usage puts that button directly in the menu trigger). The button then carries `aria-haspopup="menu"` and `aria-expanded`.
 
 ### Not yet ported
 
-Icons, descriptions, disabled items, sections, multiple selection, controlled selection, controlled open state, and the long-press example follow the live HeroUI page. Still out of this wave:
+Custom indicator, section-level selection, keyboard shortcuts, custom submenu indicator, custom trigger, and Tailwind examples follow the live HeroUI page. Iconify is still not a dependency; those icons are inlined Gravity UI paths.
 
-- Single With Custom Indicator, With Section Level Selection, With Keyboard Shortcuts, With Custom Submenu Indicator, Custom Trigger, Tailwind custom styles
-- An Iconify dependency (the icon example inlines Gravity UI paths instead)
-- Per-section selection state that is independent of the menu `selectedKeys`
+There is no remaining Dropdown example from the current HeroUI page in this leftover list.
 
 Official `Dropdown.Popover` `placement` defaults to `"bottom"` (Vue previously defaulted `"bottom start"`). Official React can treat a non-Item child as an implicit trigger; Vue keeps an explicit `Dropdown.Trigger` because the default slot cannot distinguish a trigger from menu content. Do not omit `Dropdown.Trigger`.
 
@@ -152,7 +184,7 @@ Official `Dropdown.Popover` `placement` defaults to `"bottom"` (Vue previously d
 | `selectedKeys` / `defaultSelectedKeys` | `"all" \| Set<Key>` | - | `v-model:selected-keys` |
 | `disabledKeys` | `Iterable<Key>` | - | Disabled item keys |
 
-`none` and `single` close the menu after an action; `multiple` stays open.
+`none` and `single` close the menu after an action; `multiple` stays open. A `Dropdown.Section` with its own `selectionMode` updates only that section and does not close the menu.
 
 ## Related Components
 

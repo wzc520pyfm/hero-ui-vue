@@ -74,7 +74,7 @@ Autocomplete supports `primary` (default, with shadow) and `secondary` (lower em
 
 ### Allows Empty Collection
 
-`allowsEmptyCollection` keeps the field usable when the list is empty. There is no public `EmptyState` component; the empty message uses `.empty-state`.
+`allowsEmptyCollection` keeps the field usable when the list is empty. Render the public `EmptyState` from `ListBox`'s `#empty` slot (React `renderEmptyState`).
 
 <Demo name="autocomplete/AllowsEmpty" />
 
@@ -110,6 +110,34 @@ For removable tags, render `selectedItems` yourself, as in the example above.
 
 <Demo name="autocomplete/ControlledOpen" />
 
+### Asynchronous Filtering
+
+Bind `Autocomplete.Filter` with `:input-value="list.filterText"` and `@input-change="list.setFilterText"`. `useAsyncList` aborts the previous request when the filter text changes. `#empty` maps React `renderEmptyState`.
+
+<Demo name="autocomplete/AsynchronousFiltering" />
+
+### Custom Indicator
+
+<Demo name="autocomplete/CustomIndicator" />
+
+### Custom Value
+
+You can customize the displayed value with the scoped slot. `state.selectedItems` matches the React render prop.
+
+<Demo name="autocomplete/CustomValue" />
+
+### In Surface
+
+When used inside a [Surface](/vue/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
+
+<Demo name="autocomplete/OnSurface" />
+
+## Customization
+
+### Tailwind CSS
+
+<Demo name="autocomplete/CustomStyles" />
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([autocomplete.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/autocomplete.css))
@@ -136,17 +164,20 @@ Autocomplete is closer to Select on the trigger (`Trigger` / `Value` / `ClearBut
 
 `Autocomplete.Trigger` renders a `div` (official Group) so `ClearButton` and tag remove buttons can be real `button`s. A press that starts on `[data-slot="autocomplete-clear-button"]` or `[data-slot="tag-remove-button"]` does not toggle the menu.
 
+`EmptyState` is the public component (`emptyStateVariants`, `data-slot="empty-state"`). Live docs export it from `@heroui/react`; the styles pin already includes `.empty-state`.
+
 ### Not yet ported
 
-Variants through controlled open state, plus `allowsEmptyCollection`, follow the live HeroUI page. Empty collections use `.empty-state` (`data-slot="empty-state"`). Still out of this wave:
+Asynchronous filtering, custom indicator, custom value, in-surface, Tailwind, and `EmptyState` follow the live HeroUI page. Still out of this wave:
 
-- Asynchronous filtering, Custom Indicator, Custom Value, In Surface, Virtualization
-- User, location, tag, and email showcases
-- A public `EmptyState` component
+- Virtualization
+- User, location, tag, and email showcases (the Tailwind example covers removable assignee tags)
 
 ## API Reference
 
-Root props match Select's value / open / field-state model (`v-model`, `v-model:is-open`, `selectionMode`, `disabledKeys`, `fullWidth`, `variant`, `isRequired`, `isDisabled`, `name`). `allowsEmptyCollection` is accepted so an empty list can stay open; Vue already opens whatever `ListBox` renders. `useFilter({ sensitivity: "base" })` returns `{ contains, startsWith, endsWith }` for `Autocomplete.Filter`.
+Root props match Select's value / open / field-state model (`v-model`, `v-model:is-open`, `selectionMode`, `disabledKeys`, `fullWidth`, `variant`, `isRequired`, `isDisabled`, `name`). `allowsEmptyCollection` is accepted so an empty list can stay open. `useFilter({ sensitivity: "base" })` returns `{ contains, startsWith, endsWith }` for `Autocomplete.Filter`.
+
+`Autocomplete.Value` also receives `state.selectedItems`. `useAsyncList()` returns `{ items, filterText, loadingState, isLoading, error, loadMore, setFilterText, reload }`. `ListBox` accepts `items` plus an `#empty` slot (or `renderEmptyState`).
 
 ## Related Components
 

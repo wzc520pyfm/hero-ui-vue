@@ -182,4 +182,41 @@ describe("Autocomplete", () => {
     expect(document.querySelector("[data-slot='autocomplete-popover']")).toBeNull();
     wrapper.unmount();
   });
+
+  it("shows the empty slot when every option is filtered out", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultOpen: true, allowsEmptyCollection: true }, () => [
+              h(Autocomplete.Trigger, () => [
+                h(Autocomplete.Value),
+                h(Autocomplete.Indicator, () => h("span", { "data-testid": "mark" }, "v")),
+              ]),
+              h(Autocomplete.Popover, () =>
+                h(Autocomplete.Filter, { filter: () => false }, () => [
+                  h(SearchField, () => h(SearchField.Input)),
+                  h(
+                    ListBox,
+                    {
+                      "aria-label": "Animals",
+                      renderEmptyState: () => h("div", { class: "empty-state" }, "No results found"),
+                    },
+                    () => h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                  ),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    expect(document.body.textContent).toContain("No results found");
+    const indicator = wrapper.get("[data-slot='autocomplete-indicator']");
+    expect(indicator.text()).toContain("v");
+    expect(indicator.attributes("data-open")).toBe("true");
+    wrapper.unmount();
+  });
 });

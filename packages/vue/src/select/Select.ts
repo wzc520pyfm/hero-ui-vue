@@ -10,7 +10,6 @@ import {
   useAttrs,
   watch,
   type PropType,
-  type VNode,
 } from "vue";
 import {
   BehaviorElement,
@@ -102,6 +101,8 @@ export const SelectRoot = defineComponent({
     autoComplete: { type: String, default: undefined },
     fullWidth: { type: Boolean, default: false },
     variant: { type: String as PropType<SelectVariant>, default: "primary" },
+    /** Vue stand-in for React `render={(props) => <div {...props} />}`. */
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
     onClear: { type: Function as PropType<() => void>, default: undefined },
   },
   emits: {
@@ -228,7 +229,7 @@ export const SelectRoot = defineComponent({
               ]
           : [];
       return h(
-        "div",
+        props.as as string,
         {
           ...omitClass(attrs as Record<string, unknown>),
           class: slotsMap.value.base({ class: normalizeClass(attrs.class) }),
@@ -367,6 +368,7 @@ export const SelectValue = defineComponent({
         isPlaceholder,
         selectedItems: items,
         selectedText,
+        state: { selectedItems: items },
       };
       const children = slots.default?.(renderProps) ?? defaultChildren;
       return h(
@@ -394,17 +396,15 @@ export const SelectIndicator = defineComponent({
       const className = host.slots.value.indicator({ class: normalizeClass(attrs.class) });
       const open = host.isOpen.value ? "true" : undefined;
       if (custom && custom.length) {
-        const first = custom[0] as VNode;
         return h(
-          first.type as never,
+          "span",
           {
-            ...(typeof first.props === "object" && first.props ? first.props : {}),
             ...omitClass(attrs as Record<string, unknown>),
             class: className,
             "data-slot": "select-indicator",
             "data-open": open,
           },
-          first.children as never,
+          custom,
         );
       }
       return ChevronDownIcon({

@@ -4,9 +4,11 @@ import {
   h,
   inject,
   onBeforeUnmount,
+  onMounted,
   provide,
   ref,
   useAttrs,
+  watch,
   type PropType,
 } from "vue";
 import {
@@ -70,6 +72,8 @@ export const ListBoxRoot = defineComponent({
     defaultSelectedKeys: { type: [String, Object, Array] as PropType<Selection | Iterable<Key>>, default: undefined },
     disabledKeys: { type: Object as PropType<Iterable<Key>>, default: undefined },
     variant: { type: String as PropType<ListBoxVariant>, default: "default" },
+    items: { type: Array as PropType<readonly unknown[] | undefined>, default: undefined },
+    renderEmptyState: { type: Function as PropType<(() => unknown) | undefined>, default: undefined },
     "aria-label": { type: String, default: undefined },
     "aria-labelledby": { type: String, default: undefined },
   },
@@ -235,6 +239,14 @@ export const ListBoxRoot = defineComponent({
     provide(listBoxContextKey, ctx);
 
     return () => {
+      const children =
+        props.items !== undefined
+          ? props.items.map((item, index) => slots.default?.({ item, index }))
+          : slots.default?.();
+      const empty =
+        slots.empty || props.renderEmptyState
+          ? h(ListBoxEmpty, () => slots.empty?.() ?? props.renderEmptyState?.())
+          : null;
       return h(
         "div",
         {
@@ -260,7 +272,7 @@ export const ListBoxRoot = defineComponent({
             }
           },
         },
-        slots.default?.(),
+        [children, empty],
       );
     };
   },
@@ -436,9 +448,118 @@ export const ListBoxSection = defineComponent({
   },
 });
 
+const ListBoxEmpty = defineComponent({
+  name: "HeroListBoxEmpty",
+  setup(_props, { slots }) {
+    const list = inject(listBoxContextKey, null);
+    const filter = inject(listFilterContextKey, null);
+    return () => {
+      const records = list?.items() ?? [];
+      const visible = records.filter(
+        (item) => !filter || filter.isVisible(item.textValue, item.key),
+      );
+      if (visible.length > 0) return null;
+      return slots.default?.();
+    };
+  },
+});
+
+/** Vue stand-in for React Aria `Collection`. The default slot receives `{ item, index }`. */
+export const ListBoxCollection = defineComponent({
+  name: "HeroListBoxCollection",
+  inheritAttrs: false,
+  props: {
+    items: { type: Array as PropType<readonly unknown[]>, default: () => [] },
+  },
+  setup(props, { slots }) {
+    return () =>
+      (props.items ?? []).map((item, index) => slots.default?.({ item, index }));
+  },
+});
+
+/**
+ * Vue stand-in for React Aria `ListBoxLoadMoreItem`.
+ * Calls `onLoadMore` when the sentinel intersects the list scroller.
+ */
+export const ListBoxLoadMoreItem = defineComponent({
+  name: "HeroListBoxLoadMoreItem",
+  inheritAttrs: false,
+  props: {
+    isLoading: { type: Boolean, default: false },
+    scrollOffset: { type: Number, default: 0 },
+  },
+  emits: {
+    "load-more": () => true,
+  },
+  setup(props, { emit, slots }) {
+    const attrs = useAttrs();
+    const sentinel = ref<HTMLElement | null>(null);
+    const intersecting = ref(false);
+
+    function trigger() {
+      if (props.isLoading || !intersecting.value) return;
+      emit("load-more");
+    }
+
+    let observer: IntersectionObserver | null = null;
+    onMounted(() => {
+      const el = sentinel.value;
+      if (!el || typeof IntersectionObserver === "undefined") return;
+      const root = scrollParent(el);
+      observer = new IntersectionObserver(
+        (entries) => {
+          intersecting.value = entries.some((entry) => entry.isIntersecting);
+          trigger();
+        },
+        {
+          root,
+          rootMargin: `0px 0px ${props.scrollOffset ?? 0}px 0px`,
+          threshold: 0,
+        },
+      );
+      observer.observe(el);
+    });
+    onBeforeUnmount(() => observer?.disconnect());
+    watch(
+      () => props.isLoading,
+      (loading, was) => {
+        if (was && !loading) trigger();
+      },
+    );
+
+    return () =>
+      h(
+        "div",
+        {
+          ...omitClass(attrs as Record<string, unknown>),
+          class: normalizeClass(attrs.class),
+          role: "option",
+          "aria-selected": "false",
+          "data-slot": "list-box-load-more",
+          "data-loading": props.isLoading ? "true" : undefined,
+          ref: sentinel,
+        },
+        slots.default?.(),
+      );
+  },
+});
+
+function scrollParent(el: HTMLElement): Element | null {
+  let node: HTMLElement | null = el.parentElement;
+  while (node) {
+    const style = typeof getComputedStyle === "function" ? getComputedStyle(node) : undefined;
+    const overflow = `${style?.overflowY ?? ""} ${style?.overflow ?? ""}`;
+    if (/(auto|scroll)/.test(overflow)) return node;
+    node = node.parentElement;
+  }
+  return el.closest("[data-slot='list-box']");
+}
+
 export const ListBox = Object.assign(ListBoxRoot, {
   Root: ListBoxRoot,
   Item: ListBoxItem,
   ItemIndicator: ListBoxItemIndicator,
   Section: ListBoxSection,
+  Collection: ListBoxCollection,
+  LoadMoreItem: ListBoxLoadMoreItem,
 });

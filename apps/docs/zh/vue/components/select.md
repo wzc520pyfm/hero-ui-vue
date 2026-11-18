@@ -98,6 +98,40 @@ Select 支持两种视觉变体：
 
 <Demo name="select/ClearButton" />
 
+### 异步加载
+
+`useAsyncList` 对应 React Stately 的 `useAsyncList`。`ListBox.Collection` 对应 React Aria 的 `Collection`（默认插槽参数为 `{ item, index }`）。`ListBox.LoadMoreItem` 对应 `ListBoxLoadMoreItem`，用 `@load-more` 监听。
+
+<Demo name="select/AsynchronousLoading" />
+
+### 自定义指示器
+
+<Demo name="select/CustomIndicator" />
+
+### 自定义展示值
+
+`Select.Value` 的作用域插槽包含 `state.selectedItems`，每一项都有 `key` 与 `textValue`。
+
+<Demo name="select/CustomValue" />
+
+### 渲染函数
+
+React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as` 属性加上透传属性。`as` 替换根元素（默认 `"div"`）。
+
+<Demo name="select/RenderFunction" />
+
+### 表面样式
+
+放在 [Surface](/zh/vue/components/surface) 里时，使用 `variant="secondary"`，这是适合表面背景的低强调变体。
+
+<Demo name="select/OnSurface" />
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="select/CustomStyles" />
+
 ## 样式参考
 
 样式源文件：[select.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/select.css)。
@@ -124,17 +158,17 @@ Select 支持两种视觉变体：
 
 `Select.Popover` 复用已有 overlay 定位。嵌套的 `ListBox` 会继承 Select 的 value、`selectionMode` 与 `disabledKeys`。
 
+React 的 `render` 对应 `as`（默认 `"div"`）加上透传属性。`Select.Value` 插槽提供 `defaultChildren`、`isPlaceholder`、`selectedItems`、`selectedText` 与 `state.selectedItems`。
+
 ### 尚未移植
 
-变体、全宽、描述、必填、禁用、禁用选项、分组，以及受控值 / 多选 / 打开示例已对齐当前 HeroUI 页面。本轮仍不做：
+异步加载、自定义指示器、自定义展示值、渲染函数（`as`）、表面样式和 Tailwind 示例已对齐当前 HeroUI 页面。当前 Select 文档没有单独的 EmptyState 示例。本轮仍不做：
 
-- 异步加载、自定义指示器、自定义值、渲染函数、Surface、Tailwind 自定义样式
-- `EmptyState` 组件与集合虚拟化
-- `children` 渲染函数（Vue 使用作用域插槽；`Select.Value` 提供 `defaultChildren`、`isPlaceholder`、`selectedItems` 与 `selectedText`）
+- 集合虚拟化
 
 ## API 参考
 
-根组件支持 `v-model`、`v-model:is-open`、`selectionMode`、`placeholder`、`disabledKeys`、`isDisabled` / `isInvalid` / `isRequired`、`fullWidth`、`variant`、`name`。`Select.Value` 的 render props：`defaultChildren`、`isPlaceholder`、`selectedItems`。
+根组件支持 `v-model`、`v-model:is-open`、`selectionMode`、`placeholder`、`disabledKeys`、`isDisabled` / `isInvalid` / `isRequired`、`fullWidth`、`variant`、`name`、`as`。`Select.Value` 的 render props：`defaultChildren`、`isPlaceholder`、`selectedItems`、`selectedText`、`state.selectedItems`。自定义指示器把子节点包在 `data-slot="select-indicator"` 里。
 
 ## 相关组件
 

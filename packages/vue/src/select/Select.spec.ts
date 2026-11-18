@@ -118,6 +118,38 @@ describe("Select", () => {
     wrapper.unmount();
   });
 
+  it("maps render to the as prop and exposes state.selectedItems on Value", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Select,
+              { as: "section", "data-custom": "foo", defaultValue: "cat" },
+              () => [
+                h(Select.Trigger, () => [
+                  h(Select.Value, null, (slot: { state: { selectedItems: { key: string }[] }; isPlaceholder: boolean }) =>
+                    slot.isPlaceholder ? "empty" : slot.state.selectedItems[0]?.key,
+                  ),
+                  h(Select.Indicator, { class: "size-3" }, () => h("svg", { "data-testid": "chevron" })),
+                ]),
+              ],
+            );
+        },
+      }),
+    );
+    const root = wrapper.get("[data-slot='select']");
+    expect(root.element.tagName).toBe("SECTION");
+    expect(root.attributes("data-custom")).toBe("foo");
+    expect(wrapper.get("[data-slot='select-value']").text()).toBe("cat");
+    const indicator = wrapper.get("[data-slot='select-indicator']");
+    expect(indicator.classes()).toContain("select__indicator");
+    expect(indicator.attributes("data-open")).toBeUndefined();
+    expect(indicator.find("[data-testid='chevron']").exists()).toBe(true);
+    expect(wrapper.find("[data-slot='select-default-indicator']").exists()).toBe(false);
+    wrapper.unmount();
+  });
+
   it("clears the value when ClearButton is pressed", async () => {
     const cleared: string[] = [];
     const value = ref<string | null>("dog");

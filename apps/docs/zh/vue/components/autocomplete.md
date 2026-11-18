@@ -72,7 +72,7 @@ export default () => (
 
 ### 允许空集合
 
-`allowsEmptyCollection` 让列表为空时字段仍然可用。没有公开的 `EmptyState` 组件，空结果使用 `.empty-state`。
+`allowsEmptyCollection` 让列表为空时字段仍然可用。在 `ListBox` 的 `#empty` 插槽里渲染公开的 `EmptyState`（对应 React 的 `renderEmptyState`）。
 
 <Demo name="autocomplete/AllowsEmpty" />
 
@@ -98,6 +98,34 @@ export default () => (
 
 <Demo name="autocomplete/ControlledOpen" />
 
+### 异步搜索
+
+把 `Autocomplete.Filter` 绑到 `:input-value="list.filterText"` 与 `@input-change="list.setFilterText"`。过滤文本变化时 `useAsyncList` 会中止上一次请求。`#empty` 对应 React 的 `renderEmptyState`。
+
+<Demo name="autocomplete/AsynchronousFiltering" />
+
+### 自定义指示器
+
+<Demo name="autocomplete/CustomIndicator" />
+
+### 自定义展示值
+
+可以用作用域插槽自定义展示值。`state.selectedItems` 与 React render prop 一致。
+
+<Demo name="autocomplete/CustomValue" />
+
+### 表面样式
+
+放在 [Surface](/zh/vue/components/surface) 里时，使用 `variant="secondary"`。
+
+<Demo name="autocomplete/OnSurface" />
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="autocomplete/CustomStyles" />
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/autocomplete)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
 :::
@@ -117,13 +145,14 @@ Autocomplete 的触发器更接近 Select（`Trigger` / `Value` / `ClearButton` 
 
 `Autocomplete.Trigger` 渲染为 `div`（对应官方 Group），以便 `ClearButton` 和标签移除按钮使用真正的 `button`。从 `[data-slot="autocomplete-clear-button"]` 或 `[data-slot="tag-remove-button"]` 开始的按下不会切换菜单。
 
+`EmptyState` 是公开组件（`emptyStateVariants`，`data-slot="empty-state"`）。当前线上文档从 `@heroui/react` 导出它；样式 pin 里已经包含 `.empty-state`。
+
 ### 尚未移植
 
-变体到受控打开，以及 `allowsEmptyCollection`，已对齐当前 HeroUI 页面。空集合使用 `.empty-state`（`data-slot="empty-state"`）。本轮仍不做：
+异步搜索、自定义指示器、自定义展示值、表面样式、Tailwind 和 `EmptyState` 已对齐当前 HeroUI 页面。本轮仍不做：
 
-- 异步过滤、自定义指示器、自定义值、Surface、虚拟化
-- 用户、地点、标签、邮件展示
-- 公开的 `EmptyState` 组件
+- 虚拟化
+- 用户、地点、标签、邮件展示（Tailwind 示例里包含可移除的成员标签）
 
 ## 相关组件
 

@@ -29,7 +29,7 @@ export default () => (
 
 ### In Surface
 
-When used inside a [Surface](/docs/react/components/surface) component, use `variant="secondary"` on form controls (Input, TextArea, etc.) to apply the lower emphasis variant suitable for surface backgrounds.
+When used inside a [Surface](/vue/components/surface) component, use `variant="secondary"` on form controls (Input, TextArea, etc.) to apply the lower emphasis variant suitable for surface backgrounds.
 
 <Demo name="fieldset/OnSurface" />
 

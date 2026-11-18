@@ -133,6 +133,12 @@ export const ListBoxRoot = defineComponent({
     variant: { type: String as PropType<ListBoxVariant>, default: "default" },
     items: { type: Array as PropType<readonly unknown[] | undefined>, default: undefined },
     renderEmptyState: { type: Function as PropType<(() => unknown) | undefined>, default: undefined },
+    /**
+     * Vue stand-in for React `render={(props) => <div {...props} />}`.
+     * A string tag or component replaces the root element. Extra attributes
+     * such as `data-custom` fall through onto that element.
+     */
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
     "aria-label": { type: String, default: undefined },
     "aria-labelledby": { type: String, default: undefined },
   },
@@ -341,10 +347,12 @@ export const ListBoxRoot = defineComponent({
       delete passed.ariaLabel;
       delete passed["aria-labelledby"];
       delete passed.ariaLabelledby;
+      delete passed.as;
       return h(
-        "div",
+        BehaviorElement,
         {
           ...passed,
+          as: props.as,
           class: listboxVariants({
             variant: props.variant,
             class: normalizeClass(attrs.class),
@@ -365,7 +373,7 @@ export const ListBoxRoot = defineComponent({
             }
           },
         },
-        [children, empty],
+        () => [children, empty],
       );
     };
   },
@@ -379,6 +387,11 @@ export const ListBoxItem = defineComponent({
     textValue: { type: String, default: undefined },
     isDisabled: { type: Boolean, default: false },
     variant: { type: String as PropType<ListBoxItemVariant>, default: undefined },
+    /**
+     * Vue stand-in for React `render={(props) => <span {...props} />}`.
+     * Defaults to `"div"`, matching the official item element.
+     */
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
   },
   setup(props, { slots }) {
     const attrs = useAttrs();
@@ -463,7 +476,7 @@ export const ListBoxItem = defineComponent({
           ...pressProps,
           ...hoverProps,
           ...focusProps,
-          as: "div",
+          as: props.as,
           ref: (node: unknown) => {
             el.value = (node as { $el?: HTMLElement })?.$el ?? (node as HTMLElement) ?? null;
           },

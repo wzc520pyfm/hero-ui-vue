@@ -48,7 +48,7 @@ export default () => (
 
 ### 表面样式
 
-在 [Surface](/docs/react/components/surface) 组件内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
+在 [Surface](/zh/vue/components/surface) 组件内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
 
 <Demo name="checkbox-group/OnSurface" />
 

@@ -63,6 +63,12 @@ ListBox 通过 [Virtualizer](https://react-aria.adobe.com/Virtualizer) 支持虚
 
 <Demo name="list-box/CustomCheckIcon" />
 
+### 渲染函数
+
+React 的 `render={(props) => <div {...props} data-custom="true" />}`（ListBox）和 `render={(props) => <span {...props} data-custom="foo" />}`（每个 `ListBox.Item`）对应 `as` 加上透传属性。`as` 替换元素（列表和列表项默认都是 `"div"`）。组件仍会把列表行为、类名和无障碍属性应用到该宿主上。列表项内容的 render props 仍是作用域插槽。无障碍名称使用线上中文示例的「用户」。
+
+<Demo name="list-box/RenderFunctionZh" />
+
 ## 自定义样式
 
 ### Tailwind CSS
@@ -145,6 +151,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 | `onAction` | `@action` |
 | `selectionMode` | `selection-mode`（默认 `"single"`） |
 | `className` | `class` |
+| `render` | `as`（默认 `"div"`）加上 `data-custom` 等透传属性 |
 | `items` + 渲染函数 `(user) => …` | `:items` + 默认插槽 `{ item, index }` |
 | `layout` / `layoutOptions` | `:layout` / `:layout-options` |
 | `ListBox.Item` / `ItemIndicator` render props | 作用域插槽 `{ isSelected, isFocused, isDisabled, isPressed }` |
@@ -153,7 +160,6 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 ### 尚未移植
 
-- **渲染函数。** 官方 `render` 会替换 ListBox 或列表项元素（在 `div` 或 `span` 上设置 `data-custom`）。`ListBox` 与 `ListBox.Item` 没有 `as`，因此该示例不在本页。
 - 不引入 Gravity UI / Iconify。文件操作示例保留 `Label`、`Description` 和 `Kbd`。受控选择与自定义指示器在 `ItemIndicator` 插槽中使用文本勾号。
 - `headingHeight`、`estimatedHeadingHeight` 和 `loaderHeight` 是官方 `ListLayout` 选项。本页虚拟滚动示例没有使用它们，本移植也未实现。`ListLayout` 未实现 `dropIndicatorThickness`。表格行重排从 `TableLayout` 读取该值。
 
@@ -169,10 +175,11 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 | `items` | `readonly unknown[]` | - | 集合。默认插槽收到 `{ item, index }` |
 | `variant` | `"default" \| "danger"` | `"default"` | 视觉变体 |
 | `class` | `string` | - | CSS 类 |
+| `as` | `string \| Component` | `"div"` | 根元素。React `render` 的 Vue 对应 |
 
 `@action` 收到列表项 key。`@selection-change` 收到下一次选择。
 
-`ListBox.Item` 接受 `id`、`textValue`、`isDisabled` 和 `variant`。`ItemIndicator` 在选中时显示勾选（`data-visible`）；自定义插槽会替换默认图标。`Section` 用 `Header` 作为分组标题。
+`ListBox.Item` 接受 `id`、`textValue`、`isDisabled`、`variant` 和 `as`（默认 `"div"`，对应 React `render`）。`ItemIndicator` 在选中时显示勾选（`data-visible`）；自定义插槽会替换默认图标。`Section` 用 `Header` 作为分组标题。
 
 ### Virtualizer / ListLayout
 

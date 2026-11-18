@@ -5,6 +5,7 @@ import { Description } from "../description";
 import { FieldError } from "../field-error";
 import { Input } from "../input";
 import { Label } from "../label";
+import { TextArea } from "../textarea";
 import { TextField } from "./TextField";
 
 describe("TextField", () => {
@@ -85,5 +86,50 @@ describe("TextField", () => {
     expect(wrapper.get("[data-slot='field-error']").text()).toBe("Too short");
     expect(wrapper.get("[data-slot='textfield']").attributes("data-invalid")).toBe("true");
     expect(wrapper.get("input").attributes("data-invalid")).toBe("true");
+  });
+
+  it("forwards type, minLength, maxLength, and pattern onto Input", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              TextField,
+              { type: "email", minLength: 3, maxLength: 12, pattern: ".+@.+", name: "email" },
+              () => [h(Input), h(TextArea)],
+            );
+        },
+      }),
+    );
+    const input = wrapper.get("input");
+    expect(input.attributes("type")).toBe("email");
+    expect(input.attributes("minlength")).toBe("3");
+    expect(input.attributes("maxlength")).toBe("12");
+    expect(input.attributes("pattern")).toBe(".+@.+");
+    expect(wrapper.get("textarea").attributes("maxlength")).toBe("12");
+    expect(wrapper.get("textarea").attributes("minlength")).toBe("3");
+  });
+
+  it("lets Input's own type win and accepts a class function", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              TextField,
+              {
+                type: "email",
+                isInvalid: true,
+                className: (state: { isInvalid: boolean }) => (state.isInvalid ? "field-bad" : ""),
+                renderStyle: () => ({ color: "rgb(1, 2, 3)" }),
+              },
+              () => [h(Input, { type: "text" }), h(TextArea)],
+            );
+        },
+      }),
+    );
+    expect(wrapper.get("input").attributes("type")).toBe("text");
+    expect(wrapper.get("[data-slot='textfield']").classes()).toContain("field-bad");
+    expect(wrapper.get("[data-slot='textfield']").attributes("style")).toContain("color");
   });
 });

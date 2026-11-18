@@ -105,7 +105,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `value` + DOM `onChange` | `v-model` (no custom string `@change`) |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `className` / `style` render props | `className` and `renderStyle` (Vue normalizes function `class` and `style`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ## API Reference
@@ -135,12 +135,16 @@ Input accepts all standard HTML `<input>` attributes plus the following:
 | `step` | `number \| string` | - | Stepping interval (for number inputs). |
 | `fullWidth` | `boolean` | `false` | Whether the input should take full width of its container |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
+| `isInvalid` | `boolean` | - | Marks the input invalid (`data-invalid`, `aria-invalid`). Overrides TextField context when set. |
+| `isRequired` | `boolean` | - | Marks the input required. Overrides `required` and TextField context when set. |
+| `className` | `string \| (state: InputRenderProps) => string` | - | Official `className`, including a render-prop function. Vue normalizes a function `class` before the component sees it, so functions go here. |
+| `style` | `StyleValue` | - | Vue inline style. |
+| `renderStyle` | `(state: InputRenderProps) => StyleValue` | - | Official function `style`. Vue normalizes a function passed as `style`. |
+| `as` | `string \| Component` | `"input"` | Element override. The default `<input>` is void, so the default scoped slot renders only when `as` accepts children. |
 
-> For validation props like `isInvalid`, `isRequired`, and error handling, use **[TextField](/vue/components/text-field)** with Input as a child component.
+`InputRenderProps`: `isHovered`, `isFocused`, `isFocusVisible`, `isDisabled`, `isInvalid`, `isReadOnly`, `isRequired`.
 
-### Not yet ported
-
-The usage and example sections match the official Input page. Still out of this wave: React Aria `Input` render-prop children (use the default slot or `as` where a host supports it), and field validation props on `Input` itself (`isInvalid` / `isRequired` stay on `TextField`).
+> Error messages still belong on **[TextField](/vue/components/text-field)** with `FieldError`. `isInvalid` and `isRequired` also work on `Input` itself so the native control can carry the field state without a text field. The live HeroUI Input API table points those props at TextField; React Aria's `Input` accepts them, and this port does too.
 
 ## Related Components
 

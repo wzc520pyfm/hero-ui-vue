@@ -1,6 +1,9 @@
 import { mount, flushPromises } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
+import { FieldError } from "../field-error";
+import { Form } from "../form";
+import { Label } from "../label";
 import { ListBox } from "../list-box";
 import { Select } from "./index";
 
@@ -152,6 +155,43 @@ describe("Select", () => {
     await flushPromises();
     expect(value.value).toBe(null);
     expect(cleared).toEqual(["cleared"]);
+    wrapper.unmount();
+  });
+
+  it("shows a required FieldError when the form is submitted empty", async () => {
+    const submitted: number[] = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Form,
+              {
+                onSubmit: () => submitted.push(1),
+              },
+              () => [
+                h(Select, { isRequired: true, name: "state" }, () => [
+                  h(Label, () => "State"),
+                  h(Select.Trigger, () => [h(Select.Value), h(Select.Indicator)]),
+                  h(FieldError),
+                  h(Select.Popover, () =>
+                    h(ListBox, { "aria-label": "States" }, () =>
+                      h(ListBox.Item, { id: "florida" }, () => "Florida"),
+                    ),
+                  ),
+                ]),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    expect(wrapper.get("label").classes()).toContain("label--required");
+    await wrapper.get("form").trigger("submit");
+    await nextTick();
+    expect(submitted).toEqual([]);
+    expect(wrapper.get("[data-slot='field-error']").text()).toBe("Please fill out this field.");
+    expect(wrapper.get("[data-slot='select']").attributes("data-invalid")).toBe("true");
     wrapper.unmount();
   });
 });

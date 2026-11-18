@@ -3,6 +3,8 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { ListBox } from "../list-box";
 import { SearchField } from "../search-field";
+import { Tag } from "../tag";
+import { TagGroup } from "../tag-group";
 import { Autocomplete } from "./index";
 
 function pointerClick(el: Element) {
@@ -109,6 +111,75 @@ describe("Autocomplete", () => {
     );
     expect(visible).toHaveLength(1);
     expect(visible[0].textContent).toContain("Kangaroo");
+    wrapper.unmount();
+  });
+
+  it("does not toggle the menu when the press starts on the clear button", async () => {
+    const value = ref<string | null>("dog");
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            DefaultAutocomplete({
+              modelValue: value.value,
+              "onUpdate:modelValue": (next: string | null) => {
+                value.value = next;
+              },
+            });
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const clear = wrapper.get("[data-slot='autocomplete-clear-button']").element;
+    pointerClick(clear);
+    clear.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    await nextTick();
+    await flushPromises();
+    expect(document.querySelector("[data-slot='autocomplete-popover']")).toBeNull();
+    expect(value.value).toBeNull();
+    wrapper.unmount();
+  });
+
+  it("does not toggle the menu when the press starts on a tag remove button", async () => {
+    const value = ref<string[]>(["dog"]);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Autocomplete,
+              {
+                modelValue: value.value,
+                "onUpdate:modelValue": (next: string[]) => {
+                  value.value = next;
+                },
+                selectionMode: "multiple",
+              },
+              () => [
+                h(Autocomplete.Trigger, () => [
+                  h(Autocomplete.Value, () =>
+                    h(TagGroup, { onRemove: () => undefined }, () =>
+                      h(TagGroup.List, () => h(Tag, { id: "dog" }, () => "Dog")),
+                    ),
+                  ),
+                  h(Autocomplete.Indicator),
+                ]),
+                h(Autocomplete.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () =>
+                    h(ListBox.Item, { id: "dog" }, () => "Dog"),
+                  ),
+                ),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const remove = wrapper.get("[data-slot='tag-remove-button']").element;
+    pointerClick(remove);
+    await nextTick();
+    await flushPromises();
+    expect(document.querySelector("[data-slot='autocomplete-popover']")).toBeNull();
     wrapper.unmount();
   });
 });

@@ -16,6 +16,12 @@ export function normalizeClass(input: unknown): string | undefined {
   return String(input);
 }
 
+/** Resolve a string, object, array, or render-prop function into a class string. */
+export function resolveUserClass(value: unknown, state?: unknown): string | undefined {
+  const resolved = typeof value === "function" ? (value as (input: unknown) => unknown)(state) : value;
+  return normalizeClass(resolved);
+}
+
 export function omitClass(
   attrs: Record<string, unknown>,
 ): Record<string, unknown> {

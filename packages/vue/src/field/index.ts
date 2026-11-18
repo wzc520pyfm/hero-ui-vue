@@ -8,6 +8,7 @@ export {
   useOptionalForm,
 } from "./context";
 export { createFieldContext, defaultLocale, joinIds, toErrorList } from "./utils";
+export { usePickerField } from "./picker-field";
 export type {
   DisabledContext,
   FieldContext,

@@ -20,7 +20,7 @@ import {
   usePress,
 } from "@hero-ui-vue/behavior";
 import { autocompleteVariants, type AutocompleteVariants } from "@heroui/styles";
-import { useControllableValue } from "../field/use-controllable";
+import { useControllableValue, useOptionalField, usePickerField } from "../field";
 import { CloseIcon, ChevronDownIcon } from "../icons";
 import {
   createOverlayController,
@@ -102,7 +102,9 @@ export const AutocompleteRoot = defineComponent({
     value: { type: [String, Number, Array] as PropType<AutocompleteValue | undefined>, default: undefined },
     defaultValue: { type: [String, Number, Array] as PropType<AutocompleteValue | undefined>, default: undefined },
     isRequired: { type: Boolean, default: false },
-    isInvalid: { type: Boolean, default: false },
+    isInvalid: { type: Boolean as PropType<boolean | undefined>, default: undefined },
+    /** Accepted for API parity. An empty list can already open; the prop is not a separate mode. */
+    allowsEmptyCollection: { type: Boolean, default: false },
     name: { type: String, default: undefined },
     autoComplete: { type: String, default: undefined },
     fullWidth: { type: Boolean, default: false },
@@ -145,8 +147,24 @@ export const AutocompleteRoot = defineComponent({
     });
     provideOverlayRoot(controller);
 
+    const isEmpty = computed(() => {
+      const value = current.value;
+      if (Array.isArray(value)) return value.length === 0;
+      return value == null;
+    });
+    const picker = usePickerField({
+      name: computed(() => props.name),
+      isDisabled: computed(() => props.isDisabled),
+      isRequired: computed(() => props.isRequired),
+      isInvalid: computed(() => props.isInvalid),
+      isEmpty,
+      getValue: () => current.value,
+      focus: () => controller.triggerEl.value?.focus(),
+    });
+
     function setSelectedKeys(selection: Selection) {
       set(selectionToValue(selection, props.selectionMode));
+      picker.clearErrors();
     }
 
     function onItemChosen(_key: Key) {
@@ -170,7 +188,7 @@ export const AutocompleteRoot = defineComponent({
       selectedItems,
       isOpen: controller.isOpen,
       isDisabled: computed(() => props.isDisabled),
-      isInvalid: computed(() => props.isInvalid),
+      isInvalid: computed(() => picker.validation.value.isInvalid),
       isRequired: computed(() => props.isRequired),
       placeholder: computed(() => props.placeholder),
       slots: slotsMap,
@@ -224,7 +242,7 @@ export const AutocompleteRoot = defineComponent({
           "data-slot": "autocomplete",
           ...toHeroDataAttrs({
             disabled: props.isDisabled,
-            invalid: props.isInvalid,
+            invalid: picker.validation.value.isInvalid,
             required: props.isRequired,
             open: controller.isOpen.value,
           }),
@@ -244,6 +262,7 @@ export const AutocompleteTrigger = defineComponent({
   setup(props, { slots }) {
     const attrs = useAttrs();
     const host = useAutocompleteHost();
+    const field = useOptionalField();
     const root = useOverlayRoot();
     const isDisabled = computed(() => props.isDisabled ?? host.isDisabled.value);
     host.setTriggerDisabled(isDisabled.value);
@@ -311,6 +330,7 @@ export const AutocompleteTrigger = defineComponent({
           as: "div",
           role: "button",
           tabindex: isDisabled.value ? -1 : 0,
+          id: (attrs.id as string | undefined) ?? field?.inputId,
           class: host.slots.value.trigger({ class: normalizeClass(attrs.class) }),
           disabled: isDisabled.value || undefined,
           "aria-haspopup": "listbox",
@@ -318,6 +338,8 @@ export const AutocompleteTrigger = defineComponent({
           "aria-controls": host.listId,
           "aria-invalid": host.isInvalid.value || undefined,
           "aria-required": host.isRequired.value || undefined,
+          "aria-labelledby": field?.labelledBy.value,
+          "aria-describedby": field?.describedBy.value,
           ...toHeroDataAttrs({
             slot: "autocomplete-trigger",
             disabled: isDisabled.value,
@@ -360,10 +382,12 @@ export const AutocompleteValue = defineComponent({
       const defaultChildren = isPlaceholder
         ? host.placeholder.value
         : items.map((item) => item.textValue).join(", ");
+      const selectedText = isPlaceholder ? "" : defaultChildren;
       const renderProps = {
         defaultChildren,
         isPlaceholder,
         selectedItems: items,
+        selectedText,
       };
       const children = slots.default?.(renderProps) ?? defaultChildren;
       return h(

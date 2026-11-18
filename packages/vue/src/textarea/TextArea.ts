@@ -114,6 +114,8 @@ export const TextArea = defineComponent({
     const isInvalid = computed(() => field?.isInvalid.value ?? false);
     const variant = computed(() => props.variant ?? textField?.variant.value);
     const name = computed(() => props.name ?? textField?.name.value ?? field?.name.value);
+    const minLength = computed(() => props.minLength ?? textField?.minLength.value);
+    const maxLength = computed(() => props.maxLength ?? textField?.maxLength.value);
     const id = computed(() => props.id ?? field?.inputId);
 
     const { isHovered, hoverProps } = useHover({ isDisabled });
@@ -176,8 +178,8 @@ export const TextArea = defineComponent({
         value: value.value,
         placeholder: props.placeholder,
         autocomplete: props.autoComplete,
-        maxlength: props.maxLength,
-        minlength: props.minLength,
+        maxlength: maxLength.value,
+        minlength: minLength.value,
         rows: props.rows,
         cols: props.cols,
         wrap: props.wrap,

@@ -14,7 +14,7 @@ import { Button, Dropdown } from "@hero-ui-vue/vue";
 ## Anatomy
 
 ```tsx
-import { Button, Dropdown, Header, Kbd, Label, Separator } from "@hero-ui-vue/vue";
+import { Button, Description, Dropdown, Header, Kbd, Label, Separator } from "@hero-ui-vue/vue";
 
 export default () => (
   <Dropdown>
@@ -25,6 +25,7 @@ export default () => (
       <Dropdown.Menu>
         <Dropdown.Item>
           <Label />
+          <Description />
           <Kbd />
           <Dropdown.ItemIndicator />
         </Dropdown.Item>
@@ -52,6 +53,36 @@ export default () => (
 
 ## Examples
 
+### With Icons
+
+Icon paths match the official Gravity UI glyphs. Vue keeps an explicit `Dropdown.Trigger`. Official `slot="keyboard"` is not a Vue slot name here; `Kbd` is a normal child of the item.
+
+<Demo name="dropdown/WithIcons" />
+
+### With Descriptions
+
+<Demo name="dropdown/WithDescriptions" />
+
+### With Disabled Items
+
+<Demo name="dropdown/WithDisabledItems" />
+
+### With Sections
+
+<Demo name="dropdown/WithSections" />
+
+### With Multiple Selection
+
+<Demo name="dropdown/Multiple" />
+
+### Controlled
+
+<Demo name="dropdown/Controlled" />
+
+### Controlled Open State
+
+<Demo name="dropdown/ControlledOpen" />
+
 ### Selection
 
 <Demo name="dropdown/Selection" />
@@ -59,6 +90,10 @@ export default () => (
 ### Submenu
 
 <Demo name="dropdown/Submenu" />
+
+### Long Press Trigger
+
+<Demo name="dropdown/LongPress" />
 
 ## Styling Reference
 
@@ -84,16 +119,16 @@ The root only manages open state. Selection and actions live on `Dropdown.Menu`,
 | Menu `onAction` | `@action` |
 | `Dropdown.ItemIndicator` `type` | `"checkmark" \| "dot"` (default `"checkmark"`) |
 
-`longPress` is a simplified ~500ms press. Official Gravity / Iconify icon demos are not ported. Section-level independently controlled `selectedKeys` is not a separate model.
+`longPress` is a simplified ~500ms press. The long-press example is on this page. Section-level independently controlled `selectedKeys` is not a separate model. Iconify icon packs are not a dependency; the icon example inlines the Gravity UI paths the official docs use.
 
 `Dropdown.Trigger` stays explicit. When it wraps a single `Button`, the trigger host uses `display: contents` so the button is the only painted control (official usage puts that button directly in the menu trigger). The button then carries `aria-haspopup="menu"` and `aria-expanded`.
 
 ### Not yet ported
 
-Usage, single selection, and submenu demos follow the official examples. These official pieces are not in this wave:
+Icons, descriptions, disabled items, sections, multiple selection, controlled selection, controlled open state, and the long-press example follow the live HeroUI page. Still out of this wave:
 
-- Example pages: With Icons, With Descriptions, With Disabled Items, With Sections, With Multiple Selection, Controlled, Controlled Open State, Single With Custom Indicator, With Section Level Selection, With Keyboard Shortcuts, With Custom Submenu Indicator, Custom Trigger, Long Press Trigger (the `trigger="longPress"` prop exists; the docs example does not), Tailwind custom styles
-- Iconify / Gravity icons inside items
+- Single With Custom Indicator, With Section Level Selection, With Keyboard Shortcuts, With Custom Submenu Indicator, Custom Trigger, Tailwind custom styles
+- An Iconify dependency (the icon example inlines Gravity UI paths instead)
 - Per-section selection state that is independent of the menu `selectedKeys`
 
 Official `Dropdown.Popover` `placement` defaults to `"bottom"` (Vue previously defaulted `"bottom start"`). Official React can treat a non-Item child as an implicit trigger; Vue keeps an explicit `Dropdown.Trigger` because the default slot cannot distinguish a trigger from menu content. Do not omit `Dropdown.Trigger`.

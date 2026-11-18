@@ -142,7 +142,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | Official React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange(value: string)` | `v-model` + `@change` |
-| `type` / `minLength` on `TextField` | put on `Input` / `TextArea` |
+| `type` / `minLength` / `maxLength` / `pattern` on `TextField` | forwarded onto `Input` (and `minLength` / `maxLength` onto `TextArea`) unless that control sets its own |
 | `children` scoped slot | default scoped slot |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
@@ -159,8 +159,10 @@ TextField inherits all props from React Aria's [TextField](https://react-spectru
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `children` | `slot content / scoped slot (TextFieldRenderProps)` | - | Child components (Label, Input, etc.) or scoped slot / `as` prop. |
-| `class` | `string \| (values: TextFieldRenderProps) => string` | - | CSS classes for styling, supports scoped slots. |
-| `style` | `StyleValue \| ((values: TextFieldRenderProps) => StyleValue)` | - | Inline styles, supports scoped slots. |
+| `class` | `string` | - | Vue classes merged with the component styles. |
+| `className` | `string \| (values: TextFieldRenderProps) => string` | - | Official `className`, including a render-prop function. Vue normalizes a function `class`. |
+| `style` | `StyleValue` | - | Vue inline style. |
+| `renderStyle` | `(values: TextFieldRenderProps) => StyleValue` | - | Official function `style`. Vue normalizes a function `style` attribute. |
 | `fullWidth` | `boolean` | `false` | Whether the text field should take full width of its container |
 | `id` | `string` | - | The element's unique identifier. |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
@@ -196,6 +198,10 @@ TextField inherits all props from React Aria's [TextField](https://react-spectru
 |------|------|---------|-------------|
 | `name` | `string` | - | Name of the input element, for HTML form submission. |
 | `autoFocus` | `boolean` | - | Whether the element should receive focus on render. |
+| `type` | `string` | - | Forwarded to `Input` when `Input` does not set `type`. |
+| `minLength` | `number` | - | Forwarded to `Input` / `TextArea` when the control does not set it. |
+| `maxLength` | `number` | - | Forwarded to `Input` / `TextArea` when the control does not set it. |
+| `pattern` | `string` | - | Forwarded to `Input` when `Input` does not set it. |
 
 #### Accessibility Props
 
@@ -241,13 +247,9 @@ When using scoped slots with `className`, `style`, or `children`, these values a
 | `isFocusWithin` | `boolean` | Whether any child element is focused. |
 | `isFocusVisible` | `boolean` | Whether focus is visible (keyboard navigation). |
 
-### Not yet ported
+`className` and `renderStyle` may be functions of `TextFieldRenderProps`. The default scoped slot receives the same object. Vue normalizes function values passed as `class` or `style`, so those render props use `className` and `renderStyle`.
 
-The usage and example sections match the official TextField page. Still out of this wave:
-
-- `type`, `minLength`, `maxLength`, and `pattern` on `TextField` itself (put them on `Input` / `TextArea`; the official root forwards them through React Aria)
-- `class` and `style` as functions of render props (pass a string `class`, or read the scoped slot)
-- `I18nProvider` / locale-aware input
+The live TextField page does not include an `I18nProvider` example, so this port does not add one.
 
 ## Related Showcases
 

@@ -43,9 +43,54 @@ export default () => (
 
 ## Examples
 
+### Variants
+
+The Select component supports two visual variants:
+
+- **`primary`** (default) - Standard styling with shadow, suitable for most use cases
+- **`secondary`** - Lower emphasis variant without shadow, suitable for use in Surface components
+
+<Demo name="select/Variants" />
+
+### Full Width
+
+<Demo name="select/FullWidth" />
+
+### With Description
+
+<Demo name="select/WithDescription" />
+
+### Required
+
+<Demo name="select/Required" />
+
+### Disabled
+
+<Demo name="select/Disabled" />
+
+### With Disabled Options
+
+<Demo name="select/DisabledOptions" />
+
 ### Multiple Select
 
 <Demo name="select/Multiple" />
+
+### With Sections
+
+<Demo name="select/Sections" />
+
+### Controlled
+
+<Demo name="select/Controlled" />
+
+### Controlled Multiple
+
+<Demo name="select/ControlledMultiple" />
+
+### Controlled Open State
+
+<Demo name="select/ControlledOpen" />
 
 ### With Clear Button
 
@@ -82,12 +127,11 @@ Official Select uses a **value** model (`value` / `onChange`, `Key | Key[] | nul
 
 ### Not yet ported
 
-These official Select capabilities are intentionally not in this wave. The usage, multiple, and clear-button demos follow the live HeroUI examples; the rest of the official example set is not reproduced here.
+Variants, full width, description, required, disabled, disabled options, sections, and controlled value / multiple / open examples follow the live HeroUI page. Still out of this wave:
 
-- Example pages: Variants, Full Width, With Description, Required, Disabled, With Disabled Options, With Sections, Controlled, Controlled Multiple, Controlled Open State, Asynchronous Loading, Custom Indicator, Custom Value, Render Function, In Surface, Tailwind custom styles
+- Asynchronous loading, Custom Indicator, Custom Value, Render Function, In Surface, Tailwind custom styles
 - `EmptyState` and collection virtualization
-- Asynchronous item loading
-- `children` as a render function (Vue uses scoped slots; `render` maps to `as` when the host supports it)
+- `children` as a render function (Vue uses scoped slots; `Select.Value` exposes `defaultChildren`, `isPlaceholder`, `selectedItems`, and `selectedText`)
 
 ## API Reference
 

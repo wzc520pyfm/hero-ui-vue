@@ -7,6 +7,7 @@ import {
   provide,
   useAttrs,
   type PropType,
+  type StyleValue,
 } from "vue";
 import { BehaviorElement, toHeroDataAttrs } from "@hero-ui-vue/behavior";
 import { textFieldVariants } from "@heroui/styles";
@@ -22,7 +23,7 @@ import {
   type ValidateResult,
   type ValidationBehavior,
 } from "../field";
-import { normalizeClass, omitClass } from "../utils/class-name";
+import { omitClass, resolveUserClass } from "../utils/class-name";
 import { textFieldContextKey, type TextFieldVariant } from "./context";
 
 export type { TextFieldVariant };
@@ -101,6 +102,38 @@ export const TextField = defineComponent({
       type: String,
       default: undefined,
     },
+    /** Forwarded to Input. Input's own `type` wins when set. */
+    type: {
+      type: String,
+      default: undefined,
+    },
+    minLength: {
+      type: [Number, String],
+      default: undefined,
+    },
+    maxLength: {
+      type: [Number, String],
+      default: undefined,
+    },
+    pattern: {
+      type: String,
+      default: undefined,
+    },
+    /**
+     * Official `className`, including a render-prop function.
+     * A function passed as `class` is normalized away by Vue.
+     */
+    className: {
+      type: [String, Array, Object, Function] as PropType<
+        string | unknown[] | Record<string, boolean> | ((state: TextFieldSlotState) => string)
+      >,
+      default: undefined,
+    },
+    /** Official function `style`. Object styles use Vue's `style` attribute. */
+    renderStyle: {
+      type: Function as PropType<(state: TextFieldSlotState) => StyleValue>,
+      default: undefined,
+    },
     as: {
       type: [String, Object] as PropType<string | object>,
       default: "div",
@@ -173,27 +206,14 @@ export const TextField = defineComponent({
       setValue,
       autoFocus: computed(() => props.autoFocus),
       name,
+      type: computed(() => props.type),
+      minLength: computed(() => props.minLength),
+      maxLength: computed(() => props.maxLength),
+      pattern: computed(() => props.pattern),
     });
 
     const { isFocusWithin, isFocusVisible, focusWithinProps, dispose } = useFocusWithin();
     onBeforeUnmount(dispose);
-
-    const className = computed(() =>
-      textFieldVariants({
-        fullWidth: props.fullWidth,
-        class: normalizeClass(attrs.class),
-      }),
-    );
-
-    const dataAttrs = computed(() =>
-      toHeroDataAttrs({
-        slot: "textfield",
-        disabled: isDisabled.value,
-        invalid: validation.value.isInvalid,
-        focusWithin: isFocusWithin.value,
-        focusVisible: isFocusVisible.value,
-      }),
-    );
 
     const slotState = computed<TextFieldSlotState>(() => ({
       isDisabled: isDisabled.value,
@@ -204,6 +224,29 @@ export const TextField = defineComponent({
       isFocusWithin: isFocusWithin.value,
       isFocusVisible: isFocusVisible.value,
     }));
+
+    const className = computed(() =>
+      textFieldVariants({
+        fullWidth: props.fullWidth,
+        class: [resolveUserClass(attrs.class), resolveUserClass(props.className, slotState.value)]
+          .filter(Boolean)
+          .join(" "),
+      }),
+    );
+    const style = computed(() => {
+      const extra = props.renderStyle?.(slotState.value);
+      return extra == null ? attrs.style : [attrs.style, extra];
+    });
+
+    const dataAttrs = computed(() =>
+      toHeroDataAttrs({
+        slot: "textfield",
+        disabled: isDisabled.value,
+        invalid: validation.value.isInvalid,
+        focusWithin: isFocusWithin.value,
+        focusVisible: isFocusVisible.value,
+      }),
+    );
 
     if (name.value) {
       const unregister = form?.registerField(name.value, {
@@ -230,6 +273,7 @@ export const TextField = defineComponent({
           ...focusWithinProps,
           as: props.as,
           class: className.value,
+          style: style.value as StyleValue | undefined,
           ...dataAttrs.value,
           ...(props.isRequired ? { "data-required": "true" } : {}),
         },

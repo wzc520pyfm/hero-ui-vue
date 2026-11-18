@@ -20,7 +20,7 @@ import {
   usePress,
 } from "@hero-ui-vue/behavior";
 import { selectVariants, type SelectVariants } from "@heroui/styles";
-import { useControllableValue } from "../field/use-controllable";
+import { useControllableValue, useOptionalField, usePickerField } from "../field";
 import { CloseIcon, ChevronDownIcon } from "../icons";
 import {
   createOverlayController,
@@ -97,7 +97,7 @@ export const SelectRoot = defineComponent({
     value: { type: [String, Number, Array] as PropType<SelectValue | undefined>, default: undefined },
     defaultValue: { type: [String, Number, Array] as PropType<SelectValue | undefined>, default: undefined },
     isRequired: { type: Boolean, default: false },
-    isInvalid: { type: Boolean, default: false },
+    isInvalid: { type: Boolean as PropType<boolean | undefined>, default: undefined },
     name: { type: String, default: undefined },
     autoComplete: { type: String, default: undefined },
     fullWidth: { type: Boolean, default: false },
@@ -140,8 +140,24 @@ export const SelectRoot = defineComponent({
     });
     provideOverlayRoot(controller);
 
+    const isEmpty = computed(() => {
+      const value = current.value;
+      if (Array.isArray(value)) return value.length === 0;
+      return value == null;
+    });
+    const picker = usePickerField({
+      name: computed(() => props.name),
+      isDisabled: computed(() => props.isDisabled),
+      isRequired: computed(() => props.isRequired),
+      isInvalid: computed(() => props.isInvalid),
+      isEmpty,
+      getValue: () => current.value,
+      focus: () => controller.triggerEl.value?.focus(),
+    });
+
     function setSelectedKeys(selection: Selection) {
       set(selectionToValue(selection, props.selectionMode));
+      picker.clearErrors();
     }
 
     function onItemChosen(_key: Key) {
@@ -165,7 +181,7 @@ export const SelectRoot = defineComponent({
       selectedItems,
       isOpen: controller.isOpen,
       isDisabled: computed(() => props.isDisabled),
-      isInvalid: computed(() => props.isInvalid),
+      isInvalid: computed(() => picker.validation.value.isInvalid),
       isRequired: computed(() => props.isRequired),
       placeholder: computed(() => props.placeholder),
       slots: slotsMap,
@@ -219,7 +235,7 @@ export const SelectRoot = defineComponent({
           "data-slot": "select",
           ...toHeroDataAttrs({
             disabled: props.isDisabled,
-            invalid: props.isInvalid,
+            invalid: picker.validation.value.isInvalid,
             required: props.isRequired,
             open: controller.isOpen.value,
           }),
@@ -239,6 +255,7 @@ export const SelectTrigger = defineComponent({
   setup(props, { slots }) {
     const attrs = useAttrs();
     const host = useSelectHost();
+    const field = useOptionalField();
     const root = useOverlayRoot();
     const isDisabled = computed(() => props.isDisabled ?? host.isDisabled.value);
     host.setTriggerDisabled(isDisabled.value);
@@ -292,6 +309,7 @@ export const SelectTrigger = defineComponent({
           ...focusProps,
           as: "button",
           type: "button",
+          id: (attrs.id as string | undefined) ?? field?.inputId,
           class: host.slots.value.trigger({ class: normalizeClass(attrs.class) }),
           disabled: isDisabled.value || undefined,
           "aria-haspopup": "listbox",
@@ -299,6 +317,8 @@ export const SelectTrigger = defineComponent({
           "aria-controls": host.listId,
           "aria-invalid": host.isInvalid.value || undefined,
           "aria-required": host.isRequired.value || undefined,
+          "aria-labelledby": field?.labelledBy.value,
+          "aria-describedby": field?.describedBy.value,
           ...toHeroDataAttrs({
             slot: "select-trigger",
             disabled: isDisabled.value,
@@ -341,10 +361,12 @@ export const SelectValue = defineComponent({
       const defaultChildren = isPlaceholder
         ? host.placeholder.value
         : items.map((item) => item.textValue).join(", ");
+      const selectedText = isPlaceholder ? "" : defaultChildren;
       const renderProps = {
         defaultChildren,
         isPlaceholder,
         selectedItems: items,
+        selectedText,
       };
       const children = slots.default?.(renderProps) ?? defaultChildren;
       return h(

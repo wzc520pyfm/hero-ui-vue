@@ -3,6 +3,7 @@ import {
   defineComponent,
   h,
   inject,
+  nextTick,
   onBeforeUnmount,
   onMounted,
   provide,
@@ -25,6 +26,8 @@ import {
   type ListBoxVariants,
 } from "@heroui/styles";
 import { listBoxHostContextKey, listFilterContextKey } from "../selection/host";
+import { tableVirtualizerContextKey } from "../table/context";
+import { computeListWindow, resolveListLayoutOptions } from "../table/list-window";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
   isKeySelected,
@@ -58,6 +61,47 @@ const CHECKMARK = {
   viewBox: "0 0 17 18",
 };
 
+function listSpacer(height: number) {
+  if (height <= 0) return null;
+  return h("div", {
+    role: "presentation",
+    "aria-hidden": "true",
+    style: { height: `${height}px`, flexShrink: "0" },
+  });
+}
+
+function windowRows<T>(
+  items: readonly T[],
+  virtualizer: {
+    isListLayout: { value: boolean };
+    scrollTop: { value: number };
+    viewportHeight: { value: number };
+    layoutOptions: { value: Parameters<typeof resolveListLayoutOptions>[0] };
+  } | null,
+) {
+  if (!virtualizer?.isListLayout.value) {
+    return {
+      top: 0,
+      bottom: 0,
+      rows: items.map((item, index) => ({ item, index })),
+    };
+  }
+  const windowed = computeListWindow({
+    scrollTop: virtualizer.scrollTop.value,
+    viewportHeight: virtualizer.viewportHeight.value,
+    itemCount: items.length,
+    options: virtualizer.layoutOptions.value,
+  });
+  return {
+    top: windowed.top,
+    bottom: windowed.bottom,
+    rows: items.slice(windowed.start, windowed.end).map((item, offset) => ({
+      item,
+      index: windowed.start + offset,
+    })),
+  };
+}
+
 function flattenKeys(value: Selection | Iterable<Key> | undefined): Selection | undefined {
   if (value == null) return undefined;
   return normalizeSelection(value);
@@ -87,6 +131,7 @@ export const ListBoxRoot = defineComponent({
     const attrs = useAttrs();
     const host = inject(listBoxHostContextKey, null);
     const filter = inject(listFilterContextKey, null);
+    const virtualizer = inject(tableVirtualizerContextKey, null);
     const items: ListBoxItemRecord[] = [];
     const internal = ref<Selection>(
       flattenKeys(props.defaultSelectedKeys) ?? new Set(),
@@ -205,13 +250,37 @@ export const ListBoxRoot = defineComponent({
       if (match) ctx.focusItem(match.key);
     }
 
+    function nudgeVirtual(delta: number) {
+      if (!virtualizer?.isListLayout.value) return false;
+      const enabled = enabledItems();
+      if (enabled.length === 0) return false;
+      const index = enabled.findIndex((item) => item.key === focusedKey.value);
+      const atEdge = delta > 0 ? index === enabled.length - 1 : index <= 0;
+      if (!atEdge) return false;
+      const options = resolveListLayoutOptions(virtualizer.layoutOptions.value);
+      const stride = Math.max(1, options.rowHeight + options.gap);
+      const next = virtualizer.scrollTop.value + delta * stride;
+      if (next === virtualizer.scrollTop.value || next < 0) return true;
+      const anchor = focusedKey.value;
+      virtualizer.setScrollTop(next);
+      void nextTick(() => {
+        const again = enabledItems();
+        if (again.length === 0) return;
+        const still = again.findIndex((item) => item.key === anchor);
+        const target =
+          delta > 0
+            ? again[Math.min(again.length - 1, still < 0 ? again.length - 1 : still + 1)]
+            : again[Math.max(0, still < 0 ? 0 : still - 1)];
+        if (target) ctx.focusItem(target.key);
+      });
+      return true;
+    }
+
     function onKeydown(event: KeyboardEvent) {
-      if (event.key === "ArrowDown") {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
-        moveFocus(1);
-      } else if (event.key === "ArrowUp") {
-        event.preventDefault();
-        moveFocus(-1);
+        const delta = event.key === "ArrowDown" ? 1 : -1;
+        if (!nudgeVirtual(delta)) moveFocus(delta);
       } else if (event.key === "Home") {
         event.preventDefault();
         moveFocus(-1, true);
@@ -239,10 +308,15 @@ export const ListBoxRoot = defineComponent({
     provide(listBoxContextKey, ctx);
 
     return () => {
-      const children =
-        props.items !== undefined
-          ? props.items.map((item, index) => slots.default?.({ item, index }))
-          : slots.default?.();
+      const windowed =
+        props.items !== undefined ? windowRows(props.items, virtualizer) : null;
+      const children = windowed
+        ? [
+            listSpacer(windowed.top),
+            ...windowed.rows.map(({ item, index }) => slots.default?.({ item, index })),
+            listSpacer(windowed.bottom),
+          ]
+        : slots.default?.();
       const empty =
         slots.empty || props.renderEmptyState
           ? h(ListBoxEmpty, () => slots.empty?.() ?? props.renderEmptyState?.())
@@ -290,6 +364,7 @@ export const ListBoxItem = defineComponent({
   setup(props, { slots }) {
     const attrs = useAttrs();
     const list = inject(listBoxContextKey, null);
+    const virtualizer = inject(tableVirtualizerContextKey, null);
     const autoId = `list-box-item-${Math.random().toString(36).slice(2, 9)}`;
     const key = computed(() => props.id ?? autoId);
     const el = ref<HTMLElement | null>(null);
@@ -378,7 +453,19 @@ export const ListBoxItem = defineComponent({
           id: String(key.value),
           hidden: isFilteredOut || undefined,
           "aria-hidden": isFilteredOut ? "true" : undefined,
-          style: isFilteredOut ? "display: none" : undefined,
+          style: {
+            ...(typeof attrs.style === "object" && attrs.style ? attrs.style : {}),
+            ...(virtualizer?.isListLayout.value
+              ? {
+                  height: `${resolveListLayoutOptions(virtualizer.layoutOptions.value).rowHeight}px`,
+                  boxSizing: "border-box",
+                  marginBottom: resolveListLayoutOptions(virtualizer.layoutOptions.value).gap
+                    ? `${resolveListLayoutOptions(virtualizer.layoutOptions.value).gap}px`
+                    : undefined,
+                }
+              : {}),
+            ...(isFilteredOut ? { display: "none" } : {}),
+          },
           class: slotsMap.item({ class: normalizeClass(attrs.class) }),
           "aria-selected": isSelected.value,
           "aria-disabled": isDisabled.value || undefined,
@@ -472,8 +559,15 @@ export const ListBoxCollection = defineComponent({
     items: { type: Array as PropType<readonly unknown[]>, default: () => [] },
   },
   setup(props, { slots }) {
-    return () =>
-      (props.items ?? []).map((item, index) => slots.default?.({ item, index }));
+    const virtualizer = inject(tableVirtualizerContextKey, null);
+    return () => {
+      const windowed = windowRows(props.items ?? [], virtualizer);
+      return [
+        listSpacer(windowed.top),
+        ...windowed.rows.map(({ item, index }) => slots.default?.({ item, index })),
+        listSpacer(windowed.bottom),
+      ];
+    };
   },
 });
 

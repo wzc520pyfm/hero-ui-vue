@@ -49,7 +49,7 @@ export default () => (
 
 ### Deferred official examples
 
-- **Virtualization** (`Virtualizer` / `ListLayout`) is documented in official v3 but those primitives are not exported here, so the example is omitted rather than invented.
+- **Virtualization** (`Virtualizer` / `ListLayout`) is exported. The same composition is demonstrated on [Select](/vue/components/select) (collection virtualization) and [Autocomplete](/vue/components/autocomplete). This page does not repeat that demo.
 - Official Gravity UI / Iconify icons in some React demos are replaced with `Label` / `Description` / text.
 
 ## Customization
@@ -111,7 +111,7 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | `selectionMode` | `selection-mode` (default `"single"`) |
 | `className` | `class` |
 
-`ListBox.Section` anatomy uses the official standalone `Header` (`data-slot="header"`), which is exported from `@hero-ui-vue/vue`. Official `Virtualizer` / `ListLayout` / `EmptyState` are not ported; demos below do not import them.
+`ListBox.Section` anatomy uses the official standalone `Header` (`data-slot="header"`), which is exported from `@hero-ui-vue/vue`. `Virtualizer`, `ListLayout`, and `EmptyState` are exported. `ListLayout` windows `ListBox` `items` and `ListBox.Collection`.
 
 ## API Reference
 

@@ -19,13 +19,29 @@ import {
 /** Vue port of RAC `TableLayout` (not React Aria). Pass to `Virtualizer` `layout`. */
 export const TableLayout = Object.freeze({ kind: "table" as const });
 
+/** Vue port of RAC `ListLayout` (not React Aria). Pass to `Virtualizer` `layout`. */
+export const ListLayout = Object.freeze({ kind: "list" as const });
+
 export type TableLayoutKind = typeof TableLayout;
+export type ListLayoutKind = typeof ListLayout;
 
 export function isTableLayout(layout: unknown): boolean {
   return (
     layout === TableLayout ||
     (typeof layout === "object" && layout != null && (layout as { kind?: string }).kind === "table")
   );
+}
+
+export function isListLayout(layout: unknown): boolean {
+  return (
+    layout === ListLayout ||
+    (typeof layout === "object" && layout != null && (layout as { kind?: string }).kind === "list")
+  );
+}
+
+export function findListScrollElement(from: HTMLElement | null): HTMLElement | null {
+  if (!from) return null;
+  return from.querySelector<HTMLElement>("[data-slot='list-box']") ?? from;
 }
 
 function isScrollable(el: HTMLElement) {
@@ -73,8 +89,12 @@ export const Virtualizer = defineComponent({
 
     function onScroll() {
       if (!attached) return;
-      scrollTop.value = attached.scrollTop;
       viewportHeight.value = attached.clientHeight;
+      const fromElement = attached.scrollTop;
+      const canScroll = attached.scrollHeight > attached.clientHeight + 1;
+      // Keep a programmatic offset when the element has no overflow yet (tests, first paint).
+      if (!canScroll && scrollTop.value > fromElement) return;
+      scrollTop.value = fromElement;
     }
 
     function attach(el: HTMLElement | null) {
@@ -88,10 +108,18 @@ export const Virtualizer = defineComponent({
       }
     }
 
+    function setScrollTop(value: number) {
+      const next = Math.max(0, value);
+      scrollTop.value = next;
+      if (attached && attached.scrollTop !== next) attached.scrollTop = next;
+    }
+
     const layout = computed(() => props.layout ?? TableLayout);
+    const listLayout = computed(() => isListLayout(layout.value));
     provide(tableVirtualizerContextKey, {
       layout,
       isTableLayout: computed(() => isTableLayout(layout.value)),
+      isListLayout: listLayout,
       isVirtualized: computed(() => isTableLayout(layout.value)),
       layoutOptions: computed(() => ({
         ...DEFAULT_TABLE_LAYOUT,
@@ -100,11 +128,12 @@ export const Virtualizer = defineComponent({
       scrollTop,
       viewportHeight,
       registerScrollElement: attach,
+      setScrollTop,
     });
 
     onMounted(() => {
       const root = rootRef.value;
-      attach(findTableScrollElement(root));
+      attach(listLayout.value ? findListScrollElement(root) : findTableScrollElement(root));
     });
     onBeforeUnmount(() => attach(null));
 

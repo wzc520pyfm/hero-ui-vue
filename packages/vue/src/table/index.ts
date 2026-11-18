@@ -16,7 +16,7 @@ export {
   TableLoadMore,
   TableLoadMoreContent,
 } from "./Table";
-export { Virtualizer, TableLayout } from "./Virtualizer";
+export { Virtualizer, TableLayout, ListLayout } from "./Virtualizer";
 export type {
   SortDescriptor,
   TableCellRenderProps,
@@ -27,5 +27,6 @@ export type {
   TableVariant,
   TableVariants,
 } from "./Table";
-export type { TableLayoutKind } from "./Virtualizer";
+export type { TableLayoutKind, ListLayoutKind } from "./Virtualizer";
+export type { ListLayoutOptions } from "./list-window";
 export { tableVariants } from "@heroui/styles";

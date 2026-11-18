@@ -49,7 +49,7 @@ export default () => (
 
 ### 推迟的官方示例
 
-- **虚拟化**（`Virtualizer` / `ListLayout`）在官方 v3 文档中有说明，但这些原语尚未导出，因此省略而不是发明 API。
+- **虚拟化**（`Virtualizer` / `ListLayout`）已经导出。同一组合在 [Select](/zh/vue/components/select)（集合虚拟化）和 [Autocomplete](/zh/vue/components/autocomplete) 中演示。本页不重复该示例。
 - 官方部分示例中的 Gravity UI / Iconify 图标改为 `Label` / `Description` / 文本。
 
 ## 样式参考
@@ -77,7 +77,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论。样式源文�
 | `selectionMode` | `selection-mode`（默认 `"single"`） |
 | `className` | `class` |
 
-`ListBox.Section` 解剖使用官方独立的 `Header`（`data-slot="header"`），已从 `@hero-ui-vue/vue` 导出。官方 `Virtualizer` / `ListLayout` / `EmptyState` 尚未移植，下面的示例不会导入它们。
+`ListBox.Section` 解剖使用官方独立的 `Header`（`data-slot="header"`），已从 `@hero-ui-vue/vue` 导出。`Virtualizer`、`ListLayout` 和 `EmptyState` 也已导出。`ListLayout` 会窗口化 `ListBox` 的 `items` 与 `ListBox.Collection`。
 
 ## API 参考
 

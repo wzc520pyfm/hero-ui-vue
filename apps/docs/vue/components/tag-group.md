@@ -67,7 +67,7 @@ Official TagGroup is **key-based**. `Tag` is a separate export, not `TagGroup.Ta
 | `selectionMode` | `selection-mode` (default `"none"`) |
 | `size` / `variant` | `size` (`sm \| md \| lg`, default `md`) / `variant` (`default \| surface`) |
 
-Providing `onRemove` / `@remove` auto-renders `Tag.RemoveButton` when a custom one is not composed. Official `EmptyState` is not ported; removable demos manage the list in component state instead.
+Providing `onRemove` / `@remove` auto-renders `Tag.RemoveButton` when a custom one is not composed. `EmptyState` is exported. Removable demos on this page still keep the list in component state.
 
 ## API Reference
 

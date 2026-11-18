@@ -3,6 +3,14 @@ title: ProgressBar 进度条
 description: 进度条用于展示某项操作随时间变化的确定或不确定进度。
 ---
 
+## 用法
+
+```tsx
+import { ProgressBar, Label } from "@hero-ui-vue/vue";
+```
+
+<Demo name="progress-bar/Basic" />
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/progress-bar)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/progress-bar)。
 :::
@@ -21,14 +29,6 @@ description: 进度条用于展示某项操作随时间变化的确定或不确�
 | children / render props | 默认作用域插槽（`percentage`、`valueText`、`isIndeterminate`） |
 
 官方 Meter / ProgressBar / ProgressCircle 只提供 `value`（没有 `onChange`），因此本移植使用 props，而不使用 `v-model`。可见的 `Label` 通过 field context 关联（`aria-labelledby`）。没有可见标签时请传入 `aria-label`。
-
-## 用法
-
-```tsx
-import { ProgressBar, Label } from "@hero-ui-vue/vue";
-```
-
-<Demo name="progress-bar/Basic" />
 
 ## 组件结构
 

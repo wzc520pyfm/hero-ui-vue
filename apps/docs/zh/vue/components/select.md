@@ -3,25 +3,6 @@ title: Select
 description: 选择器展示可折叠的选项列表，并允许用户选择其中一项或多项
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/select)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
-:::
-
-## Vue API 映射
-
-官方 Select 使用 **value** 模型（`value` / `onChange`，类型为 `Key | Key[] | null`），不是 `selectedKeys`。
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model`（同时接受官方 `value`）+ `@change` |
-| `defaultValue` | `default-value` |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
-| `onClear` | `onClear` + `@clear` |
-| `selectionMode` | `selection-mode`（默认 `"single"`） |
-| `placeholder` | 默认 `"Select an item"` |
-
-`Select.Popover` 复用已有 overlay 定位。嵌套的 `ListBox` 会继承 Select 的 value、`selectionMode` 与 `disabledKeys`。官方异步加载 / `EmptyState` / `Virtualizer` 示例已省略。
-
 ## 用法
 
 ```tsx
@@ -78,6 +59,25 @@ export default () => (
 
 - `.select`、`.select__trigger`、`.select__value`、`.select__clear-button`、`.select__indicator`、`.select__popover`
 - 变体：`.select--primary`、`.select--secondary`
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/select)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+官方 Select 使用 **value** 模型（`value` / `onChange`，类型为 `Key | Key[] | null`），不是 `selectedKeys`。
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model`（同时接受官方 `value`）+ `@change` |
+| `defaultValue` | `default-value` |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `onClear` | `onClear` + `@clear` |
+| `selectionMode` | `selection-mode`（默认 `"single"`） |
+| `placeholder` | 默认 `"Select an item"` |
+
+`Select.Popover` 复用已有 overlay 定位。嵌套的 `ListBox` 会继承 Select 的 value、`selectionMode` 与 `disabledKeys`。官方异步加载 / `EmptyState` / `Virtualizer` 示例已省略。
 
 ## API 参考
 

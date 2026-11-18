@@ -3,23 +3,6 @@ title: Toolbar 工具栏
 description: 用于承载可交互控件的容器，并支持方向键导航。
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/toolbar)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/toolbar)。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `orientation` | `orientation`（默认 `"horizontal"`） |
-| `isAttached` | `is-attached`（默认 `false`） |
-| `aria-label` / `aria-labelledby` | 同名属性 |
-| children / render props | 默认插槽（作用域 `{ orientation }`） |
-
-放在 Toolbar 内且未指定 `orientation` 的 `Separator` 会使用相反方向（水平工具栏 → 垂直分割线）。未指定方向的 `ToggleButtonGroup` 会继承 Toolbar 的 `orientation`。方向键移动焦点（水平为 `ArrowRight`/`ArrowLeft`，垂直为 `ArrowDown`/`ArrowUp`，另支持 `Home`/`End`）。水平工具栏在自身或祖先为 `direction: rtl` 时会交换左右方向键，与官方 RTL 行为一致。
-
-官方示例中的 Iconify 图标改为短文本标签（`B` / `I` / `U`、`Copy` / `Cut`、`Undo` / `Redo`），以便示例只从 `@hero-ui-vue/vue` 导入已导出的符号。
-
 ## 用法
 
 ```tsx
@@ -71,6 +54,23 @@ HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件�
 - `.toolbar--horizontal` - 水平方向（默认）
 - `.toolbar--vertical` - 垂直方向
 - `.toolbar--attached` - Attached 变体：surface 背景与完全圆角
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/toolbar)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/toolbar)。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `orientation` | `orientation`（默认 `"horizontal"`） |
+| `isAttached` | `is-attached`（默认 `false`） |
+| `aria-label` / `aria-labelledby` | 同名属性 |
+| children / render props | 默认插槽（作用域 `{ orientation }`） |
+
+放在 Toolbar 内且未指定 `orientation` 的 `Separator` 会使用相反方向（水平工具栏 → 垂直分割线）。未指定方向的 `ToggleButtonGroup` 会继承 Toolbar 的 `orientation`。方向键移动焦点（水平为 `ArrowRight`/`ArrowLeft`，垂直为 `ArrowDown`/`ArrowUp`，另支持 `Home`/`End`）。水平工具栏在自身或祖先为 `direction: rtl` 时会交换左右方向键，与官方 RTL 行为一致。
+
+官方示例中的 Iconify 图标改为短文本标签（`B` / `I` / `U`、`Copy` / `Cut`、`Undo` / `Redo`），以便示例只从 `@hero-ui-vue/vue` 导入已导出的符号。
 
 ## API 参考
 

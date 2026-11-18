@@ -3,30 +3,6 @@ title: Table
 description: Tables display structured data in rows and columns with support for sorting, selection, column resizing, and infinite scrolling.
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/table) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/table).
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` (`Selection` is `"all" \| Set<Key>`) |
-| `sortDescriptor` / `onSortChange` | `v-model:sort-descriptor` + `@sort-change` |
-| `expandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change` |
-| `selectionMode` / `treeColumn` | `selection-mode` / `tree-column` |
-| `Header` / `Body` / `Collection` function children | Vue scoped slots (`#default="column"` / `#default="item"`) |
-| `Column` render prop `{ sortDirection }` | `v-slot="{ sortDirection }"` |
-| `Cell` render props | `v-slot="{ hasChildItems, isDisabled, isExpanded, isTreeColumn }"` |
-| `Checkbox slot="selection"` | same `slot="selection"` (compose `Checkbox.Content` / `Control` / `Indicator`) |
-| `Button slot="chevron"` | same `slot="chevron"` |
-| `renderEmptyState` | `render-empty-state` or `#empty` |
-| `LoadMore` `onLoadMore` / `isLoading` / `scrollOffset` | `@load-more` / `is-loading` / `scroll-offset` |
-| RAC `Virtualizer` + `TableLayout` | Vue `Virtualizer` + `TableLayout` exported from `@hero-ui-vue/vue` (Vue ports, not React Aria) |
-| `className` | `class` |
-
-Official Iconify / Gravity icons in table demos are replaced with already-exported components (`Avatar`, `Chip`, `Button`, `Spinner`) or a short `›` label on the expand chevron, so examples only import symbols exported from `@hero-ui-vue/vue`. The official TanStack Table demo is omitted (see below) so `@tanstack/vue-table` is not added as a runtime dependency.
-
 ## Usage
 
 ```tsx
@@ -188,6 +164,30 @@ The Table supports both CSS pseudo-classes and data attributes for flexibility:
 - **Sortable**: `[data-allows-sorting="true"]` (interactive cursor on columns)
 - **Dragging**: `[data-dragging="true"]` (reduced opacity)
 - **Drop Target**: `[data-drop-target="true"]` (accent background)
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/table) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/table).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` (`Selection` is `"all" \| Set<Key>`) |
+| `sortDescriptor` / `onSortChange` | `v-model:sort-descriptor` + `@sort-change` |
+| `expandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change` |
+| `selectionMode` / `treeColumn` | `selection-mode` / `tree-column` |
+| `Header` / `Body` / `Collection` function children | Vue scoped slots (`#default="column"` / `#default="item"`) |
+| `Column` render prop `{ sortDirection }` | `v-slot="{ sortDirection }"` |
+| `Cell` render props | `v-slot="{ hasChildItems, isDisabled, isExpanded, isTreeColumn }"` |
+| `Checkbox slot="selection"` | same `slot="selection"` (compose `Checkbox.Content` / `Control` / `Indicator`) |
+| `Button slot="chevron"` | same `slot="chevron"` |
+| `renderEmptyState` | `render-empty-state` or `#empty` |
+| `LoadMore` `onLoadMore` / `isLoading` / `scrollOffset` | `@load-more` / `is-loading` / `scroll-offset` |
+| RAC `Virtualizer` + `TableLayout` | Vue `Virtualizer` + `TableLayout` exported from `@hero-ui-vue/vue` (Vue ports, not React Aria) |
+| `className` | `class` |
+
+Official Iconify / Gravity icons in table demos are replaced with already-exported components (`Avatar`, `Chip`, `Button`, `Spinner`) or a short `›` label on the expand chevron, so examples only import symbols exported from `@hero-ui-vue/vue`. The official TanStack Table demo is omitted (see below) so `@tanstack/vue-table` is not added as a runtime dependency.
 
 ## API Reference
 

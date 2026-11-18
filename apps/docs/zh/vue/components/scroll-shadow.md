@@ -3,25 +3,6 @@ title: ScrollShadow 滚动阴影
 description: 通过阴影提示可滚动溢出内容，并根据滚动位置自动检测显示或隐藏。
 ---
 
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/scroll-shadow) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `onPress` | `@press` |
-| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
-| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
-| `onVisibilityChange` | `@visibility-change` |
-| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
-| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
-| `className` | `class` |
-| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
-
-
 ## 用法
 
 ```tsx
@@ -135,6 +116,24 @@ ScrollShadow 组件使用 CSS 变量设置渐变遮罩尺寸，并为可见的�
   并成为 `position: fixed` 后代元素的包含块。如需退出该行为，请显式设置 `visibility`。
 - 滚动驱动的渐变依赖根元素上的 `animation` 属性。在同一元素上使用 `animate-*` 工具类会覆盖它，导致渐变消失。
   请改为对外层容器应用动画。
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/scroll-shadow) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
+| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
+| `className` | `class` |
+| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
 
 ## API 参考
 

@@ -3,25 +3,6 @@ title: AvatarGroup
 description: Display a stacked or grid group of avatars with overflow counting
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/avatar-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `onPress` | `@press` |
-| `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
-| `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
-| `onVisibilityChange` | `@visibility-change` |
-| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
-| Avatar.Image `asChild` | `Avatar.Image` default slot |
-| `className` | `class` |
-| `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
-
-
 ## Usage
 
 ```tsx
@@ -113,6 +94,24 @@ The AvatarGroup component uses these CSS classes ([View source styles](https://g
 - `.avatar-group__count` - Overflow count avatar
 
 Stacked layout uses negative margin between siblings (`--avatar-group-overlap`, default `0.5rem`). Clip mode masks overlapped avatars (not the last child / Count) and optically nudges fallback glyphs; the seam follows the avatar's own `--avatar-radius`, so a themed `--radius` reshapes avatars and seams together. Ring mode uses a thin box-shadow outline via `--background`.
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/avatar-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
+| Avatar.Image `asChild` | `Avatar.Image` default slot |
+| `className` | `class` |
+| `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
 
 ## API Reference
 

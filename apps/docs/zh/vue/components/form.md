@@ -3,6 +3,14 @@ title: Form 表单
 description: 用于表单校验与提交处理的包裹组件
 ---
 
+## 用法
+
+```tsx
+import { Form } from "@hero-ui-vue/vue";
+```
+
+<Demo name="form/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/form) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -17,14 +25,6 @@ description: 用于表单校验与提交处理的包裹组件
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
 | `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
-
-## 用法
-
-```tsx
-import { Form } from "@hero-ui-vue/vue";
-```
-
-<Demo name="form/Basic" />
 
 ## 组件结构
 
@@ -179,7 +179,6 @@ Form 组件与 HeroUI 表单字段组件无缝协作：
 
 ## 相关组件
 
-## 相关组件
 
 - [Fieldset](/zh/vue/components/fieldset)
 - [TextField](/zh/vue/components/text-field)

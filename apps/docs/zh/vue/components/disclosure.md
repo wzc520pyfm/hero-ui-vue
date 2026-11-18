@@ -3,6 +3,14 @@ title: Disclosure 折叠面板
 description: 可折叠区块，包含标题、触发按钮与内容面板
 ---
 
+## 用法
+
+```tsx
+import { Disclosure } from "@hero-ui-vue/vue";
+```
+
+<Demo name="disclosure/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/disclosure) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -20,14 +28,6 @@ description: 可折叠区块，包含标题、触发按钮与内容面板
 | `className` | `class` |
 
 官方示例中的 `@gravity-ui/icons` / `@iconify/react` 已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
-
-## 用法
-
-```tsx
-import { Disclosure } from "@hero-ui-vue/vue";
-```
-
-<Demo name="disclosure/Basic" />
 
 ## 组件结构
 

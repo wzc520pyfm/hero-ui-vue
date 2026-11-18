@@ -3,6 +3,14 @@ title: Sheet 面板
 description: 支持原生滚动吸附、分段展开和嵌套的滑动面板
 ---
 
+## 用法
+
+```tsx
+import { Sheet } from "@hero-ui-vue/vue";
+```
+
+<Demo name="sheet/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/sheet) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -24,14 +32,6 @@ description: 支持原生滚动吸附、分段展开和嵌套的滑动面板
 数字吸附点按 px 处理；末尾的 `1` / `"1"` / `"100%"` 哨兵会被丢弃。本移植以第一个吸附点作为初始 CSS 高度，手柄拖动关闭为简化实现，并非完整的 React Aria Sheet 物理效果。官方 Gravity UI / Iconify 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
 
 官方「职业选择器」示例使用 `ListBox`、`Virtualizer`、`EmptyState` 以及（部分版本中的）`TagGroup`。这些组件尚未导出（后续批次），因此实时示例改写为 `SearchField` 与简单列表。
-
-## 用法
-
-```tsx
-import { Sheet } from "@hero-ui-vue/vue";
-```
-
-<Demo name="sheet/Basic" />
 
 ## 组件结构
 

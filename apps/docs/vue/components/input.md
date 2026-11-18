@@ -3,20 +3,6 @@ title: Input
 description: Primitive single-line text input component that accepts standard HTML attributes
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/input) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` + DOM `onChange` | `v-model` (no custom string `@change`) |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -108,6 +94,20 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 - **Disabled**: `:disabled` or `[aria-disabled="true"]`
 - **Read Only**: `[aria-readonly="true"]`
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/input) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` + DOM `onChange` | `v-model` (no custom string `@change`) |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### Input
@@ -140,7 +140,6 @@ Input accepts all standard HTML `<input>` attributes plus the following:
 
 ## Related Components
 
-## Related Components
 
 - [TextField](/vue/components/text-field)
 - [TextArea](/vue/components/text-area)

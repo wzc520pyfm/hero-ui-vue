@@ -3,23 +3,6 @@ title: TagGroup
 description: 标签组是一组可聚焦的标签、分类、关键词或过滤器
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/tag-group)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
-:::
-
-## Vue API 映射
-
-官方 TagGroup 是 **key-based**。`Tag` 是独立导出，不是 `TagGroup.Tag`。
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` |
-| `onRemove` | `onRemove` 属性 + `@remove`（用于检测 `allowsRemoving`） |
-| `selectionMode` | `selection-mode`（默认 `"none"`） |
-| `size` / `variant` | `size`（`sm \| md \| lg`，默认 `md`） / `variant`（`default \| surface`） |
-
-提供 `onRemove` / `@remove` 且没有自定义 `Tag.RemoveButton` 时会自动渲染删除按钮。官方 `EmptyState` 尚未移植，可移除示例改为在组件状态中维护列表。
-
 ## 用法
 
 ```tsx
@@ -62,6 +45,23 @@ export default () => (
 
 - `.tag-group`、`.tag-group__list`、`.tag`、`.tag__remove-button`
 - 尺寸：`.tag--sm`、`.tag--md`、`.tag--lg`；变体：`.tag--default`、`.tag--surface`
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/tag-group)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+官方 TagGroup 是 **key-based**。`Tag` 是独立导出，不是 `TagGroup.Tag`。
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` |
+| `onRemove` | `onRemove` 属性 + `@remove`（用于检测 `allowsRemoving`） |
+| `selectionMode` | `selection-mode`（默认 `"none"`） |
+| `size` / `variant` | `size`（`sm \| md \| lg`，默认 `md`） / `variant`（`default \| surface`） |
+
+提供 `onRemove` / `@remove` 且没有自定义 `Tag.RemoveButton` 时会自动渲染删除按钮。官方 `EmptyState` 尚未移植，可移除示例改为在组件状态中维护列表。
 
 ## API 参考
 

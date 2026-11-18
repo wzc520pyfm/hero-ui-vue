@@ -3,20 +3,6 @@ title: FieldError
 description: Displays validation error messages for form fields
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/field-error) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| renders when invalid | same; `data-visible="true"` when shown |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -95,6 +81,20 @@ The FieldError component uses these CSS classes ([View source styles](https://gi
 - Only shows when the `data-visible` attribute is present
 - Text is truncated with ellipsis for long messages
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/field-error) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| renders when invalid | same; `data-visible="true"` when shown |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### FieldError
@@ -115,7 +115,6 @@ The FieldError component ensures accessibility by:
 
 ## Related Components
 
-## Related Components
 
 - [ErrorMessage](/vue/components/error-message)
 - [TextField](/vue/components/text-field)

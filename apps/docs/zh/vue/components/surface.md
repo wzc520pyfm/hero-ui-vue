@@ -3,25 +3,6 @@ title: Surface 表面
 description: 提供表面级样式与子组件上下文的容器组件。
 ---
 
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/surface) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `onPress` | `@press` |
-| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
-| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
-| `onVisibilityChange` | `@visibility-change` |
-| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
-| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
-| `className` | `class` |
-| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
-
-
 ## 用法
 
 ```tsx
@@ -88,6 +69,24 @@ Surface 组件使用以下 CSS 类（[查看源码样式](https://github.com/her
 - `.surface--default` - 默认 Surface 变体（bg-surface）
 - `.surface--secondary` - Secondary Surface 变体（bg-surface-secondary）
 - `.surface--tertiary` - Tertiary Surface 变体（bg-surface-tertiary）
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/surface) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
+| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
+| `className` | `class` |
+| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
 
 ## API 参考
 

@@ -3,24 +3,6 @@ title: Toast
 description: Display temporary notifications and messages to users with automatic dismissal and customizable placement
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/toast) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `toast()` / `toast.success` / `toast.info` / `toast.warning` / `toast.danger` | same; `toast.info` maps to the `accent` variant |
-| `toast.promise` / `toast.update` / `toast.close` / `toast.clear` / `toast.pauseAll` / `toast.resumeAll` | same |
-| `ToastQueue` | same (no React Aria runtime) |
-| `Toast.Provider` `queue` / `placement` / `gap` / `maxVisibleToasts` / `hotkey` / `isExpanded` | same |
-| Provider `children({ toast })` | scoped slot `{ toast, isLoading }` |
-| `actionProps.onPress` | same (`onPress` on the action button, or `@press` in a custom render) |
-| `className` | `class` |
-
-Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
-
 ## Usage
 
 ```tsx
@@ -155,6 +137,24 @@ The Toast component uses these CSS classes ([View source styles](https://github.
 - Entering / exiting: `[data-entering]`, `[data-exiting]`
 - Expanded: `[data-expanded]`
 - Hidden: `[data-hidden]` (beyond `maxVisibleToasts`)
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/toast) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `toast()` / `toast.success` / `toast.info` / `toast.warning` / `toast.danger` | same; `toast.info` maps to the `accent` variant |
+| `toast.promise` / `toast.update` / `toast.close` / `toast.clear` / `toast.pauseAll` / `toast.resumeAll` | same |
+| `ToastQueue` | same (no React Aria runtime) |
+| `Toast.Provider` `queue` / `placement` / `gap` / `maxVisibleToasts` / `hotkey` / `isExpanded` | same |
+| Provider `children({ toast })` | scoped slot `{ toast, isLoading }` |
+| `actionProps.onPress` | same (`onPress` on the action button, or `@press` in a custom render) |
+| `className` | `class` |
+
+Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

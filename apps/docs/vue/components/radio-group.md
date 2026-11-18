@@ -3,21 +3,6 @@ title: RadioGroup
 description: Radio group for selecting a single option from a list
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/radio-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `RadioGroup` `value` / `onChange` | `v-model` + `@change` |
-| `Radio` `value` | required `value` |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -169,6 +154,21 @@ The radio supports both CSS pseudo-classes and data attributes for flexibility:
 - **Disabled**: `:disabled` or `[aria-disabled="true"]` (reduced opacity, no pointer events)
 - **Invalid**: `[data-invalid="true"]` or `[aria-invalid="true"]` (error border color)
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/radio-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `RadioGroup` `value` / `onChange` | `v-model` + `@change` |
+| `Radio` `value` | required `value` |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### RadioGroup
@@ -242,7 +242,6 @@ When using a scoped slot on the root `Radio`, these field-level values are provi
 
 ## Related Components
 
-## Related Components
 
 - [CheckboxGroup](/vue/components/checkbox-group)
 - [Switch](/vue/components/switch)

@@ -3,23 +3,6 @@ title: Toolbar
 description: A container for interactive controls with arrow key navigation.
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/toolbar) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/toolbar).
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `orientation` | `orientation` (default `"horizontal"`) |
-| `isAttached` | `is-attached` (default `false`) |
-| `aria-label` / `aria-labelledby` | same attributes |
-| children / render props | default slot (scoped `{ orientation }`) |
-
-`Separator` inside a Toolbar uses the inverted orientation when `orientation` is omitted (horizontal toolbar → vertical separator). `ToggleButtonGroup` inside a Toolbar inherits the toolbar orientation when its own `orientation` is omitted. Arrow keys move focus (`ArrowRight`/`ArrowLeft` when horizontal, `ArrowDown`/`ArrowUp` when vertical, plus `Home`/`End`). In a horizontal toolbar, Left/Right are flipped when the toolbar (or an ancestor) is `direction: rtl`, matching official RTL behavior.
-
-Official Iconify icons in toolbar demos are replaced with short text labels (`B` / `I` / `U`, `Copy` / `Cut`, `Undo` / `Redo`) so examples only import symbols exported from `@hero-ui-vue/vue`.
-
 ## Usage
 
 ```tsx
@@ -71,6 +54,23 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 - `.toolbar--horizontal` - Horizontal orientation (default)
 - `.toolbar--vertical` - Vertical orientation
 - `.toolbar--attached` - Attached variant with surface background and full rounding
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/toolbar) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/toolbar).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `orientation` | `orientation` (default `"horizontal"`) |
+| `isAttached` | `is-attached` (default `false`) |
+| `aria-label` / `aria-labelledby` | same attributes |
+| children / render props | default slot (scoped `{ orientation }`) |
+
+`Separator` inside a Toolbar uses the inverted orientation when `orientation` is omitted (horizontal toolbar → vertical separator). `ToggleButtonGroup` inside a Toolbar inherits the toolbar orientation when its own `orientation` is omitted. Arrow keys move focus (`ArrowRight`/`ArrowLeft` when horizontal, `ArrowDown`/`ArrowUp` when vertical, plus `Home`/`End`). In a horizontal toolbar, Left/Right are flipped when the toolbar (or an ancestor) is `direction: rtl`, matching official RTL behavior.
+
+Official Iconify icons in toolbar demos are replaced with short text labels (`B` / `I` / `U`, `Copy` / `Cut`, `Undo` / `Redo`) so examples only import symbols exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

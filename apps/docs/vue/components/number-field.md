@@ -3,25 +3,6 @@ title: NumberField
 description: Number input fields with increment/decrement buttons, validation, and internationalized formatting
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/number-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change` (`number | undefined`) |
-| `locale` + `formatOptions` | Vue-side `locale` + `Intl.NumberFormat`; I18nProvider not ported |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
-::: tip
-Numeric formatting uses `Intl.NumberFormat` and an optional `locale` prop. Official `I18nProvider` is not ported.
-:::
-
 ## Usage
 
 ```tsx
@@ -206,6 +187,25 @@ NumberField automatically manages these data attributes based on its state:
 
 Additional attributes are available through scoped slots (see NumberFieldRenderProps below).
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/number-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` (`number | undefined`) |
+| `locale` + `formatOptions` | Vue-side `locale` + `Intl.NumberFormat`; I18nProvider not ported |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
+::: tip
+Numeric formatting uses `Intl.NumberFormat` and an optional `locale` prop. Official `I18nProvider` is not ported.
+:::
+
 ## API Reference
 
 ### NumberField
@@ -367,7 +367,6 @@ When using scoped slots with `className`, `style`, or `children`, these values a
 
 ## Related Components
 
-## Related Components
 
 - [TextField](/vue/components/text-field)
 - [InputGroup](/vue/components/input-group)

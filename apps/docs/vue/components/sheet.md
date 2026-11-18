@@ -3,28 +3,6 @@ title: Sheet
 description: Swipeable overlay with native scroll snapping, partial positions, and nested sheets
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/sheet) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| Root `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` on Root (not Backdrop) |
-| `onClose` | `@close` |
-| `snapPoints` / `isDetached` / `isDismissable` | same, on Root |
-| `Sheet.Trigger` | DOM-less wrapper; wrap a pressable child such as `Button` |
-| `Sheet.Close` | DOM-less wrapper that composes child `@press` with close |
-| `Sheet.NestedRoot` | same; must be inside a parent Sheet |
-| `onPress` | `@press` |
-| `Button slot="close"` | same |
-| `className` | `class` |
-
-Numeric snap points are treated as px; a trailing `1` / `"1"` / `"100%"` sentinel is dropped. This port uses the first snap as the initial CSS height and a simplified handle-drag dismiss rather than full React Aria sheet physics. Official Gravity UI / Iconify icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
-
-The official Professions Picker demo uses `ListBox`, `Virtualizer`, `EmptyState`, and (in some revisions) `TagGroup`. Those components are not exported yet (later batches), so the live demo is rewritten with `SearchField` and a simple list.
-
 ## Usage
 
 ```tsx
@@ -167,6 +145,28 @@ Only the bottom-most sheet in a nested stack dims the page.
 ### Data Attributes
 
 Rendered parts expose `data-slot`: `sheet-overlay`, `sheet-backdrop`, `sheet-content`, `sheet-dialog`, `sheet-header`, `sheet-heading`, `sheet-body`, `sheet-footer`, `sheet-handle`, `sheet-handle-bar`, and `sheet-close-trigger`. The root, trigger, and close wrappers do not add DOM elements.
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/sheet) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| Root `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` on Root (not Backdrop) |
+| `onClose` | `@close` |
+| `snapPoints` / `isDetached` / `isDismissable` | same, on Root |
+| `Sheet.Trigger` | DOM-less wrapper; wrap a pressable child such as `Button` |
+| `Sheet.Close` | DOM-less wrapper that composes child `@press` with close |
+| `Sheet.NestedRoot` | same; must be inside a parent Sheet |
+| `onPress` | `@press` |
+| `Button slot="close"` | same |
+| `className` | `class` |
+
+Numeric snap points are treated as px; a trailing `1` / `"1"` / `"100%"` sentinel is dropped. This port uses the first snap as the initial CSS height and a simplified handle-drag dismiss rather than full React Aria sheet physics. Official Gravity UI / Iconify icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
+
+The official Professions Picker demo uses `ListBox`, `Virtualizer`, `EmptyState`, and (in some revisions) `TagGroup`. Those components are not exported yet (later batches), so the live demo is rewritten with `SearchField` and a simple list.
 
 ## API Reference
 

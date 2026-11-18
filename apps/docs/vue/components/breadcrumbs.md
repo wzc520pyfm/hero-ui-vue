@@ -3,21 +3,6 @@ title: Breadcrumbs
 description: Navigation breadcrumbs showing the current page's location within a hierarchy
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/breadcrumbs) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `separator` | same prop; Vue templates can also use the `#separator` slot |
-| `isDisabled` | `is-disabled` / `isDisabled` |
-| `render` | `as` plus extra DOM attributes (the official render-function callback is not ported) |
-| `className` | `class` |
-
-The last `Breadcrumbs.Item` is the current page (`data-current="true"`, `aria-current="page"`). Omit `href` on that item, matching the official examples.
-
 ## Usage
 
 ```tsx
@@ -107,6 +92,21 @@ The Breadcrumbs component uses these CSS classes ([View source styles](https://g
 - Current: `[data-current="true"]` on the link (indicates the current page)
 - Hover: link elements support standard hover states
 - Disabled: `isDisabled` disables all links
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/breadcrumbs) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `separator` | same prop; Vue templates can also use the `#separator` slot |
+| `isDisabled` | `is-disabled` / `isDisabled` |
+| `render` | `as` plus extra DOM attributes (the official render-function callback is not ported) |
+| `className` | `class` |
+
+The last `Breadcrumbs.Item` is the current page (`data-current="true"`, `aria-current="page"`). Omit `href` on that item, matching the official examples.
 
 ## API Reference
 

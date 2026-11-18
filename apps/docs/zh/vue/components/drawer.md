@@ -3,6 +3,14 @@ title: Drawer 抽屉
 description: 用于补充内容与操作的滑出面板
 ---
 
+## 用法
+
+```tsx
+import { Drawer } from "@hero-ui-vue/vue";
+```
+
+<Demo name="drawer/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/drawer) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -19,14 +27,6 @@ description: 用于补充内容与操作的滑出面板
 | `className` | `class` |
 
 拖动关闭从手柄、头部或底部开始（不包括 Body），阈值与官方一致。官方 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
-
-## 用法
-
-```tsx
-import { Drawer } from "@hero-ui-vue/vue";
-```
-
-<Demo name="drawer/Basic" />
 
 ## 组件结构
 

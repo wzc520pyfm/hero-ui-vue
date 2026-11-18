@@ -3,21 +3,6 @@ title: TextField
 description: Composition-friendly text fields with labels, descriptions, and inline validation
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/text-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange(value: string)` | `v-model` + `@change` |
-| `type` / `minLength` on `TextField` | put on `Input` / `TextArea` |
-| `children` scoped slot | default scoped slot |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -148,6 +133,21 @@ TextField automatically manages these data attributes based on its state:
 
 Additional attributes are available through scoped slots (see TextFieldRenderProps below).
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/text-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange(value: string)` | `v-model` + `@change` |
+| `type` / `minLength` on `TextField` | put on `Input` / `TextArea` |
+| `children` scoped slot | default scoped slot |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### TextField
@@ -245,7 +245,6 @@ When using scoped slots with `className`, `style`, or `children`, these values a
 
 ## Related Components
 
-## Related Components
 
 - [Input](/vue/components/input)
 - [TextArea](/vue/components/text-area)

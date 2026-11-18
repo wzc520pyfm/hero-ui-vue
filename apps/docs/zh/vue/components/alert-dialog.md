@@ -3,6 +3,14 @@ title: AlertDialog 警告对话框
 description: 用于关键确认操作的模态对话框，需要用户关注并明确操作
 ---
 
+## 用法
+
+```tsx
+import { AlertDialog } from "@hero-ui-vue/vue";
+```
+
+<Demo name="alert-dialog/Default" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/alert-dialog) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -22,14 +30,6 @@ description: 用于关键确认操作的模态对话框，需要用户关注并�
 | `render` | `as` 与额外 DOM 属性（官方 render 回调未移植） |
 
 与 Modal 不同，AlertDialog 默认 `isDismissable=false`、`isKeyboardDismissDisabled=true`，且 `role="alertdialog"`。官方 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
-
-## 用法
-
-```tsx
-import { AlertDialog } from "@hero-ui-vue/vue";
-```
-
-<Demo name="alert-dialog/Default" />
 
 ## 组件结构
 

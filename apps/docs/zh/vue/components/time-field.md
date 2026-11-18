@@ -3,21 +3,6 @@ title: TimeField
 description: 时间字段允许用户通过分段输入来输入和编辑时间值
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/time-field)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
-:::
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange`（`TimeValue`） | `v-model` + `@change` |
-| `TimeField.Input` children `{(segment) => …}` | 默认作用域插槽 `{ segment }`（`v-slot="{ segment }"`）。兼容旧的 `v-slot="segment"`（载荷同时展开了分段字段） |
-| `granularity` | 默认 `"minute"`；`"second"` 会显示秒分段 |
-| `hourCycle` | `12 \| 24`，否则由 locale 决定 |
-
-`Time`、`CalendarDateTime` 与 `ZonedDateTime` 都是有效的 `TimeValue`，并从 `@hero-ui-vue/vue` 再导出。支持官方的 `minValue`、`maxValue` 与 `validate`。`hideTimeZone` 默认值为 `false`。未传入 `locale` 时会继承 `I18nProvider`。
-
 ## 用法
 
 ```tsx
@@ -59,3 +44,17 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[time-field.cs
 - 共享分组类：`.date-input-group`、`.date-input-group__segment`
 
 相关：[DateField](/zh/vue/components/date-field)、[DatePicker](/zh/vue/components/date-picker)。
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/time-field)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange`（`TimeValue`） | `v-model` + `@change` |
+| `TimeField.Input` children `{(segment) => …}` | 默认作用域插槽 `{ segment }`（`v-slot="{ segment }"`）。兼容旧的 `v-slot="segment"`（载荷同时展开了分段字段） |
+| `granularity` | 默认 `"minute"`；`"second"` 会显示秒分段 |
+| `hourCycle` | `12 \| 24`，否则由 locale 决定 |
+
+`Time`、`CalendarDateTime` 与 `ZonedDateTime` 都是有效的 `TimeValue`，并从 `@hero-ui-vue/vue` 再导出。支持官方的 `minValue`、`maxValue` 与 `validate`。`hideTimeZone` 默认值为 `false`。未传入 `locale` 时会继承 `I18nProvider`。

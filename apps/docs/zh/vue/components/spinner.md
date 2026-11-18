@@ -3,25 +3,6 @@ title: Spinner 加载指示器
 description: 用于展示等待或处理中状态的加载指示组件。
 ---
 
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/spinner) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `onPress` | `@press` |
-| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
-| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
-| `onVisibilityChange` | `@visibility-change` |
-| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
-| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
-| `className` | `class` |
-| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
-
-
 ## 用法
 
 ```tsx
@@ -93,6 +74,24 @@ Spinner 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-in
 - `.spinner--danger` - 危险色变体
 - `.spinner--success` - 成功色变体
 - `.spinner--warning` - 警告色变体
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/spinner) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
+| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
+| `className` | `class` |
+| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
 
 ## API 参考
 

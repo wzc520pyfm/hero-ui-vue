@@ -3,6 +3,14 @@ title: Toast 轻提示
 description: 向用户展示临时通知与消息，支持自动消失与可定制的放置位置。
 ---
 
+## 用法
+
+```tsx
+import { toast, Toast } from "@hero-ui-vue/vue";
+```
+
+<Demo name="toast/Default" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/toast) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -20,14 +28,6 @@ description: 向用户展示临时通知与消息，支持自动消失与可定�
 | `className` | `class` |
 
 官方 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
-
-## 用法
-
-```tsx
-import { toast, Toast } from "@hero-ui-vue/vue";
-```
-
-<Demo name="toast/Default" />
 
 ## 组件结构
 

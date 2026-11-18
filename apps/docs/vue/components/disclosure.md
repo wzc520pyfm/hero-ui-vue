@@ -3,24 +3,6 @@ title: Disclosure
 description: A disclosure is a collapsible section with a header containing a heading and a trigger button, and a panel that wraps the content.
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/disclosure) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `isExpanded` / `onExpandedChange` | `v-model:is-expanded` + `@expanded-change` |
-| `defaultExpanded` (RAC) | same name, uncontrolled initial state |
-| `onPress` | `@press` |
-| `Button slot="trigger"` inside `Disclosure.Heading` | same; `slot` is declared on `Button`. You can also put the Button in the heading `#trigger` slot |
-| `children` render prop | default scoped slot (`#default="{ isExpanded, isDisabled }"` ) |
-| `render` | `as` plus extra DOM attributes (the official render-function callback is not ported) |
-| `className` | `class` |
-
-Official examples that use `@gravity-ui/icons` or `@iconify/react` are rewritten with the docs demo icons. All symbols in Anatomy and copy-pasteable samples are exported from `@hero-ui-vue/vue`.
-
 ## Usage
 
 ```tsx
@@ -112,6 +94,24 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 - Focus: `:focus-visible` or `[data-focus-visible="true"]` on trigger
 - Disabled: `:disabled` or `[aria-disabled="true"]` on trigger
 - Hidden: `[aria-hidden="false"]` on content for visibility
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/disclosure) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `isExpanded` / `onExpandedChange` | `v-model:is-expanded` + `@expanded-change` |
+| `defaultExpanded` (RAC) | same name, uncontrolled initial state |
+| `onPress` | `@press` |
+| `Button slot="trigger"` inside `Disclosure.Heading` | same; `slot` is declared on `Button`. You can also put the Button in the heading `#trigger` slot |
+| `children` render prop | default scoped slot (`#default="{ isExpanded, isDisabled }"` ) |
+| `render` | `as` plus extra DOM attributes (the official render-function callback is not ported) |
+| `className` | `class` |
+
+Official examples that use `@gravity-ui/icons` or `@iconify/react` are rewritten with the docs demo icons. All symbols in Anatomy and copy-pasteable samples are exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

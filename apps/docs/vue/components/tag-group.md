@@ -3,23 +3,6 @@ title: TagGroup
 description: A tag group is a focusable list of labels, categories, keywords, or filters
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/tag-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-Official TagGroup is **key-based**. `Tag` is a separate export, not `TagGroup.Tag`.
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` |
-| `onRemove` | `onRemove` prop + `@remove` (needed so the group can detect `allowsRemoving`) |
-| `selectionMode` | `selection-mode` (default `"none"`) |
-| `size` / `variant` | `size` (`sm \| md \| lg`, default `md`) / `variant` (`default \| surface`) |
-
-Providing `onRemove` / `@remove` auto-renders `Tag.RemoveButton` when a custom one is not composed. Official `EmptyState` is not ported; removable demos manage the list in component state instead.
-
 ## Usage
 
 ```tsx
@@ -68,6 +51,23 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
 - Size: `.tag--sm`, `.tag--md`, `.tag--lg`
 - Variant: `.tag--default`, `.tag--surface`
 - States: `[data-selected]`, `[data-disabled]`, `[data-hovered]`, `[data-pressed]`, `[data-focus-visible]`
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/tag-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+Official TagGroup is **key-based**. `Tag` is a separate export, not `TagGroup.Tag`.
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` |
+| `onRemove` | `onRemove` prop + `@remove` (needed so the group can detect `allowsRemoving`) |
+| `selectionMode` | `selection-mode` (default `"none"`) |
+| `size` / `variant` | `size` (`sm \| md \| lg`, default `md`) / `variant` (`default \| surface`) |
+
+Providing `onRemove` / `@remove` auto-renders `Tag.RemoveButton` when a custom one is not composed. Official `EmptyState` is not ported; removable demos manage the list in component state instead.
 
 ## API Reference
 

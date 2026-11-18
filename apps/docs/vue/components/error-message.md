@@ -3,24 +3,6 @@ title: ErrorMessage
 description: A low-level error message component for displaying errors
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/error-message) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| official demo uses `TagGroup` | out of scope; Vue demos use `TextField` |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
-::: warning
-The official `TagGroup` example is out of scope for this batch; the Vue demos use `TextField` instead.
-:::
-
 ## Usage
 
 ```tsx
@@ -45,6 +27,24 @@ import { TextField, Label, Input, Description, ErrorMessage } from "@hero-ui-vue
 ```
 
 The official anatomy uses `TagGroup` / `Tag`. Those components are not exported from `@hero-ui-vue/vue` yet, so this page shows the currently implemented Vue composition instead.
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/error-message) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| official demo uses `TagGroup` | out of scope; Vue demos use `TextField` |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
+::: warning
+The official `TagGroup` example is out of scope for this batch; the Vue demos use `TextField` instead.
+:::
 
 ## When to Use
 
@@ -120,7 +120,6 @@ The ErrorMessage component enhances accessibility by:
 
 ## Related Components
 
-## Related Components
 
 - [FieldError](/vue/components/field-error)
 - [Description](/vue/components/description)

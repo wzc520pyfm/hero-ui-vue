@@ -3,19 +3,6 @@ title: Fieldset
 description: Group related form controls with legends, descriptions, and actions
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/fieldset) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -95,6 +82,19 @@ The Fieldset compound component exposes these CSS selectors:
 - `.fieldset__field-group` – Wrapper for grouped fields
 - `.fieldset__actions` – Action bar below the fields
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/fieldset) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### Fieldset
@@ -133,7 +133,6 @@ The Fieldset compound component exposes these CSS selectors:
 
 ## Related Components
 
-## Related Components
 
 - [Form](/vue/components/form)
 - [Label](/vue/components/label)

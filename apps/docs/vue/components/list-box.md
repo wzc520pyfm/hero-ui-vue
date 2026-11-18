@@ -3,25 +3,6 @@ title: ListBox
 description: A listbox displays a list of options and allows a user to select one or more of them
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/list-box) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This port does not invent a `value` model.
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` (also emits `selectionChange`) |
-| `defaultSelectedKeys` | `default-selected-keys` |
-| `disabledKeys` | `disabled-keys` |
-| `onAction` | `@action` |
-| `selectionMode` | `selection-mode` (default `"single"`) |
-| `className` | `class` |
-
-`ListBox.Section` anatomy uses the official standalone `Header` (`data-slot="header"`), which is exported from `@hero-ui-vue/vue`. Official `Virtualizer` / `ListLayout` / `EmptyState` are not ported; demos below do not import them.
-
 ## Usage
 
 ```tsx
@@ -112,6 +93,25 @@ The ListBox component uses these CSS classes ([View source styles](https://githu
 - `.list-box-item[data-focus-visible="true"]`
 - `.list-box-item[data-disabled="true"]`
 - `.list-box-item__indicator[data-visible="true"]`
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/list-box) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This port does not invent a `value` model.
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` (also emits `selectionChange`) |
+| `defaultSelectedKeys` | `default-selected-keys` |
+| `disabledKeys` | `disabled-keys` |
+| `onAction` | `@action` |
+| `selectionMode` | `selection-mode` (default `"single"`) |
+| `className` | `class` |
+
+`ListBox.Section` anatomy uses the official standalone `Header` (`data-slot="header"`), which is exported from `@hero-ui-vue/vue`. Official `Virtualizer` / `ListLayout` / `EmptyState` are not ported; demos below do not import them.
 
 ## API Reference
 

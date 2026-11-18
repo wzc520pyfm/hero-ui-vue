@@ -3,20 +3,6 @@ title: Checkbox
 description: Checkboxes allow users to select multiple items from a list of individual items, or to mark one individual item as selected.
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/checkbox) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `isSelected` / `onChange` | `v-model:is-selected` + `@change` |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -176,6 +162,20 @@ The checkbox supports both CSS pseudo-classes and data attributes for flexibilit
 - **Disabled**: `[data-disabled="true"]` on the field (reduced opacity, including help text)
 - **Pressed**: `:active` or `[data-pressed="true"]`
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/checkbox) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `isSelected` / `onChange` | `v-model:is-selected` + `@change` |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### Checkbox
@@ -228,7 +228,6 @@ When using a scoped slot on the root `Checkbox`, these field-level values are pr
 
 ## Related Components
 
-## Related Components
 
 - [CheckboxGroup](/vue/components/checkbox-group)
 - [Switch](/vue/components/switch)

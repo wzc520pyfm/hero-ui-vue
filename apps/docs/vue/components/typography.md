@@ -3,25 +3,6 @@ title: Typography
 description: A semantic typography primitive for headings, body copy, and inline code with semantic types and a Vue `as` prop.
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/typography) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `onPress` | `@press` |
-| `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
-| `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
-| `onVisibilityChange` | `@visibility-change` |
-| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
-| Avatar.Image `asChild` | `Avatar.Image` default slot |
-| `className` | `class` |
-| `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
-
-
 ## Usage
 
 ```tsx
@@ -118,6 +99,24 @@ The Typography component uses these CSS classes ([View source styles](https://gi
 - `.typography--color-default`, `.typography--color-muted`
 - `.typography--truncate`
 - `.typography--weight-normal`, `.typography--weight-medium`, `.typography--weight-semibold`, `.typography--weight-bold`
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/typography) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` scoped slot | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
+| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
+| Avatar.Image `asChild` | `Avatar.Image` default slot |
+| `className` | `class` |
+| `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
 
 ## API Reference
 

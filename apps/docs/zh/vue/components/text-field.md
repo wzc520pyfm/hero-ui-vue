@@ -3,6 +3,14 @@ title: TextField 文本输入框
 description: 便于组合的文本字段，包含标签、说明与内联校验。
 ---
 
+## 用法
+
+```tsx
+import { TextField } from "@hero-ui-vue/vue";
+```
+
+<Demo name="textfield/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/text-field) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -17,14 +25,6 @@ description: 便于组合的文本字段，包含标签、说明与内联校验�
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
-## 用法
-
-```tsx
-import { TextField } from "@hero-ui-vue/vue";
-```
-
-<Demo name="textfield/Basic" />
 
 ## 组件结构
 
@@ -243,7 +243,6 @@ TextField 与以下独立组件配合使用，请直接按需引入并组合：
 
 ## 相关组件
 
-## 相关组件
 
 - [Input](/zh/vue/components/input)
 - [TextArea](/zh/vue/components/text-area)

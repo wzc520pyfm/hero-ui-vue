@@ -3,6 +3,14 @@ title: ProgressCircle 环形进度条
 description: 环形进度指示器，用于展示确定或不确定的进度。
 ---
 
+## 用法
+
+```tsx
+import { ProgressCircle } from "@hero-ui-vue/vue";
+```
+
+<Demo name="progress-circle/Basic" />
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/progress-circle)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/progress-circle)。
 :::
@@ -22,14 +30,6 @@ description: 环形进度指示器，用于展示确定或不确定的进度。
 官方 Meter / ProgressBar / ProgressCircle 只提供 `value`（没有 `onChange`），因此本移植使用 props，而不使用 `v-model`。没有可见标签时，请像官方示例一样传入 `aria-label`。
 
 可直接在 `ProgressCircle.Track`、`TrackCircle` 和 `FillCircle` 上覆盖 `stroke-width`、`r`、`cx`、`cy`、`viewBox` 等 SVG 属性。
-
-## 用法
-
-```tsx
-import { ProgressCircle } from "@hero-ui-vue/vue";
-```
-
-<Demo name="progress-circle/Basic" />
 
 ## 组件结构
 

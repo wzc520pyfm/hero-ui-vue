@@ -3,28 +3,6 @@ title: Dropdown
 description: A dropdown displays a list of actions or options that a user can choose
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/dropdown) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-The root only manages open state. Selection and actions live on `Dropdown.Menu`, which is official **key-based** API. `selectionMode` defaults to `"none"` (actions, not a select).
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
-| `trigger` | `"press" \| "longPress"` (default `"press"`) |
-| Menu `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` |
-| Menu `onAction` | `@action` |
-| `Dropdown.ItemIndicator` `type` | `"checkmark" \| "dot"` (default `"checkmark"`) |
-
-`longPress` is a simplified ~500ms press. Official Gravity / Iconify icon demos are rewritten with text items. Section-level independently controlled `selectedKeys` is not fully ported as a separate model.
-
-Official `Dropdown.Popover` `placement` defaults to `"bottom"` (Vue previously defaulted `"bottom start"`). Official React can treat a non-Item child as an implicit trigger; Vue keeps an explicit `Dropdown.Trigger` because the default slot cannot distinguish a trigger from menu content. Do not omit `Dropdown.Trigger`.
-
-`Dropdown.Menu` emits official `data-selection-mode` when selection is not `"none"`. Menu items also emit `data-selection-mode` (required by `@heroui/styles` `.menu-item[data-selection-mode="multiple"]`) and `data-has-submenu="true"` when a submenu is present.
-
 ## Usage
 
 ```tsx
@@ -89,6 +67,28 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([dropdo
 - `.dropdown`, `.dropdown__trigger`, `.dropdown__popover`, `.dropdown__menu`
 - Menu items: `.menu`, `.menu-item`, `.menu-item__indicator`, `.menu-item--danger`, `.menu-section`
 - Indicator slots: `menu-item-indicator--checkmark`, `menu-item-indicator--dot`, `submenu-indicator`
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/dropdown) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+The root only manages open state. Selection and actions live on `Dropdown.Menu`, which is official **key-based** API. `selectionMode` defaults to `"none"` (actions, not a select).
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `trigger` | `"press" \| "longPress"` (default `"press"`) |
+| Menu `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change` |
+| Menu `onAction` | `@action` |
+| `Dropdown.ItemIndicator` `type` | `"checkmark" \| "dot"` (default `"checkmark"`) |
+
+`longPress` is a simplified ~500ms press. Official Gravity / Iconify icon demos are rewritten with text items. Section-level independently controlled `selectedKeys` is not fully ported as a separate model.
+
+Official `Dropdown.Popover` `placement` defaults to `"bottom"` (Vue previously defaulted `"bottom start"`). Official React can treat a non-Item child as an implicit trigger; Vue keeps an explicit `Dropdown.Trigger` because the default slot cannot distinguish a trigger from menu content. Do not omit `Dropdown.Trigger`.
+
+`Dropdown.Menu` emits official `data-selection-mode` when selection is not `"none"`. Menu items also emit `data-selection-mode` (required by `@heroui/styles` `.menu-item[data-selection-mode="multiple"]`) and `data-has-submenu="true"` when a submenu is present.
 
 ## API Reference
 

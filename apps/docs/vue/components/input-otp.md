@@ -3,25 +3,6 @@ title: InputOTP
 description: A one-time password input component for verification codes and secure authentication
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/input-otp) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` / `onComplete` | `v-model` + `@change` / `@complete` |
-| React `input-otp` package | Vue-native hidden input + slots |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
-::: tip
-This is a Vue-native implementation and does not depend on the React `input-otp` package used in the official React docs.
-:::
-
 ## Usage
 
 ```tsx
@@ -173,6 +154,25 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 - **Disabled**: `[data-disabled="true"]` on container and slots
 - **Invalid**: `[data-invalid="true"]` on slots
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/input-otp) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` / `onComplete` | `v-model` + `@change` / `@complete` |
+| React `input-otp` package | Vue-native hidden input + slots |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
+::: tip
+This is a Vue-native implementation and does not depend on the React `input-otp` package used in the official React docs.
+:::
+
 ## API Reference
 
 ### InputOTP
@@ -257,7 +257,6 @@ import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS_AND_CHARS } f
 
 ## Related Components
 
-## Related Components
 
 - [TextField](/vue/components/text-field)
 - [Input](/vue/components/input)

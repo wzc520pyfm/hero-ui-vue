@@ -3,6 +3,14 @@ title: Switch 开关
 description: 用于布尔状态的开关组件。
 ---
 
+## 用法
+
+```tsx
+import { Switch, SwitchGroup, Label } from "@hero-ui-vue/vue";
+```
+
+<Demo name="switch/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/switch) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -17,14 +25,6 @@ description: 用于布尔状态的开关组件。
 | `htmlFor` | `for` 或 `htmlFor` |
 | `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
-## 用法
-
-```tsx
-import { Switch, SwitchGroup, Label } from "@hero-ui-vue/vue";
-```
-
-<Demo name="switch/Basic" />
 
 ## 组件结构
 
@@ -252,6 +252,5 @@ SwitchGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 
 ## 相关组件
 
-## 相关组件
 
 - [Checkbox](/zh/vue/components/checkbox)

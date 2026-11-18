@@ -3,6 +3,14 @@ title: InputOTP 一次性密码输入
 description: 用于验证码与安全认证的一次性密码输入组件
 ---
 
+## 用法
+
+```tsx
+import { InputOTP } from "@hero-ui-vue/vue";
+```
+
+<Demo name="input-otp/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/input-otp) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -21,14 +29,6 @@ description: 用于验证码与安全认证的一次性密码输入组件
 ::: tip
 这是 Vue 原生实现，并不依赖官方 React 文档里的 `input-otp` 包。
 :::
-
-## 用法
-
-```tsx
-import { InputOTP } from "@hero-ui-vue/vue";
-```
-
-<Demo name="input-otp/Basic" />
 
 ## 组件结构
 
@@ -257,7 +257,6 @@ import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS_AND_CHARS } f
 
 ## 相关组件
 
-## 相关组件
 
 - [TextField](/zh/vue/components/text-field)
 - [Input](/zh/vue/components/input)

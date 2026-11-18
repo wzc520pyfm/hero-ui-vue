@@ -3,22 +3,6 @@ title: DateRangePicker
 description: 组合 DateField、RangeCalendar 与弹出层的日期范围选择器
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/date-range-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
-:::
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange`（`{ start, end } \| null`） | `v-model` + `@change` |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
-| `DateField.Input slot="start" \| "end"` | 同名 `slot` prop |
-| `startName` / `endName` | 同名，隐藏表单字段 |
-| `RangeSeparator` | 默认文本 ` - ` |
-
-弹出层中的 `RangeCalendar` 会自动绑定选择器的值，并在起止日期都选定后关闭，包括起止为同一天的情况（与官方 RAC DateRangePicker 行为一致）。`hideTimeZone` 默认值为 `false`。可传入 `locale`，或用 `I18nProvider` 包裹。DateField.Input 使用官方 `{ segment }` 作用域插槽（旧的 `v-slot="segment"` 仍然兼容）。
-
 ## 用法
 
 ```tsx
@@ -79,3 +63,18 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[date-range-pi
 - `.date-range-picker`、`.date-range-picker__trigger`、`.date-range-picker__range-separator`、`.date-range-picker__popover`
 
 相关：[RangeCalendar](/zh/vue/components/range-calendar)、[DatePicker](/zh/vue/components/date-picker)、[DateField](/zh/vue/components/date-field)。
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/date-range-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange`（`{ start, end } \| null`） | `v-model` + `@change` |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `DateField.Input slot="start" \| "end"` | 同名 `slot` prop |
+| `startName` / `endName` | 同名，隐藏表单字段 |
+| `RangeSeparator` | 默认文本 ` - ` |
+
+弹出层中的 `RangeCalendar` 会自动绑定选择器的值，并在起止日期都选定后关闭，包括起止为同一天的情况（与官方 RAC DateRangePicker 行为一致）。`hideTimeZone` 默认值为 `false`。可传入 `locale`，或用 `I18nProvider` 包裹。DateField.Input 使用官方 `{ segment }` 作用域插槽（旧的 `v-slot="segment"` 仍然兼容）。

@@ -3,20 +3,6 @@ title: TextArea
 description: Primitive multiline text input component that accepts standard HTML attributes
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/text-area) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` + DOM `onChange` | `v-model` (no custom string `@change`) |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -107,6 +93,20 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 - **Invalid**: `[data-invalid="true"]`
 - **Disabled**: `:disabled` or `[aria-disabled="true"]`
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/text-area) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` + DOM `onChange` | `v-model` (no custom string `@change`) |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### TextArea
@@ -139,7 +139,6 @@ TextArea accepts all standard HTML `<textarea>` attributes plus the following:
 
 ## Related Components
 
-## Related Components
 
 - [TextField](/vue/components/text-field)
 - [Input](/vue/components/input)

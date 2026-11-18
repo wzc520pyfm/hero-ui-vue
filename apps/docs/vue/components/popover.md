@@ -3,23 +3,6 @@ title: Popover
 description: Displays rich content in a portal triggered by a button or any custom element
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/popover) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` on Root or Content |
-| `Popover.Content` `placement` / `offset` / `shouldFlip` | same (default placement `bottom`, offset `8`, `shouldFlip` true) |
-| `onPress` | `@press` |
-| implicit Button trigger | a Button under Root but outside Content opens the popover |
-| `className` | `class` |
-| `render` | `as` plus extra DOM attributes (the official render callback is not ported) |
-
-Popover is non-modal: it does not lock body scroll. Escape and outside pointer dismiss it. Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
-
 ## Usage
 
 ```tsx
@@ -106,6 +89,23 @@ The Popover component uses these CSS classes ([View source styles](https://githu
 - Exiting: `[data-exiting]`
 - Placement: `[data-placement="*"]`
 - Focus: `:focus-visible` or `[data-focus-visible="true"]`
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/popover) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` on Root or Content |
+| `Popover.Content` `placement` / `offset` / `shouldFlip` | same (default placement `bottom`, offset `8`, `shouldFlip` true) |
+| `onPress` | `@press` |
+| implicit Button trigger | a Button under Root but outside Content opens the popover |
+| `className` | `class` |
+| `render` | `as` plus extra DOM attributes (the official render callback is not ported) |
+
+Popover is non-modal: it does not lock body scroll. Escape and outside pointer dismiss it. Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

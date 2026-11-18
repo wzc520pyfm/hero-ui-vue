@@ -3,22 +3,6 @@ title: DateRangePicker
 description: A composable date range picker that combines DateField, RangeCalendar, and a popover
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/date-range-picker) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` (`{ start, end } \| null`) | `v-model` + `@change` |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
-| `DateField.Input slot="start" \| "end"` | same `slot` prop |
-| `startName` / `endName` | same, hidden form inputs |
-| `RangeSeparator` | default text ` - ` |
-
-The popover `RangeCalendar` binds to the picker value automatically and closes once both ends of the range are selected, including when the start and end are the same day (matching official RAC DateRangePicker behavior). `hideTimeZone` defaults to `false`. Pass `locale`, or wrap the tree in `I18nProvider`. DateField.Input uses the official `{ segment }` scoped slot (legacy `v-slot="segment"` remains compatible).
-
 ## Usage
 
 ```tsx
@@ -79,3 +63,18 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([date-r
 - `.date-range-picker`, `.date-range-picker__trigger`, `.date-range-picker__range-separator`, `.date-range-picker__popover`
 
 Related: [RangeCalendar](/vue/components/range-calendar), [DatePicker](/vue/components/date-picker), [DateField](/vue/components/date-field).
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/date-range-picker) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` (`{ start, end } \| null`) | `v-model` + `@change` |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
+| `DateField.Input slot="start" \| "end"` | same `slot` prop |
+| `startName` / `endName` | same, hidden form inputs |
+| `RangeSeparator` | default text ` - ` |
+
+The popover `RangeCalendar` binds to the picker value automatically and closes once both ends of the range are selected, including when the start and end are the same day (matching official RAC DateRangePicker behavior). `hideTimeZone` defaults to `false`. Pass `locale`, or wrap the tree in `I18nProvider`. DateField.Input uses the official `{ segment }` scoped slot (legacy `v-slot="segment"` remains compatible).

@@ -3,20 +3,6 @@ title: Input 输入框
 description: 接受标准 HTML 属性的原生单行文本输入组件
 ---
 
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/input) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` + DOM `onChange` | `v-model`（不另发字符串 `@change`） |
-| `className` | `class` |
-| `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
-| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
 ## 用法
 
 ```tsx
@@ -108,6 +94,20 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 - **Disabled**：`:disabled` 或 `[aria-disabled="true"]`
 - **Read Only**：`[aria-readonly="true"]`
 
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/input) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` + DOM `onChange` | `v-model`（不另发字符串 `@change`） |
+| `className` | `class` |
+| `htmlFor` | `for` 或 `htmlFor` |
+| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
+
 ## API 参考
 
 ### Input
@@ -140,7 +140,6 @@ Input 接受所有标准 HTML `<input>` 属性，以及以下 props：
 
 ## 相关组件
 
-## 相关组件
 
 - [TextField](/zh/vue/components/text-field)
 - [TextArea](/zh/vue/components/text-area)

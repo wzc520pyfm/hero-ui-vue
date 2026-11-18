@@ -3,25 +3,6 @@ title: ListBox
 description: 列表框展示一组选项，并允许用户选择其中一项或多项
 ---
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/list-box)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
-:::
-
-## Vue API 映射
-
-官方 ListBox 是 **key-based**（`selectedKeys` / `onSelectionChange`）。本移植不另外发明 `value` 模型。
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change`（同时 emit `selectionChange`） |
-| `defaultSelectedKeys` | `default-selected-keys` |
-| `disabledKeys` | `disabled-keys` |
-| `onAction` | `@action` |
-| `selectionMode` | `selection-mode`（默认 `"single"`） |
-| `className` | `class` |
-
-`ListBox.Section` 解剖使用官方独立的 `Header`（`data-slot="header"`），已从 `@hero-ui-vue/vue` 导出。官方 `Virtualizer` / `ListLayout` / `EmptyState` 尚未移植，下面的示例不会导入它们。
-
 ## 用法
 
 ```tsx
@@ -78,6 +59,25 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论。样式源文�
 - `.list-box`、`.list-box-item`、`.list-box-item__indicator`、`.list-box-section`
 - 变体：`.list-box--default` / `.list-box--danger`，以及对应的 item 变体
 - 状态：`[data-selected]`、`[data-focus-visible]`、`[data-disabled]`、`[data-visible]`
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/list-box)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
+:::
+
+## Vue API 映射
+
+官方 ListBox 是 **key-based**（`selectedKeys` / `onSelectionChange`）。本移植不另外发明 `value` 模型。
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change`（同时 emit `selectionChange`） |
+| `defaultSelectedKeys` | `default-selected-keys` |
+| `disabledKeys` | `disabled-keys` |
+| `onAction` | `@action` |
+| `selectionMode` | `selection-mode`（默认 `"single"`） |
+| `className` | `class` |
+
+`ListBox.Section` 解剖使用官方独立的 `Header`（`data-slot="header"`），已从 `@hero-ui-vue/vue` 导出。官方 `Virtualizer` / `ListLayout` / `EmptyState` 尚未移植，下面的示例不会导入它们。
 
 ## API 参考
 

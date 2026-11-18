@@ -3,26 +3,6 @@ title: Modal
 description: Dialog overlay for focused user interactions and important content
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/modal) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` (also emits `openChange`) on Root or Backdrop |
-| `useOverlayState` | already exported from `@hero-ui-vue/vue` |
-| `state` | same (`UseOverlayStateReturn`) |
-| `onPress` | `@press` |
-| `Button slot="close"` | same; a Button under Root but outside content is an implicit open trigger |
-| Dialog `children({ close })` | Dialog scoped slot `{ close }` |
-| `UNSTABLE_portalContainer` | `portalContainer` |
-| `className` | `class` |
-| `render` | `as` plus extra DOM attributes (the official render callback is not ported) |
-
-Official Gravity UI icons in the React demos are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
-
 ## Usage
 
 ```tsx
@@ -171,6 +151,26 @@ The Modal component uses these CSS classes ([View source styles](https://github.
 - Entering: `[data-entering]` during opening
 - Exiting: `[data-exiting]` during closing
 - Placement: `[data-placement="*"]`
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/modal) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` (also emits `openChange`) on Root or Backdrop |
+| `useOverlayState` | already exported from `@hero-ui-vue/vue` |
+| `state` | same (`UseOverlayStateReturn`) |
+| `onPress` | `@press` |
+| `Button slot="close"` | same; a Button under Root but outside content is an implicit open trigger |
+| Dialog `children({ close })` | Dialog scoped slot `{ close }` |
+| `UNSTABLE_portalContainer` | `portalContainer` |
+| `className` | `class` |
+| `render` | `as` plus extra DOM attributes (the official render callback is not ported) |
+
+Official Gravity UI icons in the React demos are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

@@ -3,6 +3,14 @@ title: Modal 模态框
 description: 用于聚焦用户交互与重要内容的对话框遮罩层。
 ---
 
+## 用法
+
+```tsx
+import { Modal } from "@hero-ui-vue/vue";
+```
+
+<Demo name="modal/Default" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/modal) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -22,14 +30,6 @@ description: 用于聚焦用户交互与重要内容的对话框遮罩层。
 | `render` | `as` 与额外 DOM 属性（官方 render 回调未移植） |
 
 官方 React 示例中的 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
-
-## 用法
-
-```tsx
-import { Modal } from "@hero-ui-vue/vue";
-```
-
-<Demo name="modal/Default" />
 
 ## 组件结构
 

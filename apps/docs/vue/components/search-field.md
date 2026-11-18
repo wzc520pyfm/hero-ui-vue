@@ -3,21 +3,6 @@ title: SearchField
 description: Search input field with clear button and search icon
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/search-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange(value: string)` | `v-model` + `@change` |
-| `onSubmit` / `onClear` | `@submit` / `@clear` |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
 ## Usage
 
 ```tsx
@@ -196,6 +181,21 @@ SearchField automatically manages these data attributes based on its state:
 
 Additional attributes are available through scoped slots (see SearchFieldRenderProps below).
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/search-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange(value: string)` | `v-model` + `@change` |
+| `onSubmit` / `onClear` | `@submit` / `@clear` |
+| `className` | `class` |
+| `htmlFor` | `for` or `htmlFor` |
+| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
+| `render` | `as` when implemented; extra DOM attrs allowed |
+
 ## API Reference
 
 ### SearchField
@@ -348,7 +348,6 @@ When using scoped slots with `className`, `style`, or `children`, these values a
 
 ## Related Components
 
-## Related Components
 
 - [TextField](/vue/components/text-field)
 - [InputGroup](/vue/components/input-group)

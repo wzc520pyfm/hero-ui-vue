@@ -3,22 +3,6 @@ title: Calendar
 description: A calendar displays one or more date grids and allows a user to select a date or multiple dates
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/calendar) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` (also accepts official `value`) + `@change` |
-| `focusedValue` / `onFocusChange` | `v-model:focused-value` + `@focus-change` |
-| `isYearPickerOpen` / `onYearPickerOpenChange` | `v-model:is-year-picker-open` + `@year-picker-open-change` |
-| GridHeader / GridBody children `(day) =>` / `(date) =>` | scoped slots `{ day }` / `{ date }` |
-| `NavButton slot="previous" \| "next"` | same `slot` prop |
-
-`selectionMode` is `"single"` (default, value `DateValue | null`) or `"multiple"` (`DateValue[]`). Date math uses `@internationalized/date`; `CalendarDate`, `today`, and `getLocalTimeZone` are re-exported from `@hero-ui-vue/vue`. Wrap a subtree in `I18nProvider` (Vue provide/inject, not React) to set `locale`, including Unicode calendar extensions such as `hi-IN-u-ca-indian`. A component `locale` prop still wins. `firstDayOfWeek` remains a Calendar prop, as in official docs. `visibleDuration` supports `{ months }`, `{ weeks }`, and `{ days }`; week and day views also apply official `.calendar--week-view` / `.calendar--day-view` classes from `@heroui/styles`. `YearPickerGrid` `visibleYears` follows official v3: the prop if set, otherwise the inclusive year span when both `minValue` and `maxValue` are set, otherwise `20`. Pass `format` (for example `{ year: "2-digit" }`) to change year labels. YearPicker parts are optional and are not in the default anatomy.
-
 ## Usage
 
 ```tsx
@@ -81,3 +65,18 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([calend
 - Year picker: `.calendar-year-picker__trigger`, `.calendar-year-picker__year-grid`, `.calendar-year-picker__year-cell`
 
 Related: [RangeCalendar](/vue/components/range-calendar), [DatePicker](/vue/components/date-picker), [DateField](/vue/components/date-field).
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/calendar) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` (also accepts official `value`) + `@change` |
+| `focusedValue` / `onFocusChange` | `v-model:focused-value` + `@focus-change` |
+| `isYearPickerOpen` / `onYearPickerOpenChange` | `v-model:is-year-picker-open` + `@year-picker-open-change` |
+| GridHeader / GridBody children `(day) =>` / `(date) =>` | scoped slots `{ day }` / `{ date }` |
+| `NavButton slot="previous" \| "next"` | same `slot` prop |
+
+`selectionMode` is `"single"` (default, value `DateValue | null`) or `"multiple"` (`DateValue[]`). Date math uses `@internationalized/date`; `CalendarDate`, `today`, and `getLocalTimeZone` are re-exported from `@hero-ui-vue/vue`. Wrap a subtree in `I18nProvider` (Vue provide/inject, not React) to set `locale`, including Unicode calendar extensions such as `hi-IN-u-ca-indian`. A component `locale` prop still wins. `firstDayOfWeek` remains a Calendar prop, as in official docs. `visibleDuration` supports `{ months }`, `{ weeks }`, and `{ days }`; week and day views also apply official `.calendar--week-view` / `.calendar--day-view` classes from `@heroui/styles`. `YearPickerGrid` `visibleYears` follows official v3: the prop if set, otherwise the inclusive year span when both `minValue` and `maxValue` are set, otherwise `20`. Pass `format` (for example `{ year: "2-digit" }`) to change year labels. YearPicker parts are optional and are not in the default anatomy.

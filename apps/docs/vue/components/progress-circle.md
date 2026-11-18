@@ -3,26 +3,6 @@ title: ProgressCircle
 description: A circular progress indicator that shows determinate or indeterminate progress.
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/progress-circle) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/progress-circle).
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `minValue` / `maxValue` | `value` (default `0`) / `min-value` (default `0`) / `max-value` (default `100`) |
-| `isIndeterminate` | `is-indeterminate` (default `false`). Omits `aria-valuenow` so the official spin animation applies; `FillCircle` uses the official `circumference * 0.75` dash offset |
-| `formatOptions` | `format-options` (default `{style: 'percent'}`) |
-| `size` | `"sm" \| "md" \| "lg"` (default `"md"`) |
-| `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` (default `"accent"`) |
-| `isDisabled` | `is-disabled` |
-| children / render props | default scoped slot (`percentage`, `valueText`, `isIndeterminate`) |
-
-Official Meter / ProgressBar / ProgressCircle expose `value` only (no `onChange`), so this port uses props rather than `v-model`. Pass `aria-label` when there is no visible label, as in official examples.
-
-SVG attributes such as `stroke-width`, `r`, `cx`, `cy`, and `viewBox` can be set directly on `ProgressCircle.Track`, `TrackCircle`, and `FillCircle`.
-
 ## Usage
 
 ```tsx
@@ -123,6 +103,26 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 - `.progress-circle--success` - Success color variant
 - `.progress-circle--warning` - Warning color variant
 - `.progress-circle--danger` - Danger color variant
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/progress-circle) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/progress-circle).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `minValue` / `maxValue` | `value` (default `0`) / `min-value` (default `0`) / `max-value` (default `100`) |
+| `isIndeterminate` | `is-indeterminate` (default `false`). Omits `aria-valuenow` so the official spin animation applies; `FillCircle` uses the official `circumference * 0.75` dash offset |
+| `formatOptions` | `format-options` (default `{style: 'percent'}`) |
+| `size` | `"sm" \| "md" \| "lg"` (default `"md"`) |
+| `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` (default `"accent"`) |
+| `isDisabled` | `is-disabled` |
+| children / render props | default scoped slot (`percentage`, `valueText`, `isIndeterminate`) |
+
+Official Meter / ProgressBar / ProgressCircle expose `value` only (no `onChange`), so this port uses props rather than `v-model`. Pass `aria-label` when there is no visible label, as in official examples.
+
+SVG attributes such as `stroke-width`, `r`, `cx`, `cy`, and `viewBox` can be set directly on `ProgressCircle.Track`, `TrackCircle`, and `FillCircle`.
 
 ## API Reference
 

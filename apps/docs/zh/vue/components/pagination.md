@@ -3,6 +3,14 @@ title: Pagination 分页
 description: 可组合的页码链接、上一页 / 下一页按钮与省略号指示
 ---
 
+## 用法
+
+```tsx
+import { Pagination } from "@hero-ui-vue/vue";
+```
+
+<Demo name="pagination/Basic" />
+
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/pagination) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
 :::
@@ -20,14 +28,6 @@ description: 可组合的页码链接、上一页 / 下一页按钮与省略号�
 `Pagination` 根上没有 `v-model`，与官方 API 一致。
 
 官方 Iconify 自定义图标示例已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
-
-## 用法
-
-```tsx
-import { Pagination } from "@hero-ui-vue/vue";
-```
-
-<Demo name="pagination/Basic" />
 
 ## 组件结构
 

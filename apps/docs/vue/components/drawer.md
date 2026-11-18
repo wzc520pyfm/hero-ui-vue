@@ -3,23 +3,6 @@ title: Drawer
 description: Slide-out panel for supplementary content and actions
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/drawer) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` on Root or Backdrop |
-| `useOverlayState` / `state` | already exported / same |
-| `Drawer.Content` `placement` | same (`top` \| `bottom` \| `left` \| `right`, default `bottom`) |
-| `onPress` | `@press` |
-| `Button slot="close"` | same; implicit Button trigger under Root |
-| `className` | `class` |
-
-Drag-to-dismiss starts from the handle, header, or footer (not the Body), matching official thresholds. Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
-
 ## Usage
 
 ```tsx
@@ -125,6 +108,23 @@ The Drawer component uses these CSS classes ([View source styles](https://github
 ### Interactive States
 
 Focus, hover, pressed, `[data-entering]`, `[data-exiting]`, and `[data-placement="*"]`.
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/drawer) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` on Root or Backdrop |
+| `useOverlayState` / `state` | already exported / same |
+| `Drawer.Content` `placement` | same (`top` \| `bottom` \| `left` \| `right`, default `bottom`) |
+| `onPress` | `@press` |
+| `Button slot="close"` | same; implicit Button trigger under Root |
+| `className` | `class` |
+
+Drag-to-dismiss starts from the handle, header, or footer (not the Body), matching official thresholds. Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

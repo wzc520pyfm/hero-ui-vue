@@ -3,21 +3,6 @@ title: TimeField
 description: A time field allows a user to enter and edit a time value using segmented input
 ---
 
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/time-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` (`TimeValue`) | `v-model` + `@change` |
-| `TimeField.Input` children `{(segment) => …}` | default scoped slot `{ segment }` (`v-slot="{ segment }"`). Legacy `v-slot="segment"` still works because the payload also spreads segment fields |
-| `granularity` | default `"minute"`; `"second"` shows a seconds segment |
-| `hourCycle` | `12 \| 24`, otherwise from the locale |
-
-`Time`, `CalendarDateTime`, and `ZonedDateTime` are valid `TimeValue`s and are re-exported from `@hero-ui-vue/vue`. Official `minValue`, `maxValue`, and `validate` are supported. `hideTimeZone` defaults to `false`. When `locale` is omitted, the field inherits `I18nProvider`.
-
 ## Usage
 
 ```tsx
@@ -59,3 +44,17 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([time-f
 - Shared group classes: `.date-input-group`, `.date-input-group__segment`
 
 Related: [DateField](/vue/components/date-field), [DatePicker](/vue/components/date-picker).
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/time-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` (`TimeValue`) | `v-model` + `@change` |
+| `TimeField.Input` children `{(segment) => …}` | default scoped slot `{ segment }` (`v-slot="{ segment }"`). Legacy `v-slot="segment"` still works because the payload also spreads segment fields |
+| `granularity` | default `"minute"`; `"second"` shows a seconds segment |
+| `hourCycle` | `12 \| 24`, otherwise from the locale |
+
+`Time`, `CalendarDateTime`, and `ZonedDateTime` are valid `TimeValue`s and are re-exported from `@hero-ui-vue/vue`. Official `minValue`, `maxValue`, and `validate` are supported. `hideTimeZone` defaults to `false`. When `locale` is omitted, the field inherits `I18nProvider`.

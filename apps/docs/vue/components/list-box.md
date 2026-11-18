@@ -6,7 +6,7 @@ description: A listbox displays a list of options and allows a user to select on
 ## Usage
 
 ```tsx
-import { ListBox } from "@hero-ui-vue/vue";
+import { Avatar, Description, Label, ListBox } from "@hero-ui-vue/vue";
 ```
 
 <Demo name="list-box/Basic" />
@@ -35,41 +35,71 @@ export default () => (
 
 ## Examples
 
-### Multi Select
+### With Disabled Items
 
-<Demo name="list-box/Multiple" />
+`SquarePlus`, `Pencil`, and `TrashBin` from Gravity UI are omitted. The item label, description, and shortcut stay.
+
+<Demo name="list-box/Disabled" />
 
 ### With Sections
 
 <Demo name="list-box/Sections" />
 
-### With Disabled Items
+### Multi Select
 
-<Demo name="list-box/Disabled" />
+<Demo name="list-box/Multiple" />
 
-### Deferred official examples
+### Controlled
 
-- **Virtualization** (`Virtualizer` / `ListLayout`) is exported. The same composition is demonstrated on [Select](/vue/components/select) (collection virtualization) and [Autocomplete](/vue/components/autocomplete). This page does not repeat that demo.
-- Official Gravity UI / Iconify icons in some React demos are replaced with `Label` / `Description` / text.
+`v-model:selected-keys` maps `selectedKeys` / `onSelectionChange`. The Gravity UI `Check` icon is a text checkmark in the `ItemIndicator` slot (`isSelected`).
+
+<Demo name="list-box/Controlled" />
+
+### Virtualization
+
+ListBox supports virtualization through [Virtualizer](https://react-aria.adobe.com/Virtualizer), enabling efficient rendering of large datasets by displaying only the rows visible within the viewport.
+
+Pass `ListLayout` and `layout-options` (`rowHeight` 50, matching the live example). React `items` render props map to the default slot `{ item, index }`. This port windows fixed-height rows, the same way Table does, and the list is the scrollport.
+
+<Demo name="list-box/Virtualization" />
+
+### Custom Check Icon
+
+<Demo name="list-box/CustomCheckIcon" />
 
 ## Customization
 
+### Tailwind CSS
+
+<Demo name="list-box/CustomStyles" />
+
 ### Global CSS
+
+To customize the ListBox component classes, you can use the `@layer components` directive. [Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
 
 ```css
 @layer components {
   .list-box {
-    @apply rounded-xl;
+    @apply rounded-lg border border-border bg-surface p-2;
   }
+
   .list-box-item {
-    @apply font-medium;
+    @apply rounded px-2 py-1 cursor-pointer;
+  }
+
+  .list-box-item--danger {
+    @apply text-danger;
+  }
+
+  .list-box-item__indicator {
+    @apply text-accent;
   }
 }
 ```
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
@@ -84,15 +114,26 @@ The ListBox component uses these CSS classes ([View source styles](https://githu
 
 #### Variant Classes
 
-- `.list-box--default` / `.list-box--danger`
-- `.list-box-item--default` / `.list-box-item--danger`
+- `.list-box--default` - Default variant styling
+- `.list-box--danger` - Danger variant styling
+- `.list-box-item--default` - Default item variant
+- `.list-box-item--danger` - Danger item variant
 
 #### State Classes
 
-- `.list-box-item[data-selected="true"]`
-- `.list-box-item[data-focus-visible="true"]`
-- `.list-box-item[data-disabled="true"]`
-- `.list-box-item__indicator[data-visible="true"]`
+- `.list-box-item[data-selected="true"]` - Selected item state
+- `.list-box-item[data-focus-visible="true"]` - Focused item state
+- `.list-box-item[data-disabled="true"]` - Disabled item state
+- `.list-box-item__indicator[data-visible="true"]` - Visible indicator state
+
+### Interactive States
+
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- Hover: `:hover` or `[data-hovered="true"]` on item
+- Focus: `:focus-visible` or `[data-focus-visible="true"]` on item
+- Selected: `[data-selected="true"]` on item
+- Disabled: `:disabled` or `[data-disabled="true"]` on item
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/list-box) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -110,8 +151,17 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | `onAction` | `@action` |
 | `selectionMode` | `selection-mode` (default `"single"`) |
 | `className` | `class` |
+| `items` + render function `(user) => …` | `:items` + default slot `{ item, index }` |
+| `layout` / `layoutOptions` | `:layout` / `:layout-options` |
+| `ListBox.Item` / `ItemIndicator` render props | scoped slot `{ isSelected, isFocused, isDisabled, isPressed }` |
 
 `ListBox.Section` anatomy uses the official standalone `Header` (`data-slot="header"`), which is exported from `@hero-ui-vue/vue`. `Virtualizer`, `ListLayout`, and `EmptyState` are exported. `ListLayout` windows `ListBox` `items` and `ListBox.Collection`.
+
+### Not yet ported
+
+- **Render function.** Official `render` replaces the ListBox or item element (`data-custom` on a `div` or `span`). `ListBox` and `ListBox.Item` have no `as` prop, so that example is not on this page.
+- Gravity UI / Iconify icons are not dependencies. File-action examples keep `Label`, `Description`, and `Kbd`. Controlled selection and the custom indicator use a text checkmark in the `ItemIndicator` slot.
+- `headingHeight`, `estimatedHeadingHeight`, and `loaderHeight` are official `ListLayout` options this virtualization example does not use, and they are not implemented. `dropIndicatorThickness` stays out with table drag-and-drop.
 
 ## API Reference
 
@@ -122,8 +172,11 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | `selectionMode` | `"none" \| "single" \| "multiple"` | `"single"` | Selection behavior |
 | `selectedKeys` / `defaultSelectedKeys` | `"all" \| Set<Key>` | - | Selection (`v-model:selected-keys`) |
 | `disabledKeys` | `Iterable<Key>` | - | Keys that cannot be selected |
+| `items` | `readonly unknown[]` | - | Collection. The default slot receives `{ item, index }` |
 | `variant` | `"default" \| "danger"` | `"default"` | Visual variant |
 | `class` | `string` | - | CSS classes |
+
+`@action` receives the item key. `@selection-change` receives the next selection.
 
 ### ListBox.Item
 
@@ -133,15 +186,38 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | `textValue` | `string` | - | Typeahead text |
 | `isDisabled` | `boolean` | `false` | Disabled item |
 | `variant` | `"default" \| "danger"` | inherits | Item variant |
+| `class` | `string` | - | CSS classes |
 
 Render props: `isSelected`, `isFocused`, `isDisabled`, `isPressed`.
 
 ### ListBox.ItemIndicator / ListBox.Section
 
-`ItemIndicator` shows a checkmark when the item is selected (`data-visible`). `Section` groups items (`role="group"`) and is typically headed by `Header`.
+`ItemIndicator` shows a checkmark when the item is selected (`data-visible`). A custom slot replaces that icon. `Section` groups items (`role="group"`) and is typically headed by `Header`.
+
+### Virtualizer / ListLayout
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `layout` | `ListLayout` \| `TableLayout` | `TableLayout` | Pass `ListLayout` for a list |
+| `rowHeight` | `number` | `48` | Fixed row height in px. `estimatedRowHeight` fills this in when `rowHeight` is omitted |
+| `gap` | `number` | `0` | Gap between items, added to the row stride |
+| `padding` | `number` | `0` | Padding around the list |
+
+## Accessibility
+
+The ListBox component implements the ARIA listbox pattern and provides:
+
+- Full keyboard navigation support
+- Screen reader announcements for selection changes
+- Proper focus management
+- Support for disabled states
+- Typeahead search functionality
+
+For more information, see the [React Aria ListBox documentation](https://react-spectrum.adobe.com/react-aria/ListBox.html).
 
 ## Related Components
 
 - [Select](/vue/components/select)
 - [ComboBox](/vue/components/combo-box)
-- [TagGroup](/vue/components/tag-group)
+- [Autocomplete](/vue/components/autocomplete)
+- [Avatar](/vue/components/avatar)

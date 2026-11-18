@@ -1,0 +1,149 @@
+import { mount, flushPromises } from "@vue/test-utils";
+import { nextTick } from "vue";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import Basic from "./list-box/Basic.vue";
+import Controlled from "./list-box/Controlled.vue";
+import CustomCheckIcon from "./list-box/CustomCheckIcon.vue";
+import CustomStyles from "./list-box/CustomStyles.vue";
+import Disabled from "./list-box/Disabled.vue";
+import Multiple from "./list-box/Multiple.vue";
+import Sections from "./list-box/Sections.vue";
+import Virtualization from "./list-box/Virtualization.vue";
+import VirtualizationZh from "./list-box/VirtualizationZh.vue";
+
+function pointerClick(el: Element) {
+  el.dispatchEvent(
+    new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerId: 1, pointerType: "mouse" }),
+  );
+  el.dispatchEvent(
+    new PointerEvent("pointerup", { bubbles: true, button: 0, pointerId: 1, pointerType: "mouse" }),
+  );
+}
+
+function items() {
+  return [...document.querySelectorAll("[data-slot='list-box-item']")];
+}
+
+function itemByText(label: string) {
+  return items().find((node) => node.textContent?.includes(label));
+}
+
+afterEach(() => {
+  document.body.innerHTML = "";
+});
+
+describe("wave 20 ListBox docs demos", () => {
+  it("virtualizes the official 1000-row ListBox in English and Chinese", async () => {
+    const english = mount(Virtualization, { attachTo: document.body });
+    await nextTick();
+    await flushPromises();
+    const list = english.get("[data-slot='list-box']").element as HTMLElement;
+    expect(list.getAttribute("aria-label")).toBe("Virtualized list with 1000 items");
+    expect(list.className).toContain("h-[400px]");
+    expect(list.className).toContain("overflow-y-auto");
+    let rows = items();
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.length).toBeLessThan(80);
+    expect(rows.some((node) => node.textContent?.includes("Emma Smith"))).toBe(true);
+    expect(rows.some((node) => node.textContent?.includes("emma.smith@acme.com"))).toBe(true);
+    expect(rows.some((node) => node.textContent?.includes("Benjamin Martinez"))).toBe(false);
+    expect((rows[0] as HTMLElement).style.height).toBe("50px");
+
+    list.scrollTop = 50 * 900;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    rows = items();
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.length).toBeLessThan(80);
+    expect(rows.some((node) => node.textContent?.includes("Emma Smith"))).toBe(false);
+    expect(rows.some((node) => node.textContent?.includes("Emma Garcia"))).toBe(true);
+
+    list.focus();
+    for (let i = 0; i < 8; i += 1) {
+      list.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      await nextTick();
+    }
+    expect(items().some((node) => node.textContent?.includes("Emma Smith"))).toBe(false);
+    english.unmount();
+
+    const chinese = mount(VirtualizationZh, { attachTo: document.body });
+    await nextTick();
+    const chineseList = chinese.get("[data-slot='list-box']").element as HTMLElement;
+    expect(chineseList.getAttribute("aria-label")).toBe("包含 1000 项的虚拟化列表");
+    const chineseRows = items();
+    expect(chineseRows.length).toBeGreaterThan(0);
+    expect(chineseRows.length).toBeLessThan(80);
+    expect(chineseRows.some((node) => node.textContent?.includes("Emma Smith"))).toBe(true);
+    expect(chineseRows.some((node) => node.textContent?.includes("Benjamin Martinez"))).toBe(false);
+    chinese.unmount();
+  });
+
+  it("follows the official user, section, controlled, and custom-indicator examples", async () => {
+    const basic = mount(Basic, { attachTo: document.body });
+    expect(basic.get("[data-slot='list-box']").attributes("aria-label")).toBe("Users");
+    expect(basic.findAll("[data-slot='avatar']")).toHaveLength(3);
+    expect(basic.text()).toContain("martha@heroui.com");
+    pointerClick(itemByText("Fred")!);
+    await nextTick();
+    expect(itemByText("Fred")?.getAttribute("data-selected")).toBe("true");
+    basic.unmount();
+
+    const multiple = mount(Multiple, { attachTo: document.body });
+    expect(multiple.get("[data-slot='surface']").exists()).toBe(true);
+    pointerClick(itemByText("Bob")!);
+    await nextTick();
+    pointerClick(itemByText("Martha")!);
+    await nextTick();
+    expect(itemByText("Bob")?.getAttribute("aria-selected")).toBe("true");
+    expect(itemByText("Martha")?.getAttribute("aria-selected")).toBe("true");
+    expect(itemByText("Fred")?.getAttribute("aria-selected")).toBe("false");
+    multiple.unmount();
+
+    const alert = vi.spyOn(window, "alert").mockImplementation(() => {});
+    const disabled = mount(Disabled, { attachTo: document.body });
+    expect(disabled.text()).toContain("Actions");
+    expect(disabled.text()).toContain("Danger zone");
+    expect(itemByText("Delete file")?.getAttribute("data-disabled")).toBe("true");
+    pointerClick(itemByText("Delete file")!);
+    await nextTick();
+    expect(alert).not.toHaveBeenCalled();
+    pointerClick(itemByText("New file")!);
+    await nextTick();
+    expect(alert).toHaveBeenCalledWith("Selected item: new-file");
+    disabled.unmount();
+
+    alert.mockClear();
+    const sections = mount(Sections, { attachTo: document.body });
+    expect(sections.find("[data-slot='separator']").exists()).toBe(true);
+    pointerClick(itemByText("Edit file")!);
+    await nextTick();
+    expect(alert).toHaveBeenCalledWith("Selected item: edit-file");
+    sections.unmount();
+    alert.mockRestore();
+
+    const controlled = mount(Controlled, { attachTo: document.body });
+    expect(controlled.text()).toContain("Selected: 1");
+    expect(itemByText("Bob")?.textContent).toContain("✓");
+    expect(itemByText("Fred")?.textContent).not.toContain("✓");
+    pointerClick(itemByText("Fred")!);
+    await nextTick();
+    expect(controlled.text()).toContain("Selected: 1, 2");
+    expect(itemByText("Fred")?.textContent).toContain("✓");
+    controlled.unmount();
+
+    const custom = mount(CustomCheckIcon, { attachTo: document.body });
+    expect(custom.text()).not.toContain("✓");
+    pointerClick(itemByText("Martha")!);
+    await nextTick();
+    expect(itemByText("Martha")?.textContent).toContain("✓");
+    expect(itemByText("Martha")?.querySelector("[data-slot='list-box-item-indicator'] svg")).toBeNull();
+    custom.unmount();
+
+    const styles = mount(CustomStyles, { attachTo: document.body });
+    expect(styles.get("[data-slot='list-box']").attributes("aria-label")).toBe("Assignee");
+    const styled = itemByText("Bob") as HTMLElement;
+    expect(styled.className).toContain("data-[focused=true]:bg-accent/10");
+    expect(styled.className).toContain("data-[selected=true]:bg-accent/5");
+    styles.unmount();
+  });
+});

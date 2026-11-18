@@ -52,6 +52,7 @@ describe("ListBox", () => {
     expect(root.classes()).toContain("list-box");
     expect(root.classes()).toContain("list-box--default");
     expect(root.attributes("role")).toBe("listbox");
+    expect(root.attributes("aria-label")).toBe("Users");
     const items = wrapper.findAll("[data-slot='list-box-item']");
     expect(items[0].classes()).toContain("list-box-item");
     pointerClick(items[0].element);
@@ -61,6 +62,17 @@ describe("ListBox", () => {
     expect(wrapper.get("[data-slot='list-box-item-indicator']").attributes("data-visible")).toBe(
       "true",
     );
+    wrapper.unmount();
+  });
+
+  it("preserves aria-label written in a template", () => {
+    const wrapper = mount({
+      components: { ListBox },
+      template: `<ListBox aria-label="From template" aria-labelledby="users-label" />`,
+    });
+    const root = wrapper.get("[data-slot='list-box']");
+    expect(root.attributes("aria-label")).toBe("From template");
+    expect(root.attributes("aria-labelledby")).toBe("users-label");
     wrapper.unmount();
   });
 

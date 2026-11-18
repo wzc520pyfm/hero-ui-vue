@@ -1,6 +1,6 @@
 ---
 title: Select
-description: 选择器展示可折叠的选项列表，并允许用户选择其中一项或多项
+description: 选择器展示可折叠的选项列表，并允许用户选择其中一项
 ---
 
 ## 用法
@@ -77,7 +77,16 @@ export default () => (
 | `selectionMode` | `selection-mode`（默认 `"single"`） |
 | `placeholder` | 默认 `"Select an item"` |
 
-`Select.Popover` 复用已有 overlay 定位。嵌套的 `ListBox` 会继承 Select 的 value、`selectionMode` 与 `disabledKeys`。官方异步加载 / `EmptyState` / `Virtualizer` 示例已省略。
+`Select.Popover` 复用已有 overlay 定位。嵌套的 `ListBox` 会继承 Select 的 value、`selectionMode` 与 `disabledKeys`。
+
+### 尚未移植
+
+用法、多选、清除按钮示例已对齐官方。以下官方能力本轮不做：
+
+- 示例：变体、全宽、描述、必填、禁用、禁用选项、分组、受控、受控多选、受控打开、异步加载、自定义指示器、自定义值、渲染函数、Surface、Tailwind 自定义样式
+- `EmptyState` 组件与集合虚拟化
+- 异步加载选项
+- `children` 渲染函数（Vue 使用作用域插槽；支持的宿主上 `render` 映射为 `as`）
 
 ## API 参考
 

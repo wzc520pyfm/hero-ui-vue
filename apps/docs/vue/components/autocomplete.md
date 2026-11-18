@@ -68,7 +68,16 @@ Autocomplete is closer to Select on the trigger (`Trigger` / `Value` / `ClearBut
 | `useFilter` from `@heroui/react` | `useFilter` from `@hero-ui-vue/vue` (`contains` / `startsWith` / `endsWith`, `sensitivity` default `"base"`). Implemented with `Intl.Collator({ usage: "search" })` so `"base"` vs `"accent"` differ (accents are ignored only for `"base"`). |
 | `onClear` | `@clear` |
 
-`Autocomplete.Trigger` renders a `div` (official Group) so `ClearButton` can be a real `button`. Official `EmptyState` / virtualization examples are omitted.
+`Autocomplete.Trigger` renders a `div` (official Group) so `ClearButton` and tag remove buttons can be real `button`s. A press that starts on `[data-slot="autocomplete-clear-button"]` or `[data-slot="tag-remove-button"]` does not toggle the menu.
+
+### Not yet ported
+
+The usage demo follows the official multiple-selection example (tags in the value, secondary search field, empty message). There is still no public `EmptyState` component; the demo uses the official `.empty-state` / `data-slot="empty-state"` classes. These official pieces are not in this wave:
+
+- Example pages beyond the usage demo: Variants, Full Width, With Description, Required, Disabled, With Disabled Options, Allows Empty Collection, With Sections, Controlled, Controlled Multiple, Controlled Open State, Asynchronous Filtering, Custom Indicator, Custom Value, In Surface, Virtualization, and the user / location / tag / email showcases
+- A public `EmptyState` component and collection virtualization
+- Asynchronous filtering
+- `allowsEmptyCollection`
 
 ## API Reference
 

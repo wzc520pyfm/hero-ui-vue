@@ -49,7 +49,9 @@ Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/sty
 | `SwitchGroup` | 官方 Switch 页记录的布局容器（`orientation`），不管理选中状态 |
 | `Slider` + `Output` / `Track` / `Fill` / `Thumb` / `Steps` / `Marks` / `Mark` | `v-model` + `@change` / `@change-end`；`locale` + `formatOptions` 走 `Intl.NumberFormat`；方向读 `document.dir`（未移植 I18nProvider） |
 
-**刻意不做**：Select、ComboBox、Autocomplete、日期时间、颜色选择器、浮层 / Table。本批表单控件的中英文档见 `/docs/vue/components/` 与 `/docs/zh/vue/components/`。
+Select、Autocomplete、Dropdown、日期时间、颜色、浮层和 Table 已有后续实现。本批表单控件的中英文档见 `/docs/vue/components/` 与 `/docs/zh/vue/components/`。
+
+Wave 16（Input、TextField、Select、Autocomplete、Dropdown）对照的是 live [heroui.com](https://heroui.com/docs/react/components/input) 页面，样式/文档结构参考 `heroui-inc/heroui` `c4b045c36fc6fd7e052eca1142e55c96eebcadc5`（其后的 `e195c930` 只有依赖变更）。live 站点不是那个 SHA。各组件页的 “Not yet ported” 列出了还没做的官方能力和示例。文档壳仍故意不做：版本号、Web/Native、Copy prompt、星标数、Ask AI、Pro 卡片、资源芯片（Figma / Storybook / React Aria / Source / Styles）、侧栏图标与 NEW/UPDATED、高级搜索筛选、交互式 props 面板、设计主题（亮/暗以外）、以及官方把 import 收进同一个预览代码框（本站保持 Usage 代码块 + 预览框）。
 
 社区移植（[rysinal/hero-ui-vue](https://github.com/rysinal/hero-ui-vue)、[heroui-vue/heroui-vue](https://github.com/heroui-vue/heroui-vue)）仅作参考，不是本仓基线。
 

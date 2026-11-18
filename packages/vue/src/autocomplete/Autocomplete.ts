@@ -255,6 +255,18 @@ export const AutocompleteTrigger = defineComponent({
         if (!isDisabled.value) root?.toggle();
       },
     });
+    // Clear and tag-remove controls are real buttons inside the group trigger.
+    // Starting a press on the group would capture the pointer and toggle the menu.
+    function onPointerdown(event: PointerEvent) {
+      const target = event.target;
+      if (target instanceof Element) {
+        const inner = target.closest(
+          "[data-slot='autocomplete-clear-button'], [data-slot='tag-remove-button']",
+        );
+        if (inner) return;
+      }
+      pressProps.onPointerdown(event);
+    }
     const { isHovered, hoverProps } = useHover({ isDisabled });
     const { isFocused, isFocusVisible, focusProps } = useFocusVisible({ isDisabled });
 
@@ -293,6 +305,7 @@ export const AutocompleteTrigger = defineComponent({
         {
           ...omitClass(attrs as Record<string, unknown>),
           ...pressProps,
+          onPointerdown,
           ...hoverProps,
           ...focusProps,
           as: "div",

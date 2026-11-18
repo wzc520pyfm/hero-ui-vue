@@ -61,7 +61,16 @@ Autocomplete 的触发器更接近 Select（`Trigger` / `Value` / `ClearButton` 
 | `useFilter`（`@heroui/react`） | `useFilter`（`@hero-ui-vue/vue`，提供 `contains` / `startsWith` / `endsWith`，`sensitivity` 默认 `"base"`）。使用 `Intl.Collator({ usage: "search" })`，因此 `"base"` 与 `"accent"` 会区分开（仅 `"base"` 忽略重音）。 |
 | `onClear` | `@clear` |
 
-`Autocomplete.Trigger` 渲染为 `div`（对应官方 Group），以便 `ClearButton` 使用真正的 `button`。官方 `EmptyState` / 虚拟化示例已省略。
+`Autocomplete.Trigger` 渲染为 `div`（对应官方 Group），以便 `ClearButton` 和标签移除按钮使用真正的 `button`。从 `[data-slot="autocomplete-clear-button"]` 或 `[data-slot="tag-remove-button"]` 开始的按下不会切换菜单。
+
+### 尚未移植
+
+用法示例对齐官方多选（值里的标签、secondary 搜索框、空结果文案）。还没有公开的 `EmptyState` 组件；示例使用官方 `.empty-state` / `data-slot="empty-state"`。本轮不做：
+
+- 用法以外的示例：变体、全宽、描述、必填、禁用、禁用选项、允许空集合、分组、受控、受控多选、受控打开、异步过滤、自定义指示器、自定义值、Surface、虚拟化，以及用户 / 地点 / 标签 / 邮件展示
+- 公开 `EmptyState` 组件与集合虚拟化
+- 异步过滤
+- `allowsEmptyCollection`
 
 ## 相关组件
 

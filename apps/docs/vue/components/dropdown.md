@@ -84,7 +84,17 @@ The root only manages open state. Selection and actions live on `Dropdown.Menu`,
 | Menu `onAction` | `@action` |
 | `Dropdown.ItemIndicator` `type` | `"checkmark" \| "dot"` (default `"checkmark"`) |
 
-`longPress` is a simplified ~500ms press. Official Gravity / Iconify icon demos are rewritten with text items. Section-level independently controlled `selectedKeys` is not fully ported as a separate model.
+`longPress` is a simplified ~500ms press. Official Gravity / Iconify icon demos are not ported. Section-level independently controlled `selectedKeys` is not a separate model.
+
+`Dropdown.Trigger` stays explicit. When it wraps a single `Button`, the trigger host uses `display: contents` so the button is the only painted control (official usage puts that button directly in the menu trigger). The button then carries `aria-haspopup="menu"` and `aria-expanded`.
+
+### Not yet ported
+
+Usage, single selection, and submenu demos follow the official examples. These official pieces are not in this wave:
+
+- Example pages: With Icons, With Descriptions, With Disabled Items, With Sections, With Multiple Selection, Controlled, Controlled Open State, Single With Custom Indicator, With Section Level Selection, With Keyboard Shortcuts, With Custom Submenu Indicator, Custom Trigger, Long Press Trigger (the `trigger="longPress"` prop exists; the docs example does not), Tailwind custom styles
+- Iconify / Gravity icons inside items
+- Per-section selection state that is independent of the menu `selectedKeys`
 
 Official `Dropdown.Popover` `placement` defaults to `"bottom"` (Vue previously defaulted `"bottom start"`). Official React can treat a non-Item child as an implicit trigger; Vue keeps an explicit `Dropdown.Trigger` because the default slot cannot distinguish a trigger from menu content. Do not omit `Dropdown.Trigger`.
 

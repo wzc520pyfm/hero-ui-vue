@@ -239,6 +239,14 @@ TextField 与以下独立组件配合使用，请直接按需引入并组合：
 | `isFocusWithin` | `boolean` | 是否有任一子元素聚焦。 |
 | `isFocusVisible` | `boolean` | 是否为可见键盘焦点。 |
 
+### 尚未移植
+
+用法与示例章节已对齐官方 TextField 页。本轮仍不做：
+
+- 写在 `TextField` 根上的 `type`、`minLength`、`maxLength`、`pattern`（请写在 `Input` / `TextArea` 上；官方根组件通过 React Aria 转发）
+- 作为渲染 prop 函数的 `class` / `style`（传字符串 `class`，或读取作用域插槽）
+- `I18nProvider` / 按语言环境格式化输入
+
 ## 相关案例
 
 ## 相关组件

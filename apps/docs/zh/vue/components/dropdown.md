@@ -76,7 +76,17 @@ export default () => (
 | Menu `onAction` | `@action` |
 | `Dropdown.ItemIndicator` `type` | `"checkmark" \| "dot"`（默认 `"checkmark"`） |
 
-`longPress` 为约 500ms 的简化长按。官方 Gravity / Iconify 图标示例已改写为文本项。Section 级独立受控的 `selectedKeys` 未做成完全独立的模型。
+`longPress` 为约 500ms 的简化长按。官方 Gravity / Iconify 图标示例未移植。Section 级独立受控的 `selectedKeys` 不是单独的模型。
+
+`Dropdown.Trigger` 保持显式。当它只包一个 `Button` 时，触发器宿主使用 `display: contents`，这样画出的控件只有按钮本身（官方用法把该按钮直接放进菜单触发器）。按钮上会带 `aria-haspopup="menu"` 与 `aria-expanded`。
+
+### 尚未移植
+
+用法、单选、子菜单示例已对齐官方。本轮不做：
+
+- 示例：图标、描述、禁用项、分组、多选、受控、受控打开、自定义单选指示器、分组级选择、快捷键、自定义子菜单指示器、自定义触发器、长按示例（`trigger="longPress"` 属性已有，文档示例未写）、Tailwind 自定义样式
+- 菜单项里的 Iconify / Gravity 图标
+- 与菜单 `selectedKeys` 无关的分组选择状态
 
 官方 `Dropdown.Popover` 的 `placement` 默认为 `"bottom"`（Vue 先前默认为 `"bottom start"`）。官方 React 可以把非 Item 子节点当作隐式 Trigger；由于 Vue 默认插槽无法区分触发器与菜单内容，本移植保留显式的 `Dropdown.Trigger`，请不要省略。
 

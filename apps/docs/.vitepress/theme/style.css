@@ -2,9 +2,12 @@
 @import "@heroui/styles";
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
-/* Docs shell aligned with heroui-inc/heroui c4b045c (live build SHA unknown).
-   Ask AI, Pro cards, search filters, prop panels, design themes, and the
-   version / native switch stay out of this theme on purpose. */
+/* Docs shell aligned with heroui-inc/heroui c4b045c (live heroui.com is a
+   separate capture, not that SHA; e195c930 was deps-only).
+   Left out on purpose: version menu, Web/Native switch, Copy prompt, star
+   count, Ask AI, Pro card, resource chips, sidebar icons and NEW/UPDATED,
+   advanced search filters, interactive props panel, design themes beyond
+   light/dark, and folding the import fence into the demo frame. */
 
 :root {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;

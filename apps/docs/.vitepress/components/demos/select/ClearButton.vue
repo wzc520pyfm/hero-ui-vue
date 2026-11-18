@@ -2,8 +2,8 @@
 import { Label, ListBox, Select } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <Select default-value="dog" class="w-56">
-    <Label>Animal</Label>
+  <Select class="w-64" default-value="california" placeholder="Select one">
+    <Label>State</Label>
     <Select.Trigger>
       <Select.Value />
       <Select.ClearButton />
@@ -11,9 +11,12 @@ import { Label, ListBox, Select } from "@hero-ui-vue/vue";
     </Select.Trigger>
     <Select.Popover>
       <ListBox>
-        <ListBox.Item id="cat">Cat</ListBox.Item>
-        <ListBox.Item id="dog">Dog</ListBox.Item>
-        <ListBox.Item id="kangaroo">Kangaroo</ListBox.Item>
+        <ListBox.Item id="florida" text-value="Florida">Florida<ListBox.ItemIndicator /></ListBox.Item>
+        <ListBox.Item id="delaware" text-value="Delaware">Delaware<ListBox.ItemIndicator /></ListBox.Item>
+        <ListBox.Item id="california" text-value="California">California<ListBox.ItemIndicator /></ListBox.Item>
+        <ListBox.Item id="texas" text-value="Texas">Texas<ListBox.ItemIndicator /></ListBox.Item>
+        <ListBox.Item id="new-york" text-value="New York">New York<ListBox.ItemIndicator /></ListBox.Item>
+        <ListBox.Item id="washington" text-value="Washington">Washington<ListBox.ItemIndicator /></ListBox.Item>
       </ListBox>
     </Select.Popover>
   </Select>

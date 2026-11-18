@@ -241,6 +241,14 @@ When using scoped slots with `className`, `style`, or `children`, these values a
 | `isFocusWithin` | `boolean` | Whether any child element is focused. |
 | `isFocusVisible` | `boolean` | Whether focus is visible (keyboard navigation). |
 
+### Not yet ported
+
+The usage and example sections match the official TextField page. Still out of this wave:
+
+- `type`, `minLength`, `maxLength`, and `pattern` on `TextField` itself (put them on `Input` / `TextArea`; the official root forwards them through React Aria)
+- `class` and `style` as functions of render props (pass a string `class`, or read the scoped slot)
+- `I18nProvider` / locale-aware input
+
 ## Related Showcases
 
 ## Related Components

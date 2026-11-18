@@ -138,6 +138,10 @@ Input 接受所有标准 HTML `<input>` 属性，以及以下 props：
 
 > 校验 props 如 `isInvalid`、`isRequired` 与错误处理，请使用 **[TextField](/zh/vue/components/text-field)** 并将 Input 作为子组件。
 
+### 尚未移植
+
+用法与示例章节已对齐官方 Input 页。本轮仍不做：React Aria `Input` 的渲染 prop 子节点（用默认插槽，或在支持的宿主上用 `as`），以及直接写在 `Input` 上的校验 props（`isInvalid` / `isRequired` 留在 `TextField`）。
+
 ## 相关组件
 
 

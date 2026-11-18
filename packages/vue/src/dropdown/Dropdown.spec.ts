@@ -73,6 +73,33 @@ describe("Dropdown", () => {
     wrapper.unmount();
   });
 
+  it("opens from a press on the inner Button, not a second toggle", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Dropdown, () => [
+              h(Dropdown.Trigger, () => h(Button, { variant: "secondary" }, () => "Actions")),
+              h(Dropdown.Popover, () =>
+                h(Dropdown.Menu, () => h(Dropdown.Item, { id: "new" }, () => "New file")),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const button = wrapper.get("button");
+    expect(button.attributes("aria-haspopup")).toBe("menu");
+    expect(button.attributes("aria-expanded")).toBe("false");
+    expect(wrapper.get("[data-slot='dropdown-trigger']").attributes("style")).toContain("display: contents");
+    pointerClick(button.element);
+    await nextTick();
+    await flushPromises();
+    expect(document.querySelector("[data-slot='dropdown-popover']")).not.toBeNull();
+    expect(button.attributes("aria-expanded")).toBe("true");
+    wrapper.unmount();
+  });
+
   it("supports single selection on the menu", async () => {
     const keys = ref(new Set<string>());
     const wrapper = mount(

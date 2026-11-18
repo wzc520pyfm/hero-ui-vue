@@ -138,6 +138,10 @@ Input accepts all standard HTML `<input>` attributes plus the following:
 
 > For validation props like `isInvalid`, `isRequired`, and error handling, use **[TextField](/vue/components/text-field)** with Input as a child component.
 
+### Not yet ported
+
+The usage and example sections match the official Input page. Still out of this wave: React Aria `Input` render-prop children (use the default slot or `as` where a host supports it), and field validation props on `Input` itself (`isInvalid` / `isRequired` stay on `TextField`).
+
 ## Related Components
 
 

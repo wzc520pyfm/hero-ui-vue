@@ -1,16 +1,39 @@
 <script setup lang="ts">
-import { Button, Dropdown } from "@hero-ui-vue/vue";
+import { ref } from "vue";
+import { Button, Dropdown, Header, Label } from "@hero-ui-vue/vue";
+
+const selected = ref(new Set(["apple"]));
 </script>
 <template>
   <Dropdown>
     <Dropdown.Trigger>
-      <Button>Font</Button>
+      <Button aria-label="Menu" variant="secondary">Fruit</Button>
     </Dropdown.Trigger>
-    <Dropdown.Popover>
-      <Dropdown.Menu selection-mode="single">
-        <Dropdown.Item id="sans">Sans Serif<Dropdown.ItemIndicator /></Dropdown.Item>
-        <Dropdown.Item id="serif">Serif<Dropdown.ItemIndicator /></Dropdown.Item>
-        <Dropdown.Item id="mono">Monospace<Dropdown.ItemIndicator /></Dropdown.Item>
+    <Dropdown.Popover class="min-w-64">
+      <Dropdown.Menu v-model:selected-keys="selected" selection-mode="single">
+        <Dropdown.Section>
+          <Header>Select a fruit</Header>
+          <Dropdown.Item id="apple" text-value="Apple">
+            <Dropdown.ItemIndicator />
+            <Label>Apple</Label>
+          </Dropdown.Item>
+          <Dropdown.Item id="banana" text-value="Banana">
+            <Dropdown.ItemIndicator />
+            <Label>Banana</Label>
+          </Dropdown.Item>
+          <Dropdown.Item id="cherry" text-value="Cherry">
+            <Dropdown.ItemIndicator />
+            <Label>Cherry</Label>
+          </Dropdown.Item>
+        </Dropdown.Section>
+        <Dropdown.Item id="orange" text-value="Orange">
+          <Dropdown.ItemIndicator />
+          <Label>Orange</Label>
+        </Dropdown.Item>
+        <Dropdown.Item id="pear" text-value="Pear">
+          <Dropdown.ItemIndicator />
+          <Label>Pear</Label>
+        </Dropdown.Item>
       </Dropdown.Menu>
     </Dropdown.Popover>
   </Dropdown>

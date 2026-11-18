@@ -1,6 +1,6 @@
 ---
 title: Select
-description: A select displays a collapsible list of options and allows a user to select one or more of them
+description: A select displays a collapsible list of options and allows a user to select one of them
 ---
 
 ## Usage
@@ -78,7 +78,16 @@ Official Select uses a **value** model (`value` / `onChange`, `Key | Key[] | nul
 | `selectionMode` | `selection-mode` (default `"single"`) |
 | `placeholder` | default `"Select an item"` |
 
-`Select.Popover` reuses the already-shipped overlay positioning. Nested `ListBox` inherits the Select value, `selectionMode`, and `disabledKeys`. Official async-loading / `EmptyState` / `Virtualizer` examples are omitted.
+`Select.Popover` reuses the already-shipped overlay positioning. Nested `ListBox` inherits the Select value, `selectionMode`, and `disabledKeys`.
+
+### Not yet ported
+
+These official Select capabilities are intentionally not in this wave. The usage, multiple, and clear-button demos follow the live HeroUI examples; the rest of the official example set is not reproduced here.
+
+- Example pages: Variants, Full Width, With Description, Required, Disabled, With Disabled Options, With Sections, Controlled, Controlled Multiple, Controlled Open State, Asynchronous Loading, Custom Indicator, Custom Value, Render Function, In Surface, Tailwind custom styles
+- `EmptyState` and collection virtualization
+- Asynchronous item loading
+- `children` as a render function (Vue uses scoped slots; `render` maps to `as` when the host supports it)
 
 ## API Reference
 

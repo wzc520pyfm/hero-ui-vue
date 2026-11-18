@@ -6,7 +6,7 @@ description: 列表框展示一组选项，并允许用户选择其中一项或�
 ## 用法
 
 ```tsx
-import { ListBox } from "@hero-ui-vue/vue";
+import { Avatar, Description, Label, ListBox } from "@hero-ui-vue/vue";
 ```
 
 <Demo name="list-box/Basic" />
@@ -35,30 +35,103 @@ export default () => (
 
 ## 示例
 
+### 含禁用项
+
+Gravity UI 的 `SquarePlus`、`Pencil`、`TrashBin` 未引入。列表项保留标签、描述和快捷键。下方演示沿用英文页面的文案。
+
+<Demo name="list-box/Disabled" />
+
+### 分组选项
+
+<Demo name="list-box/Sections" />
+
 ### 多选
 
 <Demo name="list-box/Multiple" />
 
-### 分组
+### 受控组件
 
-<Demo name="list-box/Sections" />
+`v-model:selected-keys` 对应 `selectedKeys` / `onSelectionChange`。Gravity UI 的 `Check` 改为 `ItemIndicator` 插槽里的文本勾号（`isSelected`）。演示文案与英文页面一致；线上中文示例的状态行是「已选：… / 无」。
 
-### 禁用项
+<Demo name="list-box/Controlled" />
 
-<Demo name="list-box/Disabled" />
+### 虚拟滚动
 
-### 推迟的官方示例
+ListBox 通过 [Virtualizer](https://react-aria.adobe.com/Virtualizer) 支持虚拟化，仅渲染视口内可见行，从而高效展示大数据集。
 
-- **虚拟化**（`Virtualizer` / `ListLayout`）已经导出。同一组合在 [Select](/zh/vue/components/select)（集合虚拟化）和 [Autocomplete](/zh/vue/components/autocomplete) 中演示。本页不重复该示例。
-- 官方部分示例中的 Gravity UI / Iconify 图标改为 `Label` / `Description` / 文本。
+传入 `ListLayout` 与 `layout-options`（线上示例的 `rowHeight` 为 50）。React 的 `items` 渲染函数对应默认插槽 `{ item, index }`。本移植按固定行高做窗口，与表格相同，列表本身是滚动容器。无障碍名称使用线上中文示例的「包含 1000 项的虚拟化列表」。
+
+<Demo name="list-box/VirtualizationZh" />
+
+### 自定义勾选图标
+
+<Demo name="list-box/CustomCheckIcon" />
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="list-box/CustomStyles" />
+
+### 全局 CSS
+
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .list-box {
+    @apply rounded-lg border border-border bg-surface p-2;
+  }
+
+  .list-box-item {
+    @apply rounded px-2 py-1 cursor-pointer;
+  }
+
+  .list-box-item--danger {
+    @apply text-danger;
+  }
+
+  .list-box-item__indicator {
+    @apply text-accent;
+  }
+}
+```
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论。样式源文件：[list-box.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/list-box.css)。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。样式源文件：[list-box.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/list-box.css)。
 
-- `.list-box`、`.list-box-item`、`.list-box-item__indicator`、`.list-box-section`
-- 变体：`.list-box--default` / `.list-box--danger`，以及对应的 item 变体
-- 状态：`[data-selected]`、`[data-focus-visible]`、`[data-disabled]`、`[data-visible]`
+### CSS 类
+
+#### 基础类
+
+- `.list-box` - ListBox 根容器
+- `.list-box-item` - 单个列表项
+- `.list-box-item__indicator` - 选中指示图标
+- `.list-box-section` - 用于分组的区块容器
+
+#### 变体类
+
+- `.list-box--default` - 默认变体样式
+- `.list-box--danger` - 危险变体样式
+- `.list-box-item--default` - 列表项默认变体
+- `.list-box-item--danger` - 列表项危险变体
+
+#### 状态类
+
+- `.list-box-item[data-selected="true"]` - 选中状态
+- `.list-box-item[data-focus-visible="true"]` - 聚焦状态
+- `.list-box-item[data-disabled="true"]` - 禁用状态
+- `.list-box-item__indicator[data-visible="true"]` - 指示器可见状态
+
+### 交互状态
+
+该组件同时支持 CSS 伪类与 data 属性：
+
+- 悬停：列表项上 `:hover` 或 `[data-hovered="true"]`
+- 聚焦：列表项上 `:focus-visible` 或 `[data-focus-visible="true"]`
+- 已选中：列表项上 `[data-selected="true"]`
+- 禁用：列表项上 `:disabled` 或 `[data-disabled="true"]`
 
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/list-box)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
@@ -76,8 +149,17 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论。样式源文�
 | `onAction` | `@action` |
 | `selectionMode` | `selection-mode`（默认 `"single"`） |
 | `className` | `class` |
+| `items` + 渲染函数 `(user) => …` | `:items` + 默认插槽 `{ item, index }` |
+| `layout` / `layoutOptions` | `:layout` / `:layout-options` |
+| `ListBox.Item` / `ItemIndicator` render props | 作用域插槽 `{ isSelected, isFocused, isDisabled, isPressed }` |
 
 `ListBox.Section` 解剖使用官方独立的 `Header`（`data-slot="header"`），已从 `@hero-ui-vue/vue` 导出。`Virtualizer`、`ListLayout` 和 `EmptyState` 也已导出。`ListLayout` 会窗口化 `ListBox` 的 `items` 与 `ListBox.Collection`。
+
+### 尚未移植
+
+- **渲染函数。** 官方 `render` 会替换 ListBox 或列表项元素（在 `div` 或 `span` 上设置 `data-custom`）。`ListBox` 与 `ListBox.Item` 没有 `as`，因此该示例不在本页。
+- 不引入 Gravity UI / Iconify。文件操作示例保留 `Label`、`Description` 和 `Kbd`。受控选择与自定义指示器在 `ItemIndicator` 插槽中使用文本勾号。
+- `headingHeight`、`estimatedHeadingHeight` 和 `loaderHeight` 是官方 `ListLayout` 选项。本页虚拟滚动示例没有使用它们，本移植也未实现。`dropIndicatorThickness` 与表格拖放一起留到后续。
 
 ## API 参考
 
@@ -88,12 +170,38 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论。样式源文�
 | `selectionMode` | `"none" \| "single" \| "multiple"` | `"single"` | 选择模式 |
 | `selectedKeys` / `defaultSelectedKeys` | `"all" \| Set<Key>` | - | 选中项（`v-model:selected-keys`） |
 | `disabledKeys` | `Iterable<Key>` | - | 不可选的 key |
+| `items` | `readonly unknown[]` | - | 集合。默认插槽收到 `{ item, index }` |
 | `variant` | `"default" \| "danger"` | `"default"` | 视觉变体 |
+| `class` | `string` | - | CSS 类 |
 
-`ListBox.Item` 接受 `id`、`textValue`、`isDisabled`。`ItemIndicator` 在选中时显示勾选（`data-visible`）。`Section` 用 `Header` 作为分组标题。
+`@action` 收到列表项 key。`@selection-change` 收到下一次选择。
+
+`ListBox.Item` 接受 `id`、`textValue`、`isDisabled` 和 `variant`。`ItemIndicator` 在选中时显示勾选（`data-visible`）；自定义插槽会替换默认图标。`Section` 用 `Header` 作为分组标题。
+
+### Virtualizer / ListLayout
+
+| 名称 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `layout` | `ListLayout` \| `TableLayout` | `TableLayout` | 列表使用 `ListLayout` |
+| `rowHeight` | `number` | `48` | 行固定高度（px）。未传 `rowHeight` 时使用 `estimatedRowHeight` |
+| `gap` | `number` | `0` | 项间距，会计入行步进 |
+| `padding` | `number` | `0` | 列表内边距 |
+
+## 无障碍
+
+ListBox 组件实现 ARIA listbox 模式，并提供：
+
+- 完整键盘导航支持
+- 屏幕阅读器对选中变化的播报
+- 合理的焦点管理
+- 禁用状态支持
+- 首字母导航（typeahead）搜索能力
+
+更多信息见 [React Aria ListBox 文档](https://react-spectrum.adobe.com/react-aria/ListBox.html)。
 
 ## 相关组件
 
 - [Select](/zh/vue/components/select)
 - [ComboBox](/zh/vue/components/combo-box)
-- [TagGroup](/zh/vue/components/tag-group)
+- [Autocomplete](/zh/vue/components/autocomplete)
+- [Avatar](/zh/vue/components/avatar)

@@ -107,6 +107,21 @@ function flattenKeys(value: Selection | Iterable<Key> | undefined): Selection | 
   return normalizeSelection(value);
 }
 
+/** Vue camelizes `aria-label` to `ariaLabel`. Read both so template attrs survive. */
+function ariaValue(
+  props: object,
+  attrs: object,
+  kebab: "aria-label" | "aria-labelledby",
+  camel: "ariaLabel" | "ariaLabelledby",
+): string | undefined {
+  const sources = [props, attrs] as Record<string, unknown>[];
+  for (const source of sources) {
+    const value = source[kebab] ?? source[camel];
+    if (typeof value === "string") return value;
+  }
+  return undefined;
+}
+
 export const ListBoxRoot = defineComponent({
   name: "HeroListBox",
   inheritAttrs: false,
@@ -321,10 +336,15 @@ export const ListBoxRoot = defineComponent({
         slots.empty || props.renderEmptyState
           ? h(ListBoxEmpty, () => slots.empty?.() ?? props.renderEmptyState?.())
           : null;
+      const passed = omitClass(attrs as Record<string, unknown>);
+      delete passed["aria-label"];
+      delete passed.ariaLabel;
+      delete passed["aria-labelledby"];
+      delete passed.ariaLabelledby;
       return h(
         "div",
         {
-          ...omitClass(attrs as Record<string, unknown>),
+          ...passed,
           class: listboxVariants({
             variant: props.variant,
             class: normalizeClass(attrs.class),
@@ -332,9 +352,8 @@ export const ListBoxRoot = defineComponent({
           "data-slot": "list-box",
           role: "listbox",
           tabindex: focusedKey.value == null ? 0 : -1,
-          "aria-label": props["aria-label"] ?? (attrs["aria-label"] as string | undefined),
-          "aria-labelledby":
-            props["aria-labelledby"] ?? (attrs["aria-labelledby"] as string | undefined),
+          "aria-label": ariaValue(props, attrs, "aria-label", "ariaLabel"),
+          "aria-labelledby": ariaValue(props, attrs, "aria-labelledby", "ariaLabelledby"),
           id: host?.listId,
           "aria-multiselectable": selectionMode.value === "multiple" ? "true" : undefined,
           onKeydown,

@@ -104,6 +104,12 @@ Because ARIA treats trigger children as presentational, `Select.ClearButton` is 
 
 <Demo name="select/AsynchronousLoading" />
 
+### Collection virtualization
+
+The live Select page does not publish a virtualization section, and it does not combine virtualization with asynchronous loading. `ListBox.Collection` inside `Virtualizer` and `ListLayout` mounts only the rows in the scroll window (`rowHeight` 50). That is the same fixed-row window as Autocomplete and Table, not the React Aria absolute `Virtualizer`. The list is the scrollport because the Select popover in the pinned styles does not set a max height.
+
+<Demo name="select/Virtualization" />
+
 ### Custom Indicator
 
 <Demo name="select/CustomIndicator" />
@@ -186,9 +192,7 @@ Official Select uses a **value** model (`value` / `onChange`, `Key | Key[] | nul
 
 ### Not yet ported
 
-Asynchronous loading, custom indicator, custom value, render function (`as`), in-surface, and Tailwind examples follow the live HeroUI page. The live Select page does not ship a separate EmptyState example. Still out of this wave:
-
-- Collection virtualization
+Asynchronous loading, custom indicator, custom value, render function (`as`), in-surface, Tailwind, and collection virtualization follow the live HeroUI page where that page has an example. The live Select page does not ship a separate EmptyState example, and it does not ship a virtualization example of its own. Collection virtualization above places `ListBox.Collection` inside `Virtualizer` and `ListLayout`. The live ListBox and Autocomplete examples use that same `Virtualizer` / `ListLayout` pair with `items` rather than `Collection`. Nothing from the live Select page remains in this leftover list.
 
 ## API Reference
 
@@ -208,6 +212,8 @@ Asynchronous loading, custom indicator, custom value, render function (`as`), in
 | `as` | `string \| Component` | `"div"` | Root element. Vue stand-in for React `render` |
 
 `Select.Value` render props: `defaultChildren`, `isPlaceholder`, `selectedItems`, `selectedText`, `state.selectedItems`. Default indicator uses `data-slot="select-default-indicator"`. A custom indicator wraps its children in `data-slot="select-indicator"`.
+
+`Virtualizer` accepts `layout` (`ListLayout` or `TableLayout`) and `layout-options` (`rowHeight`, `estimatedRowHeight`, `gap`, `padding`). `ListBox.Collection` and `ListBox`'s `items` prop render only the visible window when `ListLayout` is active.
 
 ## Related Components
 

@@ -120,6 +120,40 @@ export default () => (
 
 <Demo name="autocomplete/OnSurface" />
 
+### 虚拟滚动
+
+Autocomplete 通过 `Virtualizer` 支持虚拟化，只渲染视口内的行。从 `@hero-ui-vue/vue` 导入 `Virtualizer` 和 `ListLayout`，并传入 `layout-options`（线上示例的 `rowHeight` 为 50）。这与表格一样是固定行高窗口，不是 React Aria 的绝对定位 `Virtualizer`。列表会先按姓名或邮箱过滤，再做窗口化，与线上示例一致。
+
+<Demo name="autocomplete/Virtualization" />
+
+## 高级示例
+
+### 用户选择
+
+触发器根据 `state.selectedItems` 渲染所选用户的头像。
+
+<Demo name="autocomplete/UserSelection" />
+
+### 用户多选
+
+已选成员渲染为可移除的 `TagGroup` 标签。在标签移除按钮上按下不会切换菜单。线上示例同时传入 `defaultValue` 和从空数组开始的受控 `value`，因此显示的是受控值。
+
+<Demo name="autocomplete/UserSelectionMultiple" />
+
+### 地点搜索
+
+`Autocomplete.Filter` 的 `filter` 接收选项文本和输入值。加载标记跟随查询，并在短暂延迟后清除，因此空状态可以先显示 “Searching...”，再显示 “No cities found”。
+
+<Demo name="autocomplete/LocationSearch" />
+
+### 标签组选择
+
+<Demo name="autocomplete/TagGroupSelection" />
+
+### 邮件收件人
+
+<Demo name="autocomplete/EmailRecipients" />
+
 ## 自定义样式
 
 ### Tailwind CSS
@@ -149,10 +183,7 @@ Autocomplete 的触发器更接近 Select（`Trigger` / `Value` / `ClearButton` 
 
 ### 尚未移植
 
-异步搜索、自定义指示器、自定义展示值、表面样式、Tailwind 和 `EmptyState` 已对齐当前 HeroUI 页面。本轮仍不做：
-
-- 虚拟化
-- 用户、地点、标签、邮件展示（Tailwind 示例里包含可移除的成员标签）
+异步搜索、自定义指示器、自定义展示值、表面样式、Tailwind、`EmptyState`、虚拟化，以及用户、地点、标签和邮件展示已对齐当前 HeroUI 页面。该页面没有仍留在这份清单里的示例。
 
 ## 相关组件
 

@@ -104,6 +104,12 @@ Select 支持两种视觉变体：
 
 <Demo name="select/AsynchronousLoading" />
 
+### 集合虚拟化
+
+当前线上 Select 页面没有虚拟化小节，也没有把虚拟化和异步加载放在同一个示例里。把 `ListBox.Collection` 放进 `Virtualizer` 与 `ListLayout` 后，只会挂载滚动窗口内的行（`rowHeight` 为 50）。这与 Autocomplete、Table 一样是固定行高窗口，不是 React Aria 的绝对定位 `Virtualizer`。Select 弹出层在当前样式 pin 里没有最大高度，因此列表本身作为滚动容器。
+
+<Demo name="select/Virtualization" />
+
 ### 自定义指示器
 
 <Demo name="select/CustomIndicator" />
@@ -162,13 +168,13 @@ React 的 `render` 对应 `as`（默认 `"div"`）加上透传属性。`Select.V
 
 ### 尚未移植
 
-异步加载、自定义指示器、自定义展示值、渲染函数（`as`）、表面样式和 Tailwind 示例已对齐当前 HeroUI 页面。当前 Select 文档没有单独的 EmptyState 示例。本轮仍不做：
-
-- 集合虚拟化
+异步加载、自定义指示器、自定义展示值、渲染函数（`as`）、表面样式、Tailwind 和集合虚拟化已对齐当前 HeroUI 页面中确实存在的示例。线上 Select 页面没有单独的 EmptyState 示例，也没有自己的虚拟化示例。上面的集合虚拟化把 `ListBox.Collection` 放进 `Virtualizer` 与 `ListLayout`。线上 ListBox 与 Autocomplete 示例使用同一对 `Virtualizer` / `ListLayout`，数据来自 `items` 而不是 `Collection`。线上 Select 页面没有仍留在这份清单里的示例。
 
 ## API 参考
 
 根组件支持 `v-model`、`v-model:is-open`、`selectionMode`、`placeholder`、`disabledKeys`、`isDisabled` / `isInvalid` / `isRequired`、`fullWidth`、`variant`、`name`、`as`。`Select.Value` 的 render props：`defaultChildren`、`isPlaceholder`、`selectedItems`、`selectedText`、`state.selectedItems`。自定义指示器把子节点包在 `data-slot="select-indicator"` 里。
+
+`Virtualizer` 接受 `layout`（`ListLayout` 或 `TableLayout`）和 `layout-options`（`rowHeight`、`estimatedRowHeight`、`gap`、`padding`）。`ListLayout` 激活时，`ListBox.Collection` 和 `ListBox` 的 `items` 只渲染可见窗口。
 
 ## 相关组件
 

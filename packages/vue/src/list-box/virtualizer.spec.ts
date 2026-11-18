@@ -1,0 +1,110 @@
+import { mount } from "@vue/test-utils";
+import { defineComponent, h, nextTick } from "vue";
+import { describe, expect, it } from "vitest";
+import { ListLayout, Virtualizer } from "../table";
+import { ListBox } from "./index";
+
+const users = Array.from({ length: 200 }, (_, index) => ({
+  id: index + 1,
+  name: `User ${index + 1}`,
+  email: `user${index + 1}@acme.com`,
+}));
+
+function collectionList() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+          () =>
+            h(
+              ListBox,
+              {
+                "aria-label": "Users",
+                style: { height: "200px", overflow: "auto" },
+              },
+              () =>
+                h(ListBox.Collection, { items: users }, {
+                  default: ({ item }: { item: (typeof users)[number] }) =>
+                    h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                }),
+            ),
+        );
+    },
+  });
+}
+
+function itemNames(wrapper: { findAll: (selector: string) => { text: () => string }[] }) {
+  return wrapper.findAll("[data-slot='list-box-item']").map((item) => item.text());
+}
+
+describe("ListLayout virtualization", () => {
+  it("mounts only a window of Collection items", async () => {
+    const wrapper = mount(collectionList());
+    await nextTick();
+    const items = wrapper.findAll("[data-slot='list-box-item']");
+    const names = itemNames(wrapper);
+    expect(items.length).toBeGreaterThan(0);
+    expect(items.length).toBeLessThan(80);
+    expect(names).toContain("User 1");
+    expect(names).not.toContain("User 200");
+    expect((items[0].element as HTMLElement).style.height).toBe("50px");
+    wrapper.unmount();
+  });
+
+  it("windows the ListBox items prop the same way", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 40 } },
+              () =>
+                h(
+                  ListBox,
+                  { "aria-label": "Items", items: users, style: { height: "160px", overflow: "auto" } },
+                  {
+                    default: ({ item }: { item: (typeof users)[number] }) =>
+                      h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                  },
+                ),
+            );
+        },
+      }),
+    );
+    await nextTick();
+    const names = itemNames(wrapper);
+    expect(wrapper.findAll("[data-slot='list-box-item']").length).toBeLessThan(80);
+    expect(names).toContain("User 1");
+    expect(names).not.toContain("User 200");
+    wrapper.unmount();
+  });
+
+  it("reveals later collection rows after the list scrolls", async () => {
+    const wrapper = mount(collectionList(), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.scrollTop = 50 * 190;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    const names = itemNames(wrapper);
+    expect(names).toContain("User 200");
+    expect(names).not.toContain("User 1");
+    wrapper.unmount();
+  });
+
+  it("scrolls the window when ArrowDown is pressed on the last mounted row", async () => {
+    const wrapper = mount(collectionList(), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    for (let i = 0; i < 40; i += 1) {
+      list.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      await nextTick();
+    }
+    expect(itemNames(wrapper)).not.toContain("User 1");
+    wrapper.unmount();
+  });
+});

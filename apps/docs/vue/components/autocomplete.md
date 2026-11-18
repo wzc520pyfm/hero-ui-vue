@@ -132,6 +132,40 @@ When used inside a [Surface](/vue/components/surface) component, use `variant="s
 
 <Demo name="autocomplete/OnSurface" />
 
+### Virtualization
+
+Autocomplete supports virtualization through `Virtualizer`, so only the rows inside the viewport are rendered. Import `Virtualizer` and `ListLayout` from `@hero-ui-vue/vue` and pass `layout-options` (`rowHeight` 50 in the live example). This is the same fixed-row window as Table, not the React Aria absolute `Virtualizer`. The list filters by name or email before it is windowed, matching the live example.
+
+<Demo name="autocomplete/Virtualization" />
+
+## Advanced examples
+
+### User selection
+
+The trigger renders the selected user's avatar from `state.selectedItems`.
+
+<Demo name="autocomplete/UserSelection" />
+
+### User selection multiple
+
+Selected teammates render as removable `TagGroup` tags. A press on the tag remove button does not toggle the menu. The live example passes both `defaultValue` and a controlled `value` that starts empty, so the controlled value is what shows.
+
+<Demo name="autocomplete/UserSelectionMultiple" />
+
+### Location search
+
+`Autocomplete.Filter`'s `filter` receives the option text and the input. The loading flag follows the query and clears after a short delay, so the empty state can read "Searching..." and then "No cities found".
+
+<Demo name="autocomplete/LocationSearch" />
+
+### Tag group selection
+
+<Demo name="autocomplete/TagGroupSelection" />
+
+### Email recipients
+
+<Demo name="autocomplete/EmailRecipients" />
+
 ## Customization
 
 ### Tailwind CSS
@@ -168,16 +202,13 @@ Autocomplete is closer to Select on the trigger (`Trigger` / `Value` / `ClearBut
 
 ### Not yet ported
 
-Asynchronous filtering, custom indicator, custom value, in-surface, Tailwind, and `EmptyState` follow the live HeroUI page. Still out of this wave:
-
-- Virtualization
-- User, location, tag, and email showcases (the Tailwind example covers removable assignee tags)
+Asynchronous filtering, custom indicator, custom value, in-surface, Tailwind, `EmptyState`, virtualization, and the user, location, tag, and email showcases follow the live HeroUI page. Nothing from that page remains in this leftover list.
 
 ## API Reference
 
 Root props match Select's value / open / field-state model (`v-model`, `v-model:is-open`, `selectionMode`, `disabledKeys`, `fullWidth`, `variant`, `isRequired`, `isDisabled`, `name`). `allowsEmptyCollection` is accepted so an empty list can stay open. `useFilter({ sensitivity: "base" })` returns `{ contains, startsWith, endsWith }` for `Autocomplete.Filter`.
 
-`Autocomplete.Value` also receives `state.selectedItems`. `useAsyncList()` returns `{ items, filterText, loadingState, isLoading, error, loadMore, setFilterText, reload }`. `ListBox` accepts `items` plus an `#empty` slot (or `renderEmptyState`).
+`Autocomplete.Value` also receives `state.selectedItems`. `useAsyncList()` returns `{ items, filterText, loadingState, isLoading, error, loadMore, setFilterText, reload }`. `ListBox` accepts `items` plus an `#empty` slot (or `renderEmptyState`). Wrap that list in `Virtualizer` with `ListLayout` to window large collections.
 
 ## Related Components
 

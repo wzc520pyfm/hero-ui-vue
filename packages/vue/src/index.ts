@@ -638,6 +638,7 @@ export {
   TableLoadMoreContent,
   Virtualizer,
   TableLayout,
+  ListLayout,
 } from "./table";
 export type {
   SortDescriptor,
@@ -646,6 +647,8 @@ export type {
   TableKeyboardNavigationBehavior,
   TableLayoutOptions,
   TableLayoutKind,
+  ListLayoutKind,
+  ListLayoutOptions,
   TableSortDirection,
   TableVariant,
   TableVariants,

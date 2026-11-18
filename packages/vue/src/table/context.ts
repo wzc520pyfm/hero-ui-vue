@@ -111,11 +111,14 @@ export interface TableColumnContext {
 export interface TableVirtualizerContext {
   layout: ComputedRef<unknown>;
   isTableLayout: ComputedRef<boolean>;
+  isListLayout: ComputedRef<boolean>;
   layoutOptions: ComputedRef<TableLayoutOptions>;
   isVirtualized: ComputedRef<boolean>;
   scrollTop: Ref<number>;
   viewportHeight: Ref<number>;
   registerScrollElement: (el: HTMLElement | null) => void;
+  /** Move the list window. The ref stays put when the element cannot scroll yet. */
+  setScrollTop: (value: number) => void;
 }
 
 export interface TableResizableContext {

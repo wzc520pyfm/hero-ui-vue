@@ -61,7 +61,7 @@ export default () => (
 | `selectionMode` | `selection-mode`（默认 `"none"`） |
 | `size` / `variant` | `size`（`sm \| md \| lg`，默认 `md`） / `variant`（`default \| surface`） |
 
-提供 `onRemove` / `@remove` 且没有自定义 `Tag.RemoveButton` 时会自动渲染删除按钮。官方 `EmptyState` 尚未移植，可移除示例改为在组件状态中维护列表。
+提供 `onRemove` / `@remove` 且没有自定义 `Tag.RemoveButton` 时会自动渲染删除按钮。`EmptyState` 已导出。本页可移除示例仍在组件状态中维护列表。
 
 ## API 参考
 

@@ -12,7 +12,7 @@ import { Input } from "@hero-ui-vue/vue";
 <Demo name="input/Basic" />
 
 <Callout>
-  校验、标签与错误消息请参阅 **[TextField](/docs/react/components/text-field)**。
+  校验、标签与错误消息请参阅 **[TextField](/zh/vue/components/text-field)**。
 </Callout>
 
 ## 示例
@@ -28,7 +28,7 @@ Input 组件支持两种视觉变体：
 
 ### 表面样式
 
-在 [Surface](/docs/react/components/surface) 内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
+在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
 
 <Demo name="input/OnSurface" />
 
@@ -136,7 +136,7 @@ Input 接受所有标准 HTML `<input>` 属性，以及以下 props：
 | `fullWidth` | `boolean` | `false` | 是否占满容器宽度 |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体。`primary` 为默认带阴影样式；`secondary` 为低强调无阴影，适用于 Surface 内 |
 
-> 校验 props 如 `isInvalid`、`isRequired` 与错误处理，请使用 **[TextField](/docs/react/components/text-field)** 并将 Input 作为子组件。
+> 校验 props 如 `isInvalid`、`isRequired` 与错误处理，请使用 **[TextField](/zh/vue/components/text-field)** 并将 Input 作为子组件。
 
 ## 相关组件
 

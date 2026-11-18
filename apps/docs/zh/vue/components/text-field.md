@@ -11,21 +11,6 @@ import { TextField } from "@hero-ui-vue/vue";
 
 <Demo name="textfield/Basic" />
 
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/text-field) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange(value: string)` | `v-model` + `@change` |
-| `type` / `minLength` on `TextField` | 写在 `Input` / `TextArea` 上 |
-| `children` scoped slot | 默认作用域插槽 |
-| `className` | `class` |
-| `htmlFor` | `for` 或 `htmlFor` |
-| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
 ## 组件结构
 
 ```tsx
@@ -41,13 +26,13 @@ export default () => (
 )
 ```
 
-> **TextField** 将标签、输入、说明与错误信息整合为单个无障碍组件。若只需独立输入，请使用 **[Input](/docs/react/components/input)** 或 **[TextArea](/docs/react/components/text-area)**。
+> **TextField** 将标签、输入、说明与错误信息整合为单个无障碍组件。若只需独立输入，请使用 **[Input](/zh/vue/components/input)** 或 **[TextArea](/zh/vue/components/text-area)**。
 
 ## 示例
 
 ### 表面样式
 
-在 [Surface](/docs/react/components/surface) 内使用时，请在 Input 或 TextArea 组件上使用 `variant="secondary"`，以应用适合表面背景的低强调变体。
+在 [Surface](/zh/vue/components/surface) 内使用时，请在 Input 或 TextArea 组件上使用 `variant="secondary"`，以应用适合表面背景的低强调变体。
 
 <Demo name="textfield/OnSurface" />
 
@@ -85,7 +70,7 @@ export default () => (
 
 ### 文本域
 
-多行内容请使用 [TextArea](/docs/react/components/text-area)，而非 [Input](/docs/react/components/input)。
+多行内容请使用 [TextArea](/zh/vue/components/text-area)，而非 [Input](/zh/vue/components/input)。
 
 <Demo name="textfield/TextArea" />
 
@@ -105,7 +90,7 @@ export default () => (
 
 ### 全局 CSS
 
-若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+TextField 默认样式极少。可覆盖 `.textfield` 类来定制容器样式。
 
 ```css
 @layer components {
@@ -134,7 +119,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 - `.textfield` – 根容器，样式极少（`flex flex-col gap-1`）
 
-> **提示：** 子组件（[Label](/docs/react/components/label)、[Input](/docs/react/components/input)、[TextArea](/docs/react/components/text-area)、[Description](/docs/react/components/description)、[FieldError](/docs/react/components/field-error)）各自拥有 CSS 类与样式，定制方式请参见对应文档。
+> **提示：** 子组件（[Label](/zh/vue/components/label)、[Input](/zh/vue/components/input)、[TextArea](/zh/vue/components/text-area)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error)）各自拥有 CSS 类与样式，定制方式请参见对应文档。
 
 ### 交互状态
 
@@ -146,6 +131,21 @@ TextField 会根据状态自动管理以下 data 属性：
 - **可见焦点**：`[data-focus-visible="true"]` — 键盘导航产生可见焦点时应用
 
 更多属性可通过 scoped slot 获取（见下文 TextFieldRenderProps）。
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/text-field) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange(value: string)` | `v-model` + `@change` |
+| `type` / `minLength` on `TextField` | 写在 `Input` / `TextArea` 上 |
+| `children` scoped slot | 默认作用域插槽 |
+| `className` | `class` |
+| `htmlFor` | `for` 或 `htmlFor` |
+| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ## API 参考
 
@@ -208,18 +208,18 @@ TextField 会根据状态自动管理以下 data 属性：
 
 TextField 与以下独立组件配合使用，请直接按需引入并组合：
 
-- **Label** — `@heroui/react` 的字段标签组件
-- **Input** — `@heroui/react` 的单行文本输入
-- **TextArea** — `@heroui/react` 的多行文本输入
-- **Description** — `@heroui/react` 的辅助说明组件
-- **FieldError** — `@heroui/react` 的校验错误信息组件
+- **Label** — `@hero-ui-vue/vue` 的字段标签组件
+- **Input** — `@hero-ui-vue/vue` 的单行文本输入
+- **TextArea** — `@hero-ui-vue/vue` 的多行文本输入
+- **Description** — `@hero-ui-vue/vue` 的辅助说明组件
+- **FieldError** — `@hero-ui-vue/vue` 的校验错误信息组件
 
 这些组件各自有独立的 props API，请在 TextField 内直接使用：
 
-```tsx
-<TextField isRequired isInvalid={hasError}>
+```vue
+<TextField is-required :is-invalid="hasError">
   <Label>Email Address</Label>
-  <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+  <Input v-model="email" type="email" />
   <Description>We'll never share your email.</Description>
   <FieldError>Please enter a valid email address.</FieldError>
 </TextField>

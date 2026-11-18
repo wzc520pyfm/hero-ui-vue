@@ -77,6 +77,28 @@ Wrap the table in `Table.ResizableContainer` and add `Table.ColumnResizer` insid
 
 <Demo name="table/ColumnResizing" />
 
+### Drag and drop
+
+The live HeroUI Table page does not include a drag-and-drop example. `Table.Content` on [heroui.com](https://heroui.com/docs/react/components/table) inherits [React Aria Table](https://react-spectrum.adobe.com/react-aria/Table.html#drag-and-drop), and that guide's reorderable table is the example below, mapped to Vue.
+
+`useDragAndDrop({ getItems, onReorder })` returns `dragAndDropHooks` for `Table.Content`. The drag handle is `Button` with `slot="drag"`. There is no `useListData` helper; update your own array in `onReorder`. `getItems` receives the dragged keys only. The React Aria second argument (collection nodes) is not passed — the official example looks each row up from its own list, which is what this demo does.
+
+Drag the ≡ handle, or focus it and press Enter, then Arrow Up or Arrow Down, then Enter. Escape cancels. If the dragged row is selected, every selected row moves with it. Click a row to select it (`selection-mode="multiple"`).
+
+The line between rows is `[data-drop-target="true"]` and its height is `dropIndicatorThickness` (default 2). Dragged rows get `[data-dragging="true"]`. Change the thickness with `Virtualizer`, `TableLayout`, and `layout-options`.
+
+<Demo name="table/Reorder" />
+
+These React Aria Table drag-and-drop examples are not on the HeroUI Table page, and they are not ported:
+
+- External drops (`onInsert`, `onRootDrop`, `acceptedDragTypes`)
+- Moving rows between hierarchy levels (`onMove`)
+- A custom `renderDragPreview`
+- Screen-reader drag mode that uses Tab to move between collections
+- Virtualized auto-scroll while dragging
+
+`onItemDrop` is supported. When you pass it, the middle of a row is an "on" target and that row gets `[data-drop-target="true"]`. The React Aria folder-drop example is not reproduced here.
+
 ### Empty State
 
 Use `render-empty-state` on `Table.Body` to display a custom message when the table has no data. A `#empty` slot is also supported.
@@ -178,6 +200,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `Cell` render props | `v-slot="{ hasChildItems, isDisabled, isExpanded, isTreeColumn }"` |
 | `Checkbox slot="selection"` | same `slot="selection"` (compose `Checkbox.Content` / `Control` / `Indicator`) |
 | `Button slot="chevron"` | same `slot="chevron"` |
+| `useDragAndDrop` / `dragAndDropHooks` | `useDragAndDrop()` and `:drag-and-drop-hooks`. `getItems(keys)` has no collection-node argument. `Button slot="drag"` |
 | `renderEmptyState` | `render-empty-state` or `#empty` |
 | `LoadMore` `onLoadMore` / `isLoading` / `scrollOffset` | `@load-more` / `is-loading` / `scroll-offset` |
 | RAC `Virtualizer` + `TableLayout` | Vue `Virtualizer` + `TableLayout` exported from `@hero-ui-vue/vue` (Vue ports, not React Aria) |
@@ -216,6 +239,7 @@ Vue ports of the official Table API. There is no React Aria / RAC runtime.
 | `expandedKeys` | `Selection` | - | Controlled expanded row keys (`v-model:expanded-keys`) |
 | `defaultExpandedKeys` | `Selection` | - | Uncontrolled initial expanded keys |
 | `keyboardNavigationBehavior` | `"tab" \| "arrow"` | `"tab"` | When `"arrow"`, arrow keys move focus between cells. Left/Right are flipped under `direction: rtl`. |
+| `dragAndDropHooks` | `{ options: DragAndDropOptions }` | - | Returned by `useDragAndDrop`. Enables row reorder (`onReorder`) and optional on-row drops (`onItemDrop`). |
 | `class` | `string` | - | Additional CSS classes |
 
 Events: `@selection-change`, `@sort-change`, `@expanded-change`.
@@ -319,6 +343,27 @@ Used to render dynamic rows or cells from an `items` list, including nested chil
 
 The default slot is `#default="item"`.
 
+### useDragAndDrop
+
+```ts
+const { dragAndDropHooks } = useDragAndDrop({
+  getItems(keys) {
+    return [...keys].map((key) => ({ "text/plain": String(key) }));
+  },
+  onReorder(event) {
+    // event.keys, event.target.key, event.target.dropPosition ("before" | "after")
+  },
+});
+```
+
+| Option | Type | Description |
+|------|------|-------------|
+| `getItems` | `(keys: Set<Key>) => Record<string, string>[]` | Required. Drag payloads for the keys being moved. |
+| `onReorder` | `(event: TableReorderEvent) => void` | Called when a row is dropped before or after another row. |
+| `onItemDrop` | `(event: TableItemDropEvent) => void` | Called when a row is dropped on another row. |
+
+`TableReorderEvent.target` is `{ type: "item", key, dropPosition: "before" \| "after" }`. `TableItemDropEvent` also includes `items` from `getItems`, and `dropPosition` is `"on"`.
+
 ### Virtualizer and TableLayout
 
 Vue ports of the official virtualization composition. Import `Virtualizer` and `TableLayout` from `@hero-ui-vue/vue`.
@@ -330,7 +375,7 @@ Vue ports of the official virtualization composition. Import `Virtualizer` and `
 | `headingHeight` | `number` | 48 | Fixed header height in px |
 | `estimatedHeadingHeight` | `number` | - | Estimated header height when variable |
 | `loaderHeight` | `number` | 48 | Fixed height of a load-more element |
-| `dropIndicatorThickness` | `number` | 2 | Thickness of the drop indicator. **Unused in this port** — Table drag-and-drop is not implemented. |
+| `dropIndicatorThickness` | `number` | 2 | Height, in px, of the between-row drop indicator while a row is dragged. Without a `Virtualizer`, the indicator uses this default. |
 | `gap` | `number` | 0 | Gap between items |
 | `padding` | `number` | 0 | Padding around the list |
 

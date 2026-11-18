@@ -39,8 +39,10 @@ export function resolveTableLayoutOptions(
 /**
  * Compute the visible body-row window for official fixed-row-height TableLayout.
  * `headingHeight` and `padding` offset the start of the row list; `gap` is added
- * to each row's stride. `loaderHeight` / `dropIndicatorThickness` are not part of
- * this window (loaders are sibling sentinels; drop indicators are unused).
+ * to each row's stride. `loaderHeight` stays out of the stride (loaders are sibling
+ * sentinels). An active drop indicator adds `dropIndicatorThickness` to the spacer
+ * on the side of the window it occupies. A gap inside the window is rendered by
+ * the target row, so the spacers stay unchanged.
  */
 export function computeTableWindow(args: {
   scrollTop: number;
@@ -48,6 +50,11 @@ export function computeTableWindow(args: {
   itemCount: number;
   options?: TableLayoutOptions;
   overscan?: number;
+  /**
+   * Active between-row indicator. `gap` is the insertion index: `0` is before the
+   * first row and `itemCount` is after the last row.
+   */
+  dropIndicator?: { gap: number; thickness: number } | null;
 }): TableVirtualWindow {
   const resolved = resolveTableLayoutOptions(args.options);
   const { rowHeight, headingHeight, gap, padding } = resolved;
@@ -59,8 +66,13 @@ export function computeTableWindow(args: {
   const start = Math.max(0, firstVisible - overscan);
   const visible = Math.ceil(viewport / stride) + overscan * 2;
   const end = Math.min(args.itemCount, start + visible);
-  const top = start * stride;
-  const bottom = Math.max(0, (args.itemCount - end) * stride + padding);
+  let top = start * stride;
+  let bottom = Math.max(0, (args.itemCount - end) * stride + padding);
+  const indicator = args.dropIndicator;
+  if (indicator && indicator.thickness > 0) {
+    if (indicator.gap < start) top += indicator.thickness;
+    else if (indicator.gap > end) bottom += indicator.thickness;
+  }
   return {
     start,
     end,

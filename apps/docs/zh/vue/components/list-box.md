@@ -155,7 +155,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 - **渲染函数。** 官方 `render` 会替换 ListBox 或列表项元素（在 `div` 或 `span` 上设置 `data-custom`）。`ListBox` 与 `ListBox.Item` 没有 `as`，因此该示例不在本页。
 - 不引入 Gravity UI / Iconify。文件操作示例保留 `Label`、`Description` 和 `Kbd`。受控选择与自定义指示器在 `ItemIndicator` 插槽中使用文本勾号。
-- `headingHeight`、`estimatedHeadingHeight` 和 `loaderHeight` 是官方 `ListLayout` 选项。本页虚拟滚动示例没有使用它们，本移植也未实现。`dropIndicatorThickness` 与表格拖放一起留到后续。
+- `headingHeight`、`estimatedHeadingHeight` 和 `loaderHeight` 是官方 `ListLayout` 选项。本页虚拟滚动示例没有使用它们，本移植也未实现。`ListLayout` 未实现 `dropIndicatorThickness`。表格行重排从 `TableLayout` 读取该值。
 
 ## API 参考
 

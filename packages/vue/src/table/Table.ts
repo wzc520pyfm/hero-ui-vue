@@ -34,6 +34,12 @@ import {
 } from "../selection/keys";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { isElementRtl } from "../utils/direction";
+import {
+  dropPositionForPointer,
+  resolveDragAndDropOptions,
+  type DragAndDropOptions,
+  type DragItem,
+} from "./drag-and-drop";
 import { computeTableWindow, resolveTableLayoutOptions } from "./virtual-window";
 import {
   DEFAULT_TABLE_LAYOUT,
@@ -50,6 +56,7 @@ import {
   type TableColumnRenderProps,
   type TableKeyboardNavigationBehavior,
   type TableLayoutOptions,
+  type TableDragTarget,
   type TableRowRecord,
   type TableSortDirection,
   type TableVariant,
@@ -224,6 +231,11 @@ export const TableContent = defineComponent({
       type: [String, Object, Array] as PropType<Selection | Iterable<Key>>,
       default: undefined,
     },
+    /**
+     * Vue mapping of React Aria `dragAndDropHooks` from `useDragAndDrop`.
+     * Pass the object returned by this package's `useDragAndDrop`.
+     */
+    dragAndDropHooks: { type: Object as PropType<unknown>, default: undefined },
   },
   emits: {
     "update:selectedKeys": (_value: Selection) => true,
@@ -241,6 +253,11 @@ export const TableContent = defineComponent({
     const rows = ref<TableRowRecord[]>([]);
     const columnWidths = ref(new Map<Key, number>());
     const isResizing = ref(false);
+    const rootEl = ref<HTMLElement | null>(null);
+    const draggingKeys = ref<Set<Key>>(new Set());
+    const dropTarget = ref<TableDragTarget | null>(null);
+    const dragItems = ref<DragItem[]>([]);
+    const dragAndDropOptions = computed(() => resolveDragAndDropOptions(props.dragAndDropHooks));
 
     const { current: selectedCurrent, set: setSelected } = useControllableValue<Selection>({
       modelValue: () =>
@@ -369,6 +386,243 @@ export const TableContent = defineComponent({
       rows.value = rows.value.filter((item) => item.id !== id);
     }
 
+    type DragSession = {
+      mode: "pointer" | "keyboard";
+      pointerId: number;
+      startY: number;
+      key: Key;
+      active: boolean;
+      gap: number;
+    };
+    let session: DragSession | null = null;
+
+    function dragOptions(): DragAndDropOptions | null {
+      return dragAndDropOptions.value;
+    }
+
+    function rowElements(): { key: Key; el: HTMLElement; disabled: boolean }[] {
+      const root = rootEl.value;
+      if (!root) return [];
+      return Array.from(root.querySelectorAll<HTMLElement>("[data-slot='table-row']")).map((el) => {
+        const raw = el.dataset.key ?? "";
+        const match = rows.value.find((row) => String(row.id) === raw);
+        return {
+          key: match?.id ?? raw,
+          el,
+          disabled: match?.isDisabled ?? el.getAttribute("aria-disabled") === "true",
+        };
+      });
+    }
+
+    function keysForDrag(key: Key): Set<Key> {
+      const selected = selectedKeys.value;
+      const selectedHas =
+        selected === "all" ||
+        (selected instanceof Set && [...selected].some((item) => String(item) === String(key)));
+      if (selectionMode.value !== "none" && selectedHas) {
+        const enabled = rows.value.filter((row) => !row.isDisabled).map((row) => row.id);
+        if (selected === "all") return new Set(enabled);
+        const chosen = enabled.filter((id) =>
+          [...selected].some((item) => String(item) === String(id)),
+        );
+        if (chosen.length) return new Set(chosen);
+      }
+      return new Set([key]);
+    }
+
+    function applyGap(gap: number) {
+      const list = rowElements();
+      if (!list.length) {
+        dropTarget.value = null;
+        return;
+      }
+      const clamped = Math.max(0, Math.min(gap, list.length));
+      if (session) session.gap = clamped;
+      if (clamped >= list.length) {
+        const last = list[list.length - 1]!;
+        dropTarget.value = { key: last.key, dropPosition: "after" };
+      } else {
+        dropTarget.value = { key: list[clamped]!.key, dropPosition: "before" };
+      }
+    }
+
+    function targetFromPoint(clientY: number) {
+      const list = rowElements();
+      if (!list.length) return;
+      const allowsOnItemDrop = typeof dragOptions()?.onItemDrop === "function";
+      const firstRect = list[0]!.el.getBoundingClientRect();
+      if (clientY < firstRect.top) {
+        applyGap(0);
+        return;
+      }
+      for (let index = 0; index < list.length; index += 1) {
+        const entry = list[index]!;
+        const rect = entry.el.getBoundingClientRect();
+        if (clientY < rect.top || clientY > rect.bottom) continue;
+        const position = dropPositionForPointer({
+          clientY,
+          top: rect.top,
+          height: rect.height,
+          allowsOnItemDrop,
+        });
+        if (position === "on") {
+          dropTarget.value = { key: entry.key, dropPosition: "on" };
+          if (session) session.gap = index;
+          return;
+        }
+        applyGap(position === "before" ? index : index + 1);
+        return;
+      }
+      applyGap(list.length);
+    }
+
+    function clearDragVisual() {
+      draggingKeys.value = new Set();
+      dropTarget.value = null;
+      dragItems.value = [];
+    }
+
+    function removeSessionListeners() {
+      document.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("pointerup", onPointerUp);
+      document.removeEventListener("pointercancel", onPointerCancel);
+      document.removeEventListener("keydown", onSessionKeyDown, true);
+    }
+
+    function endSession(commitDrop: boolean) {
+      const options = dragOptions();
+      const keys = new Set(draggingKeys.value);
+      const target = dropTarget.value;
+      const items = dragItems.value.slice();
+      session = null;
+      removeSessionListeners();
+      clearDragVisual();
+      if (!commitDrop || !options || !target || keys.size === 0) return;
+      if (target.dropPosition === "on") {
+        options.onItemDrop?.({
+          keys,
+          items,
+          target: { type: "item", key: target.key, dropPosition: "on" },
+        });
+        return;
+      }
+      options.onReorder?.({
+        keys,
+        target: { type: "item", key: target.key, dropPosition: target.dropPosition },
+      });
+    }
+
+    function activate(key: Key): boolean {
+      const options = dragOptions();
+      if (!options) return false;
+      const row = rows.value.find((item) => String(item.id) === String(key));
+      if (row?.isDisabled) return false;
+      const keys = keysForDrag(row?.id ?? key);
+      let items: DragItem[] = [];
+      try {
+        items = options.getItems(keys) ?? [];
+      } catch {
+        return false;
+      }
+      draggingKeys.value = keys;
+      dragItems.value = items;
+      const index = rowElements().findIndex((item) => String(item.key) === String(key));
+      applyGap(index < 0 ? 0 : index);
+      return true;
+    }
+
+    function samePointer(event: PointerEvent) {
+      return Boolean(session && event.pointerId === session.pointerId);
+    }
+
+    function onPointerMove(event: PointerEvent) {
+      if (!session || session.mode !== "pointer" || !samePointer(event)) return;
+      if (!session.active) {
+        if (Math.abs(event.clientY - session.startY) < 4) return;
+        if (!activate(session.key)) {
+          endSession(false);
+          return;
+        }
+        session.active = true;
+      }
+      targetFromPoint(event.clientY);
+    }
+
+    function onPointerUp(event: PointerEvent) {
+      if (!session || session.mode !== "pointer" || !samePointer(event)) return;
+      endSession(session.active);
+    }
+
+    function onPointerCancel(event: PointerEvent) {
+      if (!session || session.mode !== "pointer" || !samePointer(event)) return;
+      endSession(false);
+    }
+
+    function onSessionKeyDown(event: KeyboardEvent) {
+      if (!session || session.mode !== "keyboard") return;
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        event.stopPropagation();
+        applyGap(session.gap + 1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        event.stopPropagation();
+        applyGap(session.gap - 1);
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        event.stopPropagation();
+        endSession(true);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        endSession(false);
+      }
+    }
+
+    function onHandlePointerDown(key: Key, event: PointerEvent) {
+      if (event.button !== 0 || !dragOptions()) return;
+      const row = rows.value.find((item) => String(item.id) === String(key));
+      if (row?.isDisabled) return;
+      if (session) endSession(false);
+      session = {
+        mode: "pointer",
+        pointerId: event.pointerId,
+        startY: event.clientY,
+        key: row?.id ?? key,
+        active: false,
+        gap: 0,
+      };
+      document.addEventListener("pointermove", onPointerMove);
+      document.addEventListener("pointerup", onPointerUp);
+      document.addEventListener("pointercancel", onPointerCancel);
+    }
+
+    function onHandleKeyDown(key: Key, event: KeyboardEvent) {
+      if (!dragOptions()) return false;
+      if (session?.mode === "keyboard") return false;
+      if (event.key !== "Enter" && event.key !== " " && event.key !== "Spacebar") return false;
+      const row = rows.value.find((item) => String(item.id) === String(key));
+      if (!activate(row?.id ?? key)) return false;
+      const index = rowElements().findIndex((item) => String(item.key) === String(key));
+      session = {
+        mode: "keyboard",
+        pointerId: -1,
+        startY: 0,
+        key: row?.id ?? key,
+        active: true,
+        gap: index < 0 ? 0 : index,
+      };
+      applyGap(session.gap);
+      document.addEventListener("keydown", onSessionKeyDown, true);
+      return true;
+    }
+
+    onBeforeUnmount(() => {
+      session = null;
+      removeSessionListeners();
+      clearDragVisual();
+    });
+
     provide(tableContentContextKey, {
       slots: computed(() => root?.slots.value ?? tableVariants()),
       selectionMode,
@@ -405,6 +659,13 @@ export const TableContent = defineComponent({
       layoutOptions: computed(
         () => virtualizer?.layoutOptions.value ?? DEFAULT_TABLE_LAYOUT,
       ),
+      drag: {
+        enabled: computed(() => dragOptions() != null),
+        draggingKeys: computed(() => draggingKeys.value),
+        dropTarget: computed(() => dropTarget.value),
+        onHandlePointerDown,
+        onHandleKeyDown,
+      },
     });
 
     const className = computed(() =>
@@ -492,6 +753,13 @@ export const TableContent = defineComponent({
           "aria-label": props.ariaLabel ?? (attrs["aria-label"] as string | undefined),
           "aria-multiselectable": selectionMode.value === "multiple" ? "true" : undefined,
           onKeydown,
+          ref: (el: unknown) => {
+            const node = el as { $el?: HTMLElement } | HTMLElement | null;
+            rootEl.value =
+              node && typeof node === "object" && "$el" in node
+                ? (node.$el ?? null)
+                : ((node as HTMLElement | null) ?? null);
+          },
         },
         () => slots.default?.(),
       );
@@ -723,11 +991,26 @@ export const TableBody = defineComponent({
     return () => {
       let children: unknown;
       if (props.items != null && isVirtualized.value && virtualizer?.isTableLayout.value) {
+        const target = content?.drag?.dropTarget.value ?? null;
+        let dropIndicator: { gap: number; thickness: number } | null = null;
+        if (target && target.dropPosition !== "on") {
+          const index = props.items.findIndex(
+            (item, itemIndex) => String(itemKey(item, itemIndex)) === String(target.key),
+          );
+          if (index >= 0) {
+            dropIndicator = {
+              gap: target.dropPosition === "before" ? index : index + 1,
+              thickness: resolveTableLayoutOptions(virtualizer.layoutOptions.value)
+                .dropIndicatorThickness,
+            };
+          }
+        }
         const windowed = computeTableWindow({
           scrollTop: virtualizer.scrollTop.value,
           viewportHeight: virtualizer.viewportHeight.value,
           itemCount: props.items.length,
           options: virtualizer.layoutOptions.value,
+          dropIndicator,
         });
         children = [
           spacer(windowed.top),
@@ -876,12 +1159,52 @@ export const TableRow = defineComponent({
       }
     }
 
+    function renderDropIndicator(position: "before" | "after") {
+      const target = content?.drag?.dropTarget.value;
+      if (!content || !target || target.dropPosition !== position || String(target.key) !== String(rowId.value)) {
+        return null;
+      }
+      const thickness = resolveTableLayoutOptions(content.layoutOptions.value).dropIndicatorThickness;
+      const indicatorTag = tag.value === "tr" ? "tr" : "div";
+      const cellTag = indicatorTag === "tr" ? "td" : "div";
+      const rowClass = (content?.slots.value ?? root?.slots.value ?? tableVariants()).row();
+      const cellClass = (content?.slots.value ?? root?.slots.value ?? tableVariants()).cell();
+      return h(
+        indicatorTag,
+        {
+          "data-slot": "table-drop-indicator",
+          "data-drop-target": "true",
+          "aria-hidden": "true",
+          role: indicatorTag === "tr" ? undefined : "row",
+          class: rowClass,
+          style: { height: `${thickness}px` },
+        },
+        h(cellTag, {
+          colspan: cellTag === "td" ? Math.max(content?.columns.value.length ?? 1, 1) : undefined,
+          role: cellTag === "td" ? undefined : "cell",
+          class: cellClass,
+          style: {
+            height: `${thickness}px`,
+            padding: 0,
+            border: "none",
+          },
+        }),
+      );
+    }
+
     return () => {
       const raw = slots.default?.();
       const split = splitRowChildren(raw);
       hasChildItems.value = split.rows.length > 0;
       syncRegistration();
       cellCursor = 0;
+      const drag = content?.drag;
+      const dragging = [...(drag?.draggingKeys.value ?? [])].some(
+        (key) => String(key) === String(rowId.value),
+      );
+      const dropOn =
+        drag?.dropTarget.value?.dropPosition === "on" &&
+        String(drag.dropTarget.value.key) === String(rowId.value);
       const rowNode = h(
         BehaviorElement,
         {
@@ -892,12 +1215,15 @@ export const TableRow = defineComponent({
           role: tag.value === "tr" ? undefined : "row",
           class: className.value,
           tabindex: isDisabled.value ? undefined : 0,
+          "data-key": String(rowId.value),
           "aria-selected":
             content?.selectionMode.value && content.selectionMode.value !== "none"
               ? isSelected.value
               : undefined,
           "aria-disabled": isDisabled.value ? "true" : undefined,
           "aria-expanded": hasChildItems.value ? (isExpanded.value ? "true" : "false") : undefined,
+          ...(dragging ? { "data-dragging": "true" } : {}),
+          ...(dropOn ? { "data-drop-target": "true" } : {}),
           style: {
             ...((typeof attrs.style === "object" && attrs.style) || {}),
             "--table-row-level": level.value,
@@ -917,8 +1243,10 @@ export const TableRow = defineComponent({
         () => [...split.cells, ...split.other],
       );
       const visibleChildren = hasChildItems.value && isExpanded.value ? split.rows : [];
-      if (visibleChildren.length) return [rowNode, ...visibleChildren];
-      return rowNode;
+      const before = renderDropIndicator("before");
+      const after = renderDropIndicator("after");
+      if (!before && !after && !visibleChildren.length) return rowNode;
+      return [before, rowNode, ...visibleChildren, after].filter(Boolean);
     };
   },
 });

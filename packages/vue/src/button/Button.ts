@@ -15,7 +15,7 @@ import {
 import { buttonVariants, type ButtonVariants } from "@heroui/styles";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { BUTTON_GROUP_CHILD, buttonGroupContextKey } from "./context";
-import { tableRowContextKey } from "../table/context";
+import { tableContentContextKey, tableRowContextKey } from "../table/context";
 
 export type ButtonVariant = NonNullable<ButtonVariants["variant"]>;
 export type ButtonSize = NonNullable<ButtonVariants["size"]>;
@@ -96,6 +96,7 @@ export const Button = defineComponent({
     const overlayForceTrigger = useOverlayForceTrigger();
     const insideExplicitTrigger = useOverlayExplicitTrigger();
     const tableRow = inject(tableRowContextKey, null);
+    const tableContent = inject(tableContentContextKey, null);
     const slotName = computed(
       () => props.slot ?? (attrs.slot as string | undefined),
     );
@@ -196,6 +197,24 @@ export const Button = defineComponent({
           ...pressProps,
           ...hoverProps,
           ...focusProps,
+          onPointerdown: (event: PointerEvent) => {
+            pressProps.onPointerdown(event);
+            if (slotName.value === "drag" && tableRow && tableContent?.drag.enabled.value) {
+              tableContent.drag.onHandlePointerDown(tableRow.id.value, event);
+            }
+          },
+          onKeydown: (event: KeyboardEvent) => {
+            if (
+              slotName.value === "drag" &&
+              tableRow &&
+              tableContent?.drag.onHandleKeyDown(tableRow.id.value, event)
+            ) {
+              event.preventDefault();
+              event.stopPropagation();
+              return;
+            }
+            pressProps.onKeydown(event);
+          },
           onBlur: (event: FocusEvent) => {
             pressProps.onBlur(event);
             focusProps.onBlur(event);
@@ -217,12 +236,15 @@ export const Button = defineComponent({
                 }
               : {}),
           ref: (el: unknown) => {
-            if (!isOverlayTrigger.value || !overlayRoot) return;
             const node = el as { $el?: HTMLElement } | HTMLElement | null;
             const dom =
               node && typeof node === "object" && "$el" in node
                 ? node.$el
                 : (node as HTMLElement | null);
+            if (dom instanceof HTMLElement && slotName.value === "drag") {
+              dom.setAttribute("slot", "drag");
+            }
+            if (!isOverlayTrigger.value || !overlayRoot) return;
             if (dom instanceof HTMLElement) overlayRoot.triggerEl.value = dom;
           },
         },

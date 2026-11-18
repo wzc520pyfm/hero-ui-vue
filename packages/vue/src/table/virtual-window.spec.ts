@@ -49,6 +49,41 @@ describe("computeTableWindow", () => {
     expect(windowed.start).toBe(2);
   });
 
+  it("adds dropIndicatorThickness to the spacer when the indicator sits outside the window", () => {
+    const above = computeTableWindow({
+      scrollTop: 40 * 3,
+      viewportHeight: 200,
+      itemCount: 100,
+      options: { rowHeight: 40, headingHeight: 0, padding: 0, gap: 0, dropIndicatorThickness: 8 },
+      overscan: 0,
+      dropIndicator: { gap: 1, thickness: 8 },
+    });
+    expect(above.start).toBe(3);
+    expect(above.top).toBe(40 * 3 + 8);
+
+    const below = computeTableWindow({
+      scrollTop: 0,
+      viewportHeight: 200,
+      itemCount: 100,
+      options: { rowHeight: 40, headingHeight: 0, padding: 0, gap: 0 },
+      overscan: 0,
+      dropIndicator: { gap: 20, thickness: 5 },
+    });
+    expect(below.end).toBe(5);
+    expect(below.bottom).toBe((100 - 5) * 40 + 5);
+
+    const inside = computeTableWindow({
+      scrollTop: 0,
+      viewportHeight: 200,
+      itemCount: 100,
+      options: { rowHeight: 40, headingHeight: 0, padding: 0, gap: 0 },
+      overscan: 0,
+      dropIndicator: { gap: 2, thickness: 5 },
+    });
+    expect(inside.top).toBe(0);
+    expect(inside.bottom).toBe((100 - 5) * 40);
+  });
+
   it("falls back to estimated heights when fixed sizes are omitted", () => {
     const resolved = resolveTableLayoutOptions({
       estimatedRowHeight: 30,

@@ -24,6 +24,7 @@ description: 表格以行和列展示结构化数据，支持排序、选择、�
 | `Cell` 渲染参数 | `v-slot="{ hasChildItems, isDisabled, isExpanded, isTreeColumn }"` |
 | `Checkbox slot="selection"` | 同样使用 `slot="selection"`（需组合 `Checkbox.Content` / `Control` / `Indicator`） |
 | `Button slot="chevron"` | 同样使用 `slot="chevron"` |
+| `useDragAndDrop` / `dragAndDropHooks` | `useDragAndDrop()` 与 `:drag-and-drop-hooks`。`getItems(keys)` 没有集合节点参数。`Button slot="drag"` |
 | `renderEmptyState` | `render-empty-state` 或 `#empty` |
 | `LoadMore` `onLoadMore` / `isLoading` / `scrollOffset` | `@load-more` / `is-loading` / `scroll-offset` |
 | RAC `Virtualizer` + `TableLayout` | 从 `@hero-ui-vue/vue` 导出的 Vue `Virtualizer` + `TableLayout`（Vue 移植，不是 React Aria） |
@@ -98,6 +99,28 @@ export default () => (
 用 `Table.ResizableContainer` 包裹表格，并在需要调整宽度的列中放入 `Table.ColumnResizer`。
 
 <Demo name="table/ColumnResizing" />
+
+### 拖放
+
+线上 HeroUI Table 页面没有拖放示例。heroui.com 上的 `Table.Content` 继承 [React Aria Table](https://react-spectrum.adobe.com/react-aria/Table.html#drag-and-drop)，该指南中的可重排表格就是下面这个示例的 Vue 映射。
+
+`useDragAndDrop({ getItems, onReorder })` 返回交给 `Table.Content` 的 `dragAndDropHooks`。拖动手柄是带 `slot="drag"` 的 `Button`。没有 `useListData`；在 `onReorder` 里更新你自己的数组。`getItems` 只接收被拖动的 key。React Aria 的第二个参数（集合节点）不会传入——官方示例是从自己的列表里查找行，本示例也是这样做的。
+
+拖动 ≡ 手柄，或聚焦后按 Enter，再用 Arrow Up / Arrow Down 移动，最后按 Enter 放下。Escape 取消。如果被拖动的行已选中，所有选中行会一起移动。点击行即可选中（`selection-mode="multiple"`）。
+
+行与行之间的指示线为 `[data-drop-target="true"]`，高度是 `dropIndicatorThickness`（默认 2）。被拖动的行带有 `[data-dragging="true"]`。用 `Virtualizer`、`TableLayout` 和 `layout-options` 可以改厚度。
+
+<Demo name="table/Reorder" />
+
+下列 React Aria Table 拖放示例不在 HeroUI Table 页面上，也尚未移植：
+
+- 来自表格外部的放置（`onInsert`、`onRootDrop`、`acceptedDragTypes`）
+- 在层级之间移动行（`onMove`）
+- 自定义 `renderDragPreview`
+- 用 Tab 在不同集合之间移动的屏幕阅读器拖放模式
+- 拖动过程中的虚拟滚动自动滚动
+
+支持 `onItemDrop`。传入后，行的中部成为 “on” 目标，该行会带上 `[data-drop-target="true"]`。React Aria 的文件夹放置示例没有放在本页。
 
 ### 空状态
 
@@ -214,6 +237,7 @@ Table 同时支持 CSS 伪类和 data 属性：
 | `expandedKeys` | `Selection` | - | 受控展开行（`v-model:expanded-keys`） |
 | `defaultExpandedKeys` | `Selection` | - | 非受控初始展开行 |
 | `keyboardNavigationBehavior` | `"tab" \| "arrow"` | `"tab"` | 为 `"arrow"` 时，方向键在单元格之间移动焦点。在 `direction: rtl` 下左右键会对调。 |
+| `dragAndDropHooks` | `{ options: DragAndDropOptions }` | - | 由 `useDragAndDrop` 返回。启用行重排（`onReorder`）以及可选的放到行上（`onItemDrop`）。 |
 | `class` | `string` | - | 额外 CSS 类 |
 
 事件：`@selection-change`、`@sort-change`、`@expanded-change`。
@@ -317,6 +341,27 @@ Table 同时支持 CSS 伪类和 data 属性：
 
 默认插槽为 `#default="item"`。
 
+### useDragAndDrop
+
+```ts
+const { dragAndDropHooks } = useDragAndDrop({
+  getItems(keys) {
+    return [...keys].map((key) => ({ "text/plain": String(key) }));
+  },
+  onReorder(event) {
+    // event.keys、event.target.key、event.target.dropPosition（"before" | "after"）
+  },
+});
+```
+
+| 选项 | 类型 | 说明 |
+|------|------|------|
+| `getItems` | `(keys: Set<Key>) => Record<string, string>[]` | 必填。被移动 key 的拖放载荷。 |
+| `onReorder` | `(event: TableReorderEvent) => void` | 行被放到另一行之前或之后时调用。 |
+| `onItemDrop` | `(event: TableItemDropEvent) => void` | 行被放到另一行之上时调用。 |
+
+`TableReorderEvent.target` 为 `{ type: "item", key, dropPosition: "before" \| "after" }`。`TableItemDropEvent` 还包含 `getItems` 返回的 `items`，且 `dropPosition` 为 `"on"`。
+
 ### Virtualizer 与 TableLayout
 
 官方虚拟滚动组合的 Vue 移植。从 `@hero-ui-vue/vue` 导入 `Virtualizer` 和 `TableLayout`。
@@ -328,7 +373,7 @@ Table 同时支持 CSS 伪类和 data 属性：
 | `headingHeight` | `number` | 48 | 固定表头高度（px） |
 | `estimatedHeadingHeight` | `number` | - | 表头高度不固定时的估算值 |
 | `loaderHeight` | `number` | 48 | 加载更多元素的固定高度 |
-| `dropIndicatorThickness` | `number` | 2 | 放置指示器厚度。**本移植未使用** — 尚未实现 Table 拖放。 |
+| `dropIndicatorThickness` | `number` | 2 | 拖动行时，行间放置指示器的高度（px）。没有 `Virtualizer` 时使用该默认值。 |
 | `gap` | `number` | 0 | 项目间距 |
 | `padding` | `number` | 0 | 列表内边距 |
 

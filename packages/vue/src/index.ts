@@ -639,6 +639,7 @@ export {
   Virtualizer,
   TableLayout,
   ListLayout,
+  useDragAndDrop,
 } from "./table";
 export type {
   SortDescriptor,
@@ -652,6 +653,12 @@ export type {
   TableSortDirection,
   TableVariant,
   TableVariants,
+  DragAndDropHooks,
+  DragAndDropOptions,
+  DragItem,
+  TableDropPosition,
+  TableItemDropEvent,
+  TableReorderEvent,
 } from "./table";
 
 // Variants (re-exported from @heroui/styles)

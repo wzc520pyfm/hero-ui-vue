@@ -157,7 +157,7 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 
 - **Render function.** Official `render` replaces the ListBox or item element (`data-custom` on a `div` or `span`). `ListBox` and `ListBox.Item` have no `as` prop, so that example is not on this page.
 - Gravity UI / Iconify icons are not dependencies. File-action examples keep `Label`, `Description`, and `Kbd`. Controlled selection and the custom indicator use a text checkmark in the `ItemIndicator` slot.
-- `headingHeight`, `estimatedHeadingHeight`, and `loaderHeight` are official `ListLayout` options this virtualization example does not use, and they are not implemented. `dropIndicatorThickness` stays out with table drag-and-drop.
+- `headingHeight`, `estimatedHeadingHeight`, and `loaderHeight` are official `ListLayout` options this virtualization example does not use, and they are not implemented. `dropIndicatorThickness` is not implemented on `ListLayout`. Table row reorder reads it from `TableLayout`.
 
 ## API Reference
 

@@ -17,6 +17,15 @@ export {
   TableLoadMoreContent,
 } from "./Table";
 export { Virtualizer, TableLayout, ListLayout } from "./Virtualizer";
+export { useDragAndDrop } from "./drag-and-drop";
+export type {
+  DragAndDropHooks,
+  DragAndDropOptions,
+  DragItem,
+  TableDropPosition,
+  TableItemDropEvent,
+  TableReorderEvent,
+} from "./drag-and-drop";
 export type {
   SortDescriptor,
   TableCellRenderProps,

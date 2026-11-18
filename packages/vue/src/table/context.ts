@@ -1,6 +1,7 @@
 import type { ComputedRef, InjectionKey, Ref } from "vue";
 import type { tableVariants } from "@heroui/styles";
 import type { Key, Selection, SelectionMode } from "../selection/keys";
+import type { TableDropPosition } from "./drag-and-drop";
 
 export type TableVariant = "primary" | "secondary";
 export type TableSortDirection = "ascending" | "descending";
@@ -76,6 +77,21 @@ export interface TableContentContext {
   isResizing: Ref<boolean>;
   isVirtualized: ComputedRef<boolean>;
   layoutOptions: ComputedRef<TableLayoutOptions>;
+  drag: TableDragController;
+}
+
+export type TableDragTarget = {
+  key: Key;
+  dropPosition: TableDropPosition;
+};
+
+export interface TableDragController {
+  enabled: ComputedRef<boolean>;
+  draggingKeys: ComputedRef<ReadonlySet<Key>>;
+  dropTarget: ComputedRef<TableDragTarget | null>;
+  onHandlePointerDown: (key: Key, event: PointerEvent) => void;
+  /** Returns true when the key event was consumed by an active or starting drag. */
+  onHandleKeyDown: (key: Key, event: KeyboardEvent) => boolean;
 }
 
 export type TableLayoutOptions = {

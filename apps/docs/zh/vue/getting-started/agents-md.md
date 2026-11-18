@@ -23,7 +23,7 @@ description: 面向处理 Hero UI Vue 的 AI 编码代理的说明
 - 本仓库的包保持 `private` / `0.0.0` / 无 `publishConfig`。
 - 公共 API 是 `@hero-ui-vue/vue`。Reka 不是稳定合约。
 - 已在公共表面中的能力包括 `I18nProvider`、`hideTimeZone`（默认 `false`）、小写的 `Color.toString("hex")`，以及 `Color` 实例上的 `getColorName()`。
-- Dropdown 需要显式的 `Dropdown.Trigger`。尚未实现 Table 拖放（`dropIndicatorThickness` 未使用）。
+- Dropdown 需要显式的 `Dropdown.Trigger`。表格行重排使用 `useDragAndDrop` 与 `dragAndDropHooks`（`dropIndicatorThickness` 默认为 2）。外部放置、`onMove` 和自定义拖放预览尚未移植。
 
 ## 要求
 

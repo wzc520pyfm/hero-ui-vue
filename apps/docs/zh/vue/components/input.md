@@ -8,7 +8,7 @@ description: 接受标准 HTML 属性的原生单行文本输入组件
 <Demo name="input/Basic" />
 
 <Callout>
-  校验、标签与错误消息请参阅 **[TextField](/zh/vue/components/text-field)**。
+  <p>校验、标签与错误消息请参阅 <a href="./text-field"><strong>TextField</strong></a>。</p>
 </Callout>
 
 ## 示例

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 @import "./theme-presets.css";
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap");
 
 /* Docs shell aligned with the live HeroUI docs chrome, kept on VitePress.
    Honest leftovers: there is no Vue Native product (the Native control
@@ -29,19 +29,30 @@
   --docs-item-active: color-mix(in oklab, var(--foreground, #111) 5%, var(--background, #fff));
   --docs-code-inline: color-mix(in oklab, var(--foreground, #111) 7%, var(--background, #fff));
   --docs-card: color-mix(in oklab, var(--foreground, #111) 3%, var(--background, #fff));
+  --docs-promo: var(--docs-card);
   --docs-demo: var(--docs-card);
   --docs-control: var(--default, #f4f4f5);
   --docs-control-hover: var(--default-hover, #e4e4e7);
-  --docs-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --docs-tok-comment: #6e7781;
-  --docs-tok-string: #0a3069;
-  --docs-tok-tag: #116329;
-  --docs-tok-attr: #0550ae;
-  --docs-tok-keyword: #cf222e;
-  --docs-tok-number: #0550ae;
+  --docs-control-open: color-mix(in oklab, var(--default, #f4f4f5) 80%, var(--foreground, #111) 12%);
+  --docs-track: color-mix(in oklab, var(--foreground, #111) 5%, var(--background, #fff));
+  --docs-divider: color-mix(in oklab, var(--foreground, #111) 12%, transparent);
+  --docs-popover: var(--overlay, #fff);
+  --docs-search-footer: color-mix(in oklab, var(--foreground, #111) 2.5%, var(--overlay, #fff));
+  --docs-code: color-mix(in oklab, var(--foreground, #111) 1.5%, var(--background, #fff));
+  --docs-line-number: color-mix(in oklab, var(--foreground, #111) 24%, var(--background, #fff));
+  --docs-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: var(--docs-mono);
+  /* Live HeroUI docs highlighter (heroui-docs-light). */
+  --docs-tok-base: #52525b;
+  --docs-tok-comment: #a1a1aa;
+  --docs-tok-string: #0369a1;
+  --docs-tok-tag: #18181b;
+  --docs-tok-fn: #7c3aed;
+  --docs-tok-keyword: #d6336c;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 html, body {
@@ -199,9 +210,12 @@ html:not(.dark) .moon { display: none; }
 .sidebar-link > span:first-of-type { min-width: 0; flex: 1; }
 .sidebar-status {
   margin-left: auto;
+  padding-left: 8px;
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.07em;
+  line-height: 1;
+  text-transform: uppercase;
   color: var(--docs-fg-faint);
 }
 .sidebar-subgroup .sidebar-link { padding-left: 20px; }
@@ -242,31 +256,74 @@ html:not(.dark) .moon { display: none; }
 
 .doc-page-head {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+.doc-page-head__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin: 0 0 8px;
+  gap: 12px 16px;
 }
 .doc-page-head h1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin: 0;
-  font-size: 36px;
-  line-height: 40px;
+  font-size: 28px;
+  line-height: 36px;
   font-weight: 600;
   letter-spacing: -0.022em;
   color: var(--foreground, var(--docs-fg));
 }
+@media (min-width: 768px) {
+  .doc-page-head h1 { font-size: 36px; line-height: 40px; }
+}
+.doc-page-status {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+.doc-page-status[data-status="new"] {
+  background: color-mix(in srgb, #f472b6 8%, transparent);
+  color: color-mix(in srgb, #f472b6 90%, transparent);
+}
+.doc-page-status[data-status="preview"] {
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  color: color-mix(in oklab, var(--foreground) 60%, transparent);
+  font-weight: 400;
+}
+.doc-page-status[data-status="updated"] {
+  background: rgb(0 0 0 / 3%);
+  color: color-mix(in oklab, var(--muted, #71717a) 90%, transparent);
+  font-weight: 400;
+}
+.dark .doc-page-status[data-status="updated"] { background: rgb(255 255 255 / 8%); }
 .doc-page-desc {
   max-width: 560px;
-  margin: 8px 0 0;
+  margin: 0;
   font-size: 16px;
   line-height: 24px;
   color: var(--docs-fg-muted);
 }
-.doc-page-tools { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; padding-top: 4px; }
+.doc-page-tools { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
 .doc-page-nav { display: flex; align-items: center; gap: 8px; }
 
 .vp-doc { line-height: 1.7; font-size: 16px; color: var(--docs-fg-muted); }
-.vp-doc h1 { font-size: 36px; line-height: 40px; letter-spacing: -0.022em; margin: 0 0 8px; font-weight: 600; color: var(--foreground, var(--docs-fg)); }
+.vp-doc h1 { font-size: 28px; line-height: 36px; letter-spacing: -0.022em; margin: 0; font-weight: 600; color: var(--foreground, var(--docs-fg)); }
+@media (min-width: 768px) {
+  .vp-doc h1 { font-size: 36px; line-height: 40px; }
+}
 .vp-doc h2 {
   margin: 2.5rem 0 1rem;
   color: var(--foreground, var(--docs-fg));
@@ -301,14 +358,50 @@ html:not(.dark) .moon { display: none; }
 .vp-doc pre, .vp-doc div[class*="language-"] {
   font-family: var(--docs-mono);
   background: var(--docs-demo);
-  color: var(--docs-fg);
-  padding: 14px 16px;
+  color: var(--docs-tok-base);
+  padding: 14px 0;
   border-radius: 16px;
   overflow: auto;
   font-size: 13px;
   line-height: 22px;
   border: 0;
 }
+.vp-doc div[class*="language-"] { position: relative; margin: 1rem 0; }
+.vp-doc div[class*="language-"] > .lang { display: none; }
+.vp-doc div[class*="language-"] > button.copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--docs-fg-subtle);
+  cursor: pointer;
+}
+.vp-doc div[class*="language-"] > button.copy::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 7px auto;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.vp-doc div[class*="language-"] > button.copy:hover { color: var(--docs-fg); background: var(--docs-control); }
+.vp-doc div[class*="language-"] > pre {
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 0;
+  background: transparent;
+}
+.vp-doc .shiki,
+.vp-doc .shiki span { background: transparent; }
+html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
+.dark .vp-code span { color: var(--shiki-dark, inherit); }
 .vp-doc pre code { font-family: var(--docs-mono); background: transparent; padding: 0; color: inherit; font-size: 13px; }
 .vp-doc table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 14px; display: table; background: transparent; }
 .vp-doc th, .vp-doc td {
@@ -345,6 +438,7 @@ html:not(.dark) .moon { display: none; }
   border-radius: 20px;
   background: var(--docs-demo);
   padding: 8px;
+  --docs-code: var(--docs-demo);
 }
 .hero-demo__preview {
   position: relative;
@@ -368,7 +462,7 @@ html:not(.dark) .moon { display: none; }
 .hero-demo__code {
   position: relative;
   border-radius: 0 0 14px 14px;
-  color: var(--docs-fg);
+  color: var(--docs-tok-base);
   overflow: hidden;
 }
 .hero-demo__code.collapsed { max-height: 120px; }
@@ -379,12 +473,12 @@ html:not(.dark) .moon { display: none; }
   right: 0;
   bottom: 0;
   height: 96px;
-  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--docs-demo) 85%, transparent) 55%, var(--docs-demo));
+  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--docs-code) 85%, transparent) 55%, var(--docs-code));
 }
 .hero-demo__code pre {
   margin: 0;
   background: transparent;
-  color: var(--docs-fg);
+  color: var(--docs-tok-base);
   padding: 16px 0;
   border-radius: 0;
   font-size: 13px;
@@ -397,11 +491,11 @@ html:not(.dark) .moon { display: none; }
 .hero-demo__code .line::before {
   content: counter(step);
   counter-increment: step;
-  width: 1.25rem;
+  width: 0.75rem;
   margin-right: 1.25rem;
   display: inline-block;
   text-align: right;
-  color: color-mix(in oklab, var(--foreground) 24%, var(--background));
+  color: var(--docs-line-number);
 }
 .hero-demo__code-actions { position: absolute; top: 10px; right: 10px; z-index: 2; }
 .hero-demo__copy {
@@ -451,9 +545,9 @@ html:not(.dark) .moon { display: none; }
 .tok-comment { color: var(--docs-tok-comment); }
 .tok-string { color: var(--docs-tok-string); }
 .tok-tag { color: var(--docs-tok-tag); }
-.tok-attr { color: var(--docs-tok-attr); }
+.tok-fn, .tok-attr { color: var(--docs-tok-fn); }
 .tok-keyword { color: var(--docs-tok-keyword); }
-.tok-number { color: var(--docs-tok-number); }
+.tok-number { color: var(--docs-tok-string); }
 
 .doc-footer {
   display: flex;
@@ -537,13 +631,21 @@ html:not(.dark) .moon { display: none; }
   --docs-item-active: color-mix(in oklab, var(--foreground) 11%, var(--background));
   --docs-code-inline: color-mix(in oklab, var(--foreground) 11%, var(--background));
   --docs-card: color-mix(in oklab, var(--foreground) 6.5%, var(--background));
-  --docs-demo: var(--docs-card);
-  --docs-tok-comment: #8b949e;
-  --docs-tok-string: #a5d6ff;
-  --docs-tok-tag: #7ee787;
-  --docs-tok-attr: #79c0ff;
-  --docs-tok-keyword: #ff7b72;
-  --docs-tok-number: #79c0ff;
+  --docs-promo: color-mix(in oklab, var(--foreground) 10%, var(--background));
+  /* Live heroui.com dark frames are 10% foreground. The styles pin
+     (c4b045c) still sets --docs-demo to --docs-card (6.5%). */
+  --docs-demo: color-mix(in oklab, var(--foreground) 10%, var(--background));
+  --docs-track: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --docs-popover: color-mix(in oklab, var(--foreground) 8%, var(--background));
+  --docs-search-footer: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --docs-code: color-mix(in oklab, var(--foreground) 1.5%, var(--background));
+  --docs-line-number: color-mix(in oklab, var(--foreground) 22%, var(--background));
+  --docs-tok-base: #a1a1aa;
+  --docs-tok-comment: #5c5c66;
+  --docs-tok-string: #7cc4ff;
+  --docs-tok-tag: #fafafa;
+  --docs-tok-fn: #c4b5fd;
+  --docs-tok-keyword: #f38ba8;
 }
 .dark .hero-demo__toggle { background: var(--default, #27272a); }
 
@@ -835,13 +937,17 @@ html:not(.dark) .moon { display: none; }
   gap: 4px;
   height: 28px;
   padding: 0 10px 0 12px;
+  border: 0;
   border-radius: 999px;
   background: var(--surface, #fff);
-  color: var(--docs-fg-muted);
+  color: var(--muted, var(--docs-fg-muted));
   font-size: 12px;
   font-weight: 500;
+  transition: background-color 150ms ease, color 150ms ease;
 }
+.docs-soft-pill:hover { background: color-mix(in oklab, var(--surface, #fff) 94%, var(--foreground)); color: var(--foreground, var(--docs-fg)); }
 .dark .docs-soft-pill { background: var(--default, #27272a); }
+.dark .docs-soft-pill:hover { background: var(--default-hover, #3f3f46); color: var(--default-foreground, var(--docs-fg)); }
 .docs-pro-card {
   display: flex;
   flex-direction: column;
@@ -850,16 +956,37 @@ html:not(.dark) .moon { display: none; }
   margin-top: 16px;
   padding: 16px;
   border-radius: 16px;
-  background: var(--docs-card);
+  background: var(--docs-promo);
   color: var(--docs-fg);
 }
+.docs-callout {
+  display: flex;
+  gap: 12px;
+  margin: 1.25rem 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--docs-card);
+  color: var(--docs-fg-muted);
+  font-size: 14px;
+  line-height: 24px;
+}
+.docs-callout__icon {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  flex: 0 0 auto;
+  color: var(--accent, #006fee);
+}
+.docs-callout__body { min-width: 0; flex: 1; }
+.docs-callout__body :where(p) { margin: 0; color: inherit; }
+.docs-callout a { font-weight: 600; }
 .docs-pro-card__title { font-size: 14px; line-height: 20px; font-weight: 600; }
 .docs-pro-card__body {
   font-size: 13px;
   line-height: 20px;
   color: var(--docs-fg-muted);
 }
-.doc-resource-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.doc-resource-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .doc-resource-chip { height: 28px; }
 .doc-resource-list { display: flex; flex-direction: column; gap: 2px; margin-top: 16px; }
 @media (min-width: 1280px) { .doc-resource-chips { display: none; } }
@@ -890,7 +1017,7 @@ html:not(.dark) .moon { display: none; }
   gap: 12px;
   height: 44px;
   padding: 0 16px;
-  background: color-mix(in oklab, var(--foreground) 3%, var(--docs-bg));
+  background: var(--docs-search-footer);
   color: var(--docs-fg-faint);
   font-size: 12px;
 }
@@ -959,7 +1086,14 @@ html:not(.dark) .moon { display: none; }
 .docs-demo-controls__reset button:disabled { opacity: 0.4; cursor: default; }
 .docs-demo-segmented { display: flex; gap: 2px; padding: 2px; border-radius: 16px; background: var(--docs-control); }
 .docs-demo-segmented button { flex: 1; height: 28px; border-radius: 14px; font-size: 12px; }
-.docs-demo-segmented button[data-selected="true"] { background: var(--surface, #fff); color: var(--docs-fg); }
+.docs-demo-segmented button[data-selected="true"] {
+  background: var(--surface, #fff);
+  color: var(--docs-fg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+}
+.dark .docs-demo-segmented button[data-selected="true"] {
+  background: color-mix(in oklab, var(--default) 88%, var(--foreground));
+}
 .docs-demo-controls-toggle {
   position: absolute;
   top: 12px;

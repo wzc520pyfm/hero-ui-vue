@@ -8,7 +8,7 @@ description: Primitive single-line text input component that accepts standard HT
 <Demo name="input/Basic" />
 
 <Callout>
-  For validation, labels, and error messages, see **[TextField](/vue/components/text-field)**.
+  <p>For validation, labels, and error messages, see <a href="./text-field"><strong>TextField</strong></a>.</p>
 </Callout>
 
 ## Examples

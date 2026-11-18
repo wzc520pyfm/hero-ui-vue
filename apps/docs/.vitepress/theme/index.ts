@@ -3,6 +3,7 @@ import { Toast } from "@hero-ui-vue/vue";
 import { h, watch } from "vue";
 import Layout from "./Layout.vue";
 import Demo from "./Demo.vue";
+import Callout from "./components/Callout.vue";
 import { applyStoredAppearance } from "./chrome/appearance";
 import "./style.css";
 
@@ -18,6 +19,7 @@ export default {
   Layout: () => h(Layout, null, { "layout-bottom": () => h(Toast.Provider) }),
   enhanceApp({ app, router }) {
     app.component("Demo", Demo);
+    app.component("Callout", Callout);
     if (typeof window !== "undefined") {
       applyStoredAppearance();
       syncHeroTheme();

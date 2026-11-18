@@ -6,8 +6,8 @@
  * so we tokenize the (small) SFC/TSX snippets with a tiny scanner instead of
  * pulling a full Shiki bundle into the client.
  *
- * Token classes are colored in the docs theme so the same markup reads on the
- * light demo panel and in dark mode.
+ * Token classes follow the live HeroUI docs palette: muted base text, pink
+ * keywords, sky strings, violet functions and attributes, and contrasting tags.
  */
 
 const KEYWORDS = new Set([
@@ -33,11 +33,9 @@ const KEYWORDS = new Set([
   "await",
   "of",
   "in",
-  "true",
-  "false",
-  "null",
-  "undefined",
 ]);
+
+const CONSTANTS = new Set(["true", "false", "null", "undefined"]);
 
 const TOKEN_RE = new RegExp(
   [
@@ -70,12 +68,14 @@ export function highlightCode(source: string): string {
     if (groups.comment) out += `<span class="tok-comment">${text}</span>`;
     else if (groups.string) out += `<span class="tok-string">${text}</span>`;
     else if (groups.tag) out += `<span class="tok-tag">${text}</span>`;
-    else if (groups.attr) out += `<span class="tok-attr">${text}</span>`;
-    else if (groups.number) out += `<span class="tok-number">${text}</span>`;
+    else if (groups.attr) out += `<span class="tok-fn">${text}</span>`;
+    else if (groups.number) out += `<span class="tok-string">${text}</span>`;
     else if (groups.word) {
-      out += KEYWORDS.has(match[0])
-        ? `<span class="tok-keyword">${text}</span>`
-        : text;
+      const call = /^\s*\(/.test(source.slice(last));
+      if (KEYWORDS.has(match[0])) out += `<span class="tok-keyword">${text}</span>`;
+      else if (CONSTANTS.has(match[0])) out += `<span class="tok-string">${text}</span>`;
+      else if (call) out += `<span class="tok-fn">${text}</span>`;
+      else out += text;
     } else out += text;
   }
   out += escapeHtml(source.slice(last));

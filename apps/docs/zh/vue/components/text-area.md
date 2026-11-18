@@ -8,7 +8,7 @@ description: 原语级多行文本输入组件，可接受标准 HTML 属性。
 <Demo name="textarea/Basic" />
 
 <Callout>
-  校验、标签与错误消息请参阅 **[TextField](/docs/react/components/text-field)**。
+  <p>校验、标签与错误消息请参阅 <a href="./text-field"><strong>TextField</strong></a>。</p>
 </Callout>
 
 ## 示例

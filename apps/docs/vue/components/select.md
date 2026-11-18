@@ -98,6 +98,62 @@ Because ARIA treats trigger children as presentational, `Select.ClearButton` is 
 
 <Demo name="select/ClearButton" />
 
+### Asynchronous Loading
+
+`useAsyncList` is the Vue stand-in for React Stately `useAsyncList`. `ListBox.Collection` maps React Aria `Collection` (default slot `{ item, index }`). `ListBox.LoadMoreItem` maps `ListBoxLoadMoreItem`; listen with `@load-more`.
+
+<Demo name="select/AsynchronousLoading" />
+
+### Custom Indicator
+
+<Demo name="select/CustomIndicator" />
+
+### Custom Value
+
+`Select.Value`'s scoped slot includes `state.selectedItems`, each with `key` and `textValue`.
+
+<Demo name="select/CustomValue" />
+
+### Render Function
+
+React `render={(props) => <div {...props} data-custom="foo" />}` maps to the `as` prop plus fallthrough attributes. `as` replaces the root element (default `"div"`).
+
+<Demo name="select/RenderFunction" />
+
+### In Surface
+
+When used inside a [Surface](/vue/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
+
+<Demo name="select/OnSurface" />
+
+## Customization
+
+### Tailwind CSS
+
+<Demo name="select/CustomStyles" />
+
+### Global CSS
+
+```css
+@layer components {
+  .select {
+    @apply flex flex-col gap-1;
+  }
+
+  .select__trigger {
+    @apply rounded-lg border border-border bg-surface p-2;
+  }
+
+  .select__value {
+    @apply text-current;
+  }
+
+  .select__indicator {
+    @apply text-muted;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([select.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/select.css))
@@ -122,16 +178,17 @@ Official Select uses a **value** model (`value` / `onChange`, `Key | Key[] | nul
 | `onClear` | `onClear` + `@clear` |
 | `selectionMode` | `selection-mode` (default `"single"`) |
 | `placeholder` | default `"Select an item"` |
+| `render` | `as` (default `"div"`) plus fallthrough attributes |
 
 `Select.Popover` reuses the already-shipped overlay positioning. Nested `ListBox` inherits the Select value, `selectionMode`, and `disabledKeys`.
 
+`Select.Value` slot props: `defaultChildren`, `isPlaceholder`, `selectedItems`, `selectedText`, and `state.selectedItems` (`{ key, textValue }`).
+
 ### Not yet ported
 
-Variants, full width, description, required, disabled, disabled options, sections, and controlled value / multiple / open examples follow the live HeroUI page. Still out of this wave:
+Asynchronous loading, custom indicator, custom value, render function (`as`), in-surface, and Tailwind examples follow the live HeroUI page. The live Select page does not ship a separate EmptyState example. Still out of this wave:
 
-- Asynchronous loading, Custom Indicator, Custom Value, Render Function, In Surface, Tailwind custom styles
-- `EmptyState` and collection virtualization
-- `children` as a render function (Vue uses scoped slots; `Select.Value` exposes `defaultChildren`, `isPlaceholder`, `selectedItems`, and `selectedText`)
+- Collection virtualization
 
 ## API Reference
 
@@ -148,8 +205,9 @@ Variants, full width, description, required, disabled, disabled options, section
 | `fullWidth` | `boolean` | `false` | Stretch to container |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant |
 | `name` | `string` | - | Hidden input name |
+| `as` | `string \| Component` | `"div"` | Root element. Vue stand-in for React `render` |
 
-`Select.Value` render props: `defaultChildren`, `isPlaceholder`, `selectedItems`. Default indicator uses `data-slot="select-default-indicator"`.
+`Select.Value` render props: `defaultChildren`, `isPlaceholder`, `selectedItems`, `selectedText`, `state.selectedItems`. Default indicator uses `data-slot="select-default-indicator"`. A custom indicator wraps its children in `data-slot="select-indicator"`.
 
 ## Related Components
 

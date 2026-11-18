@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete, Label, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
+import { Autocomplete, EmptyState, Label, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
 
 const { contains } = useFilter({ sensitivity: "base" });
 </script>
@@ -21,7 +21,9 @@ const { contains } = useFilter({ sensitivity: "base" });
           </SearchField.Group>
         </SearchField>
         <ListBox>
-          <div class="empty-state" data-slot="empty-state">No results found</div>
+          <template #empty>
+            <EmptyState>No results found</EmptyState>
+          </template>
         </ListBox>
       </Autocomplete.Filter>
     </Autocomplete.Popover>

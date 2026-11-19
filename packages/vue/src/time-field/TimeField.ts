@@ -51,6 +51,8 @@ const TimeFieldRoot = defineComponent({
     fullWidth: { type: Boolean, default: false },
     validationBehavior: { type: String as PropType<ValidationBehavior>, default: undefined },
     validate: { type: Function as PropType<(value: TimeValue | null) => string | string[] | true | null | undefined>, default: undefined },
+    /** Vue stand-in for official `render={(props) => <div {...props} />}`. */
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
   },
   emits: {
     "update:modelValue": (_value: TimeValue | null) => true,
@@ -141,7 +143,7 @@ const TimeFieldRoot = defineComponent({
 
     return () =>
       h(
-        "div",
+        props.as as string,
         {
           ...omitClass(attrs as Record<string, unknown>),
           class: timeFieldVariants({

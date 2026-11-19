@@ -1,9 +1,3 @@
-import { defaultLocale } from "../field";
-
-export function resolveLocale(locale?: string): string {
-  return locale || defaultLocale();
-}
-
 export function formatNumber(
   value: number | undefined,
   locale: string,

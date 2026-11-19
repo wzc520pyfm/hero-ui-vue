@@ -181,10 +181,34 @@ To customize the ComboBox component classes, you can use the `@layer components`
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([combo-box.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/combo-box.css))
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.combo-box`, `.combo-box__input-group`, `.combo-box__value`, `.combo-box__trigger`, `.combo-box__popover`
-- States: `[data-invalid]`, `[data-disabled]`, `[data-open]`, `[data-focus-visible]`
+### CSS Classes
+
+The ComboBox component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/combo-box.css)):
+
+#### Base Classes [!toc]
+- `.combo-box` - Base ComboBox container
+- `.combo-box__input-group` - Container for the input and trigger button
+- `.combo-box__value` - The selected value display (used in multiple selection)
+- `.combo-box__trigger` - The button that triggers the popover
+- `.combo-box__popover` - The popover container
+
+#### State Classes [!toc]
+- `.combo-box[data-invalid="true"]` - Invalid state
+- `.combo-box[data-disabled="true"]` - Disabled ComboBox state
+- `.combo-box__trigger[data-focus-visible="true"]` - Focused trigger state
+- `.combo-box__trigger[data-disabled="true"]` - Disabled trigger state
+- `.combo-box__trigger[data-open="true"]` - Open trigger state
+
+### Interactive States
+
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Hover**: `:hover` or `[data-hovered="true"]` on trigger
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` on trigger
+- **Disabled**: `:disabled` or `[data-disabled="true"]` on ComboBox
+- **Open**: `[data-open="true"]` on trigger
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/combo-box) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -215,6 +239,97 @@ The RAC `items` render is `ListBox.Collection`, not a separate collection layer.
 ## API Reference
 
 See the mapping table above for the root. `ComboBox.InputGroup`, `ComboBox.Trigger`, and `ComboBox.Popover` accept `class` and the default slot. `ComboBox.Popover` `placement` defaults to `"bottom"`. `ComboBox.Value` render props include `defaultChildren`, `isPlaceholder`, `selectedItems`, and `inputValue`.
+
+### ComboBox
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `inputValue` | `string` | - | Current input value (controlled) |
+| `defaultInputValue` | `string` | - | Default input value (uncontrolled) |
+| `@input-change` | `(value: string) => void` | - | Handler called when the input value changes |
+| `selectionMode` | `"single" \| "multiple"` | `"single"` | Whether single or multiple selection is enabled |
+| `selectedKey` | `Key \| null` | - | Current selected key (controlled, single selection) |
+| `defaultSelectedKey` | `Key \| null` | - | Default selected key (uncontrolled, single selection) |
+| `@selection-change` | `(key: Key \| null) => void` | - | Handler called when the selection changes (single selection) |
+| `value` | `Key \| null \| Key[]` | - | The currently selected keys (controlled). `Key[]` when `selectionMode="multiple"` |
+| `defaultValue` | `Key \| null \| Key[]` | - | The initial selected keys (uncontrolled). `Key[]` when `selectionMode="multiple"` |
+| `@change` | `(value: Key \| null \| Key[]) => void` | - | Handler called when the selection changes |
+| `disabledKeys` | `Iterable<Key>` | - | Keys of disabled items |
+| `defaultFilter` | `(text: string, inputValue: string) => boolean` | - | Custom filter function for filtering items |
+| `isDisabled` | `boolean` | - | Whether the ComboBox is disabled |
+| `isReadOnly` | `boolean` | - | Whether the input can be selected but not changed by the user |
+| `isRequired` | `boolean` | - | Whether user input is required |
+| `isInvalid` | `boolean` | - | Whether the ComboBox value is invalid |
+| `validate` | `(value: ComboBoxValidationValue) => ValidationError \| true \| null \| undefined` | - | A function that returns an error message if a given value is invalid. Validation errors are displayed to the user when the form is submitted if `validationBehavior="native"`. For realtime validation, use the `isInvalid` prop instead |
+| `validationBehavior` | `"native" \| "aria"` | `"native"` | Whether to use native HTML form validation to prevent form submission when the value is missing or invalid, or mark the field as required or invalid via ARIA |
+| `formValue` | `"text" \| "key"` | `"key"` | Whether the text or key of the selected item is submitted as part of an HTML form. When `allowsCustomValue` is `true`, this option does not apply and the text is always submitted |
+| `autoComplete` | `string` | - | Describes the type of autocomplete functionality |
+| `allowsCustomValue` | `boolean` | - | Whether the ComboBox allows custom values not in the list |
+| `allowsEmptyCollection` | `boolean` | - | Whether the ComboBox allows an empty collection |
+| `menuTrigger` | `"focus" \| "input" \| "manual"` | `"focus"` | The interaction required to display the ComboBox menu |
+| `fullWidth` | `boolean` | `false` | Whether the ComboBox should take full width of its container |
+| `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode \| RenderFunction` | - | ComboBox content or render function |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ComboBoxRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `name` | `string` | - | Form field name |
+
+### ComboBox.InputGroup
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode` | - | InputGroup content |
+
+### ComboBox.Value
+
+Renders the selected values of a ComboBox, or a placeholder if no value is selected. By default the selected items are rendered as a comma separated list. Use the render function to customize this (for example, to display tags).
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `placeholder` | `ReactNode` | - | A value to display when no items are selected |
+| `class` | `string \| (values: ComboBoxValueRenderProps) => string` | - | Additional CSS classes |
+| `default slot` | `ReactNode \| (values: ComboBoxValueRenderProps) => ReactNode` | - | Custom render function for the selected values |
+
+### ComboBox.Trigger
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode` | - | Custom trigger content |
+
+### ComboBox.Popover
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `placement` | `"bottom" \| "bottom left" \| "bottom right" \| "bottom start" \| "bottom end" \| "top" \| "top left" \| "top right" \| "top start" \| "top end" \| "left" \| "left top" \| "left bottom" \| "start" \| "start top" \| "start bottom" \| "right" \| "right top" \| "right bottom" \| "end" \| "end top" \| "end bottom"` | `"bottom"` | Placement of the popover relative to the trigger |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode` | - | Content children |
+
+### Render Props
+
+When using render functions with ComboBox, these values are provided:
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `inputValue` | `string` | The current input value |
+| `selectedKey` | `Key \| null` | The currently selected key |
+
+## Accessibility
+
+The ComboBox component implements the ARIA comboBox pattern and provides:
+
+- Full keyboard navigation support
+- Screen reader announcements for selection changes and input changes
+- Proper focus management
+- Support for disabled states
+- Typeahead search functionality
+- HTML form integration
+- Support for custom values
+
+For more information, see the [React Aria ComboBox documentation](https://react-spectrum.adobe.com/react-aria/ComboBox.html).
+
+These official rows are omitted because the Vue public API does not expose that prop, event, or part: `items`, `form`, `autoFocus`, `shouldFocusWrap`, `state`, `selectedItem`.
 
 ## Related Components
 

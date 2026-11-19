@@ -16,7 +16,8 @@ import {
   useHover,
 } from "@hero-ui-vue/behavior";
 import { sliderVariants } from "@heroui/styles";
-import { defaultLocale, useInheritedDisabled } from "../field";
+import { useInheritedDisabled } from "../field";
+import { resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
   sliderContextKey,
@@ -89,7 +90,7 @@ export const SliderRoot = defineComponent({
     const draggingIndex = ref<number | null>(null);
     const trackEl = ref<HTMLElement | null>(null);
     const direction = computed(() => resolveDirection());
-    const locale = computed(() => props.locale || defaultLocale());
+    const locale = computed(() => resolveLocale(props.locale));
 
     function emitValues(next: number[], end = false) {
       if (!isControlled.value) unmanaged.value = next;

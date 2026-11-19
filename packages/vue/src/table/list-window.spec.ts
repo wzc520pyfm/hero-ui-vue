@@ -51,4 +51,14 @@ describe("computeListWindow", () => {
     expect(resolveListLayoutOptions({ estimatedRowHeight: 32 }).rowHeight).toBe(32);
     expect(resolveListLayoutOptions({}).rowHeight).toBe(48);
   });
+
+  it("resolves heading and loader heights from the row height", () => {
+    expect(resolveListLayoutOptions({ rowHeight: 40 }).headingHeight).toBe(40);
+    expect(resolveListLayoutOptions({ rowHeight: 40 }).loaderHeight).toBe(40);
+    expect(resolveListLayoutOptions({ headingHeight: 28, loaderHeight: 36 }).headingHeight).toBe(28);
+    expect(
+      resolveListLayoutOptions({ estimatedHeadingHeight: 22, rowHeight: 40 }).headingHeight,
+    ).toBe(22);
+    expect(resolveListLayoutOptions({ loaderHeight: 18 }).loaderHeight).toBe(18);
+  });
 });

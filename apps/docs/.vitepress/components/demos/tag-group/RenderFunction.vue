@@ -3,8 +3,8 @@ import { Tag, TagGroup } from "@hero-ui-vue/vue";
 import { PlanetEarthIcon, RocketIcon, ShoppingBagIcon, SquareArticleIcon } from "../gravity-icons";
 </script>
 <template>
-  <!-- Official render keeps the default div and adds data-custom. TagGroup has no `as` prop. -->
-  <TagGroup aria-label="Tags" data-custom="foo" selection-mode="single">
+  <!-- Official render maps to `as` plus data-custom. The default element stays a div. -->
+  <TagGroup as="div" aria-label="Tags" data-custom="foo" selection-mode="single">
     <TagGroup.List>
       <Tag id="default-news"><SquareArticleIcon /> News</Tag>
       <Tag id="default-travel"><PlanetEarthIcon /> Travel</Tag>

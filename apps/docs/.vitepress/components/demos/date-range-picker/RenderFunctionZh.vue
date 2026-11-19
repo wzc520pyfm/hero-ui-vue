@@ -2,8 +2,8 @@
 import { DateField, DateRangePicker, Label, RangeCalendar } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <!-- Official render keeps the default div and adds data-custom. DateRangePicker has no `as` prop. -->
-  <DateRangePicker class="w-80" end-name="endDate" start-name="startDate" data-custom="foo">
+  <!-- Official render maps to `as` plus data-custom. The default element stays a div. -->
+  <DateRangePicker as="div" class="w-80" end-name="endDate" start-name="startDate" data-custom="foo">
     <Label>出行日期</Label>
     <DateField.Group full-width>
       <DateField.Input v-slot="{ segment }" :slot="'start'">

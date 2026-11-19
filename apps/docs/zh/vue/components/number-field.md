@@ -16,7 +16,7 @@ description: 数字输入字段，包含增减按钮、校验与国际化格式�
 | 官方 React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange` | `v-model` + `@change` (`number | undefined`) |
-| `locale` + `formatOptions` | Vue 侧 `locale` + `Intl.NumberFormat`；尚未移植 I18nProvider |
+| `locale` + `formatOptions` | `locale` 或 `I18nProvider`，再用 `Intl.NumberFormat` |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
 | `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |

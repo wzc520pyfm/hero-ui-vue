@@ -7,7 +7,7 @@ description: 列表框展示一组选项，并允许用户选择其中一项或�
 
 <Demo name="list-box/BasicZh" />
 
-## 解剖结构
+## 组件结构
 
 ```tsx
 import { Description, Header, Label, ListBox } from "@hero-ui-vue/vue";
@@ -161,7 +161,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 ### 尚未移植
 
 - 不引入 Gravity UI / Iconify。文件操作示例保留 `Label`、`Description` 和 `Kbd`。受控选择与自定义指示器在 `ItemIndicator` 插槽中使用文本勾号。
-- `headingHeight`、`estimatedHeadingHeight` 和 `loaderHeight` 是官方 `ListLayout` 选项。本页虚拟滚动示例没有使用它们，本移植也未实现。`ListLayout` 未实现 `dropIndicatorThickness`。表格行重排从 `TableLayout` 读取该值。
+- `headingHeight`（或 `estimatedHeadingHeight`）会设置 `ListLayout` 虚拟滚动里 `Header` 的高度。`loaderHeight` 设置其中 `ListBox.LoadMoreItem` 的高度。两者都回退到解析后的行高。条目窗口仍是扁平行列表，不会像 React Aria 的布局那样把分组标题插进行距。`dropIndicatorThickness` 不会被读取：ListBox 没有放置指示器。表格行重排从 `TableLayout` 读取该选项。
 
 ## API 参考
 
@@ -189,6 +189,8 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 | `rowHeight` | `number` | `48` | 行固定高度（px）。未传 `rowHeight` 时使用 `estimatedRowHeight` |
 | `gap` | `number` | `0` | 项间距，会计入行步进 |
 | `padding` | `number` | `0` | 列表内边距 |
+| `headingHeight` | `number` | 行高 | 该虚拟滚动中 `Header` 的高度。未传 `headingHeight` 时使用 `estimatedHeadingHeight` |
+| `loaderHeight` | `number` | 行高 | 该虚拟滚动中 `ListBox.LoadMoreItem` 的高度 |
 
 ## 无障碍
 

@@ -45,7 +45,7 @@ export default () => (
 
 ## 示例
 
-### 垂直
+### 垂直布局
 
 <Demo name="tabs/Vertical" />
 
@@ -55,7 +55,7 @@ export default () => (
 
 <Demo name="tabs/OverflowZh" />
 
-### 禁用标签
+### 禁用 Tab
 
 <Demo name="tabs/Disabled" />
 
@@ -65,15 +65,15 @@ export default () => (
 
 <Demo name="tabs/WithSeparatorZh" />
 
-### Secondary 变体
+### 次要类型
 
 <Demo name="tabs/SecondaryZh" />
 
-### Secondary 垂直变体
+### 次要类型（垂直）
 
 <Demo name="tabs/SecondaryVertical" />
 
-### 对齐
+### 对齐方式
 
 标签内容默认居中。使用 `align` 可改为 `start` 或 `end`，这在垂直侧栏式导航中尤其有用。单个标签仍可通过 `Tabs.Tab` 的 `class` 覆盖。
 

@@ -68,10 +68,54 @@ To customize the ColorArea component classes, you can use the `@layer components
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-area.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-area.css))
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.color-area`, `.color-area--show-dots`, `.color-area__thumb`
-- `--color-area-background`, `--color-area-thumb-color`
+### CSS Classes
+
+The ColorArea component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-area.css)):
+
+#### Base Classes [!toc]
+- `.color-area` - Base styles with gradient background and inner shadow
+- `.color-area--show-dots` - Adds dot grid overlay for precision picking
+
+#### Element Classes [!toc]
+- `.color-area__thumb` - Draggable thumb indicator
+
+### Interactive States
+
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Disabled**: `[data-disabled="true"]`
+- **Focus**: `[data-focus-visible="true"]`
+- **Dragging**: `[data-dragging="true"]` (thumb only)
+
+## API Reference
+
+### ColorArea
+
+Inherits from [React Aria ColorArea](https://react-spectrum.adobe.com/react-aria/ColorArea.html).
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string \| Color` | - | The current color value (controlled) |
+| `defaultValue` | `string \| Color` | - | The default color value (uncontrolled) |
+| `@change` | `(color: Color) => void` | - | Handler called when the color changes while dragging |
+| `xChannel` | `ColorChannel` | `"saturation"` | Color channel for the horizontal axis |
+| `yChannel` | `ColorChannel` | `"brightness"` | Color channel for the vertical axis |
+| `colorSpace` | `ColorSpace` | - | The color space for the channels |
+| `isDisabled` | `boolean` | `false` | Whether the color area is disabled |
+| `showDots` | `boolean` | `false` | Whether to show the dot grid overlay |
+| `class` | `string` | - | Additional CSS classes |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorAreaRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+### ColorArea.Thumb
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorThumbRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+These official rows are omitted because the Vue public API does not expose that prop, event, or part: `onChangeEnd`, `style`.
 
 ## Related Components
 

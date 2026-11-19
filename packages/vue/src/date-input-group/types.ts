@@ -34,13 +34,3 @@ export type DateSegment = {
   isEditable?: boolean;
   placeholder?: string;
 };
-
-export const PLACEHOLDERS: Record<string, string> = {
-  year: "yyyy",
-  month: "mm",
-  day: "dd",
-  hour: "hh",
-  minute: "mm",
-  second: "ss",
-  dayPeriod: "AM",
-};

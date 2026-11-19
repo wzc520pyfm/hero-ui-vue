@@ -33,8 +33,8 @@ describe("TimeField", () => {
     );
     expect(wrapper.get("[data-slot='time-field']").classes()).toContain("time-field");
     expect(wrapper.get("[data-slot='date-input-group']").classes()).toContain("date-input-group");
-    expect(editable(wrapper, "hour").text()).toBe("hh");
-    expect(editable(wrapper, "minute").text()).toBe("mm");
+    expect(editable(wrapper, "hour").text()).toBe("\u2013\u2013");
+    expect(editable(wrapper, "minute").text()).toBe("\u2013\u2013");
     expect(
       wrapper.findAll("[data-slot='date-input-group-segment']").some((item) => item.attributes("data-type") === "second"),
     ).toBe(false);
@@ -139,5 +139,32 @@ describe("TimeField", () => {
     );
     expect(custom.get("[data-slot='time-field']").attributes("data-invalid")).toBe("true");
     custom.unmount();
+  });
+
+  it("maps official render to as and uses locale placeholders from I18nProvider", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "de-DE" }, () =>
+              h(TimeField, { as: "section", "data-custom": "time", hourCycle: 12 }, () =>
+                h(TimeField.Group, () =>
+                  h(TimeField.Input, null, {
+                    default: ({ segment }: { segment: { type: string } }) =>
+                      h(TimeField.Segment, { segment }),
+                  }),
+                ),
+              ),
+            );
+        },
+      }),
+    );
+    const root = wrapper.get("[data-slot='time-field']");
+    expect(root.element.tagName).toBe("SECTION");
+    expect(root.attributes("data-custom")).toBe("time");
+    expect(root.attributes("as")).toBeUndefined();
+    expect(editable(wrapper, "hour").text()).toBe("\u2013\u2013");
+    expect(editable(wrapper, "dayPeriod").text().length).toBeGreaterThan(0);
+    wrapper.unmount();
   });
 });

@@ -56,16 +56,61 @@ description: 颜色值的视觉预览，并提供无障碍支持
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-swatch.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch.css)）
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
-- `.color-swatch`、`.color-swatch--circle`、`.color-swatch--square`
-- `.color-swatch--xs`、`.color-swatch--sm`、`.color-swatch--md`、`.color-swatch--lg`、`.color-swatch--xl`
-- `--color-swatch-current`
+### CSS 类
 
-相关：[ColorSwatchPicker](/zh/vue/components/color-swatch-picker)、[ColorField](/zh/vue/components/color-field)、[ColorPicker](/zh/vue/components/color-picker)。
+ColorSwatch 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch.css)）：
+
+#### 基础类 [!toc]
+- `.color-swatch` - 基础 swatch 样式，透明区域使用棋盘格背景
+
+#### 形状类 [!toc]
+- `.color-swatch--circle` - 圆形（默认）
+- `.color-swatch--square` - 圆角方形
+
+#### 尺寸类 [!toc]
+- `.color-swatch--xs` - 特小（16px）
+- `.color-swatch--sm` - 小（24px）
+- `.color-swatch--md` - 中（32px，默认）
+- `.color-swatch--lg` - 大（36px）
+- `.color-swatch--xl` - 特大（40px）
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-swatch)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-swatch)。
 :::
+
+## API 参考
+
+### ColorSwatch
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `color` | `string \| Color` | - | 要展示的颜色值（hex、rgb、hsl 等） |
+| `colorName` | `string` | - | 颜色的可访问名称（会覆盖自动生成的描述） |
+| `class` | `string` | - | 附加 CSS 类 |
+| `shape` | `"circle" \| "square"` | `"circle"` | swatch 形状 |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | swatch 尺寸 |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSwatchRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+
+### Style Render
+官方 style 渲染函数对应 Vue 的 `renderStyle`。函数收到 `{ color }`：
+
+```vue
+<ColorSwatch
+  color="#0485F7"
+  :render-style="({ color }) => ({
+    boxShadow: `0 4px 14px ${color.toString('css')}80`,
+  })"
+/>
+```
+
+`color` 对象提供例如：
+- `color.toString("css")` - 返回 CSS 颜色字符串
+- `color.toString("hex")` - 返回十六进制颜色字符串
+- `color.getChannelValue("alpha")` - 返回 alpha 通道数值
+
+下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`style`、`aria-label`。
 
 ## Vue API 映射
 

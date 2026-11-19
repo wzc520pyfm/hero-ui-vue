@@ -82,7 +82,7 @@ The chevron is a Gravity UI path (MIT), inlined in the docs.
 
 ### Render Function
 
-Official `render` keeps the default elements and adds `data-custom`. `Label` uses `as`. DatePicker has no `as` prop.
+Official `render` maps to `as` on DatePicker (default `div`) plus `data-custom`. `Label` uses `as`. Group, input, and trigger keep their default elements, so `data-custom` falls through there.
 
 <Demo name="date-picker/RenderFunction" />
 
@@ -128,9 +128,61 @@ To customize DatePicker base classes, use `@layer components`.
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([date-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-picker.css))
+HeroUI follows [BEM](https://bem.info/en/methodology/) naming for reusable customization.
 
-- `.date-picker`, `.date-picker__trigger`, `.date-picker__trigger-indicator`, `.date-picker__popover`
+### CSS Classes
+
+DatePicker uses these classes in `packages/styles/components/date-picker.css`:
+
+- `.date-picker` - Root wrapper.
+- `.date-picker__trigger` - Trigger part that opens the popover.
+- `.date-picker__trigger-indicator` - Default/custom indicator slot.
+- `.date-picker__popover` - Popover content wrapper.
+
+### Interactive States
+
+DatePicker supports React Aria data attributes and pseudo states:
+
+- **Open**: `[data-open="true"]` on trigger.
+- **Disabled**: `[data-disabled="true"]` or `[aria-disabled="true"]` on trigger.
+- **Focus visible**: `:focus-visible` or `[data-focus-visible="true"]` on trigger.
+- **Hover**: `:hover` or `[data-hovered="true"]` on trigger.
+
+## API Reference
+
+### DatePicker
+
+DatePicker inherits all props from React Aria [DatePicker](https://react-aria.adobe.com/DatePicker.md).
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `DateValue \| null` | - | Controlled selected date value. |
+| `defaultValue` | `DateValue \| null` | - | Default selected value in uncontrolled mode. |
+| `@change` | `(value: DateValue \| null) => void` | - | Called when selected date changes. |
+| `isOpen` | `boolean` | - | Controlled popover open state. |
+| `defaultOpen` | `boolean` | `false` | Initial popover open state. |
+| `@open-change` | `(isOpen: boolean) => void` | - | Called when popover open state changes. |
+| `isDisabled` | `boolean` | `false` | Disables date selection and trigger interactions. |
+| `isInvalid` | `boolean` | - | Marks the field as invalid for validation state. |
+| `minValue` | `DateValue` | - | Minimum selectable date. |
+| `maxValue` | `DateValue` | - | Maximum selectable date. |
+| `default slot` | `ReactNode \| (values: DatePickerRenderProps) => ReactNode` | - | Composed content or render function. |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, DatePickerRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+| `name` | `string` | - | Form field name |
+
+### Composition Parts
+
+| Component | Description |
+|-----------|-------------|
+| `DatePicker.Root` | Root date picker container and state owner. |
+| `DatePicker.Trigger` | Trigger button, usually rendered inside `DateField.Suffix`. |
+| `DatePicker.TriggerIndicator` | Indicator slot with default calendar icon. |
+| `DatePicker.Popover` | Popover wrapper for `Calendar` content. |
+
+### Related packages
+- [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) — date types (`CalendarDate`, `CalendarDateTime`, `ZonedDateTime`) and utilities used by all date components
+- [`I18nProvider`](https://react-aria.adobe.com/I18nProvider) — override locale for a subtree
+- [`useLocale`](https://react-aria.adobe.com/useLocale) — read the current locale and layout direction
 
 ## Related Components
 

@@ -163,7 +163,7 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 ### Not yet ported
 
 - Gravity UI / Iconify icons are not dependencies. File-action examples keep `Label`, `Description`, and `Kbd`. Controlled selection and the custom indicator use a text checkmark in the `ItemIndicator` slot.
-- `headingHeight`, `estimatedHeadingHeight`, and `loaderHeight` are official `ListLayout` options this virtualization example does not use, and they are not implemented. `dropIndicatorThickness` is not implemented on `ListLayout`. Table row reorder reads it from `TableLayout`.
+- `headingHeight` (or `estimatedHeadingHeight`) sets the height of a `Header` inside a `ListLayout` virtualizer. `loaderHeight` sets `ListBox.LoadMoreItem` height there. Both fall back to the resolved row height. The item window stays a flat row list and does not interleave section headers the way React Aria's layout does. `dropIndicatorThickness` is not read: ListBox has no drop indicator. Table row reorder reads that option from `TableLayout`.
 
 ## API Reference
 
@@ -206,6 +206,8 @@ Render props: `isSelected`, `isFocused`, `isDisabled`, `isPressed`.
 | `rowHeight` | `number` | `48` | Fixed row height in px. `estimatedRowHeight` fills this in when `rowHeight` is omitted |
 | `gap` | `number` | `0` | Gap between items, added to the row stride |
 | `padding` | `number` | `0` | Padding around the list |
+| `headingHeight` | `number` | row height | `Header` height inside this virtualizer. `estimatedHeadingHeight` is used when `headingHeight` is omitted |
+| `loaderHeight` | `number` | row height | `ListBox.LoadMoreItem` height inside this virtualizer |
 
 ## Accessibility
 

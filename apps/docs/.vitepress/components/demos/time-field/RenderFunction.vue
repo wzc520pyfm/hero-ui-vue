@@ -2,8 +2,8 @@
 import { Label, TimeField } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <!-- Official render keeps the default div and adds data-custom. TimeField has no `as` prop. -->
-  <TimeField class="w-[256px]" name="time" data-custom="foo">
+  <!-- Official render maps to `as` plus data-custom. The default element stays a div. -->
+  <TimeField as="div" class="w-[256px]" name="time" data-custom="foo">
     <Label>Time</Label>
     <TimeField.Group><TimeField.Input v-slot="{ segment }">
           <TimeField.Segment :segment="segment" />

@@ -7,7 +7,7 @@ description: 组合框将文本输入与列表框结合，允许用户过滤选�
 
 <Demo name="combo-box/BasicZh" />
 
-## 解剖结构
+## 组件结构
 
 ```tsx
 import { ComboBox, Description, Input, Label, ListBox } from "@hero-ui-vue/vue";
@@ -142,7 +142,7 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 
 <Demo name="combo-box/MultipleSelectionZh" />
 
-### 在 Surface 中使用
+### 表面样式
 
 当组合框放在[Surface](/zh/vue/components/surface)内时，使用 `variant="secondary"` 应用适合表面背景的较低强调样式。
 
@@ -182,6 +182,130 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/combo-box)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
 :::
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+
+### CSS 类
+
+ComboBox 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/combo-box.css)）：
+
+#### 基础类 [!toc]
+- `.combo-box` - ComboBox 根容器
+- `.combo-box__input-group` - 输入框与触发按钮的容器
+- `.combo-box__value` - 已选值的展示区域（用于多选）
+- `.combo-box__trigger` - 打开 Popover 的按钮
+- `.combo-box__popover` - Popover 容器
+
+#### 状态类 [!toc]
+- `.combo-box[data-invalid="true"]` - 无效状态
+- `.combo-box[data-disabled="true"]` - 禁用状态
+- `.combo-box__trigger[data-focus-visible="true"]` - 触发器聚焦
+- `.combo-box__trigger[data-disabled="true"]` - 触发器禁用
+- `.combo-box__trigger[data-open="true"]` - 展开状态
+
+### 交互状态
+
+组件同时支持 CSS 伪类与 data 属性：
+
+- **Hover**：触发器上 `:hover` 或 `[data-hovered="true"]`
+- **Focus**：触发器上 `:focus-visible` 或 `[data-focus-visible="true"]`
+- **Disabled**：ComboBox 上 `:disabled` 或 `[data-disabled="true"]`
+- **Open**：触发器上 `[data-open="true"]`
+
+## API 参考
+
+### ComboBox
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `inputValue` | `string` | - | 当前输入值（受控） |
+| `defaultInputValue` | `string` | - | 默认输入值（非受控） |
+| `@input-change` | `(value: string) => void` | - | 输入值变化时的回调 |
+| `selectionMode` | `"single" \| "multiple"` | `"single"` | 启用单选还是多选 |
+| `selectedKey` | `Key \| null` | - | 当前选中的 key（受控，单选） |
+| `defaultSelectedKey` | `Key \| null` | - | 默认选中的 key（非受控，单选） |
+| `@selection-change` | `(key: Key \| null) => void` | - | 选中变化时的回调（单选） |
+| `value` | `Key \| null \| Key[]` | - | 当前选中的 key（受控）。当 `selectionMode="multiple"` 时为 `Key[]` |
+| `defaultValue` | `Key \| null \| Key[]` | - | 初始选中的 key（非受控）。当 `selectionMode="multiple"` 时为 `Key[]` |
+| `@change` | `(value: Key \| null \| Key[]) => void` | - | 选中变化时的回调 |
+| `disabledKeys` | `Iterable<Key>` | - | 禁用项的 key |
+| `defaultFilter` | `(text: string, inputValue: string) => boolean` | - | 用于过滤 items 的自定义过滤函数 |
+| `isDisabled` | `boolean` | - | 是否禁用 ComboBox |
+| `isReadOnly` | `boolean` | - | 输入是否可选中但不可由用户更改 |
+| `isRequired` | `boolean` | - | 是否必填 |
+| `isInvalid` | `boolean` | - | ComboBox 的值是否无效 |
+| `validate` | `(value: ComboBoxValidationValue) => ValidationError \| true \| null \| undefined` | - | 若给定值无效则返回错误信息的函数。当 `validationBehavior="native"` 时，提交表单会向用户展示校验错误；实时校验请改用 `isInvalid` prop |
+| `validationBehavior` | `"native" \| "aria"` | `"native"` | 使用原生 HTML 表单校验在值缺失或无效时阻止提交，还是通过 ARIA 将字段标记为必填或无效 |
+| `formValue` | `"text" \| "key"` | `"key"` | 在 HTML 表单提交时提交选中项的文本还是 key。当 `allowsCustomValue` 为 `true` 时该选项不适用，始终提交文本 |
+| `autoComplete` | `string` | - | 自动完成行为类型 |
+| `allowsCustomValue` | `boolean` | - | 是否允许不在列表中的自定义值 |
+| `allowsEmptyCollection` | `boolean` | - | 是否允许空集合 |
+| `menuTrigger` | `"focus" \| "input" \| "manual"` | `"focus"` | 展示 ComboBox 菜单所需的交互 |
+| `fullWidth` | `boolean` | `false` | ComboBox 是否占满容器宽度 |
+| `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体。`primary` 为默认带阴影样式；`secondary` 为低强调无阴影，适用于 Surface 内 |
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode \| RenderFunction` | - | ComboBox 内容或 render 函数 |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ComboBoxRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+| `name` | `string` | - | 表单字段名 |
+
+### ComboBox.InputGroup
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode` | - | InputGroup 内容 |
+
+### ComboBox.Value
+
+渲染 ComboBox 已选中的值，若未选中任何值则渲染占位符。默认情况下，已选项以逗号分隔的列表形式渲染。可使用 render 函数自定义（例如以标签形式展示）。
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `placeholder` | `ReactNode` | - | 未选中任何项时展示的值 |
+| `class` | `string \| (values: ComboBoxValueRenderProps) => string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode \| (values: ComboBoxValueRenderProps) => ReactNode` | - | 自定义已选值的 render 函数 |
+
+### ComboBox.Trigger
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode` | - | 自定义触发器内容 |
+
+### ComboBox.Popover
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `placement` | `"bottom" \| "bottom left" \| "bottom right" \| "bottom start" \| "bottom end" \| "top" \| "top left" \| "top right" \| "top start" \| "top end" \| "left" \| "left top" \| "left bottom" \| "start" \| "start top" \| "start bottom" \| "right" \| "right top" \| "right bottom" \| "end" \| "end top" \| "end bottom"` | `"bottom"` | 相对于触发器的 Popover 位置 |
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode` | - | 子内容 |
+
+### Render Props
+
+对 ComboBox 使用 render 函数时，会传入以下值：
+
+| Prop | 类型 | 描述 |
+|------|------|------|
+| `inputValue` | `string` | 当前输入值 |
+| `selectedKey` | `Key \| null` | 当前选中的 key |
+
+## 无障碍
+
+ComboBox 实现 ARIA ComboBox 模式，并提供：
+
+- 完整键盘导航
+- 选择与输入变化时的屏幕阅读器播报
+- 合理的焦点管理
+- 禁用状态支持
+- 输入过滤（typeahead）式搜索
+- 与 HTML 表单的集成
+- 自定义值支持
+
+更多信息见 [React Aria ComboBox 文档](https://react-spectrum.adobe.com/react-aria/ComboBox.html)。
+
+下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`items`、`form`、`autoFocus`、`shouldFocusWrap`、`state`、`selectedItem`。
 
 ## Vue API 映射
 

@@ -159,4 +159,20 @@ describe("DateRangePicker", () => {
     expect(value.value?.end.day).toBe(12);
     expect(document.querySelector("[data-slot='date-range-picker-popover']")?.getAttribute("data-exiting")).toBe("true");
   });
+
+  it("maps official render to as without leaking the prop", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(DateRangePicker, { as: "section", "data-custom": "range" }, () => "Range");
+        },
+      }),
+    );
+    const root = wrapper.get("[data-slot='date-range-picker']");
+    expect(root.element.tagName).toBe("SECTION");
+    expect(root.attributes("data-custom")).toBe("range");
+    expect(root.attributes("as")).toBeUndefined();
+    wrapper.unmount();
+  });
 });

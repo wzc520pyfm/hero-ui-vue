@@ -88,10 +88,97 @@ To customize the ColorSlider component classes, you can use the `@layer componen
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-slider.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-slider.css))
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.color-slider`, `.color-slider__output`, `.color-slider__track`, `.color-slider__thumb`
-- `--track-start-color`, `--track-end-color`
+### CSS Classes
+
+The ColorSlider component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-slider.css)):
+
+#### Base Classes [!toc]
+- `.color-slider` - Base slider container
+- `.color-slider__output` - Output element displaying current value
+- `.color-slider__track` - Track element with color gradient
+- `.color-slider__thumb` - Thumb element showing current color
+
+#### State Classes [!toc]
+- `.color-slider[data-disabled="true"]` - Disabled slider state
+- `.color-slider[data-orientation="vertical"]` - Vertical orientation
+- `.color-slider__thumb[data-dragging="true"]` - Thumb being dragged
+- `.color-slider__thumb[data-focus-visible="true"]` - Thumb keyboard focused
+- `.color-slider__thumb[data-disabled="true"]` - Disabled thumb state
+
+### Interactive States
+
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Hover**: `:hover` or `[data-hovered="true"]` on thumb
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` on thumb
+- **Dragging**: `[data-dragging="true"]` on thumb
+- **Disabled**: `:disabled` or `[data-disabled="true"]` on slider or thumb
+
+## API Reference
+
+### ColorSlider
+
+Inherits from [React Aria ColorSlider](https://react-spectrum.adobe.com/react-aria/ColorSlider.html).
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `channel` | `ColorChannel` | - | The color channel that the slider manipulates (hue, saturation, lightness, brightness, alpha, red, green, blue) |
+| `colorSpace` | `ColorSpace` | - | The color space (hsl, hsb, rgb). Defaults to the color space of the value |
+| `value` | `string \| Color` | - | The current color value (controlled) |
+| `defaultValue` | `string \| Color` | - | The default color value (uncontrolled) |
+| `@change` | `(value: Color) => void` | - | Handler called when the value changes during dragging |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The orientation of the slider |
+| `isDisabled` | `boolean` | - | Whether the slider is disabled |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode \| RenderFunction` | - | Slider content or render function |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSliderRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+### ColorSlider.Output
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode \| RenderFunction` | - | Output content or render function |
+
+### ColorSlider.Track
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode \| RenderFunction` | - | Track content or render function |
+
+### ColorSlider.Thumb
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode \| RenderFunction` | - | Thumb content or render function |
+
+### Render Props
+
+When using render functions, these values are provided:
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `orientation` | `"horizontal" \| "vertical"` | The orientation of the slider |
+| `isDisabled` | `boolean` | Whether the slider is disabled |
+
+## Accessibility
+
+The ColorSlider component implements the ARIA slider pattern and provides:
+
+- Full keyboard navigation support (Arrow keys, Home, End, Page Up/Down)
+- Screen reader announcements for value changes
+- Proper focus management
+- Support for disabled states
+- HTML form integration via hidden input elements
+- Internationalization support with locale-aware value formatting
+
+For more information, see the [React Aria ColorSlider documentation](https://react-spectrum.adobe.com/react-aria/ColorSlider.html).
+
+These official rows are omitted because the Vue public API does not expose that prop, event, or part: `onChangeEnd`, `aria-label`, `style`, `state`, `color`.
 
 ## Related Components
 

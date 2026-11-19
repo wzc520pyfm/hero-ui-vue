@@ -70,11 +70,11 @@ export default () => (
 
 <Demo name="pagination/DisabledZh" />
 
-### 简易（上一页 / 下一页）
+### 简化（上一页 / 下一页）
 
 <Demo name="pagination/SimplePrevNextZh" />
 
-### 受控
+### 受控组件
 
 <Demo name="pagination/ControlledZh" />
 

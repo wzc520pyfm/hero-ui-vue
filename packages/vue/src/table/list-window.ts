@@ -3,6 +3,16 @@ export const DEFAULT_LIST_ROW_HEIGHT = 48;
 export type ListLayoutOptions = {
   rowHeight?: number;
   estimatedRowHeight?: number;
+  /**
+   * Fixed height of a section `Header` inside a `ListLayout` virtualizer.
+   * `estimatedHeadingHeight` is used when `headingHeight` is omitted.
+   * Both fall back to the resolved row height. The item window stays a flat
+   * row list: section headers are not interleaved into the item stride.
+   */
+  headingHeight?: number;
+  estimatedHeadingHeight?: number;
+  /** Height of `ListBox.LoadMoreItem` inside a `ListLayout` virtualizer. */
+  loaderHeight?: number;
   padding?: number;
   gap?: number;
 };
@@ -19,8 +29,11 @@ export type ListVirtualWindow = {
 
 /** Resolve documented ListLayout options. `estimatedRowHeight` fills in a missing `rowHeight`. */
 export function resolveListLayoutOptions(options: ListLayoutOptions = {}) {
+  const rowHeight = options.rowHeight ?? options.estimatedRowHeight ?? DEFAULT_LIST_ROW_HEIGHT;
   return {
-    rowHeight: options.rowHeight ?? options.estimatedRowHeight ?? DEFAULT_LIST_ROW_HEIGHT,
+    rowHeight,
+    headingHeight: options.headingHeight ?? options.estimatedHeadingHeight ?? rowHeight,
+    loaderHeight: options.loaderHeight ?? rowHeight,
     padding: options.padding ?? 0,
     gap: options.gap ?? 0,
   };

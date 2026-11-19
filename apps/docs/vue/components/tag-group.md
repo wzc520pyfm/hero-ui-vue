@@ -75,7 +75,7 @@ export default () => (
 
 ### Render Function
 
-Official `render` keeps the default `div` and adds `data-custom`. TagGroup has no `as` prop, so the attribute falls through.
+Official `render` maps to `as` on TagGroup (default `div`) plus `data-custom`.
 
 <Demo name="tag-group/RenderFunction" />
 
@@ -112,16 +112,47 @@ To customize the TagGroup component classes, you can use the `@layer components`
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
-([tag-group.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tag-group.css), [tag.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tag.css))
+The TagGroup component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tag-group.css) and [tag.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tag.css)):
 
-- `.tag-group`, `.tag-group__list`, `.tag`, `.tag__remove-button`
-- Size: `.tag--sm`, `.tag--md`, `.tag--lg`
-- Variant: `.tag--default`, `.tag--surface`
-- States: `[data-selected]`, `[data-disabled]`, `[data-hovered]`, `[data-pressed]`, `[data-focus-visible]`
+#### Base Classes [!toc]
+- `.tag-group` - Base tag group container
+- `.tag-group__list` - Container for the list of tags
+- `.tag` - Base tag styles
+- `.tag__remove-button` - Remove button trigger
+
+#### Slot Classes [!toc]
+- `.tag-group [slot="description"]` - Description slot styles
+- `.tag-group [slot="errorMessage"]` - ErrorMessage slot styles
+
+#### Size Classes [!toc]
+- `.tag--sm` - Small size tag
+- `.tag--md` - Medium size tag (default)
+- `.tag--lg` - Large size tag
+
+#### Variant Classes [!toc]
+- `.tag--default` - Default variant
+- `.tag--surface` - Surface variant with surface background
+
+#### State Classes [!toc]
+- `.tag[data-selected="true"]` - Selected tag state
+- `.tag[data-disabled="true"]` - Disabled tag state
+- `.tag[data-hovered="true"]` - Hovered tag state
+- `.tag[data-pressed="true"]` - Pressed tag state
+- `.tag[data-focus-visible="true"]` - Focused tag state (keyboard focus)
+
+### Interactive States
+
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Hover**: `:hover` or `[data-hovered="true"]` on tag
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` on tag
+- **Pressed**: `:active` or `[data-pressed="true"]` on tag
+- **Selected**: `[data-selected="true"]` or `[aria-selected="true"]` on tag
+- **Disabled**: `:disabled` or `[data-disabled="true"]` on tag
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/tag-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -142,19 +173,113 @@ Providing `onRemove` / `@remove` auto-renders `Tag.RemoveButton` when a custom o
 
 ## API Reference
 
+`Tag` accepts `id`, `textValue`, and `isDisabled`. `Tag.RemoveButton` is `CloseButton` with `slot="remove"` and inherits size/variant from the group.
+
 ### TagGroup
 
 | Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `selectionMode` | `"none" \| "single" \| "multiple"` | `"none"` | Selection behavior |
-| `selectedKeys` / `defaultSelectedKeys` | `"all" \| Set<Key>` | - | `v-model:selected-keys` |
-| `disabledKeys` | `Iterable<Key>` | - | Disabled tag keys |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Inherited by tags |
-| `variant` | `"default" \| "surface"` | `"default"` | Inherited by tags |
+|------|------|---------|-------------|
+| `selectionMode` | `"none" \| "single" \| "multiple"` | `"none"` | The type of selection that is allowed |
+| `selectedKeys` | `Selection` | - | The currently selected keys (controlled) |
+| `defaultSelectedKeys` | `Selection` | - | The initial selected keys (uncontrolled) |
+| `@selection-change` | `(keys: Selection) => void` | - | Handler called when the selection changes |
+| `disabledKeys` | `Iterable<Key>` | - | Keys of disabled tags |
+| `isDisabled` | `boolean` | - | Whether the tag group is disabled |
+| `@remove` | `(keys: Set<Key>) => void` | - | Handler called when tags are removed |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size of the tags in the group |
+| `variant` | `"default" \| "surface"` | `"default"` | Visual variant of the tags |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode \| RenderFunction` | - | TagGroup content or render function |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, undefined>` | - | Overrides the default DOM element with a custom render function.|
 
-### Tag / Tag.RemoveButton
+### TagGroup.List
 
-`Tag` accepts `id`, `textValue`, and `isDisabled`. `Tag.RemoveButton` is `CloseButton` with `slot="remove"` and inherits size/variant from the group.
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `items` | `Iterable<T>` | - | The items to display in the tag list |
+| `renderEmptyState` | `() => ReactNode` | - | Function to render when the list is empty |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode \| RenderFunction` | - | TagList content or render function |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TagListRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+### Tag
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `id` | `Key` | - | The unique identifier for the tag |
+| `textValue` | `string` | - | A string representation of the tag's content, used for accessibility |
+| `isDisabled` | `boolean` | - | Whether the tag is disabled |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode \| RenderFunction` | - | Tag content or render function |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TagRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+**Note**: `size`, `variant` are inherited from the parent `TagGroup` component and cannot be set directly on individual `Tag` components.
+
+### Tag.RemoveButton
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `ReactNode` | - | Custom remove button content (defaults to close icon) |
+
+**Note**: The `Tag.RemoveButton` component supports customization similar to `SearchField.ClearButton`. When `onRemove` is provided to `TagGroup`:
+
+- **Auto-rendering**: If no custom `Tag.RemoveButton` is included in the `Tag` children, a default remove button is automatically rendered.
+- **Custom button**: If a custom `Tag.RemoveButton` is provided as a child of `Tag`, it will be used instead of the auto-rendered button.
+- **Custom icon**: You can pass custom content (like icons) to `Tag.RemoveButton` children to customize the appearance.
+
+**Example - Auto-rendered (default)**:
+```tsx
+<TagGroup onRemove={handleRemove}>
+  <TagGroup.List>
+    <Tag id="news">News</Tag>
+    {/* Remove button is automatically rendered */}
+  </TagGroup.List>
+</TagGroup>
+```
+
+**Example - Custom RemoveButton with icon**:
+```tsx
+<TagGroup onRemove={handleRemove}>
+  <TagGroup.List>
+    <Tag id="news">
+      News
+      <Tag.RemoveButton>
+        <CustomIcon />
+      </Tag.RemoveButton>
+    </Tag>
+  </TagGroup.List>
+</TagGroup>
+```
+
+**Example - Custom RemoveButton in render props**:
+```tsx
+<Tag id="news">
+  {(renderProps) => (
+    <>
+      News
+      {!!renderProps.allowsRemoving && (
+        <Tag.RemoveButton>
+          <CustomIcon />
+        </Tag.RemoveButton>
+      )}
+    </>
+  )}
+</Tag>
+```
+
+### Render Props
+
+When using render functions with TagGroup.List, these values are provided:
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `isSelected` | `boolean` | Whether the tag is selected |
+| `isDisabled` | `boolean` | Whether the tag is disabled |
+| `isHovered` | `boolean` | Whether the tag is hovered |
+| `isPressed` | `boolean` | Whether the tag is pressed |
+| `isFocused` | `boolean` | Whether the tag is focused |
+| `isFocusVisible` | `boolean` | Whether the tag has keyboard focus |
 
 ## Related Components
 

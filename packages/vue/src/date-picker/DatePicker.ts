@@ -84,6 +84,8 @@ const DatePickerRoot = defineComponent({
     isRequired: { type: Boolean, default: false },
     isInvalid: { type: Boolean as PropType<boolean | undefined>, default: undefined },
     name: { type: String, default: undefined },
+    /** Vue stand-in for official `render={(props) => <div {...props} />}`. */
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
     fullWidth: { type: Boolean, default: false },
     validationBehavior: { type: String as PropType<ValidationBehavior>, default: undefined },
   },
@@ -169,7 +171,7 @@ const DatePickerRoot = defineComponent({
 
     return () =>
       h(
-        "div",
+        props.as as string,
         {
           ...omitClass(attrs as Record<string, unknown>),
           class: pickerSlots.base({ class: normalizeClass(attrs.class) }),

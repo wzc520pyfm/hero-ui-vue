@@ -117,4 +117,20 @@ describe("TagGroup", () => {
     expect(removed).toEqual(["news"]);
     wrapper.unmount();
   });
+
+  it("maps official render to as without leaking the prop", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(TagGroup, { as: "section", "data-custom": "tags", "aria-label": "Tags" }, () => "Tags");
+        },
+      }),
+    );
+    const root = wrapper.get("[data-slot='tag-group']");
+    expect(root.element.tagName).toBe("SECTION");
+    expect(root.attributes("data-custom")).toBe("tags");
+    expect(root.attributes("as")).toBeUndefined();
+    wrapper.unmount();
+  });
 });

@@ -9,8 +9,8 @@ import {
   type DateValue,
 } from "@internationalized/date";
 import { defaultLocale } from "../calendar-core/utils";
+import { dateSegmentPlaceholder } from "./placeholders";
 import {
-  PLACEHOLDERS,
   type DateFieldKind,
   type DateOrTimeValue,
   type DateSegment,
@@ -180,11 +180,14 @@ export function buildSegments(options: {
         (options.value == null && (draft === undefined || draft === null)) || draft === null;
       let value = options.value ? getFieldValue(options.value, type, hourCycle) : undefined;
       if (draft !== undefined && draft !== null) value = draft;
+      const placeholder = editable
+        ? dateSegmentPlaceholder(type, part.value, locale)
+        : undefined;
       let text = part.value;
       if (type === "dayPeriod") {
-        text = isPlaceholder ? PLACEHOLDERS.dayPeriod : (value === 1 ? "PM" : "AM");
+        text = part.value;
       } else if (editable && isPlaceholder) {
-        text = PLACEHOLDERS[type] ?? part.value;
+        text = placeholder ?? part.value;
       } else if (editable && value != null) {
         const pad = type === "year" ? 4 : type === "hour" && options.shouldForceLeadingZeros ? 2 : type === "minute" || type === "second" || (options.shouldForceLeadingZeros && (type === "month" || type === "day" || type === "hour")) ? 2 : 0;
         text = pad ? String(value).padStart(pad, "0") : String(value);
@@ -196,7 +199,7 @@ export function buildSegments(options: {
         ...limits,
         isPlaceholder: editable ? isPlaceholder : false,
         isEditable: editable,
-        placeholder: PLACEHOLDERS[type],
+        placeholder,
       } satisfies DateSegment;
     })
     .filter((item): item is DateSegment => Boolean(item) && (item.type !== "literal" || item.text.length > 0));

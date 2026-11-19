@@ -16,7 +16,7 @@ description: Slider 允许用户在范围内选择一个或多个值。
 | 官方 React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange` / `onChangeEnd` | `v-model` + `@change` / `@change-end` |
-| `formatOptions` + locale | `locale` + `Intl.NumberFormat`；方向读 `document.dir`；尚未移植 I18nProvider |
+| `formatOptions` + locale | `locale` 或 `I18nProvider`，再用 `Intl.NumberFormat`；方向读 `document.dir` |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
 | `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |

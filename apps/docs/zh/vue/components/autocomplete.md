@@ -7,7 +7,7 @@ description: 自动完成是可搜索的选择器，会从列表中过滤选项
 
 <Demo name="autocomplete/BasicZh" />
 
-## 解剖结构
+## 组件结构
 
 ```tsx
 import { Autocomplete, Label, ListBox, SearchField } from "@hero-ui-vue/vue";
@@ -46,7 +46,7 @@ export default () => (
 
 <Demo name="autocomplete/VariantsZh" />
 
-### 全宽
+### 宽度充满
 
 <Demo name="autocomplete/FullWidthZh" />
 
@@ -62,17 +62,17 @@ export default () => (
 
 <Demo name="autocomplete/DisabledZh" />
 
-### 禁用选项
+### 含禁用选项
 
 <Demo name="autocomplete/DisabledOptions" />
 
-### 允许空集合
+### 允许空选项
 
 `allowsEmptyCollection` 让列表为空时字段仍然可用。在 `ListBox` 的 `#empty` 插槽里渲染公开的 `EmptyState`（对应 React 的 `renderEmptyState`）。
 
 <Demo name="autocomplete/AllowsEmpty" />
 
-### 分组
+### 分组选项
 
 <Demo name="autocomplete/Sections" />
 
@@ -82,7 +82,7 @@ export default () => (
 
 多选时，单独的 `Autocomplete.Value` 会用所选项目的 `textValue` 拼接显示。作用域插槽还提供 `selectedText`、`defaultChildren`、`isPlaceholder` 与 `selectedItems`。
 
-### 受控
+### 受控组件
 
 <Demo name="autocomplete/ControlledZh" />
 
@@ -90,7 +90,7 @@ export default () => (
 
 <Demo name="autocomplete/ControlledMultipleZh" />
 
-### 受控打开
+### 受控展开状态
 
 <Demo name="autocomplete/ControlledOpen" />
 
@@ -159,6 +159,169 @@ Autocomplete 通过 `Virtualizer` 支持虚拟化，只渲染视口内的行。�
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/autocomplete)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
 :::
+
+## 样式参考
+
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
+
+### CSS 类
+
+Autocomplete 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/autocomplete.css)）：
+
+#### 基础类 [!toc]
+
+- `.autocomplete` - 自动完成根容器
+- `.autocomplete__trigger` - 触发自动完成的按钮
+- `.autocomplete__value` - 显示的值或占位符
+- `.autocomplete__clear-button` - 清除已选值的按钮
+- `.autocomplete__indicator` - 下拉指示图标
+- `.autocomplete__popover` - 弹出层容器
+- `.autocomplete__filter` - 过滤包装器
+
+#### 变体类 [!toc]
+
+- `.autocomplete--primary` - 带阴影的主变体（默认）
+- `.autocomplete--secondary` - 无阴影的次变体，适用于 Surface 内
+
+#### 状态类 [!toc]
+
+- `.autocomplete[data-invalid="true"]` - 无效状态
+- `.autocomplete__trigger[data-focus-visible="true"]` - 触发器聚焦状态
+- `.autocomplete__trigger[data-disabled="true"]` - 触发器禁用状态
+- `.autocomplete__value[data-placeholder="true"]` - 占位符状态
+- `.autocomplete__clear-button[data-empty="true"]` - 无选择时隐藏清除按钮
+- `.autocomplete__indicator[data-open="true"]` - 打开时的指示器状态
+
+### 交互状态
+
+组件同时支持 CSS 伪类与 data 属性：
+
+- **Hover**：触发器上的 `:hover` 或 `[data-hovered="true"]`
+- **Focus**：触发器上的 `:focus-visible` 或 `[data-focus-visible="true"]`
+- **Disabled**：Autocomplete 上的 `:disabled` 或 `[data-disabled="true"]`
+- **Open**：指示器上的 `[data-open="true"]`
+
+## API 参考
+
+### Autocomplete
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `placeholder` | `string` | `'Select an item'` | 为空时显示的占位文本 |
+| `selectionMode` | `"single" \| "multiple"` | `"single"` | 启用单选或多选 |
+| `allowsEmptyCollection` | `boolean` | `false` | 是否允许空集合；为 true 时无选项也可使用 |
+| `isOpen` | `boolean` | - | 弹出层打开状态（受控） |
+| `defaultOpen` | `boolean` | - | 弹出层默认打开状态（非受控） |
+| `@open-change` | `(isOpen: boolean) => void` | - | 打开状态变化时的回调 |
+| `disabledKeys` | `Iterable<Key>` | - | 禁用项的 key |
+| `isDisabled` | `boolean` | - | 是否禁用 |
+| `value` | `Key \| Key[] \| null` | - | 当前值（受控） |
+| `defaultValue` | `Key \| Key[] \| null` | - | 默认值（非受控） |
+| `@change` | `(value: Key \| Key[] \| null) => void` | - | 值变化时的回调 |
+| `isRequired` | `boolean` | - | 是否必填 |
+| `isInvalid` | `boolean` | - | 值是否无效 |
+| `fullWidth` | `boolean` | `false` | 是否占满容器宽度 |
+| `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体。`primary` 为默认带阴影样式；`secondary` 为低强调无阴影，适用于 Surface 内 |
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode \| RenderFunction` | - | 内容或 render 函数 |
+| `name` | `string` | - | 表单字段名 |
+
+### Autocomplete.Trigger
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode \| RenderFunction` | - | 触发器内容或 render 函数 |
+
+### Autocomplete.Value
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode \| RenderFunction` | - | 值内容或 render 函数 |
+
+### Autocomplete.Indicator
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode` | - | 自定义指示器内容 |
+
+### Autocomplete.ClearButton
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+
+### Autocomplete.Popover
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `placement` | `"bottom" \| "bottom left" \| "bottom right" \| "bottom start" \| "bottom end" \| "top" \| "top left" \| "top right" \| "top start" \| "top end" \| "left" \| "left top" \| "left bottom" \| "start" \| "start top" \| "start bottom" \| "right" \| "right top" \| "right bottom" \| "end" \| "end top" \| "end bottom"` | `"bottom"` | 弹出层相对触发器的位置 |
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode` | - | 子内容 |
+
+### Autocomplete.Filter
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `filter` | `(text: string, input: string) => boolean` | - | 自定义过滤函数 |
+| `inputValue` | `string` | - | 受控输入值 |
+| `@input-change` | `(value: string) => void` | - | 输入值变化时的回调 |
+| `default slot` | `ReactNode` | - | 过滤内容（SearchField 与 ListBox） |
+
+### useFilter Hook
+
+React Aria 的 `useFilter` hook 提供自动完成过滤函数。
+
+```tsx
+import {useFilter} from "@heroui/react";
+
+const {contains} = useFilter({sensitivity: "base"});
+
+<Autocomplete.Filter filter={contains}>
+  <SearchField>...</SearchField>
+  <ListBox>...</ListBox>
+</Autocomplete.Filter>
+```
+
+**Options:**
+
+| Option | 类型 | 默认值 | 描述 |
+|--------|------|--------|------|
+| `sensitivity` | `"base" \| "accent" \| "case" \| "variant"` | `"base"` | 匹配的 locale 敏感度 |
+
+**Returns:**
+
+| Function | 类型 | 描述 |
+|----------|------|------|
+| `contains` | `(string: string, substring: string) => boolean` | 判断字符串是否包含子串 |
+| `startsWith` | `(string: string, substring: string) => boolean` | 判断字符串是否以子串开头 |
+| `endsWith` | `(string: string, substring: string) => boolean` | 判断字符串是否以子串结尾 |
+
+### Render Props
+
+使用 Autocomplete.Value 的 render 函数时，提供以下值：
+
+| Prop | 类型 | 描述 |
+| --- | --- | --- |
+| `state` | `SelectState` | 自动完成的状态。如需获取选中的集合节点，请使用 `state.selectedItems` |
+| `selectedItems` | `(T \| null)[]` | 当前选中项的值 |
+
+## 无障碍
+
+Autocomplete 组件实现带过滤的 ARIA select 模式，提供：
+
+- 完整键盘导航支持
+- 选择变化的屏幕阅读器播报
+- 正确的焦点管理
+- 禁用状态支持
+- 带过滤的搜索功能
+- HTML 表单集成
+
+更多信息请参阅 [React Aria Select 文档](https://react-spectrum.adobe.com/react-aria/Select.html)。
+
+下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`onClick`、`ref`、`defaultChildren`、`isPlaceholder`、`selectedText`。
 
 ## Vue API 映射
 

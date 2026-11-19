@@ -177,9 +177,17 @@ Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 | `isExpanded` | `boolean` | - | 受控展开状态（`v-model:is-expanded`） |
 | `class` | `string` | - | 附加 CSS 类 |
 
-### Accordion.Trigger / Panel / Body / Indicator / Heading
+### Accordion.Trigger
 
-`Trigger` 支持 `@press` 与 `isDisabled`。`Indicator` 可通过默认插槽传入自定义图标（会带上 `data-expanded` 与官方旋转样式）。
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 CSS 类 |
+| `isDisabled` | `boolean` | - | 是否禁用触发器 |
+| `@press` | `(e: PressEvent) => void` | - | 额外的按下事件处理函数 |
+
+### Accordion.Panel / Accordion.Body / Accordion.Indicator / Accordion.Heading
+
+这些部件接受 `class` 和默认插槽。`Indicator` 可通过默认插槽传入自定义图标（会带上 `data-expanded` 与官方旋转样式）。
 
 ## 相关组件
 

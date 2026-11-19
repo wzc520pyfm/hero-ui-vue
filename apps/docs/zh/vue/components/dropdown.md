@@ -298,6 +298,7 @@ Dropdown 使用 Menu、MenuItem 与 MenuSection 作为底层组件。以下类�
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `class` | `string` | - | 额外的 Tailwind CSS 类。 |
+| `type` | `"checkmark" \| "dot"` | `"checkmark"` | 指示器类型。 |
 | `default slot` | `ReactNode \| RenderFunction` | - | 自定义指示器内容或渲染函数。 |
 
 使用渲染函数时，会传入以下值：
@@ -342,7 +343,7 @@ Dropdown 组件实现 ARIA 菜单模式，并提供：
 
 更多信息见 [React Aria Menu 文档](https://react-spectrum.adobe.com/react-aria/Menu.html#menu)。
 
-下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`type`、`isSelected`、`isIndeterminate`。
+下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop：`isSelected`、`isIndeterminate`。`isSelected` 由 Item 与 ItemIndicator 的作用域插槽提供。`isIndeterminate` 只出现在 ItemIndicator 插槽中，并且始终为 `false`。
 
 ## Vue API 映射
 

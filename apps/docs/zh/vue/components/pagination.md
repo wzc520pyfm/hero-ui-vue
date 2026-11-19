@@ -160,20 +160,41 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | Prop | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | 分页控件的尺寸 |
-| `class` | `string` | - | 附加 CSS 类 |
+| `class` | `string` | - | 额外的 CSS 类 |
+
+### Pagination.Summary / Content / Item
+
+这些部件接受 `class` 和默认插槽。
 
 ### Pagination.Link
 
 | Prop | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
 | `isActive` | `boolean` | `false` | 是否为当前页 |
-| `isDisabled` | `boolean` | `false` | 是否禁用 |
-| `@press` | `(e: PressEvent) => void` | - | 按压处理 |
-| `class` | `string` | - | 附加 CSS 类 |
+| `isDisabled` | `boolean` | `false` | 是否禁用链接 |
+| `@press` | `(e: PressEvent) => void` | - | 按下事件处理函数 |
+| `class` | `string` | - | 额外的 CSS 类 |
 
-### Pagination.Previous / Next
+### Pagination.Previous / Pagination.Next
 
-与 `Link` 一样使用 `@press` 与 `isDisabled`。`PreviousIcon` / `NextIcon` 可通过默认插槽替换箭头。`Ellipsis` 带有 `aria-hidden="true"`。
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `isDisabled` | `boolean` | `false` | 是否禁用按钮 |
+| `@press` | `(e: PressEvent) => void` | - | 按下事件处理函数 |
+| `class` | `string` | - | 额外的 CSS 类 |
+
+### Pagination.PreviousIcon / Pagination.NextIcon
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 CSS 类 |
+| 默认插槽 | `VNode` | 默认 chevron | 用于替换默认 chevron 的自定义图标 |
+
+### Pagination.Ellipsis
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 CSS 类 |
 
 ## 说明
 
@@ -181,12 +202,13 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 
 ## 无障碍
 
-- 语义化 `nav`，带有 `aria-label="pagination"` 与 `role="navigation"`
-- 当前页通过 `aria-current="page"` 标识
-- 可用 Tab 在交互元素间移动焦点
-- 键盘聚焦环使用 `:focus-visible`
-- 省略号带有 `aria-hidden="true"`
-- 禁用状态通过 `isDisabled` / `aria-disabled` 暴露
+- 语义化 `<nav>` 元素，包含 `aria-label="pagination"` 与 `role="navigation"`
+- 通过在当前链接上使用 `aria-current="page"` 标示活动页
+- 通过 Tab 键在全部可交互元素间进行键盘导航
+- 在鼠标、触摸与键盘交互之间统一处理按下事件
+- 键盘导航时通过 `:focus-visible` 显示焦点环
+- 省略号使用 `aria-hidden="true"`，避免干扰屏幕阅读器
+- 通过 `isDisabled` 向辅助技术正确传达禁用状态
 
 ## 相关组件
 

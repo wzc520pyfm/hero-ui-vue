@@ -194,9 +194,23 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 
 Render props: `isSelected`, `isFocused`, `isDisabled`, `isPressed`.
 
-### ListBox.ItemIndicator / ListBox.Section
+### ListBox.ItemIndicator
 
-`ItemIndicator` shows a checkmark when the item is selected (`data-visible`). A custom slot replaces that icon. `Section` groups items (`role="group"`) and is typically headed by `Header`.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | Additional CSS classes |
+| default slot | render props | checkmark | Custom indicator content. Replaces the default icon |
+
+`ItemIndicator` shows the checkmark when the item is selected (`data-visible`). The slot receives `{ isSelected, isFocused, isDisabled, isPressed }`.
+
+### ListBox.Section
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | Additional CSS classes |
+| default slot | `VNode` | - | Section content, including `Header` and items |
+
+`Section` groups items (`role="group"`) and is typically headed by `Header`.
 
 ### Virtualizer / ListLayout
 

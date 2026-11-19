@@ -231,11 +231,11 @@ Sheet is designed for swipeable, snapping, and nested stacks. Drawer remains ava
 ## Accessibility
 
 - **Accessible name**: Label the dialog with `Sheet.Heading`, `aria-label`, or `aria-labelledby`.
-- **Focus management**: Opening moves focus into the sheet. Closing restores focus to the trigger; closing a nested sheet restores focus within its parent.
-- **Keyboard**: Tab / Shift+Tab move between controls. Escape closes when dismissal is enabled.
-- **Close controls**: `Sheet.Close` and `Sheet.CloseTrigger` stay usable when `isDismissable` is `false`.
-- **Scroll locking**: Page scrolling is locked while the modal is open. Nested sheets do not re-lock.
-- **Drag handle**: The handle is decorative to assistive technology.
+- **Focus management**: Opening moves focus into the sheet and contains it within the active modal. Closing restores focus to the trigger; closing a nested sheet restores focus within its parent.
+- **Keyboard**: Use `Tab` and `Shift+Tab` to move between controls. `Escape` closes the sheet when dismissal is enabled.
+- **Close controls**: `Sheet.Close` and `Sheet.CloseTrigger` support keyboard activation, including when `isDismissable` is `false`.
+- **Scroll locking**: Page scrolling is locked while the modal is open. Retained closed content does not keep the page locked. Nested sheets do not re-lock. This port does not set `[data-expanded]`, so `Sheet.Body` does not start scrolling after full expansion.
+- **Drag handle**: The handle is hidden from assistive technology and does not support keyboard dragging. Provide accessible close controls instead of relying solely on swipe gestures.
 
 ## Related Components
 

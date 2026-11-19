@@ -237,11 +237,13 @@ export const SheetBackdrop = defineComponent({
     );
     let unlock: (() => void) | undefined;
     watch(
-      present,
-      (isPresent) => {
+      () => controller.isOpen.value && ctx?.isNested.value !== true,
+      (shouldLock) => {
         unlock?.();
         unlock = undefined;
-        if (isPresent && !ctx?.isNested.value) unlock = lockBodyScroll();
+        // Lock only while this sheet is the open modal. Exit-animation DOM
+        // (`data-closed`) and nested sheets do not take another lock.
+        if (shouldLock) unlock = lockBodyScroll();
       },
       { immediate: true },
     );

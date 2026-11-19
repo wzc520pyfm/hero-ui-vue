@@ -326,8 +326,8 @@ All [MenuItem](https://react-spectrum.adobe.com/react-aria/Menu.html#menuitem) p
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `class` | `string` | - | Additional CSS classes |
-| `type` | `"checkmark" \| "dot"` | `"checkmark"` | Indicator glyph |
-| `default slot` | `ReactNode \| RenderFunction` | - | Custom indicator content or render function. Slot props: `isSelected`, `isIndeterminate` |
+| `type` | `"checkmark" \| "dot"` | `"checkmark"` | Type of indicator to display |
+| `default slot` | `ReactNode \| RenderFunction` | - | Custom indicator content or render function. Slot props: `isSelected`. `isIndeterminate` is always `false` |
 
 When using a render function, these values are provided:
 

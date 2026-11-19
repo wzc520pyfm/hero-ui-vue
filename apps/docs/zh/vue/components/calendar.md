@@ -127,7 +127,7 @@ export default () => (
 
 <Demo name="calendar/InternationalCalendarZh" />
 
-**注意：** 无论显示 locale 如何，`onChange` 事件始终返回与 `value` 或 `defaultValue` 相同历法系统的日期（未提供 value 时为公历）。这确保应用逻辑在单一历法系统下一致运行，同时仍以用户偏好的格式显示日期。
+**Note:** `onChange` 事件始终返回与 `value` 或 `defaultValue` 相同历法系统的日期（未提供 value 时为公历），无论显示 locale 如何。这确保应用逻辑在单一历法系统下一致运行，同时仍以用户偏好的格式显示日期。
 
 ## 自定义样式
 

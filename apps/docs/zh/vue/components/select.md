@@ -280,6 +280,7 @@ React 的 `render` 对应 `as`（默认 `"div"`）加上透传属性。`Select.V
 | ----------- | ------------------------- | ------ | ------------------------------- |
 | `class` | `string`                  | -      | 额外的 CSS 类。                 |
 | `default slot` | `ReactNode`               | -      | 自定义内容，替代默认图标。      |
+| `@click` | `(event: MouseEvent) => void` | -      | 点击清除控件时的事件处理函数。  |
 
 `Select.ClearButton` 渲染为 `span`，因此可以放在 `Select.Trigger`（button）内部而不会形成嵌套 button。选择为空时会自动隐藏。
 
@@ -296,8 +297,11 @@ React 的 `render` 对应 `as`（默认 `"div"`）加上透传属性。`Select.V
 
 | Prop              | 类型          | 描述                        |
 | ----------------- | ------------- | --------------------------- |
+| `defaultChildren` | `string` | 默认渲染的值。              |
+| `isPlaceholder` | `boolean` | 是否为占位符状态。          |
 | `state` | `SelectState` | Select 的状态。            |
 | `selectedItems` | `Node[]`      | 当前已选中的条目。          |
+| `selectedText` | `string` | 选中项的 `textValue`，以 `", "` 连接。占位时为空。 |
 
 ## 无障碍
 
@@ -312,7 +316,7 @@ Select 组件实现 ARIA 列表框模式，并提供：
 
 更多信息见 [React Aria Select 文档](https://react-spectrum.adobe.com/react-aria/Select.html)。
 
-下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`onClick`、`defaultChildren`、`isPlaceholder`。
+`defaultChildren` 与 `selectedText` 将各选中项的 `textValue` 以 `", "` 连接。
 
 ## 相关组件
 

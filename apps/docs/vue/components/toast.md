@@ -182,7 +182,8 @@ Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pa
 | `scaleFactor` | `number` | `0.05` | Scale factor for stacked toasts (0-1) |
 | `width` | `number \| string` | `460` | Width of the toast in pixels or CSS value |
 | `queue` | `ToastQueue` | the default `toastQueue` | Custom toast queue instance |
-| default slot | `{ toast, isLoading }` | default layout | Custom render |
+| default slot | `{ toast, isLoading }` | default layout | Custom render function or children |
+| `class` | `string` | - | Additional CSS classes |
 
 Hovering or focusing the region pauses auto-dismiss timers.
 
@@ -191,10 +192,54 @@ Hovering or focusing the region pauses auto-dismiss timers.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `toast` | `QueuedToast` | required | Toast data from queue (required) |
-| `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | Visual variant |
-| `placement` / `scaleFactor` | inherited | - | Usually inherited from Provider |
+| `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | Visual variant of the toast |
+| `placement` | `ToastPlacement` | - | Placement (inherited from Provider) |
+| `scaleFactor` | `number` | - | Scale factor (inherited from Provider) |
+| `class` | `string` | - | Additional CSS classes |
+| `children` | slot | - | Toast content (ToastContent, ToastIndicator, etc.) |
 
-Content, Indicator, Title, Description, ActionButton, and CloseButton accept `class` and the default slot. Indicator falls back to the variant icon. `indicator: null` hides the indicator; `isLoading` shows a `Spinner`.
+### Toast.Content
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Content (typically ToastTitle and ToastDescription) |
+| `class` | `string` | - | Additional CSS classes |
+
+### Toast.Indicator
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | - | Variant for default icon |
+| `children` | slot | variant icon | Custom indicator icon (defaults to variant icon) |
+| `class` | `string` | - | Additional CSS classes |
+
+### Toast.Title
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Title text |
+| `class` | `string` | - | Additional CSS classes |
+
+### Toast.Description
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Description text |
+| `class` | `string` | - | Additional CSS classes |
+
+### Toast.ActionButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Action button content |
+| `class` | `string` | - | Additional CSS classes |
+| Button props | - | - | Accepts Button props, including `onPress` |
+
+### Toast.CloseButton
+
+`class`, `variant`, and `isDisabled` are forwarded. Press closes the toast.
+
+`indicator: null` hides the indicator; `isLoading` shows a `Spinner`.
 
 ### ToastQueue
 
@@ -210,7 +255,15 @@ A `ToastQueue` stores state outside the component tree so you can trigger toasts
 
 #### Methods
 
-`add`, `update`, `close`, `pauseAll`, `resumeAll`, `clear`, `subscribe`. `update` returns `false` when the key no longer exists; omitting `timeout` keeps the current countdown.
+| Method | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| `add` | `(content, options?)` | `string` | Add a toast to the queue, returns toast key |
+| `update` | `(key, content, options?)` | `boolean` | Update a toast in place, preserving its stack position; `timeout` restarts the countdown (0 keeps it open), omit it to keep the current countdown. Returns `false` if the toast no longer exists |
+| `close` | `(key)` | `void` | Close a toast by its key |
+| `pauseAll` | `()` | `void` | Pause all toast timers |
+| `resumeAll` | `()` | `void` | Resume all toast timers |
+| `clear` | `()` | `void` | Close all toasts (each toast animates out and fires its `onClose`) |
+| `subscribe` | `(fn)` | `() => void` | Subscribe to queue changes, returns unsubscribe function |
 
 ### toast Function
 
@@ -239,6 +292,27 @@ toast.promise(upload(), {
 ```
 
 Default timeout is `4000` ms. `timeout: 0` keeps the toast open. `toast.promise` adds a persistent loading toast, then `update`s it in place and starts the default countdown.
+
+#### toast Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | content | - | Toast title (first parameter for variant methods) |
+| `description` | content | - | Optional description text |
+| `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | Visual variant |
+| `indicator` | content | - | Custom indicator icon (`null` to hide) |
+| `actionProps` | `Button` props | - | Props for the action button |
+| `isLoading` | `boolean` | `false` | Show a loading spinner instead of the indicator |
+| `timeout` | `number` | `4000` | Auto-dismiss timeout in milliseconds. Defaults to 4000ms (4 seconds). Set to `0` for persistent toasts that don't auto-dismiss |
+| `onClose` | `() => void` | - | Called when the toast is dismissed, as its exit animation starts |
+
+#### toast.promise Options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `loading` | content | - | Message shown while the promise is pending |
+| `success` | content or `(data) => content` | - | Message shown on success (can be a function) |
+| `error` | content or `(error) => content` | - | Message shown on error (can be a function) |
 
 ## Accessibility
 

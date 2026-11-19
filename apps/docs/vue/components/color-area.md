@@ -100,6 +100,7 @@ Inherits from [React Aria ColorArea](https://react-spectrum.adobe.com/react-aria
 | `value` | `string \| Color` | - | The current color value (controlled) |
 | `defaultValue` | `string \| Color` | - | The default color value (uncontrolled) |
 | `@change` | `(color: Color) => void` | - | Handler called when the color changes while dragging |
+| `@change-end` | `(color: Color) => void` | - | Handler called when the user stops dragging |
 | `xChannel` | `ColorChannel` | `"saturation"` | Color channel for the horizontal axis |
 | `yChannel` | `ColorChannel` | `"brightness"` | Color channel for the vertical axis |
 | `colorSpace` | `ColorSpace` | - | The color space for the channels |
@@ -115,7 +116,7 @@ Inherits from [React Aria ColorArea](https://react-spectrum.adobe.com/react-aria
 | `class` | `string` | - | Additional CSS classes |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorThumbRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
-These official rows are omitted because the Vue public API does not expose that prop, event, or part: `onChangeEnd`, `style`.
+These official rows are omitted because the Vue public API does not expose that prop, event, or part: `style`.
 
 ## Related Components
 

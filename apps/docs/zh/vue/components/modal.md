@@ -205,8 +205,11 @@ Modal 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/
 | `isDismissable` | `boolean` | `true` | 点击遮罩是否关闭 |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | 是否禁用 Escape 关闭 |
 | `isOpen` | `boolean` | - | 受控打开状态（`v-model:is-open`）；Backdrop 可单独使用 |
+| `@open-change` | `(isOpen: boolean) => void` | - | 打开状态变化处理函数 |
 | `portalContainer` | `HTMLElement` | - | 自定义传送门容器（官方 `UNSTABLE_portalContainer`） |
-| `class` | `string` | - | 遮罩 CSS 类名 |
+| `class` | `string` | - | 遮罩 CSS 类 |
+
+同时发出 `update:isOpen` 与 `openChange`。
 
 ### Modal.Container
 
@@ -224,11 +227,41 @@ Modal 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/
 | 默认插槽 | `() => VNode` 或作用域 `{ close }` | - | 内容，或带 `close()` 的作用域插槽 |
 | `class` | `string` | - | CSS 类名 |
 | `role` | `string` | `"dialog"` | ARIA 角色 |
-| `aria-label` / `aria-labelledby` / `aria-describedby` | `string` | - | 无障碍标签 |
+| `aria-label` | `string` | - | 无障碍标签 |
+| `aria-labelledby` | `string` | - | 标签元素的 id |
+| `aria-describedby` | `string` | - | 描述元素的 id |
 
 存在 Heading 时会自动关联 `aria-labelledby`。
 
-### Modal.Header / Modal.Heading / Modal.Icon / Modal.Body / Modal.Footer / Modal.CloseTrigger
+### Modal.Header
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 头部内容 |
+| `class` | `string` | - | CSS 类 |
+
+### Modal.Body
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 正文内容 |
+| `class` | `string` | - | CSS 类 |
+
+### Modal.Footer
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 底部内容 |
+| `class` | `string` | - | CSS 类 |
+
+### Modal.CloseTrigger
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 自定义关闭按钮 |
+| `class` | `string` | - | CSS 类 |
+
+### Modal.Heading / Modal.Icon
 
 这些部件接受 `class` 与默认插槽。`Icon` 可传入自定义图标子节点。
 

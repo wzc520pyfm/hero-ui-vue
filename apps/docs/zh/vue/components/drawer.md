@@ -181,15 +181,79 @@ Drawer 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 | `isDismissable` | `boolean` | `true` | 点击遮罩是否关闭 |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | 是否禁用 Escape 关闭 |
 | `isOpen` | `boolean` | - | 受控打开状态；Backdrop 可单独使用 |
+| `@open-change` | `(isOpen: boolean) => void` | - | 打开状态变化处理函数 |
+| `class` | `string` | - | Backdrop CSS 类 |
 | `portalContainer` | `HTMLElement` | - | 自定义传送门容器 |
+
+同时发出 `update:isOpen` 与 `openChange`。
 
 ### Drawer.Content
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `placement` | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | 滑出的边缘 |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | 抽屉滑入的边缘 |
+| `class` | `string` | - | Content CSS 类 |
 
-Trigger、Dialog（`role="dialog"`）、Header、Heading、Body、Footer、Handle 与 CloseTrigger 接受 `class` 和默认插槽。
+### Drawer.Trigger
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 自定义触发器内容 |
+| `class` | `string` | - | CSS 类 |
+
+### Drawer.Dialog
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | Dialog 内容 |
+| `class` | `string` | - | CSS 类 |
+| `role` | `string` | `"dialog"` | ARIA role |
+| `aria-label` | `string` | - | 无障碍标签 |
+| `aria-labelledby` | `string` | - | 标签元素 ID |
+
+默认插槽会收到 `{ close }`。
+
+### Drawer.Header
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | Header 内容 |
+| `class` | `string` | - | CSS 类 |
+
+### Drawer.Heading
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 标题文本 |
+| `class` | `string` | - | CSS 类 |
+
+### Drawer.Body
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | Body 内容 |
+| `class` | `string` | - | CSS 类 |
+
+### Drawer.Footer
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | Footer 内容 |
+| `class` | `string` | - | CSS 类 |
+
+### Drawer.Handle
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | CSS 类 |
+| `children` | 插槽 | 默认横条 | 自定义握把。省略插槽时渲染默认横条 |
+
+### Drawer.CloseTrigger
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 自定义关闭按钮 |
+| `class` | `string` | - | CSS 类 |
 
 ### useOverlayState Hook
 
@@ -199,9 +263,11 @@ Trigger、Dialog（`role="dialog"`）、Header、Heading、Body、Footer、Handl
 
 实现 [WAI-ARIA Dialog 模式](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)：
 
-- 打开时焦点陷阱与滚动锁定
-- 可关闭时 Escape 关闭，Tab 循环焦点
-- 可在手柄、头部和底部拖动关闭
+- **焦点陷阱**：打开时焦点锁定在抽屉内
+- **键盘**：Escape 关闭（可关闭时），Tab 循环元素
+- **屏幕阅读器**：对话框上的 ARIA 属性
+- **滚动锁定**：打开时禁用 body 滚动
+- **拖拽关闭**：在 handle、header 和 footer 区域支持指针拖拽手势
 
 ## 相关组件
 

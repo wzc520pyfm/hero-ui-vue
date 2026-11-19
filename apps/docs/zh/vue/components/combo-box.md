@@ -282,12 +282,14 @@ ComboBox 组件使用以下 CSS 类（[查看源码样式](https://github.com/he
 
 ### Render Props
 
-对 ComboBox 使用 render 函数时，会传入以下值：
+`ComboBox.Value` 的作用域插槽提供这些值：
 
 | Prop | 类型 | 描述 |
 |------|------|------|
+| `defaultChildren` | `string` | 默认渲染的值。未选中时为占位内容；否则为各选中项的 `textValue`，以 `", "` 连接 |
+| `isPlaceholder` | `boolean` | 是否为占位符 |
+| `selectedItems` | `Node[]` | 当前选中项 |
 | `inputValue` | `string` | 当前输入值 |
-| `selectedKey` | `Key \| null` | 当前选中的 key |
 
 ## 无障碍
 

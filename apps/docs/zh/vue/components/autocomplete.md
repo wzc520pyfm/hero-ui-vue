@@ -286,6 +286,7 @@ Autocomplete 组件使用以下 CSS 类（[查看源码样式](https://github.co
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `class` | `string` | - | 附加 CSS 类 |
+| `@click` | `(event: MouseEvent) => void` | - | 点击按钮时的回调 |
 
 ### Autocomplete.Popover
 
@@ -339,8 +340,11 @@ const {contains} = useFilter({sensitivity: "base"});
 
 | Prop | 类型 | 描述 |
 | --- | --- | --- |
+| `defaultChildren` | `string` | 默认渲染的值。未选中时为占位内容；否则为各选中项的 `textValue`，以 `", "` 连接 |
+| `isPlaceholder` | `boolean` | 是否为占位符 |
 | `state` | `SelectState` | 自动完成的状态。如需获取选中的集合节点，请使用 `state.selectedItems` |
 | `selectedItems` | `(T \| null)[]` | 当前选中项的值 |
+| `selectedText` | `string` | 选中项的 `textValue`，以 `", "` 连接。占位时为空 |
 
 ## 无障碍
 
@@ -355,7 +359,7 @@ Autocomplete 组件实现带过滤的 ARIA select 模式，提供：
 
 更多信息请参阅 [React Aria Select 文档](https://react-spectrum.adobe.com/react-aria/Select.html)。
 
-下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`onClick`、`ref`、`defaultChildren`、`isPlaceholder`、`selectedText`。
+`ref` 不写入此表：清除控件暴露的是组件实例，不是按钮元素。`defaultChildren` 与 `selectedText` 将各选中项的 `textValue` 以 `", "` 连接。
 
 ## Vue API 映射
 

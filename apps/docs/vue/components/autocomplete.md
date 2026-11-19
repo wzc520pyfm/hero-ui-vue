@@ -324,6 +324,7 @@ Root props match Select's value / open / field-state model (`v-model`, `v-model:
 | Prop        | Type                          | Default | Description                      |
 | ----------- | ----------------------------- | ------- | -------------------------------- |
 | `class` | `string`                      | -       | Additional CSS classes           |
+| `@click` | `(event: MouseEvent) => void` | -       | Handler called when button is clicked |
 
 ### Autocomplete.Popover
 
@@ -377,8 +378,11 @@ When using render functions with Autocomplete.Value, these values are provided:
 
 | Prop              | Type            | Description                                                                                                                     |
 | ----------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultChildren` | `string` | The default rendered value. Placeholder when nothing is selected; otherwise each selected item's `textValue` joined with `", "` |
+| `isPlaceholder` | `boolean` | Whether the value is a placeholder |
 | `state` | `SelectState`   | The state of the autocomplete. Use `state.selectedItems` for the selected collection nodes                                      |
 | `selectedItems` | `(T \| null)[]` | The values of the currently selected items                                                                                      |
+| `selectedText` | `string` | The `textValue` of the selected items joined with `", "`. Empty when the value is a placeholder |
 
 ## Accessibility
 
@@ -393,7 +397,7 @@ The Autocomplete component implements the ARIA select pattern with filtering and
 
 For more information, see the [React Aria Select documentation](https://react-spectrum.adobe.com/react-aria/Select.html).
 
-These official rows are omitted because the Vue public API does not expose that prop, event, or part: `onClick`, `ref`, `defaultChildren`, `isPlaceholder`, `selectedText`.
+`ref` stays off this table: the clear control exposes the component instance, not the button element. `defaultChildren` and `selectedText` join each selected item's `textValue` with `", "`.
 
 ## Related Components
 

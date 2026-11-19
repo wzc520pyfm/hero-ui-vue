@@ -133,8 +133,10 @@ ColorSlider 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `value` | `string \| Color` | - | 当前颜色值（受控） |
 | `defaultValue` | `string \| Color` | - | 默认颜色值（非受控） |
 | `@change` | `(value: Color) => void` | - | 拖拽过程中值变化时的回调 |
+| `@change-end` | `(value: Color) => void` | - | 拖拽结束时的回调 |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | 滑块方向 |
 | `isDisabled` | `boolean` | - | 是否禁用 |
+| `name` | `string` | - | 表单提交时 input 元素的名称 |
 | `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `ReactNode \| RenderFunction` | - | 滑块内容或 render 函数 |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSliderRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
@@ -182,7 +184,7 @@ ColorSlider 组件实现 ARIA slider 模式，提供：
 
 更多信息请参阅 [React Aria ColorSlider 文档](https://react-spectrum.adobe.com/react-aria/ColorSlider.html)。
 
-下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`onChangeEnd`、`aria-label`、`style`、`state`、`color`。
+下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`aria-label`、`style`、`state`、`color`。
 
 ## Vue API 映射
 

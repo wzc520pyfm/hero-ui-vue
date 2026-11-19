@@ -129,8 +129,10 @@ Inherits from [React Aria ColorSlider](https://react-spectrum.adobe.com/react-ar
 | `value` | `string \| Color` | - | The current color value (controlled) |
 | `defaultValue` | `string \| Color` | - | The default color value (uncontrolled) |
 | `@change` | `(value: Color) => void` | - | Handler called when the value changes during dragging |
+| `@change-end` | `(value: Color) => void` | - | Handler called when dragging ends |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The orientation of the slider |
 | `isDisabled` | `boolean` | - | Whether the slider is disabled |
+| `name` | `string` | - | The name of the input element for form submission |
 | `class` | `string` | - | Additional CSS classes |
 | `default slot` | `ReactNode \| RenderFunction` | - | Slider content or render function |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSliderRenderProps>` | - | Overrides the default DOM element with a custom render function.|
@@ -178,7 +180,7 @@ The ColorSlider component implements the ARIA slider pattern and provides:
 
 For more information, see the [React Aria ColorSlider documentation](https://react-spectrum.adobe.com/react-aria/ColorSlider.html).
 
-These official rows are omitted because the Vue public API does not expose that prop, event, or part: `onChangeEnd`, `aria-label`, `style`, `state`, `color`.
+These official rows are omitted because the Vue public API does not expose that prop, event, or part: `aria-label`, `style`, `state`, `color`.
 
 ## Related Components
 

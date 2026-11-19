@@ -56,6 +56,18 @@ export default () => (
 
 <Demo name="color-swatch-picker/Controlled" />
 
+### 自定义指示器
+
+官方示例把 Gravity UI `HeartFill` 放进 `ColorSwatchPicker.Indicator`。该图标是 MIT `heart-fill` 路径，内联在文档应用中，因此不依赖 `@gravity-ui/icons`。指示器插槽内容会替换默认对勾。官方中英文示例相同。
+
+<Demo name="color-swatch-picker/CustomIndicator" />
+
+### 渲染函数
+
+React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as` 加上透传属性。`as` 替换元素（默认 `"div"`）。选择器行为与类名仍在该宿主上。官方中英文示例相同。
+
+<Demo name="color-swatch-picker/RenderFunction" />
+
 ## 自定义样式
 
 ### Tailwind CSS
@@ -109,8 +121,10 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-swatch-
 | `ColorSwatchPicker.Item` `color` | 必填 `color` |
 | `isDisabled`（Item） | `is-disabled` |
 | `parseColor` | 从 `@hero-ui-vue/vue` 重新导出 |
+| `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
+| `ColorSwatchPicker.Indicator` 子节点 | 插槽内容替换默认对勾 |
 
-在 [ColorPicker](/zh/vue/components/color-picker) 内，未传入本地值的选择器会继承共享颜色。官方自定义指示器 / 渲染函数示例略过（使用默认对勾，或向 Indicator 传入子节点）。
+在 [ColorPicker](/zh/vue/components/color-picker) 内，未传入本地值的选择器会继承共享颜色。
 
 ## 相关组件
 

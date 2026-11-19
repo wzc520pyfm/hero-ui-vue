@@ -37,6 +37,12 @@ export default () => (
 
 <Demo name="color-area/Controlled" />
 
+### 渲染函数
+
+React 的 `render={(props) => <div {...props} data-custom="slider" />}`（ColorArea）和 `render={(props) => <div {...props} data-custom="thumb" />}`（`ColorArea.Thumb`）对应 `as` 加上透传属性。`as` 替换元素（默认 `"div"`）。组件仍会把区域行为、类名和滑块位置应用到该宿主上。官方中英文示例文案相同。
+
+<Demo name="color-area/RenderFunction" />
+
 ## 自定义样式
 
 ### Tailwind CSS
@@ -83,8 +89,9 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-area.cs
 | `colorSpace` | `color-space`（`"hsl" \| "hsb" \| "rgb"`） |
 | `isDisabled` | `is-disabled` |
 | `showDots` | `show-dots`（默认 `false`） |
+| `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
 
-在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时，会读写共享颜色。官方渲染函数示例略过。
+在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时，会读写共享颜色。
 
 ## 相关组件
 

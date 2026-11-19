@@ -56,6 +56,18 @@ export default () => (
 
 <Demo name="color-swatch-picker/Controlled" />
 
+### Custom Indicator
+
+The official example puts Gravity UI `HeartFill` inside `ColorSwatchPicker.Indicator`. The glyph is the MIT `heart-fill` path, inlined in the docs app, so `@gravity-ui/icons` is not a dependency. Indicator slot content replaces the default checkmark. Official English and Chinese copies of this example are the same.
+
+<Demo name="color-swatch-picker/CustomIndicator" />
+
+### Render Function
+
+React `render={(props) => <div {...props} data-custom="foo" />}` on `ColorSwatchPicker` maps to `as` plus fallthrough attributes. `as` replaces the element (default `"div"`). Picker behavior and classes stay on that host. Official English and Chinese copies of this example are the same.
+
+<Demo name="color-swatch-picker/RenderFunction" />
+
 ## Customization
 
 ### Tailwind CSS
@@ -111,5 +123,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `ColorSwatchPicker.Item` `color` | required `color` |
 | `isDisabled` (Item) | `is-disabled` |
 | `parseColor` | Re-exported from `@hero-ui-vue/vue` |
+| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
+| `ColorSwatchPicker.Indicator` children | slot content replaces the default checkmark |
 
-Inside a [ColorPicker](/vue/components/color-picker), a picker with no local value inherits the shared color. Official custom-indicator / render-function examples are omitted (use the default checkmark, or pass Indicator children).
+Inside a [ColorPicker](/vue/components/color-picker), a picker with no local value inherits the shared color.

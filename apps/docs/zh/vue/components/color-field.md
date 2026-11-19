@@ -65,6 +65,12 @@ export default () => (
 
 <Demo name="color-field/Controlled" />
 
+### 渲染函数
+
+React 的 `render={(props) => <div {...props} data-custom="foo" />}`（`ColorField` 与 `ColorField.Group`）对应 `as` 加上透传属性。`as` 替换元素（默认 `"div"`）。字段行为与类名仍在该宿主上。标签使用线上中文示例的「颜色」。
+
+<Demo name="color-field/RenderFunctionZh" />
+
 ## 自定义样式
 
 ### Tailwind CSS
@@ -122,10 +128,11 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-field.c
 | `validate` | `validate` |
 | `fullWidth` | `full-width` |
 | `ColorField.Group` `variant` | `"primary"`（默认）或 `"secondary"` |
+| `render` | `as`（默认 `"div"`）加上透传属性，例如 `ColorField` 与 `ColorField.Group` 上的 `data-custom` |
 
 可与已提供的 [Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error) 和 [ColorSwatch](/zh/vue/components/color-swatch) 组合。前缀色块未传 `color` 时继承字段值。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。
 
-官方表单示例与渲染函数示例略过。`color.toString("hex")` 为小写，与官方示例 `const hex = color.toString('hex'); // "#3b82f6"` 一致。
+官方表单示例仍略过。`color.toString("hex")` 为小写，与官方示例 `const hex = color.toString('hex'); // "#3b82f6"` 一致。
 
 ## 相关组件
 

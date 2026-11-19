@@ -81,6 +81,25 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `style` function | `renderStyle` (`(state: { color: Color }) => StyleValue`). Vue normalizes a function `style` |
 | `render` | `as` plus fallthrough attributes such as `data-custom` |
 
+### Style Render Props
+
+When the official `style` prop is a function, Vue maps it to `renderStyle`. Vue normalizes a function `style` before the component sees it. Pass that function as `renderStyle`. It receives `{ color }` and is applied after `--color-swatch-current`.
+
+```vue
+<ColorSwatch
+  color="#0485F7"
+  :render-style="({ color }) => ({
+    boxShadow: `0 4px 14px ${color.toString("css")}80`,
+  })"
+/>
+```
+
+The `color` object provides methods like:
+
+- `color.toString("css")` — Returns a CSS color string
+- `color.toString("hex")` — Returns a hex color string
+- `color.getChannelValue("alpha")` — Returns the alpha channel value
+
 `parseColor` / `Color` live in `@hero-ui-vue/vue`. `@internationalized/color` is not published on npm, and this port does not depend on RAC / `@react-stately/color`. The same parse / channel / conversion surface is implemented in-tree, including official-style `getColorName(locale)`, `getChannelName(channel, locale)`, and `getHueName(locale)` (OKLCH classification with English strings; no React runtime). `toString("hex")` / `toString("hexa")` use lowercase digits, matching official Hero UI examples such as `"#3b82f6"`. A caller-provided `aria-label` is never overwritten; otherwise `color-name`, then `getColorName()`, is used.
 
 The Render Function demo maps the official `render` prop to `as` plus fallthrough attributes. Tailwind customization uses `class`. The glow and gradient examples pass the official `style` render prop as `renderStyle`, which receives `{ color }` and is applied after `--color-swatch-current`.

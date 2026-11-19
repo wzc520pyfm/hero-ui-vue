@@ -57,6 +57,17 @@ function popoverOpen(): boolean {
 }
 
 describe("ComboBox", () => {
+  it("maps the official render function to as and fallthrough data-custom", () => {
+    const wrapper = mountCombo({ as: "section", "data-custom": "foo", class: "w-[256px]" });
+    const root = wrapper.get("[data-slot='combo-box']");
+    expect(root.element.tagName).toBe("SECTION");
+    expect(root.attributes("data-custom")).toBe("foo");
+    expect(root.attributes("as")).toBeUndefined();
+    expect(root.classes()).toContain("combo-box");
+    expect(root.classes()).toContain("w-[256px]");
+    wrapper.unmount();
+  });
+
   it("renders official classes and selects a value into the input", async () => {
     const value = ref<string | null>(null);
     const wrapper = mount(

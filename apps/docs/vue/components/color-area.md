@@ -37,6 +37,12 @@ export default () => (
 
 <Demo name="color-area/Controlled" />
 
+### Render Function
+
+React `render={(props) => <div {...props} data-custom="slider" />}` on `ColorArea`, and `render={(props) => <div {...props} data-custom="thumb" />}` on `ColorArea.Thumb`, map to the `as` prop plus fallthrough attributes. `as` replaces the element (default `"div"`). The component still applies the area behavior, classes, and thumb position onto that host.
+
+<Demo name="color-area/RenderFunction" />
+
 ## Customization
 
 ### Tailwind CSS
@@ -85,5 +91,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `colorSpace` | `color-space` (`"hsl" \| "hsb" \| "rgb"`) |
 | `isDisabled` | `is-disabled` |
 | `showDots` | `show-dots` (default `false`) |
+| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
 
-When used inside [ColorPicker](/vue/components/color-picker) without a local value, the area reads and writes the shared color. Official render-function examples are omitted.
+When used inside [ColorPicker](/vue/components/color-picker) without a local value, the area reads and writes the shared color.

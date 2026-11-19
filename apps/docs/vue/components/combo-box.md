@@ -47,9 +47,15 @@ When used inside a [Surface](/vue/components/surface), use `variant="secondary"`
 
 <Demo name="combo-box/InSurface" />
 
+### Render Function
+
+React `render={(props) => <div {...props} data-custom="foo" />}` on `ComboBox` maps to `as` plus fallthrough attributes. `as` replaces the root element (default `"div"`). Combo box classes and state stay on that host.
+
+<Demo name="combo-box/RenderFunction" />
+
 ### Deferred official examples
 
-Asynchronous loading, custom collection `items` render, and Gravity UI icons are omitted or rewritten with already-exported components.
+Asynchronous loading, the RAC `items` collection render, and Gravity UI icons are omitted or rewritten with already-exported components. The render-function example above is the official DOM `render` prop, mapped to `as`.
 
 ## Customization
 
@@ -109,6 +115,7 @@ Official ComboBox documents both `value` / `onChange` and the single-select alia
 | `allowsEmptyCollection` | `allows-empty-collection` (`false` by default) |
 | `variant` | `variant` (`"primary" \| "secondary"`, default `"primary"`) |
 | `fullWidth` | `full-width` (default `false`) |
+| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
 
 The RAC `items` collection render API is not ported as a separate layer — compose `ListBox` children. Full native `validate` / `validationBehavior` is not fully ported; `isRequired` / `isInvalid` / `name` are supported.
 

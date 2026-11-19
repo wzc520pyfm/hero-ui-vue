@@ -49,6 +49,12 @@ export default () => (
 
 <Demo name="color-slider/RgbChannels" />
 
+### Render Function
+
+React `render={(props) => <div {...props} data-custom="foo" />}` on `ColorSlider` maps to `as` plus fallthrough attributes. `as` replaces the element (default `"div"`). Slider behavior and classes stay on that host.
+
+<Demo name="color-slider/RenderFunction" />
+
 ## Customization
 
 ### Tailwind CSS
@@ -106,5 +112,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `isDisabled` | `is-disabled` |
 | `ColorSlider.Output` | defaults to the formatted channel value |
 | `name` | `name` — renders a hidden form input whose value is the current channel number, matching official form integration |
+| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
 
-Works with already-shipped [Label](/vue/components/label). Inside [ColorPicker](/vue/components/color-picker), the slider inherits the shared color when no local value is passed. Official render-function examples are omitted.
+Works with already-shipped [Label](/vue/components/label). Inside [ColorPicker](/vue/components/color-picker), the slider inherits the shared color when no local value is passed.

@@ -79,6 +79,25 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-swatch.
 | `style` 函数 | `renderStyle`（`(state: { color: Color }) => StyleValue`）。Vue 会规范化函数形式的 `style` |
 | `render` | `as` 加上透传属性，例如 `data-custom` |
 
+### Style Render
+
+官方把 `style` 作为函数传入时，Vue 映射为 `renderStyle`。Vue 会先规范化函数形式的 `style`。请把该函数写成 `renderStyle`。它收到 `{ color }`，并应用在 `--color-swatch-current` 之后。
+
+```vue
+<ColorSwatch
+  color="#0485F7"
+  :render-style="({ color }) => ({
+    boxShadow: `0 4px 14px ${color.toString("css")}80`,
+  })"
+/>
+```
+
+`color` 对象提供例如：
+
+- `color.toString("css")` — 返回 CSS 颜色字符串
+- `color.toString("hex")` — 返回十六进制颜色字符串
+- `color.getChannelValue("alpha")` — 返回 alpha 通道数值
+
 `parseColor` / `Color` 由 `@hero-ui-vue/vue` 提供。`@internationalized/color` 未在 npm 上发布，本移植也不依赖 RAC / `@react-stately/color`。相同的解析 / 通道 / 转换接口在仓库内实现，并包含官方风格的 `getColorName(locale)`、`getChannelName(channel, locale)` 与 `getHueName(locale)`（OKLCH 分类 + 英文词库，无 React 运行时）。`toString("hex")` / `toString("hexa")` 使用小写，与官方示例 `"#3b82f6"` 一致。调用方传入的 `aria-label` 不会被覆盖；否则依次使用 `color-name` 和 `getColorName()`。
 
 渲染函数示例把官方 `render` 映射为 `as` 加上透传属性。Tailwind 自定义使用 `class`。发光与渐变示例把官方 `style` 渲染函数写成 `renderStyle`，参数为 `{ color }`，并应用在 `--color-swatch-current` 之后。

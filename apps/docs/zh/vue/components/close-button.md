@@ -24,7 +24,7 @@ description: 用于关闭对话框、模态框或 dismiss 内容的按钮组件
 
 ### Tailwind CSS
 
-<Demo name="close-button/CustomStyles" />
+<Demo name="close-button/CustomStylesZh" />
 
 
 ### 全局 CSS

@@ -82,7 +82,7 @@ Link 默认在悬浮时显示下划线。可使用 Tailwind CSS 的 text-decorat
 
 ### Tailwind CSS
 
-<Demo name="link/CustomStyles" />
+<Demo name="link/CustomStylesZh" />
 
 
 ### 全局 CSS

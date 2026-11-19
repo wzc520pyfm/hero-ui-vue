@@ -177,7 +177,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 - `.search-field--primary` – 带阴影的主变体（默认）
 - `.search-field--secondary` – 无阴影的次变体，适合用在 surface 上
 
-> **说明：** 子组件（[Label](/docs/react/components/label)、[Description](/docs/react/components/description)、[FieldError](/docs/react/components/field-error)）拥有各自的 CSS 类与样式。自定义方式请参见对应文档。
+> **说明：** 子组件（[Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error)）拥有各自的 CSS 类与样式。自定义方式请参见对应文档。
 
 ### 交互状态
 

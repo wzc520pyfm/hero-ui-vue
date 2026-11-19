@@ -32,7 +32,7 @@ Surface 提供描述 prominence 层级的语义变体：
 
 ### Tailwind CSS
 
-<Demo name="surface/CustomStyles" />
+<Demo name="surface/CustomStylesZh" />
 
 
 ### 全局 CSS

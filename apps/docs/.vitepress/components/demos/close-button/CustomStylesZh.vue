@@ -1,0 +1,9 @@
+<script setup lang="ts">
+import { CloseButton } from "@hero-ui-vue/vue";
+</script>
+<template>
+  <CloseButton
+    aria-label="关闭"
+    class="size-8 rounded-full bg-default text-muted hover:bg-default-hover hover:text-foreground active:scale-95"
+  />
+</template>

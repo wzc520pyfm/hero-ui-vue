@@ -162,7 +162,7 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 - `.search-field--primary` – Primary variant with shadow (default)
 - `.search-field--secondary` – Secondary variant without shadow, suitable for use in surfaces
 
-> **Note:** Child components ([Label](/docs/react/components/label), [Description](/docs/react/components/description), [FieldError](/docs/react/components/field-error)) have their own CSS classes and styling. See their respective documentation for customization options.
+> **Note:** Child components ([Label](/vue/components/label), [Description](/vue/components/description), [FieldError](/vue/components/field-error)) have their own CSS classes and styling. See their respective documentation for customization options.
 
 ### Interactive States
 

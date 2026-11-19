@@ -57,7 +57,7 @@ description: 用于显示标签、状态与分类的小型信息徽章
 
 ### Tailwind CSS
 
-<Demo name="chip/CustomStyles" />
+<Demo name="chip/CustomStylesZh" />
 
 
 ### 全局 CSS

@@ -78,7 +78,7 @@ description: 可点击的按钮组件，支持多种变体与状态
 
 ### Tailwind CSS
 
-<Demo name="button/CustomStyles" />
+<Demo name="button/CustomStylesZh" />
 
 
 ### 全局 CSS

@@ -24,7 +24,7 @@ export default () => (
 )
 ```
 
-> **InputGroup** wraps an input field with optional prefix and suffix elements, creating a visually cohesive group. It's typically used within **[TextField](/docs/react/components/text-field)** to add icons, text, buttons, or other elements before or after the input. Use **InputGroup.Input** for single-line inputs or **InputGroup.TextArea** for multiline text inputs.
+> **InputGroup** wraps an input field with optional prefix and suffix elements, creating a visually cohesive group. It's typically used within **[TextField](/vue/components/text-field)** to add icons, text, buttons, or other elements before or after the input. Use **InputGroup.Input** for single-line inputs or **InputGroup.TextArea** for multiline text inputs.
 
 ## Examples
 
@@ -103,7 +103,7 @@ Use a button in the suffix to toggle password visibility.
 
 ### Keyboard Shortcut
 
-Display keyboard shortcuts using the [Kbd](/docs/react/components/kbd) component.
+Display keyboard shortcuts using the [Kbd](/vue/components/kbd) component.
 
 <Demo name="input-group/WithKeyboardShortcut" />
 

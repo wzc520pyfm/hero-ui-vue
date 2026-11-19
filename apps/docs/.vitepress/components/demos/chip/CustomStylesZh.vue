@@ -1,0 +1,10 @@
+<script setup lang="ts">
+import { Chip } from "@hero-ui-vue/vue";
+</script>
+<template>
+  <div class="flex flex-wrap items-center gap-2">
+    <Chip class="rounded-full bg-default-soft px-3 text-default-soft-foreground">草稿</Chip>
+    <Chip class="rounded-full bg-warning-soft px-3 text-warning-soft-foreground">审核中</Chip>
+    <Chip class="rounded-full bg-success-soft px-3 text-success-soft-foreground">已发布</Chip>
+  </div>
+</template>

@@ -26,8 +26,9 @@ const activeTitle = computed(
 );
 
 function collect() {
-  const els = Array.from(document.querySelectorAll(".vp-doc h2, .vp-doc h3"));
+  const els = Array.from(document.querySelectorAll(".vp-doc h2, .vp-doc h3, .vp-doc h4"));
   headings.value = els
+    .filter((el) => el.getAttribute("data-toc-exclude") !== "true")
     .map((el) => ({
       level: Number(el.tagName[1]),
       title: (el.textContent || "").replace(/#$/, "").trim(),
@@ -91,7 +92,7 @@ function jump(slug: string) {
         :key="heading.slug"
         :href="`#${heading.slug}`"
         class="doc-toc__link"
-        :class="{ active: active === heading.slug, sub: heading.level === 3 }"
+        :class="{ active: active === heading.slug, sub: heading.level === 3, deep: heading.level > 3 }"
         @click.prevent="jump(heading.slug)"
       >{{ heading.title }}</a>
       <ResourceLinks variant="list" :is-zh="isZh" />
@@ -107,7 +108,7 @@ function jump(slug: string) {
         :key="heading.slug"
         :href="`#${heading.slug}`"
         class="doc-toc__link"
-        :class="{ active: active === heading.slug, sub: heading.level === 3 }"
+        :class="{ active: active === heading.slug, sub: heading.level === 3, deep: heading.level > 3 }"
       >{{ heading.title }}</a>
       <ResourceLinks variant="list" :is-zh="isZh" />
       <ProCard :is-zh="isZh" />

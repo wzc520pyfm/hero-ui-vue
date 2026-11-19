@@ -125,6 +125,31 @@ A trigger that is not a single `Button` stays a real box (`role="button"`, `tabi
 
 <Demo name="dropdown/CustomStyles" />
 
+### Global CSS
+
+To customize the Dropdown component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
+```css
+@layer components {
+  .dropdown {
+    @apply flex flex-col gap-1;
+  }
+
+  .dropdown__trigger {
+    @apply outline-none;
+  }
+
+  .dropdown__popover {
+    @apply rounded-lg border border-border bg-overlay p-2;
+  }
+
+  .dropdown__menu {
+    @apply flex flex-col gap-1;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.

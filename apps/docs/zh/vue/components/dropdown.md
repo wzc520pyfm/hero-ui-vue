@@ -125,6 +125,31 @@ export default () => (
 
 <Demo name="dropdown/CustomStylesZh" />
 
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 Dropdown 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .dropdown {
+    @apply flex flex-col gap-1;
+  }
+
+  .dropdown__trigger {
+    @apply outline-none;
+  }
+
+  .dropdown__popover {
+    @apply rounded-lg border border-border bg-overlay p-2;
+  }
+
+  .dropdown__menu {
+    @apply flex flex-col gap-1;
+  }
+}
+```
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/dropdown)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
 :::

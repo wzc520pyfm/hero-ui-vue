@@ -134,31 +134,31 @@ Autocomplete supports virtualization through `Virtualizer`, so only the rows ins
 
 <Demo name="autocomplete/Virtualization" />
 
-## Advanced examples
+## Advanced Examples
 
-### User selection
+### User Selection
 
 The trigger renders the selected user's avatar from `state.selectedItems`.
 
 <Demo name="autocomplete/UserSelection" />
 
-### User selection multiple
+### User Selection Multiple
 
 Selected teammates render as removable `TagGroup` tags. A press on the tag remove button does not toggle the menu. The live example passes both `defaultValue` and a controlled `value` that starts empty, so the controlled value is what shows.
 
 <Demo name="autocomplete/UserSelectionMultiple" />
 
-### Location search
+### Location Search
 
 `Autocomplete.Filter`'s `filter` receives the option text and the input. The loading flag follows the query and clears after a short delay, so the empty state can read "Searching..." and then "No cities found".
 
 <Demo name="autocomplete/LocationSearch" />
 
-### Tag group selection
+### Tag Group Selection
 
 <Demo name="autocomplete/TagGroupSelection" />
 
-### Email recipients
+### Email Recipients
 
 <Demo name="autocomplete/EmailRecipients" />
 
@@ -167,6 +167,40 @@ Selected teammates render as removable `TagGroup` tags. A press on the tag remov
 ### Tailwind CSS
 
 <Demo name="autocomplete/CustomStyles" />
+
+### Global CSS
+
+To customize the Autocomplete component classes, you can use the `@layer components` directive.
+
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
+```css
+@layer components {
+  .autocomplete {
+    @apply flex flex-col gap-1;
+  }
+
+  .autocomplete__trigger {
+    @apply rounded-lg border border-border bg-surface p-2;
+  }
+
+  .autocomplete__value {
+    @apply text-current;
+  }
+
+  .autocomplete__clear-button {
+    @apply text-muted hover:text-foreground;
+  }
+
+  .autocomplete__indicator {
+    @apply text-muted;
+  }
+
+  .autocomplete__popover {
+    @apply rounded-lg border border-border bg-surface p-2;
+  }
+}
+```
 
 ## Styling Reference
 

@@ -136,6 +136,10 @@ When used inside a [Surface](/vue/components/surface) component, use `variant="s
 
 ### Global CSS
 
+To customize the Select component classes, you can use the `@layer components` directive.
+
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
 ```css
 @layer components {
   .select {
@@ -152,6 +156,10 @@ When used inside a [Surface](/vue/components/surface) component, use `variant="s
 
   .select__indicator {
     @apply text-muted;
+  }
+
+  .select__popover {
+    @apply rounded-lg border border-border bg-surface p-2;
   }
 }
 ```

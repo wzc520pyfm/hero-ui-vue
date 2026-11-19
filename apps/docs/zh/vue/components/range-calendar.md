@@ -33,9 +33,101 @@ export default () => (
 
 ## 示例
 
+### 禁用
+
+<Demo name="range-calendar/DisabledZh" />
+
+### 年份选择
+
+`RangeCalendar.YearPickerTrigger`, `RangeCalendar.YearPickerGrid`, and their body/cell subcomponents provide an integrated year navigation pattern.
+
+<Demo name="range-calendar/YearPickerZh" />
+
+### 默认值
+
+<Demo name="range-calendar/DefaultValueZh" />
+
 ### 受控组件
 
-<Demo name="range-calendar/Controlled" />
+<Demo name="range-calendar/ControlledZh" />
+
+### 日期范围限制
+
+<Demo name="range-calendar/MinMaxDatesZh" />
+
+### 不可用日期
+
+使用 `isDateUnavailable` 屏蔽周末、节假日或已预订等不可用日期。
+
+<Demo name="range-calendar/UnavailableDatesZh" />
+
+### 基于锚点的不可用日期
+
+选择范围时，`isDateUnavailable` 会收到第二个参数 `anchorDate`（首个选中日期）。可用它限制哪些结束日期有效（例如起始日期后 7 天内）。
+
+<Demo name="range-calendar/AnchorUnavailableDatesZh" />
+
+### 月份周数
+
+将 `weeksInMonth` 设为固定值（例如 `6`），在月份切换时保持网格高度稳定。
+
+<Demo name="range-calendar/WeeksInMonthZh" />
+
+### 周视图
+
+设置 <code v-pre>visibleDuration={{ weeks: n }}</code> 一次显示一个或多个周。导航按可见周范围前进。显示多周时，使用 `pageBehavior="single"` 每次移动一周。
+
+<Demo name="range-calendar/WeekViewZh" />
+
+### 日视图
+
+设置 <code v-pre>visibleDuration={{ days: n }}</code> 显示连续日期的滚动窗口。导航按可见日范围前进。显示多天时，使用 `pageBehavior="single"` 每次移动一天。
+
+<Demo name="range-calendar/DayViewZh" />
+
+### 非连续范围
+
+启用 `allowsNonContiguousRanges` 以允许跨越不可用日期进行选择。
+
+<Demo name="range-calendar/AllowsNonContiguousRangesZh" />
+
+### 只读
+
+<Demo name="range-calendar/ReadOnlyZh" />
+
+### 无效状态
+
+<Demo name="range-calendar/InvalidZh" />
+
+### 聚焦值
+
+<Demo name="range-calendar/FocusedValueZh" />
+
+### 单元格标记
+
+可自定义 `RangeCalendar.Cell` 的子内容，并使用 `RangeCalendar.CellIndicator` 展示事件等元数据。
+
+<Demo name="range-calendar/WithIndicatorsZh" />
+
+### 典型场景
+
+<Demo name="range-calendar/BookingCalendarZh" />
+
+### 多月份展示
+
+结合 `visibleDuration` 与 `offset` 渲染多个网格，适用于预订与规划场景。
+
+<Demo name="range-calendar/MultipleMonthsZh" />
+
+### 国际化日历
+
+默认情况下，RangeCalendar 使用用户 locale 的历法系统显示日期。可用 `I18nProvider` 包裹组件，并设置 [Unicode 历法 locale 扩展](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/calendar#adding_a_calendar_in_the_locale_string) 覆盖。
+
+以下示例展示印度历法系统：
+
+<Demo name="range-calendar/InternationalCalendarZh" />
+
+**注意：** 无论显示 locale 如何，`onChange` 事件始终返回与 `value` 或 `defaultValue` 相同历法系统的日期（未提供 value 时为公历）。
 
 ## 自定义样式
 

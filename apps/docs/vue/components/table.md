@@ -77,28 +77,6 @@ Wrap the table in `Table.ResizableContainer` and add `Table.ColumnResizer` insid
 
 <Demo name="table/ColumnResizing" />
 
-### Drag and drop
-
-The live HeroUI Table page does not include a drag-and-drop example. `Table.Content` on [heroui.com](https://heroui.com/docs/react/components/table) inherits [React Aria Table](https://react-spectrum.adobe.com/react-aria/Table.html#drag-and-drop), and that guide's reorderable table is the example below, mapped to Vue.
-
-`useDragAndDrop({ getItems, onReorder })` returns `dragAndDropHooks` for `Table.Content`. The drag handle is `Button` with `slot="drag"`. There is no `useListData` helper; update your own array in `onReorder`. `getItems` receives the dragged keys only. The React Aria second argument (collection nodes) is not passed — the official example looks each row up from its own list, which is what this demo does.
-
-Drag the ≡ handle, or focus it and press Enter, then Arrow Up or Arrow Down, then Enter. Escape cancels. If the dragged row is selected, every selected row moves with it. Click a row to select it (`selection-mode="multiple"`).
-
-The line between rows is `[data-drop-target="true"]` and its height is `dropIndicatorThickness` (default 2). Dragged rows get `[data-dragging="true"]`. Change the thickness with `Virtualizer`, `TableLayout`, and `layout-options`.
-
-<Demo name="table/Reorder" />
-
-These React Aria Table drag-and-drop examples are not on the HeroUI Table page, and they are not ported:
-
-- External drops (`onInsert`, `onRootDrop`, `acceptedDragTypes`)
-- Moving rows between hierarchy levels (`onMove`)
-- A custom `renderDragPreview`
-- Screen-reader drag mode that uses Tab to move between collections
-- Virtualized auto-scroll while dragging
-
-`onItemDrop` is supported. When you pass it, the middle of a row is an "on" target and that row gets `[data-drop-target="true"]`. The React Aria folder-drop example is not reproduced here.
-
 ### Empty State
 
 Use `render-empty-state` on `Table.Body` to display a custom message when the table has no data. A `#empty` slot is also supported.
@@ -120,6 +98,28 @@ The official React docs show Hero UI Table as a rendering layer on top of [TanSt
 Official Iconify icons in this example are replaced with [Avatar](/vue/components/avatar), [Chip](/vue/components/chip), and [Button](/vue/components/button).
 
 <Demo name="table/CustomCells" />
+
+### Drag and drop
+
+The live HeroUI Table page does not include a drag-and-drop example. `Table.Content` on [heroui.com](https://heroui.com/docs/react/components/table) inherits [React Aria Table](https://react-spectrum.adobe.com/react-aria/Table.html#drag-and-drop), and that guide's reorderable table is the example below, mapped to Vue.
+
+`useDragAndDrop({ getItems, onReorder })` returns `dragAndDropHooks` for `Table.Content`. The drag handle is `Button` with `slot="drag"`. There is no `useListData` helper; update your own array in `onReorder`. `getItems` receives the dragged keys only. The React Aria second argument (collection nodes) is not passed — the official example looks each row up from its own list, which is what this demo does.
+
+Drag the ≡ handle, or focus it and press Enter, then Arrow Up or Arrow Down, then Enter. Escape cancels. If the dragged row is selected, every selected row moves with it. Click a row to select it (`selection-mode="multiple"`).
+
+The line between rows is `[data-drop-target="true"]` and its height is `dropIndicatorThickness` (default 2). Dragged rows get `[data-dragging="true"]`. Change the thickness with `Virtualizer`, `TableLayout`, and `layout-options`.
+
+<Demo name="table/Reorder" />
+
+These React Aria Table drag-and-drop examples are not on the HeroUI Table page, and they are not ported:
+
+- External drops (`onInsert`, `onRootDrop`, `acceptedDragTypes`)
+- Moving rows between hierarchy levels (`onMove`)
+- A custom `renderDragPreview`
+- Screen-reader drag mode that uses Tab to move between collections
+- Virtualized auto-scroll while dragging
+
+`onItemDrop` is supported. When you pass it, the middle of a row is an "on" target and that row gets `[data-drop-target="true"]`. The React Aria folder-drop example is not reproduced here.
 
 ## Customization
 

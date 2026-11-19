@@ -188,6 +188,7 @@ export const ComboBoxRoot = defineComponent({
     const attrs = useAttrs();
     const itemText = new Map<Key, string>();
     const itemCount = ref(0);
+    const itemTextVersion = ref(0);
     const listId = `combo-list-${Math.random().toString(36).slice(2, 9)}`;
     const inputGroupEl = ref<HTMLElement | null>(null);
     const slotsMap = computed(() => comboBoxVariants({ fullWidth: props.fullWidth }));
@@ -323,7 +324,11 @@ export const ComboBoxRoot = defineComponent({
       if (!text || input.current.value === text) return;
       input.set(text);
     }
-    watch(itemCount, () => syncSelectedInput(), { flush: "post" });
+    watch(
+      () => [itemCount.value, itemTextVersion.value, current.value] as const,
+      () => syncSelectedInput(),
+      { flush: "post" },
+    );
     const controller = createOverlayController({
       isOpen: () => props.isOpen,
       defaultOpen: () => props.defaultOpen,
@@ -365,6 +370,7 @@ export const ComboBoxRoot = defineComponent({
       if (props.selectionMode === "single") controller.close();
     }
     const selectedItems = computed(() => {
+      itemTextVersion.value;
       const keys = selectedKeys.value === "all" ? [...itemText.keys()] : [...selectedKeys.value];
       return keys.map((key) => ({ key, textValue: itemText.get(key) ?? String(key) }));
     });
@@ -372,6 +378,7 @@ export const ComboBoxRoot = defineComponent({
     const showAllItems = ref(false);
     let pendingTrigger: ComboBoxMenuTrigger = "focus";
     const filteredCount = computed(() => {
+      itemTextVersion.value;
       const inputValue = input.current.value;
       let count = 0;
       for (const textValue of itemText.values()) {
@@ -384,12 +391,12 @@ export const ComboBoxRoot = defineComponent({
     }
     // Mirrors official `useComboBoxState`: the menu may open when `allowsEmptyCollection` is
     // set, when the filtered collection has items, or when this open displays the full
-    // (unfiltered) collection and the original collection is not empty. Slot-registered
-    // items only exist while mounted, so allow display-all opens to mount the collection.
+    // (unfiltered) collection and the original collection is not empty. The popover keeps
+    // that collection mounted off-document while closed, so a display-all open can see it.
     function canOpenComboBox(trigger: ComboBoxMenuTrigger | undefined = pendingTrigger): boolean {
       if (props.allowsEmptyCollection) return true;
       if (filteredCount.value > 0) return true;
-      if (displayAllItems(trigger)) return true;
+      if (displayAllItems(trigger) && itemCount.value > 0) return true;
       return false;
     }
     const closeWhenEmpty = computed(() => {
@@ -417,8 +424,11 @@ export const ComboBoxRoot = defineComponent({
       setSelectedKeys,
       onItemChosen,
       rememberItem: (item) => {
-        if (!itemText.has(item.key)) itemCount.value += 1;
+        const known = itemText.get(item.key);
+        if (known === undefined) itemCount.value += 1;
+        if (known === item.textValue) return;
         itemText.set(item.key, item.textValue);
+        itemTextVersion.value += 1;
       },
       listId,
     });
@@ -677,8 +687,16 @@ export const ComboBoxPopover = defineComponent({
     }
     const surface = computed<SurfaceContext>(() => ({ variant: "default" }));
     provide(surfaceContextKey, surface);
+    // React Aria builds the ComboBox collection even while the popover is closed.
+    // Keep that render off-document so the input and ComboBox.Value can read textValue
+    // without putting a second listbox in the page. There is no document during SSR,
+    // so the label appears after hydration. A virtualized list only registers its window.
+    const collectionTarget = typeof document !== "undefined" ? document.createElement("div") : null;
     return () => {
-      if (!present.value) return null;
+      if (!present.value) {
+        if (!collectionTarget) return null;
+        return h(Teleport, { to: collectionTarget }, slots.default?.());
+      }
       const presence = toHeroDataAttrs({
         entering: phase.value === "entering",
         exiting: phase.value === "exiting",

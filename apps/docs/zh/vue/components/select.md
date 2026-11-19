@@ -88,27 +88,21 @@ Select 支持两种视觉变体：
 
 <Demo name="select/ControlledOpen" />
 
-### 带清除按钮
-
-由于 ARIA 将触发器子级视为表现性内容，`Select.ClearButton` 是指针辅助（`span`，`aria-hidden`）。组合该按钮后，关闭状态下的 Backspace / Delete 也会清空选择。
-
-<Demo name="select/ClearButton" />
-
 ### 异步加载
 
 `useAsyncList` 对应 React Stately 的 `useAsyncList`。`ListBox.Collection` 对应 React Aria 的 `Collection`（默认插槽参数为 `{ item, index }`）。`ListBox.LoadMoreItem` 对应 `ListBoxLoadMoreItem`，用 `@load-more` 监听。
 
 <Demo name="select/AsynchronousLoadingZh" />
 
-### 集合虚拟化
-
-当前线上 Select 页面没有虚拟化小节，也没有把虚拟化和异步加载放在同一个示例里。把 `ListBox.Collection` 放进 `Virtualizer` 与 `ListLayout` 后，只会挂载滚动窗口内的行（`rowHeight` 为 50）。这与 Autocomplete、Table 一样是固定行高窗口，不是 React Aria 的绝对定位 `Virtualizer`。Select 弹出层在当前样式 pin 里没有最大高度，因此列表本身作为滚动容器。
-
-<Demo name="select/Virtualization" />
-
 ### 自定义指示器
 
 <Demo name="select/CustomIndicatorZh" />
+
+### 带清除按钮
+
+由于 ARIA 将触发器子级视为表现性内容，`Select.ClearButton` 是指针辅助（`span`，`aria-hidden`）。组合该按钮后，关闭状态下的 Backspace / Delete 也会清空选择。
+
+<Demo name="select/ClearButton" />
 
 ### 自定义展示值
 
@@ -127,6 +121,12 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 放在 [Surface](/zh/vue/components/surface) 里时，使用 `variant="secondary"`，这是适合表面背景的低强调变体。
 
 <Demo name="select/OnSurfaceZh" />
+
+### 集合虚拟化
+
+当前线上 Select 页面没有虚拟化小节，也没有把虚拟化和异步加载放在同一个示例里。把 `ListBox.Collection` 放进 `Virtualizer` 与 `ListLayout` 后，只会挂载滚动窗口内的行（`rowHeight` 为 50）。这与 Autocomplete、Table 一样是固定行高窗口，不是 React Aria 的绝对定位 `Virtualizer`。Select 弹出层在当前样式 pin 里没有最大高度，因此列表本身作为滚动容器。
+
+<Demo name="select/Virtualization" />
 
 ## 自定义样式
 

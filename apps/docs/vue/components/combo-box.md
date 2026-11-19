@@ -77,8 +77,6 @@ export default () => (
 
 ### Default Selected Key
 
-A closed popover unmounts its options, so the input cannot read the selected label until the menu mounts. This example also sets `default-input-value` to that label. After the options mount, an unedited single-select input is filled from the selected item.
-
 <Demo name="combo-box/DefaultSelectedKey" />
 
 ### Allows Custom Value
@@ -234,7 +232,7 @@ Official ComboBox documents both `value` / `onChange` and the single-select alia
 | `validate` | `validate` (`{ inputValue, selectedKey, selectedKeys }`) |
 | `validationBehavior` | `validation-behavior` (`"native" \| "aria"`, default `"native"`) |
 
-The RAC `items` render is `ListBox.Collection`, not a separate collection layer. `validate` and `validationBehavior` register the combo box with `Form` / `FieldError`. `isRequired` / `isInvalid` / `name` are supported. A closed popover unmounts its options; `default-input-value` shows a selected label before that menu mounts.
+The RAC `items` render is `ListBox.Collection`, not a separate collection layer. `validate` and `validationBehavior` register the combo box with `Form` / `FieldError`. `isRequired` / `isInvalid` / `name` are supported. A closed input reads the selected label from the option collection (`textValue`, or the option text) without opening the popover. That collection stays off-document, so it is not a second listbox on the page. The collection is not built during SSR, so the label appears after hydration. A virtualized list only registers options in the mounted window, so a selected key outside that window still shows the key.
 
 ## API Reference
 

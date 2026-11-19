@@ -120,7 +120,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 Tabs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tabs.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
 - `.tabs` - 基础标签容器
 - `.tabs__list-container` - 列表容器包裹层
@@ -132,11 +132,19 @@ Tabs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 - `.tabs__panel` - 面板内容
 - `.tabs__indicator` - 选中指示器
 
-#### 方向 / 变体 / 对齐
+#### 方向属性 [!toc]
 
-- `.tabs[data-orientation="horizontal"]` / `.tabs[data-orientation="vertical"]`
-- `.tabs--secondary` - 下划线指示器
-- `.tabs--align-start` / `.tabs--align-end`
+- `.tabs[data-orientation="horizontal"]` - 水平标签布局（默认）
+- `.tabs[data-orientation="vertical"]` - 垂直标签布局
+
+#### 变体类 [!toc]
+
+- `.tabs--secondary` - 次要类型变体，使用下划线指示器
+
+#### 对齐类 [!toc]
+
+- `.tabs--align-start` - 标签内容对齐到起始侧
+- `.tabs--align-end` - 标签内容对齐到结束侧
 
 ### 交互状态
 

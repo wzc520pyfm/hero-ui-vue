@@ -68,10 +68,6 @@ export default () => (
 
 <Demo name="time-field/InvalidZh" />
 
-### 秒
-
-<Demo name="time-field/Seconds" />
-
 ### 受控组件
 
 控制 value 以与其他组件或状态管理同步。
@@ -95,6 +91,12 @@ TimeField 支持通过 `minValue`、`maxValue` 及自定义校验逻辑进行验
 官方 `render` 对应 TimeField 的 `as`（默认 `div`）加上 `data-custom`。
 
 <Demo name="time-field/RenderFunctionZh" />
+
+### 秒
+
+线上 Time Field 页面没有单独的「秒」示例。`granularity="second"` 是该公开 prop 已记录的取值。
+
+<Demo name="time-field/Seconds" />
 
 ## 自定义样式
 

@@ -70,6 +70,12 @@ export default () => (
 
 <Demo name="date-field/InvalidZh" />
 
+### 时间粒度
+
+`parseDate` 和 `parseZonedDateTime` 已从 `@hero-ui-vue/vue` 再导出。公开的日期值仍包括 `CalendarDate`。
+
+<Demo name="date-field/GranularityZh" />
+
 ### 受控组件
 
 <Demo name="date-field/Controlled" />
@@ -81,12 +87,6 @@ export default () => (
 ### 带校验
 
 <Demo name="date-field/WithValidationZh" />
-
-### 时间粒度
-
-`parseDate` 和 `parseZonedDateTime` 已从 `@hero-ui-vue/vue` 再导出。公开的日期值仍包括 `CalendarDate`。
-
-<Demo name="date-field/GranularityZh" />
 
 ### 渲染函数
 

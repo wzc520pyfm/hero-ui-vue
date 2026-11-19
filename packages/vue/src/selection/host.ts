@@ -32,6 +32,7 @@ export type CollectionInputContext = {
   isInvalid?: ComputedRef<boolean>;
   onFocus?: () => void;
   onInput?: () => void;
+  onInvalid?: (event: Event) => void;
   listId?: string;
   isOpen?: ComputedRef<boolean>;
   open?: (trigger?: "focus" | "input" | "manual") => void;

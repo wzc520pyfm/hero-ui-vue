@@ -17,7 +17,7 @@ description: 显示当前页面在层级结构中位置的导航面包屑
 | --- | --- |
 | `separator` | 同名 prop；Vue 模板也可以使用 `#separator` 插槽 |
 | `isDisabled` | `is-disabled` / `isDisabled` |
-| `render` | `as` 与额外 DOM 属性（官方 render 回调未移植） |
+| `render` | `as` 加上透传属性，例如 `data-custom`（列表默认 `"ol"`，项默认 `"li"`） |
 | `className` | `class` |
 
 最后一项 `Breadcrumbs.Item` 会成为当前页（`data-current="true"`、`aria-current="page"`）。与官方示例一样，当前页通常省略 `href`。
@@ -51,6 +51,12 @@ export default () => (
 ### 自定义分隔符
 
 <Demo name="breadcrumbs/CustomSeparatorZh" />
+
+### 渲染函数
+
+React 的 `render={(props) => <ol {...props} data-custom="foo" />}` 对应 `as` 加上透传属性。列表默认 `"ol"`，每一项默认 `"li"`。
+
+<Demo name="breadcrumbs/RenderFunctionZh" />
 
 ## 自定义样式
 

@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 @import "./theme-presets.css";
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap");
+/* Variable Inter (optical size) and Geist Mono, the same families next/font loads
+   on heroui.com. The size-adjusted fallback metrics stay in that Next.js build. */
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Inter:opsz,wght@14..32,100..900&display=swap");
 
 /* Docs shell aligned with the live HeroUI docs chrome, kept on VitePress.
    Honest leftovers: there is no Vue Native product (the Native control
@@ -12,7 +14,10 @@
    theme builder stays on heroui.com. */
 
 :root {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
   --docs-header-height: 56px;
   --docs-actions-height: 72px;
   --docs-sidebar-width: 264px;
@@ -40,8 +45,7 @@
   --docs-search-footer: color-mix(in oklab, var(--foreground, #111) 2.5%, var(--overlay, #fff));
   --docs-code: color-mix(in oklab, var(--foreground, #111) 1.5%, var(--background, #fff));
   --docs-line-number: color-mix(in oklab, var(--foreground, #111) 24%, var(--background, #fff));
-  --docs-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --font-mono: var(--docs-mono);
+  --docs-mono: var(--font-geist-mono);
   /* Live HeroUI docs highlighter (heroui-docs-light). */
   --docs-tok-base: #52525b;
   --docs-tok-comment: #a1a1aa;
@@ -49,6 +53,7 @@
   --docs-tok-tag: #18181b;
   --docs-tok-fn: #7c3aed;
   --docs-tok-keyword: #d6336c;
+  font-optical-sizing: auto;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -363,7 +368,7 @@ html:not(.dark) .moon { display: none; }
   color: var(--docs-fg);
 }
 .vp-doc blockquote :where(strong, b) { color: inherit; }
-.vp-doc :where(a:not([data-card])):not(:where(.not-prose, .not-prose *)) { color: var(--foreground, var(--docs-fg)); font-weight: 500; text-decoration: none; text-underline-offset: 4px; }
+.vp-doc :where(a:not([data-card])):not(:where(.not-prose, .not-prose *)) { color: var(--foreground, var(--docs-fg)); font-weight: 500; text-decoration: none; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: none; }
 .vp-doc :where(a:not([data-card])):not(:where(.not-prose, .not-prose *)):hover,
 .vp-doc :where(a:not([data-card])):not(:where(.not-prose, .not-prose *)):focus-visible { text-decoration: underline; }
 .vp-doc :where(:not(pre) > code):not(:where(.not-prose *)) {

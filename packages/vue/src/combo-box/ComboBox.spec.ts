@@ -1,9 +1,12 @@
 import { mount, flushPromises } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
+import { FieldError } from "../field-error";
+import { Form } from "../form";
 import { Input } from "../input";
+import { Label } from "../label";
 import { ListBox } from "../list-box";
-import { ComboBox } from "./index";
+import { ComboBox, type ComboBoxValidationValue } from "./index";
 
 function pointerClick(el: Element) {
   el.dispatchEvent(
@@ -328,5 +331,102 @@ describe("ComboBox", () => {
     const textInput = textWrapper.get("input[type='hidden']").element as HTMLInputElement;
     expect(textInput.value).toBe("Cat");
     textWrapper.unmount();
+  });
+
+  it("registers with Form and shows FieldError for native required and custom validate", async () => {
+    const submitted: number[] = [];
+    const seen: ComboBoxValidationValue[] = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Form, { onSubmit: () => submitted.push(1) }, () => [
+              h(
+                ComboBox,
+                {
+                  isRequired: true,
+                  name: "animal",
+                  defaultValue: "snake",
+                  validate: (value: ComboBoxValidationValue) => {
+                    seen.push(value);
+                    if (value.selectedKey == null) return "Please select an animal";
+                    if (value.selectedKey === "snake") return "Snakes are not allowed";
+                    return true;
+                  },
+                },
+                () => [
+                  h(Label, () => "Favorite Animal"),
+                  h(ComboBox.InputGroup, () => [h(Input, { "aria-label": "Animal" }), h(ComboBox.Trigger)]),
+                  h(FieldError),
+                ],
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    expect(wrapper.get("label").classes()).toContain("label--required");
+    expect(wrapper.get("input:not([type='hidden'])").attributes("name")).toBeUndefined();
+    expect(wrapper.get("input[type='hidden']").attributes("name")).toBe("animal");
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-invalid")).toBeUndefined();
+    await wrapper.get("form").trigger("submit");
+    await nextTick();
+    expect(submitted).toEqual([]);
+    expect(seen.at(-1)?.selectedKey).toBe("snake");
+    expect(wrapper.get("[data-slot='field-error']").text()).toBe("Snakes are not allowed");
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-invalid")).toBe("true");
+    wrapper.unmount();
+  });
+
+  it("shows a required FieldError and blocks native submit when the combo box is empty", async () => {
+    const submitted: number[] = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Form, { onSubmit: () => submitted.push(1) }, () => [
+              h(ComboBox, { isRequired: true, name: "animal", validationBehavior: "native" }, () => [
+                h(Label, () => "Animal"),
+                h(ComboBox.InputGroup, () => [h(Input), h(ComboBox.Trigger)]),
+                h(FieldError),
+              ]),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await wrapper.get("form").trigger("submit");
+    await nextTick();
+    expect(submitted).toEqual([]);
+    expect(wrapper.get("[data-slot='field-error']").text()).toBe("Please fill out this field.");
+    expect(wrapper.get("input:not([type='hidden'])").attributes("required")).toBeDefined();
+    wrapper.unmount();
+  });
+
+  it("shows ARIA validation immediately and still submits", async () => {
+    const submitted: number[] = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Form, { onSubmit: () => submitted.push(1) }, () => [
+              h(ComboBox, { isRequired: true, name: "animal-aria", validationBehavior: "aria" }, () => [
+                h(Label, () => "Animal (ARIA)"),
+                h(ComboBox.InputGroup, () => [h(Input), h(ComboBox.Trigger)]),
+                h(FieldError),
+              ]),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    expect(wrapper.get("[data-slot='field-error']").text()).toBe("Please fill out this field.");
+    expect(wrapper.get("input:not([type='hidden'])").attributes("required")).toBeUndefined();
+    expect(wrapper.get("input:not([type='hidden'])").attributes("aria-required")).toBe("true");
+    await wrapper.get("form").trigger("submit");
+    await nextTick();
+    expect(submitted).toEqual([1]);
+    wrapper.unmount();
   });
 });

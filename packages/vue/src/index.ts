@@ -378,7 +378,12 @@ export {
   ComboBoxTrigger,
   ComboBoxPopover,
 } from "./combo-box";
-export type { ComboBoxMenuTrigger, ComboBoxValue, ComboBoxVariant } from "./combo-box";
+export type {
+  ComboBoxMenuTrigger,
+  ComboBoxValidationValue,
+  ComboBoxValue,
+  ComboBoxVariant,
+} from "./combo-box";
 
 export {
   Autocomplete,

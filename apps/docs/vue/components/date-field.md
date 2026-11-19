@@ -28,9 +28,61 @@ export default () => (
 
 ## Examples
 
+### With Icons
+
+The calendar and chevron are Gravity UI paths (MIT), inlined in the docs.
+
+<Demo name="date-field/WithPrefixIcon" />
+
+<Demo name="date-field/WithSuffixIcon" />
+
+<Demo name="date-field/WithPrefixAndSuffix" />
+
+### Variants
+
+`DateField.Group` `variant` is `"primary"` (default) or `"secondary"`.
+
+<Demo name="date-field/Variants" />
+
+### In Surface
+
+Inside a [Surface](/vue/components/surface), use `variant="secondary"` on `DateField.Group`.
+
+<Demo name="date-field/OnSurface" />
+
+### With Description
+
+<Demo name="date-field/WithDescription" />
+
+### Required Field
+
+<Demo name="date-field/Required" />
+
+### Disabled State
+
+<Demo name="date-field/Disabled" />
+
+### Full Width
+
+<Demo name="date-field/FullWidth" />
+
+### Validation
+
+<Demo name="date-field/Invalid" />
+
 ### Controlled
 
 <Demo name="date-field/Controlled" />
+
+### Form Example
+
+<Demo name="date-field/FormExample" />
+
+### With Validation
+
+<Demo name="date-field/WithValidation" />
+
+`parseDate` and `parseZonedDateTime` are not public Vue exports, and `DateField` has no `as` prop, so the official Granularity and Render Function examples stay omitted. `CalendarDate` remains the public date value.
 
 ## Customization
 

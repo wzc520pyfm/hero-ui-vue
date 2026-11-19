@@ -19,6 +19,15 @@ import {
   usePress,
 } from "@hero-ui-vue/behavior";
 import { comboBoxVariants } from "@heroui/styles";
+import {
+  createFieldContext,
+  fieldContextKey,
+  runValidate,
+  toErrorList,
+  useOptionalForm,
+  type ValidateResult,
+  type ValidationBehavior,
+} from "../field";
 import { useControllableValue } from "../field/use-controllable";
 import { ChevronDownIcon } from "../icons";
 import {
@@ -48,6 +57,21 @@ import {
 
 export type { ComboBoxMenuTrigger, ComboBoxValue };
 export type ComboBoxVariant = "primary" | "secondary";
+
+/** Value passed to official `validate`. `selectedKey` is null when nothing is selected. */
+export interface ComboBoxValidationValue {
+  inputValue: string;
+  selectedKey: Key | null;
+  selectedKeys: Selection;
+}
+
+const REQUIRED_MESSAGE = "Please fill out this field.";
+
+function isComboValueMissing(value: ComboBoxValidationValue, mode: SelectionMode): boolean {
+  const noKeys = value.selectedKeys !== "all" && value.selectedKeys.size === 0;
+  if (mode === "multiple") return noKeys && value.inputValue.trim() === "";
+  return value.selectedKey == null && value.inputValue.trim() === "";
+}
 
 function useComboHost() {
   const ctx = inject(comboBoxHostContextKey, null);
@@ -123,7 +147,19 @@ export const ComboBoxRoot = defineComponent({
     isDisabled: { type: Boolean, default: false },
     isReadOnly: { type: Boolean, default: false },
     isRequired: { type: Boolean, default: false },
-    isInvalid: { type: Boolean, default: false },
+    isInvalid: { type: Boolean as PropType<boolean | undefined>, default: undefined },
+    /**
+     * Official `validate`. Receives `{ inputValue, selectedKey, selectedKeys }`.
+     * Return an error message, `true` when valid, or null/undefined.
+     */
+    validate: {
+      type: Function as PropType<(value: ComboBoxValidationValue) => ValidateResult>,
+      default: undefined,
+    },
+    validationBehavior: {
+      type: String as PropType<ValidationBehavior>,
+      default: undefined,
+    },
     name: { type: String, default: undefined },
     formValue: { type: String as PropType<"text" | "key">, default: "key" },
     autoComplete: { type: String, default: undefined },
@@ -170,6 +206,7 @@ export const ComboBoxRoot = defineComponent({
     });
     const selectedKeys = computed(() => valueToSelection(current.value, props.selectionMode));
     const disabledKeys = computed(() => toKeySet(props.disabledKeys));
+    let noteEdit = () => {};
     const input = useControllableValue<string>({
       modelValue: () => props.inputValue,
       value: () => undefined,
@@ -179,8 +216,96 @@ export const ComboBoxRoot = defineComponent({
         emit("update:inputValue", value);
         emit("input-change", value);
         emit("inputChange", value);
+        noteEdit();
       },
     });
+    const form = useOptionalForm();
+    const validationBehavior = computed(
+      () => props.validationBehavior ?? form?.validationBehavior.value ?? "native",
+    );
+    const serverErrors = computed(() => {
+      const name = props.name;
+      if (!name || !form || form.isServerErrorCleared(name)) return [];
+      return toErrorList(form.validationErrors.value[name]);
+    });
+    const { field, validation } = createFieldContext({
+      // The submitted name stays on the hidden input so `formValue` can choose key or text.
+      name: computed(() => undefined),
+      isDisabled: computed(() => props.isDisabled),
+      isRequired: computed(() => props.isRequired),
+      isReadOnly: computed(() => props.isReadOnly),
+      isInvalidProp: computed(() => props.isInvalid),
+      validationBehavior,
+      serverErrors,
+      onClearServerError: () => {
+        if (props.name) form?.clearServerError(props.name);
+      },
+    });
+    provide(fieldContextKey, field);
+
+    function validationPayload(): ComboBoxValidationValue {
+      const value = current.value;
+      const selectedKey =
+        props.selectionMode === "multiple" || value == null || Array.isArray(value) ? null : value;
+      return {
+        inputValue: input.current.value,
+        selectedKey,
+        selectedKeys: valueToSelection(value, props.selectionMode),
+      };
+    }
+
+    function applyValidate() {
+      const value = validationPayload();
+      const errors = [...runValidate(props.validate, value)];
+      if (
+        !errors.length &&
+        props.isInvalid === undefined &&
+        props.isRequired &&
+        isComboValueMissing(value, props.selectionMode)
+      ) {
+        errors.push(REQUIRED_MESSAGE);
+      }
+      field.setCustomErrors(errors);
+      return errors;
+    }
+
+    noteEdit = () => {
+      field.clearServerError();
+      if (validationBehavior.value === "aria") applyValidate();
+      else field.setCustomErrors([]);
+    };
+
+    watch(
+      () =>
+        [
+          current.value,
+          input.current.value,
+          props.isRequired,
+          props.validationBehavior,
+          props.validate,
+          props.selectionMode,
+          props.allowsCustomValue,
+        ] as const,
+      () => {
+        if (validationBehavior.value === "aria") applyValidate();
+      },
+      { immediate: true },
+    );
+
+    if (props.name && form) {
+      const unregister = form.registerField(props.name, {
+        focus: () => field.focusInput(),
+        validate: () => {
+          const errors = applyValidate();
+          // `aria` displays errors and still lets the form submit. `native` blocks it.
+          if (validationBehavior.value === "aria") return [];
+          return errors.length ? errors : field.validationErrors.value;
+        },
+        getValue: () => validationPayload(),
+      });
+      onBeforeUnmount(unregister);
+    }
+
     const inputEdited = ref(false);
     function syncSelectedInput() {
       if (props.selectionMode !== "single" || props.inputValue !== undefined || inputEdited.value) return;
@@ -234,6 +359,7 @@ export const ComboBoxRoot = defineComponent({
         const key = selection !== "all" ? [...selection][0] : undefined;
         if (key != null) input.set(itemText.get(key) ?? String(key));
       }
+      noteEdit();
     }
     function onItemChosen(_key: Key) {
       if (props.selectionMode === "single") controller.close();
@@ -324,7 +450,10 @@ export const ComboBoxRoot = defineComponent({
       isDisabled: computed(() => props.isDisabled),
       isReadOnly: computed(() => props.isReadOnly),
       isRequired: computed(() => props.isRequired),
-      isInvalid: computed(() => props.isInvalid),
+      isInvalid: computed(() => validation.value.isInvalid),
+      onInvalid: () => {
+        applyValidate();
+      },
       onFocus: () => {
         if (props.menuTrigger === "focus" && !props.isReadOnly && !props.isDisabled) {
           openWithTrigger("focus");
@@ -348,7 +477,7 @@ export const ComboBoxRoot = defineComponent({
       isOpen: controller.isOpen,
       isDisabled: computed(() => props.isDisabled),
       isReadOnly: computed(() => props.isReadOnly),
-      isInvalid: computed(() => props.isInvalid),
+      isInvalid: computed(() => validation.value.isInvalid),
       isRequired: computed(() => props.isRequired),
       inputValue: input.current,
       selectedItems,
@@ -383,7 +512,7 @@ export const ComboBoxRoot = defineComponent({
           "data-slot": "combo-box",
           ...toHeroDataAttrs({
             disabled: props.isDisabled,
-            invalid: props.isInvalid,
+            invalid: validation.value.isInvalid,
             readonly: props.isReadOnly,
             open: controller.isOpen.value,
           }),

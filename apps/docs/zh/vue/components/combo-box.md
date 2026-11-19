@@ -45,7 +45,7 @@ export default () => (
 
 ### 必填
 
-`isRequired` 会给输入框设置原生 `required`。`FieldError` 保持为空：ComboBox 不会向 `Form` 注册字段。
+`is-required` 会给输入框设置原生 `required`，并向 `Form` 注册。提交空值时 `FieldError` 会显示错误。
 
 <Demo name="combo-box/RequiredZh" />
 
@@ -117,6 +117,21 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 
 <Demo name="combo-box/FormValueZh" />
 
+### 校验行为
+
+使用 `validation-behavior` 控制校验信息的展示方式：
+
+- `native`（默认）：值为空或无效时阻止表单提交
+- `aria`：实时显示错误，不阻止提交
+
+<Demo name="combo-box/ValidationBehaviorZh" />
+
+### 自定义校验
+
+`validate` 收到 `{ inputValue, selectedKey, selectedKeys }`。值无效时返回错误信息，有效时返回 `true`。
+
+<Demo name="combo-box/CustomValidationZh" />
+
 ### 只读
 
 <Demo name="combo-box/ReadOnlyZh" />
@@ -132,10 +147,6 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 当组合框放在[Surface](/zh/vue/components/surface)内时，使用 `variant="secondary"` 应用适合表面背景的较低强调样式。
 
 <Demo name="combo-box/InSurfaceZh" />
-
-### 略过
-
-公开的 ComboBox API 没有 `validationBehavior` 和 `validate`，也不会向 `Form` 注册，因此官方的校验行为与自定义校验示例略过。仍支持 `isRequired`、`isInvalid` 和 `name`。
 
 ## 自定义样式
 
@@ -189,8 +200,10 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 | `variant` | `variant`（`"primary" \| "secondary"`，默认 `"primary"`） |
 | `fullWidth` | `full-width`（默认 `false`） |
 | `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
+| `validate` | `validate`（`{ inputValue, selectedKey, selectedKeys }`） |
+| `validationBehavior` | `validation-behavior`（`"native" \| "aria"`，默认 `"native"`） |
 
-RAC 的 `items` 渲染对应 `ListBox.Collection`，不是单独的集合层。公开 API 没有 `validate` 和 `validationBehavior`，ComboBox 也不会向 `Form` / `FieldError` 注册。仍支持 `isRequired` / `isInvalid` / `name`。关闭的弹出层会卸载选项；在菜单挂载前用 `default-input-value` 显示选中文案。
+RAC 的 `items` 渲染对应 `ListBox.Collection`，不是单独的集合层。`validate` 和 `validationBehavior` 会向 `Form` / `FieldError` 注册。仍支持 `isRequired` / `isInvalid` / `name`。关闭的弹出层会卸载选项；在菜单挂载前用 `default-input-value` 显示选中文案。
 
 ## 相关组件
 

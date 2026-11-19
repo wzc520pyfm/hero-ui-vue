@@ -201,28 +201,81 @@ AlertDialog 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `variant` | `"opaque" \| "blur" \| "transparent"` | `"opaque"` | 遮罩样式 |
 | `isDismissable` | `boolean` | `false` | 点击遮罩是否关闭 |
 | `isKeyboardDismissDisabled` | `boolean` | `true` | 是否禁用 Escape 关闭 |
-| `isOpen` | `boolean` | - | 受控打开状态；Backdrop 可单独使用 |
-| `portalContainer` | `HTMLElement` | - | 自定义传送门容器 |
+| `isOpen` | `boolean` | - | 受控的打开状态；Backdrop 可单独使用 |
+| `@open-change` | `(isOpen: boolean) => void` | - | 打开状态变化处理函数 |
+| `class` | `string` | - | 遮罩 CSS 类 |
+| `portalContainer` | `HTMLElement` | - | 自定义 portal 容器 |
+
+同时发出 `update:isOpen` 与 `openChange`。
 
 ### AlertDialog.Container
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `placement` | `"auto" \| "center" \| "top" \| "bottom"` | `"auto"` | 对话框在屏幕上的位置 |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "cover"` | `"md"` | 尺寸 |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "cover"` | `"md"` | Alert Dialog 尺寸变体 |
+| `class` | `string` | - | 容器 CSS 类 |
 
 ### AlertDialog.Dialog
 
-默认插槽或作用域插槽 `{ close }`。默认 `role` 为 `"alertdialog"`。
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| 默认插槽 | `() => VNode` 或作用域 `{ close }` | - | 内容，或带 `close()` 的作用域插槽 |
+| `class` | `string` | - | CSS 类 |
+| `role` | `string` | `"alertdialog"` | ARIA role |
+| `aria-label` | `string` | - | 无障碍标签 |
+| `aria-labelledby` | `string` | - | 标签元素的 ID |
+| `aria-describedby` | `string` | - | 描述元素的 ID |
+
+### AlertDialog.Trigger
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 自定义触发器内容 |
+| `class` | `string` | - | CSS 类 |
+
+### AlertDialog.Header
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 头部内容（通常为 Icon 和 Heading） |
+| `class` | `string` | - | CSS 类 |
+
+### AlertDialog.Heading
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 标题文本 |
+| `class` | `string` | - | CSS 类 |
+
+### AlertDialog.Body
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 正文内容 |
+| `class` | `string` | - | CSS 类 |
+
+### AlertDialog.Footer
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 底部内容（通常为操作按钮） |
+| `class` | `string` | - | CSS 类 |
 
 ### AlertDialog.Icon
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `status` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"danger"` | 状态颜色与默认图标 |
-| `children` | 插槽 | 默认状态图标 | 自定义图标 |
+| `children` | 插槽 | 默认状态图标 | 自定义图标元素 |
+| `status` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"danger"` | 状态颜色变体 |
+| `class` | `string` | - | CSS 类 |
 
-Header、Heading、Body、Footer、Trigger 与 CloseTrigger 接受 `class` 和默认插槽。
+### AlertDialog.CloseTrigger
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 自定义关闭按钮 |
+| `class` | `string` | - | CSS 类 |
 
 ### useOverlayState Hook
 
@@ -232,9 +285,11 @@ Header、Heading、Body、Footer、Trigger 与 CloseTrigger 接受 `class` 和�
 
 实现 [WAI-ARIA AlertDialog 模式](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/)：
 
-- 打开时焦点陷阱与滚动锁定
-- `role="alertdialog"`
-- 默认需要明确操作（不支持点击遮罩或 Escape 关闭）
+- **焦点陷阱**：焦点锁定在警告对话框内
+- **键盘**：Escape 关闭（启用时），Tab 循环切换元素
+- **屏幕阅读器**：使用 `role="alertdialog"` 的 ARIA 属性
+- **滚动锁定**：打开时禁用 body 滚动
+- **必需操作**：默认需要用户明确操作（不可通过遮罩或 Escape 关闭）
 
 ## 相关组件
 

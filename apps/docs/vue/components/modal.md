@@ -207,8 +207,11 @@ Emits: `update:isOpen`, `open-change`, `openChange`.
 | `isDismissable` | `boolean` | `true` | Close on backdrop click |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable Escape to close |
 | `isOpen` | `boolean` | - | Controlled open state (`v-model:is-open`); Backdrop may be used standalone |
+| `@open-change` | `(isOpen: boolean) => void` | - | Open state change handler |
 | `portalContainer` | `HTMLElement` | - | Custom portal container (official `UNSTABLE_portalContainer`) |
 | `class` | `string` | - | Backdrop CSS classes |
+
+Also emits `update:isOpen` and `openChange`.
 
 ### Modal.Container
 
@@ -226,11 +229,41 @@ Emits: `update:isOpen`, `open-change`, `openChange`.
 | default slot | `() => VNode` or scoped `{ close }` | - | Content or scoped slot with `close()` |
 | `class` | `string` | - | CSS classes |
 | `role` | `string` | `"dialog"` | ARIA role |
-| `aria-label` / `aria-labelledby` / `aria-describedby` | `string` | - | Accessibility labels |
+| `aria-label` | `string` | - | Accessibility label |
+| `aria-labelledby` | `string` | - | ID of label element |
+| `aria-describedby` | `string` | - | ID of description element |
 
 Heading automatically associates `aria-labelledby` when present.
 
-### Modal.Header / Modal.Heading / Modal.Icon / Modal.Body / Modal.Footer / Modal.CloseTrigger
+### Modal.Header
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Header content |
+| `class` | `string` | - | CSS classes |
+
+### Modal.Body
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Body content |
+| `class` | `string` | - | CSS classes |
+
+### Modal.Footer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Footer content |
+| `class` | `string` | - | CSS classes |
+
+### Modal.CloseTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Custom close button |
+| `class` | `string` | - | CSS classes |
+
+### Modal.Heading / Modal.Icon
 
 These parts accept `class` and the default slot. `Icon` can take a custom icon child.
 

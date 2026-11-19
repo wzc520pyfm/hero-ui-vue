@@ -104,6 +104,7 @@ ColorArea 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 | `value` | `string \| Color` | - | 当前颜色值（受控） |
 | `defaultValue` | `string \| Color` | - | 默认颜色值（非受控） |
 | `@change` | `(color: Color) => void` | - | 拖拽过程中颜色变化时的回调 |
+| `@change-end` | `(color: Color) => void` | - | 用户停止拖拽时的回调 |
 | `xChannel` | `ColorChannel` | `"saturation"` | 水平轴的颜色通道 |
 | `yChannel` | `ColorChannel` | `"brightness"` | 垂直轴的颜色通道 |
 | `colorSpace` | `ColorSpace` | - | 通道使用的颜色空间 |
@@ -119,7 +120,7 @@ ColorArea 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 | `class` | `string` | - | 附加 CSS 类 |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorThumbRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
 
-下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`onChangeEnd`、`style`。
+下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`style`。
 
 ## Vue API 映射
 

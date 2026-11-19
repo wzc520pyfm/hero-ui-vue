@@ -181,7 +181,8 @@ Toast 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/
 | `scaleFactor` | `number` | `0.05` | 堆叠 Toast 的缩放系数（0–1） |
 | `width` | `number \| string` | `460` | Toast 宽度（像素或 CSS 值） |
 | `queue` | `ToastQueue` | 默认 `toastQueue` | 自定义 Toast 队列实例 |
-| 默认插槽 | `{ toast, isLoading }` | 默认布局 | 自定义渲染 |
+| 默认插槽 | `{ toast, isLoading }` | 默认布局 | 自定义渲染函数或子节点 |
+| `class` | `string` | - | 附加的 CSS 类 |
 
 悬停或聚焦区域时会暂停自动关闭计时器。
 
@@ -190,10 +191,54 @@ Toast 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `toast` | `QueuedToast` | 必填 | 来自队列的 Toast 数据（必填） |
-| `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | 视觉变体 |
-| `placement` / `scaleFactor` | 继承 | - | 通常由 Provider 继承 |
+| `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | Toast 的视觉变体 |
+| `placement` | `ToastPlacement` | - | 放置位置（继承自 Provider） |
+| `scaleFactor` | `number` | - | 缩放系数（继承自 Provider） |
+| `class` | `string` | - | 附加的 CSS 类 |
+| `children` | 插槽 | - | Toast 内容（ToastContent、ToastIndicator 等） |
 
-Content、Indicator、Title、Description、ActionButton 与 CloseButton 接受 `class` 和默认插槽。Indicator 回退为变体图标。`indicator: null` 会隐藏指示器；`isLoading` 显示 `Spinner`。
+### Toast.Content
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 内容（通常为 ToastTitle 与 ToastDescription） |
+| `class` | `string` | - | 附加的 CSS 类 |
+
+### Toast.Indicator
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | - | 默认图标的变体 |
+| `children` | 插槽 | 变体图标 | 自定义指示图标（默认使用变体图标） |
+| `class` | `string` | - | 附加的 CSS 类 |
+
+### Toast.Title
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 标题文本 |
+| `class` | `string` | - | 附加的 CSS 类 |
+
+### Toast.Description
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 说明文本 |
+| `class` | `string` | - | 附加的 CSS 类 |
+
+### Toast.ActionButton
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 操作按钮内容 |
+| `class` | `string` | - | 附加的 CSS 类 |
+| Button props | - | - | 接受 Button 的 props，包括 `onPress` |
+
+### Toast.CloseButton
+
+会转发 `class`、`variant` 与 `isDisabled`。按下时关闭 Toast。
+
+`indicator: null` 会隐藏指示器；`isLoading` 显示 `Spinner`。
 
 ### ToastQueue
 
@@ -209,7 +254,15 @@ Content、Indicator、Title、Description、ActionButton 与 CloseButton 接受 
 
 #### 方法
 
-`add`、`update`、`close`、`pauseAll`、`resumeAll`、`clear`、`subscribe`。若 key 已不存在，`update` 返回 `false`；省略 `timeout` 会保留当前倒计时。
+| 方法 | 参数 | 返回值 | 说明 |
+| --- | --- | --- | --- |
+| `add` | `(content, options?)` | `string` | 将 Toast 加入队列，返回 Toast key |
+| `update` | `(key, content, options?)` | `boolean` | 原地更新 Toast，保持其在堆叠中的位置；`timeout` 重新开始倒计时（0 表示保持打开），省略则沿用当前倒计时。Toast 已不存在时返回 `false` |
+| `close` | `(key)` | `void` | 按 key 关闭 Toast |
+| `pauseAll` | `()` | `void` | 暂停所有 Toast 计时器 |
+| `resumeAll` | `()` | `void` | 恢复所有 Toast 计时器 |
+| `clear` | `()` | `void` | 关闭所有 Toast（每个 Toast 播放退出动画并触发各自的 `onClose`） |
+| `subscribe` | `(fn)` | `() => void` | 订阅队列变化，返回取消订阅函数 |
 
 ### toast 函数
 
@@ -238,6 +291,27 @@ toast.promise(upload(), {
 ```
 
 默认超时为 `4000` 毫秒。`timeout: 0` 会保持打开。`toast.promise` 会先添加常驻的 loading toast，settle 后原地 `update` 并开始默认倒计时。
+
+#### toast 选项
+
+| 选项 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `title` | 内容 | - | Toast 标题（变体方法的第一个参数） |
+| `description` | 内容 | - | 可选说明文本 |
+| `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | 视觉变体 |
+| `indicator` | 内容 | - | 自定义指示图标（`null` 可隐藏） |
+| `actionProps` | Button props | - | 操作按钮 props |
+| `isLoading` | `boolean` | `false` | 使用加载指示替代指示器 |
+| `timeout` | `number` | `4000` | 自动消失超时（毫秒）。默认 4000ms（4 秒）。设为 `0` 表示持久 Toast，不自动消失 |
+| `onClose` | `() => void` | - | Toast 被关闭时触发（此时退出动画开始播放） |
+
+#### toast.promise 选项
+
+| 选项 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `loading` | 内容 | - | Promise pending 时显示的消息 |
+| `success` | 内容或 `(data) => 内容` | - | 成功时显示的消息（可为函数） |
+| `error` | 内容或 `(error) => 内容` | - | 失败时显示的消息（可为函数） |
 
 ## 无障碍
 

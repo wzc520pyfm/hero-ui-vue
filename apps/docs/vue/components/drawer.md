@@ -181,15 +181,79 @@ Drag-to-dismiss starts from the handle, header, or footer (not the Body), matchi
 | `isDismissable` | `boolean` | `true` | Close on backdrop click |
 | `isKeyboardDismissDisabled` | `boolean` | `false` | Disable Escape to close |
 | `isOpen` | `boolean` | - | Controlled open state; Backdrop may be standalone |
+| `@open-change` | `(isOpen: boolean) => void` | - | Open state change handler |
+| `class` | `string` | - | Backdrop CSS classes |
 | `portalContainer` | `HTMLElement` | - | Custom portal container |
+
+Also emits `update:isOpen` and `openChange`.
 
 ### Drawer.Content
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `placement` | `"top" \| "bottom" \| "left" \| "right"` | `"bottom"` | Edge the drawer slides from |
+| `class` | `string` | - | Content CSS classes |
 
-Trigger, Dialog (`role="dialog"`), Header, Heading, Body, Footer, Handle, and CloseTrigger accept `class` and the default slot.
+### Drawer.Trigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Custom trigger content |
+| `class` | `string` | - | CSS classes |
+
+### Drawer.Dialog
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Dialog content |
+| `class` | `string` | - | CSS classes |
+| `role` | `string` | `"dialog"` | ARIA role |
+| `aria-label` | `string` | - | Accessibility label |
+| `aria-labelledby` | `string` | - | ID of label element |
+
+The default slot receives `{ close }`.
+
+### Drawer.Header
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Header content |
+| `class` | `string` | - | CSS classes |
+
+### Drawer.Heading
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Title text |
+| `class` | `string` | - | CSS classes |
+
+### Drawer.Body
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Body content |
+| `class` | `string` | - | CSS classes |
+
+### Drawer.Footer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Footer content |
+| `class` | `string` | - | CSS classes |
+
+### Drawer.Handle
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | CSS classes |
+| `children` | slot | default bar | Custom grip. The default bar renders when the slot is omitted |
+
+### Drawer.CloseTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Custom close button |
+| `class` | `string` | - | CSS classes |
 
 ### useOverlayState Hook
 
@@ -199,9 +263,11 @@ Same hook as [Modal](/vue/components/modal#useoverlaystate-hook).
 
 Implements the [WAI-ARIA Dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/):
 
-- Focus trap and scroll lock while open
-- Escape closes when dismissable; Tab cycles elements
-- Drag to dismiss on handle, header, and footer
+- **Focus trap**: Focus is locked within the drawer when open
+- **Keyboard**: Escape closes when dismissable, and Tab cycles elements
+- **Screen readers**: ARIA attributes on the dialog
+- **Scroll lock**: Body scroll is disabled when open
+- **Drag to dismiss**: Pointer drag on the handle, header, and footer
 
 ## Related Components
 

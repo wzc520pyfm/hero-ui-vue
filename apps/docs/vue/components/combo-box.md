@@ -306,12 +306,14 @@ Renders the selected values of a ComboBox, or a placeholder if no value is selec
 
 ### Render Props
 
-When using render functions with ComboBox, these values are provided:
+`ComboBox.Value` passes these scoped-slot values:
 
 | Prop | Type | Description |
 |------|------|-------------|
+| `defaultChildren` | `string` | The default rendered value. Placeholder when nothing is selected; otherwise selected `textValue`s joined with `", "` |
+| `isPlaceholder` | `boolean` | Whether the value is a placeholder |
+| `selectedItems` | `Node[]` | The currently selected items |
 | `inputValue` | `string` | The current input value |
-| `selectedKey` | `Key \| null` | The currently selected key |
 
 ## Accessibility
 

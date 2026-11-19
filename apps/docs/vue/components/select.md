@@ -288,6 +288,7 @@ Asynchronous loading, custom indicator, custom value, render function (`as`), in
 | ----------- | ------------------------- | ------- | ------------------------------------------ |
 | `class` | `string`                  | -       | Additional CSS classes                     |
 | `default slot` | `ReactNode`               | -       | Custom content, replacing the default icon |
+| `@click` | `(event: MouseEvent) => void` | -       | Handler called when the control is clicked |
 
 `Select.ClearButton` renders as a `span` so it can live inside `Select.Trigger` (a button) without nesting buttons. It is visually hidden when the selection is empty.
 
@@ -305,11 +306,11 @@ When using render functions with Select.Value, these values are provided:
 
 | Prop              | Type          | Description                        |
 | ----------------- | ------------- | ---------------------------------- |
+| `defaultChildren` | `string` | The default rendered value |
+| `isPlaceholder` | `boolean` | Whether the value is a placeholder |
 | `state` | `SelectState` | The state of the select            |
 | `selectedItems` | `Node[]`      | The currently selected items       |
-| `defaultChildren` | `string` | Placeholder or joined selected text |
-| `isPlaceholder` | `boolean` | Whether the value is empty |
-| `selectedText` | `string` | Joined selected text, empty when placeholder |
+| `selectedText` | `string` | The `textValue` of the selected items joined with `", "`. Empty when the value is a placeholder |
 
 ## Accessibility
 
@@ -324,7 +325,7 @@ The Select component implements the ARIA listbox pattern and provides:
 
 For more information, see the [React Aria Select documentation](https://react-spectrum.adobe.com/react-aria/Select.html).
 
-These official rows are omitted because the Vue public API does not expose that event: `onClick`.
+`defaultChildren` and `selectedText` join each selected item's `textValue` with `", "`.
 
 ## Related Components
 

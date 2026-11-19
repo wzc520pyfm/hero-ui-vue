@@ -202,27 +202,80 @@ Unlike Modal, AlertDialog defaults to `isDismissable=false`, `isKeyboardDismissD
 | `isDismissable` | `boolean` | `false` | Close on backdrop click |
 | `isKeyboardDismissDisabled` | `boolean` | `true` | Disable Escape to close |
 | `isOpen` | `boolean` | - | Controlled open state; Backdrop may be standalone |
+| `@open-change` | `(isOpen: boolean) => void` | - | Open state change handler |
+| `class` | `string` | - | Backdrop CSS classes |
 | `portalContainer` | `HTMLElement` | - | Custom portal container |
+
+Also emits `update:isOpen` and `openChange`.
 
 ### AlertDialog.Container
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `placement` | `"auto" \| "center" \| "top" \| "bottom"` | `"auto"` | Dialog position on screen |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "cover"` | `"md"` | Size variant |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "cover"` | `"md"` | Alert Dialog size variant |
+| `class` | `string` | - | Container CSS classes |
 
 ### AlertDialog.Dialog
 
-Default or scoped slot `{ close }`. Default `role` is `"alertdialog"`.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| default slot | `() => VNode` or scoped `{ close }` | - | Content or scoped slot with `close()` |
+| `class` | `string` | - | CSS classes |
+| `role` | `string` | `"alertdialog"` | ARIA role |
+| `aria-label` | `string` | - | Accessibility label |
+| `aria-labelledby` | `string` | - | ID of label element |
+| `aria-describedby` | `string` | - | ID of description element |
+
+### AlertDialog.Trigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Custom trigger content |
+| `class` | `string` | - | CSS classes |
+
+### AlertDialog.Header
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Header content (typically Icon and Heading) |
+| `class` | `string` | - | CSS classes |
+
+### AlertDialog.Heading
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Heading text |
+| `class` | `string` | - | CSS classes |
+
+### AlertDialog.Body
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Body content |
+| `class` | `string` | - | CSS classes |
+
+### AlertDialog.Footer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Footer content (typically action buttons) |
+| `class` | `string` | - | CSS classes |
 
 ### AlertDialog.Icon
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `status` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"danger"` | Status color and default icon |
-| `children` | slot | default status icon | Custom icon |
+| `children` | slot | default status icon | Custom icon element |
+| `status` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"danger"` | Status color variant |
+| `class` | `string` | - | CSS classes |
 
-Header, Heading, Body, Footer, Trigger, and CloseTrigger accept `class` and the default slot.
+### AlertDialog.CloseTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Custom close button |
+| `class` | `string` | - | CSS classes |
 
 ### useOverlayState Hook
 
@@ -232,9 +285,11 @@ Same hook as [Modal](/vue/components/modal#useoverlaystate-hook).
 
 Implements the [WAI-ARIA AlertDialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/):
 
-- Focus trap and scroll lock while open
-- `role="alertdialog"`
-- Defaults require an explicit user action (no backdrop or Escape dismiss)
+- **Focus trap**: Focus is locked within the alert dialog
+- **Keyboard**: Escape closes when enabled, and Tab cycles elements
+- **Screen readers**: ARIA attributes with `role="alertdialog"`
+- **Scroll lock**: Body scroll is disabled when open
+- **Required action**: Defaults require an explicit user action (no backdrop or Escape dismiss)
 
 ## Related Components
 

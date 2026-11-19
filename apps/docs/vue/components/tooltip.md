@@ -133,7 +133,7 @@ Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pa
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `children` | slot | - | Trigger and content |
+| `children` | slot | - | Trigger element and content |
 | `delay` | `number` | `1500` or CSS variable | Delay in milliseconds before showing tooltip; configured globally with `--tooltip-delay` |
 | `closeDelay` | `number` | `500` or CSS variable | Delay in milliseconds before hiding tooltip; configured globally with `--tooltip-close-delay` |
 | `trigger` | `"hover" \| "focus"` | `"hover"` | How the tooltip is triggered |
@@ -143,14 +143,27 @@ Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pa
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `children` | slot | - | Content to display in the tooltip |
 | `showArrow` | `boolean` | `false` | Whether to show the arrow indicator |
-| `offset` | `number` | `3` (`7` with arrow) | Distance from the trigger |
+| `offset` | `number` | `3` (7 with arrow) | Distance from the trigger element |
 | `placement` | `"top" \| "bottom" \| "left" \| "right"` (and variants) | `"top"` | Placement of the tooltip |
-| `class` | `string` | - | CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 
-### Tooltip.Trigger / Tooltip.Arrow
+### Tooltip.Trigger
 
-These parts accept `class` and the default slot.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Element that triggers the tooltip |
+| `class` | `string` | - | Additional CSS classes |
+
+### Tooltip.Arrow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Custom arrow element |
+| `class` | `string` | - | Additional CSS classes |
+
+When no children are passed, Arrow renders the official path.
 
 ## Related Components
 

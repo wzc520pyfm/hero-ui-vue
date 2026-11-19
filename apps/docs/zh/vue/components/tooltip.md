@@ -134,24 +134,37 @@ Tooltip 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-in
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `children` | 插槽 | - | 触发器与内容 |
+| `children` | 插槽 | - | 触发元素与内容 |
 | `delay` | `number` | `1500` 或 CSS 变量 | 显示 Tooltip 前的延迟（毫秒）；可通过 `--tooltip-delay` CSS 变量全局配置 |
 | `closeDelay` | `number` | `500` 或 CSS 变量 | 隐藏 Tooltip 前的延迟（毫秒）；可通过 `--tooltip-close-delay` CSS 变量全局配置 |
-| `trigger` | `"hover" \| "focus"` | `"hover"` | 触发方式 |
-| `isDisabled` | `boolean` | `false` | 是否禁用 |
+| `trigger` | `"hover" \| "focus"` | `"hover"` | Tooltip 的触发方式 |
+| `isDisabled` | `boolean` | `false` | 是否禁用 Tooltip |
 
 ### Tooltip.Content
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
+| `children` | 插槽 | - | 在 Tooltip 中展示的内容 |
 | `showArrow` | `boolean` | `false` | 是否显示箭头指示器 |
-| `offset` | `number` | `3`（带箭头时为 `7`） | 与触发器的距离 |
+| `offset` | `number` | `3`（带箭头时为 7） | 与触发元素的距离 |
 | `placement` | `"top" \| "bottom" \| "left" \| "right"`（及变体） | `"top"` | Tooltip 的位置 |
-| `class` | `string` | - | CSS 类名 |
+| `class` | `string` | - | 额外的 CSS 类名 |
 
-### Tooltip.Trigger / Tooltip.Arrow
+### Tooltip.Trigger
 
-这些部件接受 `class` 和默认插槽。
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 触发 Tooltip 的元素 |
+| `class` | `string` | - | 额外的 CSS 类名 |
+
+### Tooltip.Arrow
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 自定义箭头元素 |
+| `class` | `string` | - | 额外的 CSS 类名 |
+
+没有子节点时，Arrow 渲染官方路径。
 
 ## 相关组件
 

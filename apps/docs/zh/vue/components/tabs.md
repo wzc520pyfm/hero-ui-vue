@@ -196,7 +196,7 @@ Tabs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 
 ### Tabs.Separator / Tabs.Indicator / Tabs.Panel / Tabs.ListContainer
 
-`Separator` 与 `Indicator` 接受 `class`。`Panel` 需要与对应标签一致的 `id`。`ListContainer` 启用溢出滚动（ScrollShadow + 箭头）；省略时 `Tabs.List` 只是普通标签列表。
+`Separator` 与 `Indicator` 接受 `class`。`Panel` 的 `id` 是与对应 Tab id 匹配的面板标识。`ListContainer` 启用溢出滚动（ScrollShadow + 箭头）；省略时 `Tabs.List` 只是普通标签列表。
 
 键盘：水平方向用左右箭头，垂直方向用上下箭头，另支持 Home / End；会跳过禁用的标签。
 

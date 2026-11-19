@@ -119,23 +119,51 @@ Popover is non-modal: it does not lock body scroll. Escape and outside pointer d
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `children` | slot | - | Trigger and content |
-| `isOpen` / `defaultOpen` | `boolean` | - / `false` | Open state (`v-model:is-open`) |
+| `children` | slot | - | Trigger and content elements |
+| `isOpen` | `boolean` | - | Controls popover visibility (controlled, `v-model:is-open`) |
+| `defaultOpen` | `boolean` | `false` | Initial open state (uncontrolled) |
+| `@open-change` | `(isOpen: boolean) => void` | - | Called when open state changes |
 | `state` | `UseOverlayStateReturn` | - | Shared overlay state |
 
 ### Popover.Content
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `placement` | `"top" \| "bottom" \| "left" \| "right"` (and variants) | `"bottom"` | Placement relative to the trigger |
-| `offset` | `number` | `8` | Distance from the trigger |
+| `children` | slot | - | Content to display in the popover |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"` (and variants) | `"bottom"` | Placement of the popover |
+| `offset` | `number` | `8` | Distance from the trigger element |
 | `shouldFlip` | `boolean` | `true` | Whether popover can change orientation to fit |
 | `portalContainer` | `HTMLElement` | - | Custom portal container |
-| `class` | `string` | - | CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 
-### Popover.Dialog / Popover.Trigger / Popover.Arrow / Popover.Heading
+`isOpen`, `defaultOpen`, and `@open-change` can also be set on Content.
 
-These parts accept `class` and the default slot. Arrow renders the official path when no children are passed.
+### Popover.Dialog
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Dialog content |
+| `class` | `string` | - | Additional CSS classes |
+
+### Popover.Trigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Element that triggers the popover |
+| `class` | `string` | - | Additional CSS classes |
+
+### Popover.Arrow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Custom arrow element |
+| `class` | `string` | - | Additional CSS classes |
+
+When no children are passed, Arrow renders the official path.
+
+### Popover.Heading
+
+Heading accepts `class` and the default slot.
 
 ## Related Components
 

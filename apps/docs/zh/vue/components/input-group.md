@@ -42,7 +42,7 @@ export default () => (
 )
 ```
 
-> **InputGroup** 使用可选的前缀与后缀包裹输入框，形成视觉上统一的组合。通常放在 **[TextField](/docs/react/components/text-field)** 内，用于在输入前后添加图标、文字、按钮等元素。单行输入请使用 **InputGroup.Input**，多行输入请使用 **InputGroup.TextArea**。
+> **InputGroup** 使用可选的前缀与后缀包裹输入框，形成视觉上统一的组合。通常放在 **[TextField](/zh/vue/components/text-field)** 内，用于在输入前后添加图标、文字、按钮等元素。单行输入请使用 **InputGroup.Input**，多行输入请使用 **InputGroup.TextArea**。
 
 ## 示例
 
@@ -121,7 +121,7 @@ InputGroup 会遵循父级 TextField 的禁用状态。
 
 ### 键盘快捷键
 
-使用 [Kbd](/docs/react/components/kbd) 组件展示键盘快捷键。
+使用 [Kbd](/zh/vue/components/kbd) 组件展示键盘快捷键。
 
 <Demo name="input-group/WithKeyboardShortcut" />
 

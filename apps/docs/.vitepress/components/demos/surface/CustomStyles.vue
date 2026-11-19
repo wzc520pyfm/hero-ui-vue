@@ -2,5 +2,11 @@
 import { Surface } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <Surface class="rounded-3xl border-purple-400 p-6 shadow-md">Custom surface</Surface>
+  <Surface
+    class="w-full max-w-sm rounded-xl border border-accent/15 bg-linear-to-br from-accent/8 via-surface to-surface-secondary p-4"
+    variant="default"
+  >
+    <h3 class="text-sm font-semibold text-foreground">Billing overview</h3>
+    <p class="text-sm text-muted">View invoices and payment methods in one place.</p>
+  </Surface>
 </template>

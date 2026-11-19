@@ -49,7 +49,7 @@ Separator 组件会根据不同的表面背景自动适配，以获得更好的�
 
 ### Tailwind CSS
 
-<Demo name="separator/CustomStyles" />
+<Demo name="separator/CustomStylesZh" />
 
 
 ### 全局 CSS

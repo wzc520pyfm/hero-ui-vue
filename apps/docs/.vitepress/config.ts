@@ -1,6 +1,7 @@
 import { defineConfig, type DefaultTheme } from "vitepress";
 import { appearanceBootScript } from "./theme/chrome/boot-script";
 import { docsDarkTheme, docsLightTheme } from "./theme/chrome/docs-shiki-theme";
+import { tocMarkerPlugin } from "./markdown/toc-marker";
 
 const enSidebar: DefaultTheme.Sidebar = [
   {
@@ -377,6 +378,9 @@ export default defineConfig({
   markdown: {
     // Same muted palette as the live HeroUI docs highlighter (not GitHub's theme).
     theme: { light: docsLightTheme, dark: docsDarkTheme },
+    config(md) {
+      tocMarkerPlugin(md);
+    },
   },
   ignoreDeadLinks: true,
   lastUpdated: true,

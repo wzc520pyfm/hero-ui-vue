@@ -70,7 +70,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="typography/CustomStyles" />
+<Demo name="typography/CustomStylesZh" />
 
 
 ### 全局 CSS

@@ -39,7 +39,7 @@ description: 用于在开启/关闭或已选中/未选中状态之间切换的�
 
 ### Tailwind CSS
 
-<Demo name="toggle-button/CustomStyles" />
+<Demo name="toggle-button/CustomStylesZh" />
 
 
 ### 全局 CSS

@@ -52,6 +52,46 @@ export default () => (
 )
 ```
 
+## 示例
+
+### 禁用
+
+<Demo name="date-range-picker/DisabledZh" />
+
+### 受控组件
+
+<Demo name="date-range-picker/ControlledZh" />
+
+### 表单校验
+
+<Demo name="date-range-picker/WithValidationZh" />
+
+### 表单示例
+
+<Demo name="date-range-picker/FormExampleZh" />
+
+### 自定义指示器
+
+未提供 children 时，`DateRangePicker.TriggerIndicator` 渲染默认 `IconCalendar`。传入 children 可替换。
+
+<Demo name="date-range-picker/WithCustomIndicatorZh" />
+
+### 渲染函数
+
+官方 `render` 保持默认 `div` 并加上 `data-custom`。DateRangePicker 没有 `as`。
+
+<Demo name="date-range-picker/RenderFunctionZh" />
+
+### 国际化日历
+
+默认情况下，DateRangePicker 使用用户 locale 的日历系统显示日期。可用 `I18nProvider` 包裹并设置 [Unicode 日历 locale 扩展](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/calendar#adding_a_calendar_in_the_locale_string) 覆盖。
+
+以下示例展示印度日历系统：
+
+<Demo name="date-range-picker/InternationalCalendarZh" />
+
+作用域插槽是 `{ state: { value } }`，没有官方的 `state.timeRange` / `state.setTimeRange`，因此格式选项示例仍略过。
+
 ## 自定义样式
 
 ### Tailwind CSS

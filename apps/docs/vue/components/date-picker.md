@@ -56,9 +56,45 @@ export default () => (
 
 ## Examples
 
+### Disabled
+
+<Demo name="date-picker/Disabled" />
+
 ### Controlled
 
 <Demo name="date-picker/Controlled" />
+
+### Validation
+
+<Demo name="date-picker/WithValidation" />
+
+### Form Example
+
+<Demo name="date-picker/FormExample" />
+
+### Custom Indicator
+
+`DatePicker.TriggerIndicator` renders the default `IconCalendar` when no children are provided. Pass children to replace it.
+
+The chevron is a Gravity UI path (MIT), inlined in the docs.
+
+<Demo name="date-picker/WithCustomIndicator" />
+
+### Render Function
+
+Official `render` keeps the default elements and adds `data-custom`. `Label` uses `as`. DatePicker has no `as` prop.
+
+<Demo name="date-picker/RenderFunction" />
+
+### International Calendar
+
+By default, DatePicker displays dates using the calendar system for the user's locale. You can override this by wrapping your DatePicker with `I18nProvider` and setting the [Unicode calendar locale extension](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/calendar#adding_a_calendar_in_the_locale_string).
+
+The example below shows the Indian calendar system:
+
+<Demo name="date-picker/InternationalCalendar" />
+
+DatePicker's scoped slot exposes `{ state: { value } }`. It does not expose official `state.timeValue` / `state.setTimeValue`, so the Format Options example stays omitted.
 
 ## Customization
 

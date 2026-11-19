@@ -52,6 +52,46 @@ export default () => (
 )
 ```
 
+## Examples
+
+### Disabled
+
+<Demo name="date-range-picker/Disabled" />
+
+### Controlled
+
+<Demo name="date-range-picker/Controlled" />
+
+### Validation
+
+<Demo name="date-range-picker/WithValidation" />
+
+### Form Example
+
+<Demo name="date-range-picker/FormExample" />
+
+### Custom Indicator
+
+`DateRangePicker.TriggerIndicator` renders the default `IconCalendar` when no children are provided. Pass children to replace it.
+
+<Demo name="date-range-picker/WithCustomIndicator" />
+
+### Render Function
+
+Official `render` keeps the default `div` and adds `data-custom`. DateRangePicker has no `as` prop.
+
+<Demo name="date-range-picker/RenderFunction" />
+
+### International Calendar
+
+By default, DateRangePicker displays dates using the calendar system for the user's locale. You can override this by wrapping your DateRangePicker with `I18nProvider` and setting the [Unicode calendar locale extension](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/calendar#adding_a_calendar_in_the_locale_string).
+
+The example below shows the Indian calendar system:
+
+<Demo name="date-range-picker/InternationalCalendar" />
+
+The scoped slot exposes `{ state: { value } }`. It does not expose official `state.timeRange` / `state.setTimeRange`, so the Format Options example stays omitted.
+
 ## Customization
 
 ### Tailwind CSS

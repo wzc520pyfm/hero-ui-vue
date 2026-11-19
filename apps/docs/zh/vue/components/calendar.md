@@ -33,13 +33,17 @@ export default () => (
 
 ## 示例
 
-### 受控
+### 禁用
 
-<Demo name="calendar/Controlled" />
+<Demo name="calendar/DisabledZh" />
 
-### 多选
+### 只读
 
-<Demo name="calendar/Multiple" />
+<Demo name="calendar/ReadOnlyZh" />
+
+### 默认值
+
+<Demo name="calendar/DefaultValueZh" />
 
 ### 年份选择器
 
@@ -47,11 +51,77 @@ export default () => (
 
 <Demo name="calendar/YearPicker" />
 
-### 多个月份
+### 受控组件
+
+<Demo name="calendar/Controlled" />
+
+### 日期范围限制
+
+<Demo name="calendar/MinMaxDatesZh" />
+
+### 不可用日期
+
+使用 `isDateUnavailable` 阻止周末、节假日或已预订时段等日期。
+
+<Demo name="calendar/UnavailableDatesZh" />
+
+### 月份周数
+
+将 `weeksInMonth` 设为固定值（如 `6`）可在月份切换时保持网格高度稳定。在非公历 locale 中请谨慎使用，类似 `firstDayOfWeek`。
+
+<Demo name="calendar/WeeksInMonthZh" />
+
+### 周视图
+
+设置 <code v-pre>visibleDuration={{ weeks: n }}</code> 可一次显示一周或多周。导航按可见周范围前进。显示多周时使用 `pageBehavior="single"` 可每次移动一周。
+
+<Demo name="calendar/WeekViewZh" />
+
+### 日视图
+
+设置 <code v-pre>visibleDuration={{ days: n }}</code> 可显示连续日期的滚动窗口。导航按可见日范围前进。显示多天时使用 `pageBehavior="single"` 可每次移动一天。
+
+<Demo name="calendar/DayViewZh" />
+
+### 多选
+
+<Demo name="calendar/Multiple" />
+
+### 聚焦值
+
+使用 `focusedValue` 与 `onFocusChange` 以编程方式控制聚焦日期。
+
+<Demo name="calendar/FocusedValueZh" />
+
+### 单元格标记
+
+可自定义 `Calendar.Cell` 子节点，并使用 `Calendar.CellIndicator` 显示事件等元数据。
+
+<Demo name="calendar/WithIndicatorsZh" />
+
+### 自定义导航图标
+
+向 `Calendar.NavButton` 传入子节点以替换默认 chevron 图标。
+
+<Demo name="calendar/CustomIconsZh" />
+
+### 多月份展示
 
 使用 `visible-duration="{ months: 2 }"`，并为第二个月的 `Calendar.Grid` 传入 `offset="{ months: 1 }"`。
 
 <Demo name="calendar/MultiMonth" />
+
+### 典型场景
+
+<Demo name="calendar/BookingCalendarZh" />
+
+### 国际化日历
+
+默认情况下，Calendar 使用用户 locale 的历法系统显示日期。可用 `I18nProvider` 包裹 Calendar 并设置 [Unicode 历法 locale 扩展](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/calendar#adding_a_calendar_in_the_locale_string) 来覆盖。
+
+以下示例展示印度历法系统：
+
+<Demo name="calendar/InternationalCalendarZh" />
 
 ## 自定义样式
 

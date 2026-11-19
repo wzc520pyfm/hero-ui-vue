@@ -53,6 +53,8 @@ const DateFieldRoot = defineComponent({
     fullWidth: { type: Boolean, default: false },
     validationBehavior: { type: String as PropType<ValidationBehavior>, default: undefined },
     validate: { type: Function as PropType<(value: DateValue | null) => string | string[] | true | null | undefined>, default: undefined },
+    /** Vue stand-in for official `render={(props) => <div {...props} />}`. */
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
   },
   emits: {
     "update:modelValue": (_value: DateValue | null) => true,
@@ -143,7 +145,7 @@ const DateFieldRoot = defineComponent({
 
     return () =>
       h(
-        "div",
+        props.as,
         {
           ...omitClass(attrs as Record<string, unknown>),
           class: dateFieldVariants({

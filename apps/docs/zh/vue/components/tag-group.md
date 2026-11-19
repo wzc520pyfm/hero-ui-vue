@@ -35,6 +35,50 @@ export default () => (
 
 <Demo name="tag-group/Removable" />
 
+### 尺寸
+
+<Demo name="tag-group/SizesZh" />
+
+### 变体
+
+<Demo name="tag-group/VariantsZh" />
+
+### 禁用
+
+<Demo name="tag-group/DisabledZh" />
+
+### 选择模式
+
+<Demo name="tag-group/SelectionModesZh" />
+
+### 受控组件
+
+<Demo name="tag-group/ControlledZh" />
+
+### 带错误信息
+
+<Demo name="tag-group/WithErrorMessageZh" />
+
+### 带列表数据
+
+`useListData` 不是公开的 Vue 导出。这个示例用组件状态保存同样的列表、选中项和移除行为，并仍然使用 `TagGroup.List` 的 `items` 与 `EmptyState`。
+
+<Demo name="tag-group/WithListDataZh" />
+
+### 带前缀
+
+<Demo name="tag-group/WithPrefixZh" />
+
+### 带移除按钮
+
+<Demo name="tag-group/WithRemoveButtonZh" />
+
+### 渲染函数
+
+官方 `render` 保持默认 `div` 并加上 `data-custom`。TagGroup 没有 `as`，该属性会透传。
+
+<Demo name="tag-group/RenderFunctionZh" />
+
 ## 自定义样式
 
 ### Tailwind CSS

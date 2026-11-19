@@ -56,6 +56,12 @@ The official controlled example also uses `useDisclosureGroupNavigation` for pre
 
 <Demo name="accordion/CustomIndicator" />
 
+### Render Function
+
+Official `render` maps to `as` plus fallthrough attributes such as `data-custom`. The Gravity UI icons are inlined MIT paths.
+
+<Demo name="accordion/RenderFunction" />
+
 ### FAQ Layout
 
 <Demo name="accordion/FAQ" />
@@ -132,7 +138,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `hideSeparator` | `hide-separator` / `hideSeparator` |
 | `onPress` | `@press` |
 | `useDisclosureGroupNavigation` | already exported from `@hero-ui-vue/vue` |
-| `render` | `as` plus extra DOM attributes (the official render-function callback is not ported) |
+| `render` | `as` plus extra DOM attributes (`data-custom` and the rest fall through) |
 | `className` | `class` |
 
 Official Gravity UI icons in the React demos are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.

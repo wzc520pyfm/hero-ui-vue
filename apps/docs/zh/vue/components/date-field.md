@@ -82,7 +82,17 @@ export default () => (
 
 <Demo name="date-field/WithValidationZh" />
 
-`parseDate` 和 `parseZonedDateTime` 不是公开的 Vue 导出，`DateField` 也没有 `as`，因此官方的时间粒度与渲染函数示例仍略过。公开的日期值仍是 `CalendarDate`。
+### 时间粒度
+
+`parseDate` 和 `parseZonedDateTime` 已从 `@hero-ui-vue/vue` 再导出。公开的日期值仍包括 `CalendarDate`。
+
+<Demo name="date-field/GranularityZh" />
+
+### 渲染函数
+
+官方 `render` 对应 `DateField` 与 `Label` 的 `as`。`DateField.Group` 和 `DateField.Input` 仍是 `div`，因此 `data-custom` 会透传。
+
+<Demo name="date-field/RenderFunctionZh" />
 
 ## 自定义样式
 
@@ -137,6 +147,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[date-field.cs
 | `DateField.Input` children `{(segment) => …}` | 默认作用域插槽 `{ segment }`（`v-slot="{ segment }"`）。兼容旧的 `v-slot="segment"`（载荷同时展开了分段字段） |
 | `name`（ISO 8601） | 同名，渲染隐藏 input |
 | `granularity` | 默认 `"day"` |
+| `render` | `as`（默认 `"div"`）以及会透传的属性 |
 | `hourCycle` | `12 \| 24`，否则由 locale 决定 |
 
 可与已提供的 [Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error) 组合。方向键增减当前分段，数字键输入，左右键在分段之间移动。`hideTimeZone` 默认值为 `false`，与官方 DateField / TimeField 文档一致。支持 `minValue`、`maxValue` 与 `validate`。未传入 `locale` 时会继承 `I18nProvider`。

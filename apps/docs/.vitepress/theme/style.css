@@ -2,8 +2,26 @@
 @import "@heroui/styles";
 @import "./theme-presets.css";
 /* Variable Inter (optical size) and Geist Mono, the same families next/font loads
-   on heroui.com. The size-adjusted fallback metrics stay in that Next.js build. */
+   on heroui.com. Fallback faces use the live next/font size-adjust metrics. */
 @import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Inter:opsz,wght@14..32,100..900&display=swap");
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+@font-face {
+  font-family: "Geist Mono Fallback";
+  src: local("Arial");
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
 
 /* Docs shell aligned with the live HeroUI docs chrome, kept on VitePress.
    Honest leftovers: there is no Vue Native product (the Native control
@@ -14,8 +32,8 @@
    theme builder stays on heroui.com. */
 
 :root {
-  --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-inter: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
   --docs-header-height: 56px;

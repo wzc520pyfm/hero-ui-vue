@@ -49,6 +49,12 @@ export default () => (
 
 <Demo name="color-slider/RgbChannels" />
 
+### 渲染函数
+
+React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as` 加上透传属性。`as` 替换元素（默认 `"div"`）。滑块行为与类名仍在该宿主上。标签使用线上中文示例的「色相」。
+
+<Demo name="color-slider/RenderFunctionZh" />
+
 ## 自定义样式
 
 ### Tailwind CSS
@@ -104,8 +110,9 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-slider.
 | `isDisabled` | `is-disabled` |
 | `ColorSlider.Output` | 默认展示格式化后的通道值 |
 | `name` | `name` — 渲染隐藏表单字段，值为当前通道数值，对应官方的表单集成 |
+| `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
 
-可与已提供的 [Label](/zh/vue/components/label) 组合。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。官方渲染函数示例略过。
+可与已提供的 [Label](/zh/vue/components/label) 组合。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。
 
 ## 相关组件
 

@@ -1,0 +1,41 @@
+<script setup lang="ts">
+import { ComboBox, Input, Label, ListBox } from "@hero-ui-vue/vue";
+</script>
+<template>
+  <!-- React `render={(props) => <div {...props} data-custom="foo" />}` maps to `as` plus fallthrough attributes. -->
+  <ComboBox as="div" class="w-[256px]" data-custom="foo">
+    <Label>Favorite Animal</Label>
+    <ComboBox.InputGroup>
+      <Input placeholder="Search animals..." />
+      <ComboBox.Trigger />
+    </ComboBox.InputGroup>
+    <ComboBox.Popover>
+      <ListBox>
+        <ListBox.Item id="aardvark" text-value="Aardvark">
+          Aardvark
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+        <ListBox.Item id="cat" text-value="Cat">
+          Cat
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+        <ListBox.Item id="dog" text-value="Dog">
+          Dog
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+        <ListBox.Item id="kangaroo" text-value="Kangaroo">
+          Kangaroo
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+        <ListBox.Item id="panda" text-value="Panda">
+          Panda
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+        <ListBox.Item id="snake" text-value="Snake">
+          Snake
+          <ListBox.ItemIndicator />
+        </ListBox.Item>
+      </ListBox>
+    </ComboBox.Popover>
+  </ComboBox>
+</template>

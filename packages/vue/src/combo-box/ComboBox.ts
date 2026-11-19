@@ -132,6 +132,8 @@ export const ComboBoxRoot = defineComponent({
     menuTrigger: { type: String as PropType<ComboBoxMenuTrigger>, default: "focus" },
     fullWidth: { type: Boolean, default: false },
     variant: { type: String as PropType<ComboBoxVariant>, default: "primary" },
+    /** Official `render={(props) => <div {...props} />}`. Default host stays a div. */
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
   },
   emits: {
     "update:modelValue": (_value: ComboBoxValue) => true,
@@ -354,9 +356,10 @@ export const ComboBoxRoot = defineComponent({
             })
           : null;
       return h(
-        "div",
+        BehaviorElement,
         {
           ...omitClass(attrs as Record<string, unknown>),
+          as: props.as,
           class: slotsMap.value.base({ class: normalizeClass(attrs.class) }),
           "data-slot": "combo-box",
           ...toHeroDataAttrs({
@@ -366,7 +369,7 @@ export const ComboBoxRoot = defineComponent({
             open: controller.isOpen.value,
           }),
         },
-        [hidden, slots.default?.()],
+        () => [hidden, slots.default?.()],
       );
     };
   },

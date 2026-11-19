@@ -47,9 +47,15 @@ export default () => (
 
 <Demo name="combo-box/InSurface" />
 
+### 渲染函数
+
+React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as` 加上透传属性。`as` 替换根元素（默认 `"div"`）。组合框类名与状态仍在该宿主上。文案使用线上中文示例（「最喜欢的动物」、占位符「搜索动物…」、土豚 / 猫 / 狗 / 袋鼠 / 熊猫 / 蛇）。
+
+<Demo name="combo-box/RenderFunctionZh" />
+
 ### 推迟的官方示例
 
-异步加载、自定义 `items` 集合渲染以及 Gravity UI 图标已省略或改写为已导出组件。
+异步加载、RAC `items` 集合渲染以及 Gravity UI 图标已省略或改写为已导出组件。上方渲染函数示例是官方 DOM `render`，映射为 `as`。
 
 ## 自定义样式
 
@@ -102,6 +108,7 @@ export default () => (
 | `allowsEmptyCollection` | `allows-empty-collection`（默认 `false`） |
 | `variant` | `variant`（`"primary" \| "secondary"`，默认 `"primary"`） |
 | `fullWidth` | `full-width`（默认 `false`） |
+| `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
 
 RAC `items` 集合渲染层未单独移植，请组合 `ListBox` 子项。完整的原生 `validate` / `validationBehavior` 未完全移植，保留 `isRequired` / `isInvalid` / `name`。
 

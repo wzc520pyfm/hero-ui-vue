@@ -372,6 +372,8 @@ Autocomplete 的触发器更接近 Select（`Trigger` / `Value` / `ClearButton` 
 
 `Autocomplete.Trigger` 渲染为 `div`（对应官方 Group），以便 `ClearButton` 和标签移除按钮使用真正的 `button`。从 `[data-slot="autocomplete-clear-button"]` 或 `[data-slot="tag-remove-button"]` 开始的按下不会切换菜单。
 
+关闭的 `Autocomplete.Value` 会从选项集合读取选中文案（`textValue` 或选项文本），不必先打开弹出层。这段集合渲染留在文档之外，因此页面上不会出现第二个列表框。搜索框位于弹出层内。React Aria 在隐藏模板里构建这个集合，并跳过可隐藏字段，因此关闭时的集合渲染不会挂载 `SearchField`、`TextField` 或 `Input`。它们的 `name` 和 `autoFocus` 只在弹出层打开之后生效。SSR 期间不会构建集合，文案在水合之后出现。虚拟列表只登记已挂载窗口里的选项，窗口外的选中 key 仍显示 key 本身。
+
 `EmptyState` 是公开组件（`emptyStateVariants`，`data-slot="empty-state"`）。当前线上文档从 `@heroui/react` 导出它；样式 pin 里已经包含 `.empty-state`。
 
 ### 尚未移植

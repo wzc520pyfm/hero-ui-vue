@@ -110,13 +110,30 @@ export default () => (
 
 ### 全局 CSS
 
+若要自定义 AlertDialog 组件类，可使用 `@layer components` 指令。
+
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
 ```css
 @layer components {
-  .alert-dialog__dialog {
-    @apply rounded-3xl;
+  .alert-dialog__backdrop {
+    @apply bg-gradient-to-br from-black/60 to-black/80;
   }
-  .alert-dialog__icon--danger {
-    @apply ring-2 ring-danger/20;
+
+  .alert-dialog__dialog {
+    @apply rounded-2xl border border-red-500/20 shadow-2xl;
+  }
+
+  .alert-dialog__header {
+    @apply gap-4;
+  }
+
+  .alert-dialog__icon {
+    @apply size-16;
+  }
+
+  .alert-dialog__close-trigger {
+    @apply rounded-full bg-white/10 hover:bg-white/20;
   }
 }
 ```
@@ -171,7 +188,7 @@ AlertDialog 使用这些 CSS 类（[查看源样式](https://github.com/heroui-i
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `placement` | `"auto" \| "center" \| "top" \| "bottom"` | `"auto"` | 对话框位置 |
+| `placement` | `"auto" \| "center" \| "top" \| "bottom"` | `"auto"` | 对话框在屏幕上的位置 |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "cover"` | `"md"` | 尺寸 |
 
 ### AlertDialog.Dialog

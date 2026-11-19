@@ -26,7 +26,7 @@ import {
 } from "../field";
 import { SearchIcon } from "../icons";
 import { normalizeClass, omitClass } from "../utils/class-name";
-import { collectionInputContextKey } from "../selection/host";
+import { collectionInputContextKey, isHiddenCollection } from "../selection/host";
 import { searchFieldContextKey, type SearchFieldContext } from "./context";
 
 export type SearchFieldVariant = NonNullable<SearchFieldVariants["variant"]>;
@@ -72,6 +72,9 @@ export const SearchFieldRoot = defineComponent({
     clear: () => true,
   },
   setup(props, { emit, slots }) {
+    // RAC SearchField is createHideableComponent: the closed collection pass must
+    // not mount this field, its form name, or autoFocus.
+    if (isHiddenCollection()) return () => null;
     const attrs = useAttrs();
     const collectionInput = inject(collectionInputContextKey, null);
     const form = useOptionalForm();
@@ -246,6 +249,7 @@ export const SearchFieldInput = defineComponent({
     type: { type: String, default: "search" },
   },
   setup(props) {
+    if (isHiddenCollection()) return () => null;
     const attrs = useAttrs();
     const ctx = inject(searchFieldContextKey, null);
     const field = inject(fieldContextKey, null);

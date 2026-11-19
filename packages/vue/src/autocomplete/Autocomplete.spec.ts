@@ -1,10 +1,12 @@
 import { mount, flushPromises } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
+import { Input } from "../input";
 import { ListBox } from "../list-box";
 import { SearchField } from "../search-field";
 import { Tag } from "../tag";
 import { TagGroup } from "../tag-group";
+import { TextField } from "../textfield";
 import { Autocomplete } from "./index";
 
 function pointerClick(el: Element) {
@@ -217,6 +219,116 @@ describe("Autocomplete", () => {
     const indicator = wrapper.get("[data-slot='autocomplete-indicator']");
     expect(indicator.text()).toContain("v");
     expect(indicator.attributes("data-open")).toBe("true");
+    wrapper.unmount();
+  });
+
+  it("reads a closed label without mounting the search field", async () => {
+    const created: Element[] = [];
+    const original = document.createElement.bind(document);
+    document.createElement = ((tag: string, options?: ElementCreationOptions) => {
+      const el = original(tag, options);
+      created.push(el);
+      return el;
+    }) as typeof document.createElement;
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultValue: "dog" }, () => [
+              h(Autocomplete.Trigger, () => [h(Autocomplete.Value), h(Autocomplete.Indicator)]),
+              h(Autocomplete.Popover, () =>
+                h(Autocomplete.Filter, () => [
+                  h(SearchField, { autoFocus: true, name: "search" }, () =>
+                    h(SearchField.Group, () => [h(SearchField.SearchIcon), h(SearchField.Input)]),
+                  ),
+                  h(TextField, { autoFocus: true, name: "text-field" }, () => h(Input, { name: "plain" })),
+                  h(Input, { autoFocus: true, name: "bare" }),
+                  h(ListBox, { "aria-label": "Animals" }, () => [
+                    h(ListBox.Item, { id: "cat" }, () => "Cat"),
+                    h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                  ]),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    try {
+      await nextTick();
+      await flushPromises();
+      expect(wrapper.get("[data-slot='autocomplete-value']").text()).toBe("Dog");
+      expect(document.querySelector("[data-slot='autocomplete-popover']")).toBeNull();
+      expect(document.querySelector("[data-slot='list-box']")).toBeNull();
+      expect(document.querySelector("[data-slot='search-field']")).toBeNull();
+      const inputs = created.filter((el): el is HTMLInputElement => el instanceof HTMLInputElement);
+      expect(inputs.map((el) => el.getAttribute("name"))).not.toContain("search");
+      expect(inputs.map((el) => el.getAttribute("name"))).not.toContain("text-field");
+      expect(inputs.map((el) => el.getAttribute("name"))).not.toContain("plain");
+      expect(inputs.map((el) => el.getAttribute("name"))).not.toContain("bare");
+      expect(inputs.some((el) => el.hasAttribute("autofocus"))).toBe(false);
+      expect(document.activeElement).not.toBeInstanceOf(HTMLInputElement);
+
+      pointerClick(wrapper.get("[data-slot='autocomplete-trigger']").element);
+      await nextTick();
+      await flushPromises();
+      const openSearch = document.querySelector(
+        "[data-slot='search-field-input']",
+      ) as HTMLInputElement | null;
+      expect(openSearch).not.toBeNull();
+      expect(openSearch?.getAttribute("name")).toBe("search");
+    } finally {
+      document.createElement = original;
+      wrapper.unmount();
+    }
+  });
+
+  it("reads a closed label from option text when textValue is omitted", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultValue: "cat" }, () => [
+              h(Autocomplete.Trigger, () => [h(Autocomplete.Value)]),
+              h(Autocomplete.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [
+                  h(ListBox.Item, { id: "cat" }, () => "Cat"),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='autocomplete-value']").text()).toBe("Cat");
+    expect(document.querySelector("[data-slot='list-box-item']")).toBeNull();
+    wrapper.unmount();
+  });
+
+  it("shows closed multiple labels from the option collection", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { selectionMode: "multiple", defaultValue: ["cat", "dog"] }, () => [
+              h(Autocomplete.Trigger, () => [h(Autocomplete.Value)]),
+              h(Autocomplete.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [
+                  h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                  h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='autocomplete-value']").text()).toBe("Cat, Dog");
+    expect(document.querySelector("[data-slot='autocomplete-popover']")).toBeNull();
     wrapper.unmount();
   });
 });

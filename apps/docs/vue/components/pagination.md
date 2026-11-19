@@ -115,21 +115,25 @@ The Pagination component uses these CSS classes ([View source styles](https://gi
 - `.pagination__summary` - Left-side info text container
 - `.pagination__content` - Container for pagination items
 - `.pagination__item` - Individual item wrapper
-- `.pagination__link` - Page number button
+- `.pagination__link` - Page number button (ghost button style)
 - `.pagination__link--nav` - Navigation button modifier (Previous/Next)
 - `.pagination__ellipsis` - Ellipsis indicator
 
 #### Size Classes
 
-- `.pagination--sm` / `.pagination--md` / `.pagination--lg`
+- `.pagination--sm` - Small size variant
+- `.pagination--md` - Medium size variant (default)
+- `.pagination--lg` - Large size variant
 
 ### Interactive States
 
-- Active page: `[data-active="true"]` or `[aria-current="page"]`
-- Hover: `:hover` or `[data-hovered="true"]`
-- Focus: `:focus-visible` or `[data-focus-visible="true"]`
-- Disabled: `:disabled` or `[aria-disabled="true"]`
-- Pressed: `:active` or `[data-pressed="true"]`
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Active page**: `[data-active="true"]` or `[aria-current="page"]`
+- **Hover**: `:hover` or `[data-hovered="true"]`
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]`
+- **Disabled**: `:disabled` or `[aria-disabled="true"]`
+- **Pressed**: `:active` or `[data-pressed="true"]`
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/pagination) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.

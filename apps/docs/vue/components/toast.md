@@ -96,13 +96,17 @@ Then call `toast()` from anywhere. For isolated stacks (different placements or 
 
 ### Global CSS
 
+To customize the Toast component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
 ```css
 @layer components {
   .toast {
-    @apply rounded-xl;
+    @apply rounded-xl shadow-lg;
   }
-  .toast__title {
-    @apply font-semibold;
+
+  .toast__content {
+    @apply gap-2;
   }
 }
 ```
@@ -188,7 +192,7 @@ A `ToastQueue` stores state outside the component tree so you can trigger toasts
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `exitDuration` | `number` | `300` | How long a closing toast stays mounted |
+| `exitDuration` | `number` | `300` | How long a closing toast stays mounted for its exit animation (0 removes immediately) |
 | `maxVisibleToasts` | `number` | `3` | Visual limit |
 | `wrapUpdate` | `(fn: () => void) => void` | - | Wrap state updates |
 

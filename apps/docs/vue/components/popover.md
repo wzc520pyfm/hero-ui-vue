@@ -53,13 +53,21 @@ The official `render` callback is not ported. The demo uses `class` and extra DO
 
 ### Global CSS
 
+To customize the Popover component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
 ```css
 @layer components {
   .popover {
-    @apply rounded-2xl shadow-lg;
+    @apply rounded-xl shadow-2xl;
   }
+
+  .popover__dialog {
+    @apply p-4;
+  }
+
   .popover__heading {
-    @apply font-semibold;
+    @apply text-lg font-bold;
   }
 }
 ```

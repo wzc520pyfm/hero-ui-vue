@@ -135,7 +135,27 @@ To customize the Table component classes, you can use the `@layer components` di
 ```css
 @layer components {
   .table-root {
-    @apply max-w-xl;
+    @apply relative grid w-full overflow-clip;
+  }
+
+  .table__header {
+    @apply bg-gray-100;
+  }
+
+  .table__column {
+    @apply px-4 py-2.5 text-left text-xs font-medium text-gray-600;
+  }
+
+  .table__row {
+    @apply bg-white border-b border-gray-200;
+  }
+
+  .table__cell {
+    @apply px-4 py-3 text-sm;
+  }
+
+  .table__footer {
+    @apply flex items-center px-4 py-2.5;
   }
 }
 ```
@@ -300,8 +320,8 @@ Renders a sortable column label with an ascending/descending indicator. Use it i
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `sortDirection` | `"ascending" \| "descending"` | - | Current sort direction |
-| `showIndicator` | `boolean` | `true` | Whether to render the sort indicator |
+| `sortDirection` | `"ascending" \| "descending"` | - | Current sort direction. Passed through from the `Table.Column` scoped slot. |
+| `showIndicator` | `boolean` | `true` | Whether to render the sort indicator icon when a direction is set. |
 | `class` | `string` | - | Additional CSS classes |
 
 A custom indicator can be provided with the `#indicator` slot.

@@ -93,7 +93,7 @@ export default () => (
 
 ### 全局 CSS
 
-可使用 `@layer components` 指令自定义 Accordion 组件类。
+若要自定义 Accordion 组件类，可使用 `@layer components` 指令。
 [了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
 
 ```css
@@ -105,8 +105,14 @@ export default () => (
   .accordion__trigger {
     @apply font-semibold text-lg;
   }
+
+  .accordion--surface {
+    @apply shadow-lg border-2;
+  }
 }
 ```
+
+当前线上页面这段示例仍写着 `.accordion--outline`。公开变体是 `surface`，对应类名是 `.accordion--surface`。
 
 ## 样式参考
 
@@ -123,7 +129,7 @@ Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 - `.accordion__heading` - 标题包裹层
 - `.accordion__indicator` - 展开/收起指示图标
 - `.accordion__item` - 单个手风琴项
-- `.accordion__panel` - 可折叠面板
+- `.accordion__panel` - 可折叠面板容器
 - `.accordion__trigger` - 可点击的触发按钮
 
 #### 变体类
@@ -133,7 +139,7 @@ Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 #### 状态类
 
 - `.accordion__trigger[aria-expanded="true"]` - 展开状态
-- `.accordion__panel[aria-hidden="false"]` - 面板可见
+- `.accordion__panel[aria-hidden="false"]` - 面板可见状态
 - `.accordion__item[data-hide-separator="true"]` - 隐藏分隔线
 
 ### 交互状态

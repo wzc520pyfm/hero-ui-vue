@@ -93,8 +93,7 @@ export default () => (
 
 ### 全局 CSS
 
-可使用 `@layer components` 指令自定义 Tabs 组件类。
-[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
 
 ```css
 @layer components {
@@ -109,6 +108,14 @@ export default () => (
   .tabs__indicator {
     @apply rounded-lg bg-foreground shadow-sm;
   }
+
+  .tabs--secondary > .tabs__list-container > .tabs__list {
+    @apply border-b border-border bg-transparent p-0;
+  }
+
+  .tabs--secondary > .tabs__list-container .tabs__indicator {
+    @apply rounded-none bg-accent;
+  }
 }
 ```
 
@@ -122,15 +129,16 @@ Tabs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 
 #### 基础类 [!toc]
 
-- `.tabs` - 基础标签容器
-- `.tabs__list-container` - 列表容器包裹层
-- `.tabs__list-container__scroller` - 可滚动包裹层
-- `.tabs__list-container__scroll-prev` / `.tabs__list-container__scroll-next` - 溢出箭头
-- `.tabs__list` - 标签列表
+- `.tabs` - Tabs 根容器
+- `.tabs__list-container` - 标签列表容器外层包裹
+- `.tabs__list-container__scroller` - 标签列表的可滚动容器（处理溢出与渐隐边缘）
+- `.tabs__list-container__scroll-prev` - 向前（左 / 上）滚动的箭头按钮
+- `.tabs__list-container__scroll-next` - 向后（右 / 下）滚动的箭头按钮
+- `.tabs__list` - 标签列表容器
 - `.tabs__tab` - 单个标签按钮
-- `.tabs__separator` - 标签分隔线
-- `.tabs__panel` - 面板内容
-- `.tabs__indicator` - 选中指示器
+- `.tabs__separator` - 标签之间的分隔线
+- `.tabs__panel` - 标签面板内容
+- `.tabs__indicator` - 标签指示器
 
 #### 方向属性 [!toc]
 
@@ -148,10 +156,12 @@ Tabs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 
 ### 交互状态
 
-- Selected：`[aria-selected="true"]` 或 `[data-selected="true"]`
-- Hover：`:hover` 或 `[data-hovered="true"]`
-- Focus：`:focus-visible` 或 `[data-focus-visible="true"]`
-- Disabled：`[aria-disabled="true"]`
+组件同时支持 CSS 伪类与 data 属性：
+
+- **Selected**：`[aria-selected="true"]` 或 `[data-selected="true"]`
+- **Hover**：`:hover` 或 `[data-hovered="true"]`
+- **Focus**：`:focus-visible` 或 `[data-focus-visible="true"]`
+- **Disabled**：`[aria-disabled="true"]`
 
 ## API 参考
 
@@ -159,7 +169,7 @@ Tabs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 
 | Prop | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
-| `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体 |
+| `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉样式变体。Primary 使用填充指示器，Secondary 使用下划线指示器 |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | 布局方向 |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | 标签内容对齐 |
 | `selectedKey` | `string \| number` | - | 受控选中 key（`v-model:selected-key`） |

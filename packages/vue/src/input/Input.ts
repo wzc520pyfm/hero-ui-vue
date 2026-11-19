@@ -22,7 +22,7 @@ import { textFieldContextKey } from "../textfield/context";
 import { comboBoxHostContextKey } from "../combo-box/context";
 import { omitClass, resolveUserClass } from "../utils/class-name";
 import { useControllableValue } from "../field";
-import { collectionInputContextKey } from "../selection/host";
+import { collectionInputContextKey, isHiddenCollection } from "../selection/host";
 
 export type InputVariant = NonNullable<InputVariants["variant"]>;
 
@@ -159,6 +159,8 @@ export const Input = defineComponent({
     "update:value": (_value: string) => true,
   },
   setup(props, { emit, expose, slots }) {
+    // RAC Input is createHideableComponent. Skip it during a closed collection pass.
+    if (isHiddenCollection()) return () => null;
     const attrs = useAttrs();
     const field = useOptionalField();
     const textField = inject(textFieldContextKey, null);

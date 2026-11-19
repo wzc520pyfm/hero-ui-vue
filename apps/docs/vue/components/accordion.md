@@ -86,8 +86,14 @@ To customize the Accordion component classes, you can use the `@layer components
   .accordion__trigger {
     @apply font-semibold text-lg;
   }
+
+  .accordion--surface {
+    @apply shadow-lg border-2;
+  }
 }
 ```
+
+The live page still names `.accordion--outline` in this example. The public variant is `surface`, which emits `.accordion--surface`.
 
 ## Styling Reference
 

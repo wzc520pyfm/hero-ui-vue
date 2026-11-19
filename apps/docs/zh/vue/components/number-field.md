@@ -23,7 +23,7 @@ description: 数字输入字段，包含增减按钮、校验与国际化格式�
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ::: tip
-数字格式化使用浏览器 `Intl.NumberFormat` 与可选 `locale`；尚未移植官方 `I18nProvider`。
+数字格式化使用 `Intl.NumberFormat`。可传入 `locale`，或用 `I18nProvider` 包裹字段。
 :::
 
 ## 组件结构

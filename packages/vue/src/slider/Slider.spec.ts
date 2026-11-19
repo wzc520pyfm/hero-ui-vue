@@ -1,6 +1,7 @@
 import { defineComponent, h, nextTick } from "vue";
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../i18n";
 import { Slider } from "./index";
 
 const DefaultSlider = defineComponent({
@@ -74,6 +75,35 @@ describe("Slider", () => {
     expect(wrapper.get('[data-slot="slider-output"]').text()).toBe("20 – 80");
     await thumbs[0]!.trigger("keydown", { key: "ArrowRight" });
     expect(wrapper.emitted("update:modelValue")?.at(-1)?.[0]).toEqual([21, 80]);
+  });
+
+  it("takes direction from the resolved locale, not document dir", async () => {
+    document.documentElement.setAttribute("dir", "ltr");
+    const fromProvider = mount(
+      defineComponent({
+        setup() {
+          return () => h(I18nProvider, { locale: "ar-EG" }, () => h(DefaultSlider, { modelValue: 40 }));
+        },
+      }),
+    );
+    expect(fromProvider.get('[data-slot="slider"]').attributes("data-direction")).toBe("rtl");
+    expect(fromProvider.get('[data-slot="slider"]').attributes("dir")).toBe("rtl");
+    fromProvider.unmount();
+
+    const arabic = mount(DefaultSlider, { props: { locale: "ar-EG", modelValue: 40 } });
+    expect(arabic.get('[data-slot="slider"]').attributes("dir")).toBe("rtl");
+    await arabic.get('[data-slot="slider-thumb"]').trigger("keydown", { key: "ArrowRight" });
+    expect(arabic.emitted("change")?.at(-1)?.[0]).toBe(39);
+    arabic.unmount();
+
+    document.documentElement.setAttribute("dir", "rtl");
+    const english = mount(DefaultSlider, { props: { locale: "en-US", modelValue: 40 } });
+    expect(english.get('[data-slot="slider"]').attributes("data-direction")).toBe("ltr");
+    expect(english.get('[data-slot="slider"]').attributes("dir")).toBe("ltr");
+    await english.get('[data-slot="slider-thumb"]').trigger("keydown", { key: "ArrowRight" });
+    expect(english.emitted("change")?.at(-1)?.[0]).toBe(41);
+    english.unmount();
+    document.documentElement.removeAttribute("dir");
   });
 
   it("formats values with locale + formatOptions", () => {

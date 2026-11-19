@@ -224,7 +224,7 @@ Official Select uses a **value** model (`value` / `onChange`, `Key | Key[] | nul
 
 `Select.Popover` reuses the already-shipped overlay positioning. Nested `ListBox` inherits the Select value, `selectionMode`, and `disabledKeys`.
 
-`Select.Value` slot props: `defaultChildren`, `isPlaceholder`, `selectedItems`, `selectedText`, and `state.selectedItems` (`{ key, textValue }`).
+`Select.Value` slot props: `defaultChildren`, `isPlaceholder`, `selectedItems`, `selectedText`, and `state.selectedItems` (`{ key, textValue }`). A closed trigger reads that text from the option collection (`textValue`, or the option's text) without opening the popover. A virtualized list only registers options in the mounted window, so a selected key outside that window still shows the key.
 
 ### Not yet ported
 

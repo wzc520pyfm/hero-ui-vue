@@ -221,7 +221,7 @@ Select 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 
 `Select.Popover` 复用已有 overlay 定位。嵌套的 `ListBox` 会继承 Select 的 value、`selectionMode` 与 `disabledKeys`。
 
-React 的 `render` 对应 `as`（默认 `"div"`）加上透传属性。`Select.Value` 插槽提供 `defaultChildren`、`isPlaceholder`、`selectedItems`、`selectedText` 与 `state.selectedItems`。
+React 的 `render` 对应 `as`（默认 `"div"`）加上透传属性。`Select.Value` 插槽提供 `defaultChildren`、`isPlaceholder`、`selectedItems`、`selectedText` 与 `state.selectedItems`。关闭的触发器会从选项集合读取这段文本（`textValue` 或选项文本），不必先打开弹出层。虚拟列表只登记已挂载窗口里的选项，窗口外的选中 key 仍显示 key 本身。
 
 ### 尚未移植
 

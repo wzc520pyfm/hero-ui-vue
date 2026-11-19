@@ -118,6 +118,54 @@ describe("Select", () => {
     wrapper.unmount();
   });
 
+  it("shows the option label while the popover is closed", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Select, { defaultValue: "1" }, () => [
+              h(Select.Trigger, () => [h(Select.Value), h(Select.Indicator)]),
+              h(Select.Popover, () =>
+                h(ListBox, { "aria-label": "Weeks" }, () => [
+                  h(ListBox.Item, { id: "1", textValue: "1 week" }, () => "1 week"),
+                  h(ListBox.Item, { id: "2", textValue: "2 weeks" }, () => "2 weeks"),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    expect(wrapper.get("[data-slot='select-value']").text()).toBe("1 week");
+    expect(document.querySelector("[data-slot='select-popover']")).toBeNull();
+    expect(document.querySelector("[data-slot='list-box-item']")).toBeNull();
+    wrapper.unmount();
+  });
+
+  it("reads a closed value from the option text when textValue is omitted", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Select, { value: "cat" }, () => [
+              h(Select.Trigger, () => h(Select.Value)),
+              h(Select.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [
+                  h(ListBox.Item, { id: "cat" }, () => "Cat"),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='select-value']").text()).toBe("Cat");
+    wrapper.unmount();
+  });
+
   it("maps render to the as prop and exposes state.selectedItems on Value", () => {
     const wrapper = mount(
       defineComponent({

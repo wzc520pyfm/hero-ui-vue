@@ -53,6 +53,8 @@ export default () => (
 
 ### Controlled
 
+Use controlled `value` and `focusedValue` for external state coordination and custom shortcuts.
+
 <Demo name="calendar/Controlled" />
 
 ### Min and Max Dates
@@ -85,6 +87,8 @@ Set <code v-pre>visibleDuration={{ days: n }}</code> to show a rolling window of
 
 ### Multiple Selection
 
+Set `selectionMode="multiple"` to let users select several dates. `value`, `defaultValue`, and `onChange` use an array of dates.
+
 <Demo name="calendar/Multiple" />
 
 ### Focused Value
@@ -107,7 +111,7 @@ Pass children to `Calendar.NavButton` to replace the default chevron icons.
 
 ### Multiple Months
 
-Use `visible-duration="{ months: 2 }"` and a second `Calendar.Grid` with `offset="{ months: 1 }"`.
+Render multiple grids with `visibleDuration` and `offset` for booking and planning experiences.
 
 <Demo name="calendar/MultiMonth" />
 
@@ -122,6 +126,8 @@ By default, Calendar displays dates using the calendar system for the user's loc
 The example below shows the Indian calendar system:
 
 <Demo name="calendar/InternationalCalendar" />
+
+**Note:** The `onChange` event always returns a date in the same calendar system as the `value` or `defaultValue` (Gregorian if no value is provided), regardless of the displayed locale. This ensures your application logic works consistently with a single calendar system while still displaying dates in the user's preferred format.
 
 ## Customization
 

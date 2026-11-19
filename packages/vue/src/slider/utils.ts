@@ -1,12 +1,6 @@
 import { defaultLocale } from "../field";
 import type { SliderOrientation, SliderValue } from "./context";
 
-export function resolveDirection(): "ltr" | "rtl" {
-  if (typeof document === "undefined") return "ltr";
-  const dir = document.documentElement.getAttribute("dir") || document.dir;
-  return dir === "rtl" ? "rtl" : "ltr";
-}
-
 export function toValues(value: SliderValue | undefined, fallback: number[]): number[] {
   if (value == null) return [...fallback];
   return Array.isArray(value) ? [...value] : [value];

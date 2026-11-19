@@ -67,6 +67,46 @@ describe("Calendar", () => {
     expect(navs[0]!.find("[data-slot='calendar-nav-button-icon']").exists()).toBe(true);
   });
 
+  it("returns onChange in the value calendar when the display locale uses another calendar", async () => {
+    const value = ref<CalendarDate | null>(new CalendarDate(2024, 6, 15));
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "hi-IN-u-ca-indian" }, () =>
+              h(
+                Calendar,
+                {
+                  modelValue: value.value,
+                  "onUpdate:modelValue": (next: CalendarDate | null) => {
+                    value.value = next;
+                  },
+                  defaultFocusedValue: june,
+                },
+                () => [
+                  h(Calendar.Header, () => [
+                    h(Calendar.Heading),
+                    h(Calendar.NavButton, { slot: "previous" }),
+                    h(Calendar.NavButton, { slot: "next" }),
+                  ]),
+                  h(Calendar.Grid, () => [h(Calendar.GridHeader), h(Calendar.GridBody)]),
+                ],
+              ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const cell = wrapper
+      .findAll("[data-slot='calendar-cell']")
+      .find((item) => item.attributes("data-outside-month") !== "true");
+    expect(cell).toBeTruthy();
+    pointerClick(cell!.element);
+    await nextTick();
+    expect(value.value?.calendar.identifier).toBe("gregory");
+    wrapper.unmount();
+  });
+
   it("selects a date through v-model and change", async () => {
     const value = ref<CalendarDate | null>(null);
     const changes: unknown[] = [];

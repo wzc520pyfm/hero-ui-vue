@@ -116,6 +116,7 @@ export const SelectRoot = defineComponent({
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
     const itemText = new Map<Key, string>();
+    const itemTextVersion = ref(0);
     const triggerDisabled = ref(false);
     let clearButtonCount = 0;
     const listId = `select-list-${Math.random().toString(36).slice(2, 9)}`;
@@ -166,6 +167,7 @@ export const SelectRoot = defineComponent({
     }
 
     const selectedItems = computed<SelectItemInfo[]>(() => {
+      itemTextVersion.value;
       const keys = selectedKeys.value === "all" ? [...itemText.keys()] : [...selectedKeys.value];
       return keys.map((key) => ({ key, textValue: itemText.get(key) ?? String(key) }));
     });
@@ -177,7 +179,9 @@ export const SelectRoot = defineComponent({
       setSelectedKeys,
       onItemChosen,
       rememberItem: (item) => {
+        if (itemText.get(item.key) === item.textValue) return;
         itemText.set(item.key, item.textValue);
+        itemTextVersion.value += 1;
       },
       selectedItems,
       isOpen: controller.isOpen,
@@ -518,6 +522,10 @@ export const SelectPopover = defineComponent({
 
     const surface = computed<SurfaceContext>(() => ({ variant: "default" }));
     provide(surfaceContextKey, surface);
+    // React Aria builds the Select collection even while the popover is closed.
+    // Keep that render off-document so Select.Value can read textValue without
+    // putting a second listbox in the page.
+    const collectionTarget = typeof document !== "undefined" ? document.createElement("div") : null;
 
     watch(
       () => present.value && controller.isOpen.value,
@@ -531,7 +539,10 @@ export const SelectPopover = defineComponent({
     );
 
     return () => {
-      if (!present.value) return null;
+      if (!present.value) {
+        if (!collectionTarget) return null;
+        return h(Teleport, { to: collectionTarget }, slots.default?.());
+      }
       const presence = toHeroDataAttrs({
         entering: phase.value === "entering",
         exiting: phase.value === "exiting",

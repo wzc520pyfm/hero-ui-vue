@@ -114,13 +114,16 @@ export default {
 
 ### 全局 CSS
 
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
 ```css
 @layer components {
   .toast {
-    @apply rounded-xl;
+    @apply rounded-xl shadow-lg;
   }
-  .toast__title {
-    @apply font-semibold;
+
+  .toast__content {
+    @apply gap-2;
   }
 }
 ```
@@ -188,7 +191,7 @@ Content、Indicator、Title、Description、ActionButton 与 CloseButton 接受 
 
 | 选项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `exitDuration` | `number` | `300` | 关闭动画期间保持挂载的时间 |
+| `exitDuration` | `number` | `300` | 关闭中的 Toast 为播放退出动画而保持挂载的时长（0 表示立即移除） |
 | `maxVisibleToasts` | `number` | `3` | 视觉上限 |
 | `wrapUpdate` | `(fn: () => void) => void` | - | 包裹状态更新 |
 

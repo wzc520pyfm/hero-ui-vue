@@ -90,13 +90,30 @@ export default () => (
 
 ### Global CSS
 
+To customize the AlertDialog component classes, you can use the `@layer components` directive.
+
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
 ```css
 @layer components {
-  .alert-dialog__dialog {
-    @apply rounded-3xl;
+  .alert-dialog__backdrop {
+    @apply bg-gradient-to-br from-black/60 to-black/80;
   }
-  .alert-dialog__icon--danger {
-    @apply ring-2 ring-danger/20;
+
+  .alert-dialog__dialog {
+    @apply rounded-2xl border border-red-500/20 shadow-2xl;
+  }
+
+  .alert-dialog__header {
+    @apply gap-4;
+  }
+
+  .alert-dialog__icon {
+    @apply size-16;
+  }
+
+  .alert-dialog__close-trigger {
+    @apply rounded-full bg-white/10 hover:bg-white/20;
   }
 }
 ```
@@ -171,7 +188,7 @@ Unlike Modal, AlertDialog defaults to `isDismissable=false`, `isKeyboardDismissD
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `placement` | `"auto" \| "center" \| "top" \| "bottom"` | `"auto"` | Dialog position |
+| `placement` | `"auto" \| "center" \| "top" \| "bottom"` | `"auto"` | Dialog position on screen |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "cover"` | `"md"` | Size variant |
 
 ### AlertDialog.Dialog

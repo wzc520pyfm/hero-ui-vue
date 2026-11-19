@@ -97,7 +97,7 @@ Breadcrumbs 组件使用以下 CSS 类（[查看源码样式](https://github.com
 
 - `.breadcrumbs` - 基础面包屑容器
 - `.breadcrumbs__item` - 单项包裹层
-- `.breadcrumbs__link` - 面包屑链接
+- `.breadcrumbs__link` - 面包屑链接元素
 - `.breadcrumbs__separator` - 项之间的分隔图标
 
 #### 状态类

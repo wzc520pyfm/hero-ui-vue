@@ -95,6 +95,14 @@ To customize the Tabs component classes, you can use the `@layer components` dir
   .tabs__indicator {
     @apply rounded-lg bg-foreground shadow-sm;
   }
+
+  .tabs--secondary > .tabs__list-container > .tabs__list {
+    @apply border-b border-border bg-transparent p-0;
+  }
+
+  .tabs--secondary > .tabs__list-container .tabs__indicator {
+    @apply rounded-none bg-accent;
+  }
 }
 ```
 
@@ -110,8 +118,9 @@ The Tabs component uses these CSS classes ([View source styles](https://github.c
 
 - `.tabs` - Base tabs container
 - `.tabs__list-container` - Tab list container wrapper
-- `.tabs__list-container__scroller` - Scrollable wrapper around the tab list
-- `.tabs__list-container__scroll-prev` / `.tabs__list-container__scroll-next` - Overflow chevrons
+- `.tabs__list-container__scroller` - Scrollable wrapper around the tab list (handles overflow and fading edges)
+- `.tabs__list-container__scroll-prev` - Scroll chevron button for the previous (left / up) direction
+- `.tabs__list-container__scroll-next` - Scroll chevron button for the next (right / down) direction
 - `.tabs__list` - Tab list container
 - `.tabs__tab` - Individual tab button
 - `.tabs__separator` - Separator between tabs
@@ -134,10 +143,12 @@ The Tabs component uses these CSS classes ([View source styles](https://github.c
 
 ### Interactive States
 
-- Selected: `[aria-selected="true"]` or `[data-selected="true"]`
-- Hover: `:hover` or `[data-hovered="true"]`
-- Focus: `:focus-visible` or `[data-focus-visible="true"]`
-- Disabled: `[aria-disabled="true"]`
+The component supports both CSS pseudo-classes and data attributes:
+
+- **Selected**: `[aria-selected="true"]` or `[data-selected="true"]`
+- **Hover**: `:hover` or `[data-hovered="true"]`
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]`
+- **Disabled**: `[aria-disabled="true"]`
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/tabs) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -159,7 +170,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"primary" \| "secondary"` | `"primary"` | Visual style variant |
+| `variant` | `"primary" \| "secondary"` | `"primary"` | Visual style variant. Primary uses a filled indicator, secondary uses an underline indicator |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Tab layout orientation |
 | `align` | `"start" \| "center" \| "end"` | `"center"` | Alignment of the content inside each tab |
 | `selectedKey` | `string \| number` | - | Controlled selected tab key (`v-model:selected-key`) |

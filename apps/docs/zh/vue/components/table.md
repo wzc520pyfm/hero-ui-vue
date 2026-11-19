@@ -152,13 +152,32 @@ export default () => (
 
 ### 全局 CSS
 
-要自定义 Table 组件的类名，可以使用 `@layer components` 指令。
-[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
 
 ```css
 @layer components {
   .table-root {
-    @apply max-w-xl;
+    @apply relative grid w-full overflow-clip;
+  }
+
+  .table__header {
+    @apply bg-gray-100;
+  }
+
+  .table__column {
+    @apply px-4 py-2.5 text-left text-xs font-medium text-gray-600;
+  }
+
+  .table__row {
+    @apply bg-white border-b border-gray-200;
+  }
+
+  .table__cell {
+    @apply px-4 py-3 text-sm;
+  }
+
+  .table__footer {
+    @apply flex items-center px-4 py-2.5;
   }
 }
 ```
@@ -173,7 +192,7 @@ Table 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/her
 
 #### 基础类 [!toc]
 - `.table-root` - 根容器（不用 `.table`，因为 `table` 是 Tailwind 的 `display: table` 工具类）
-- `.table__scroll-container` - 横向滚动包裹层
+- `.table__scroll-container` - 横向滚动包裹层与自定义滚动条
 - `.table__content` - `<table>` 元素
 - `.table__header` - 表头（`<thead>`）
 - `.table__column` - 列表头单元格（`<th>`）
@@ -298,8 +317,8 @@ Table 同时支持 CSS 伪类和 data 属性：
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|---------|------|
-| `sortDirection` | `"ascending" \| "descending"` | - | 当前排序方向 |
-| `showIndicator` | `boolean` | `true` | 是否显示指示器 |
+| `sortDirection` | `"ascending" \| "descending"` | - | 当前排序方向。请从 `Table.Column` 的作用域插槽中透传。 |
+| `showIndicator` | `boolean` | `true` | 当存在排序方向时是否渲染指示器图标。 |
 | `class` | `string` | - | 额外 CSS 类 |
 
 自定义指示器可通过 `#indicator` 插槽提供。

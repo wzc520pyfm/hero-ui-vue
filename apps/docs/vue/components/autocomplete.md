@@ -262,6 +262,8 @@ Autocomplete is closer to Select on the trigger (`Trigger` / `Value` / `ClearBut
 
 `Autocomplete.Trigger` renders a `div` (official Group) so `ClearButton` and tag remove buttons can be real `button`s. A press that starts on `[data-slot="autocomplete-clear-button"]` or `[data-slot="tag-remove-button"]` does not toggle the menu.
 
+A closed `Autocomplete.Value` reads the selected label from the option collection (`textValue`, or the option text) without opening the popover. That collection stays off-document, so it is not a second listbox on the page. The search field lives in the popover. React Aria builds this collection inside a hidden template and skips hideable fields, so the closed pass does not mount `SearchField`, `TextField`, or `Input`. Their `name` and `autoFocus` apply only after the popover opens. The collection is not built during SSR, so the label appears after hydration. A virtualized list only registers options in the mounted window, so a selected key outside that window still shows the key.
+
 `EmptyState` is the public component (`emptyStateVariants`, `data-slot="empty-state"`). Live docs export it from `@heroui/react`; the styles pin already includes `.empty-state`.
 
 ### Not yet ported

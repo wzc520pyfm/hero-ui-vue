@@ -70,13 +70,20 @@ export default () => (
 
 ### 全局 CSS
 
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
 ```css
 @layer components {
   .popover {
-    @apply rounded-2xl shadow-lg;
+    @apply rounded-xl shadow-2xl;
   }
+
+  .popover__dialog {
+    @apply p-4;
+  }
+
   .popover__heading {
-    @apply font-semibold;
+    @apply text-lg font-bold;
   }
 }
 ```
@@ -92,7 +99,7 @@ Popover 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/h
 #### 基础类
 
 - `.popover` - 弹出框容器
-- `.popover__dialog` - 对话框内容包裹
+- `.popover__dialog` - 对话框内容包裹层
 - `.popover__heading` - 标题样式
 - `.popover__trigger` - 触发器样式
 

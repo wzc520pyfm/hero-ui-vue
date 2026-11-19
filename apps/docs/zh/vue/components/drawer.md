@@ -87,10 +87,26 @@ export default () => (
 
 ### 全局 CSS
 
+可使用 `@layer components` 指令自定义 Drawer 组件类。
+
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
 ```css
 @layer components {
+  .drawer__backdrop {
+    @apply bg-gradient-to-br from-black/50 to-black/70;
+  }
+
   .drawer__dialog {
-    @apply shadow-2xl;
+    @apply rounded-2xl border border-white/10 shadow-2xl;
+  }
+
+  .drawer__header {
+    @apply text-center;
+  }
+
+  .drawer__close-trigger {
+    @apply rounded-full bg-white/10 hover:bg-white/20;
   }
 }
 ```

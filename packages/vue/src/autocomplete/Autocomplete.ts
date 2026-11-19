@@ -33,6 +33,7 @@ import {
 import { type Key, type Selection, type SelectionMode, toKeySet } from "../selection/keys";
 import {
   collectionInputContextKey,
+  hiddenCollectionContextKey,
   listBoxHostContextKey,
   listFilterContextKey,
 } from "../selection/host";
@@ -121,6 +122,7 @@ export const AutocompleteRoot = defineComponent({
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
     const itemText = new Map<Key, string>();
+    const itemTextVersion = ref(0);
     const triggerDisabled = ref(false);
     let clearButtonCount = 0;
     const listId = `autocomplete-list-${Math.random().toString(36).slice(2, 9)}`;
@@ -171,6 +173,7 @@ export const AutocompleteRoot = defineComponent({
     }
 
     const selectedItems = computed<AutocompleteItemInfo[]>(() => {
+      itemTextVersion.value;
       const keys = selectedKeys.value === "all" ? [...itemText.keys()] : [...selectedKeys.value];
       return keys.map((key) => ({ key, textValue: itemText.get(key) ?? String(key) }));
     });
@@ -182,7 +185,9 @@ export const AutocompleteRoot = defineComponent({
       setSelectedKeys,
       onItemChosen,
       rememberItem: (item) => {
+        if (itemText.get(item.key) === item.textValue) return;
         itemText.set(item.key, item.textValue);
+        itemTextVersion.value += 1;
       },
       selectedItems,
       isOpen: controller.isOpen,
@@ -484,6 +489,14 @@ export const AutocompleteClearButton = defineComponent({
   },
 });
 
+const HiddenCollection = defineComponent({
+  name: "HeroHiddenCollection",
+  setup(_, { slots }) {
+    provide(hiddenCollectionContextKey, true);
+    return () => slots.default?.();
+  },
+});
+
 export const AutocompletePopover = defineComponent({
   name: "HeroAutocompletePopover",
   inheritAttrs: false,
@@ -541,6 +554,13 @@ export const AutocompletePopover = defineComponent({
 
     const surface = computed<SurfaceContext>(() => ({ variant: "default" }));
     provide(surfaceContextKey, surface);
+    // React Aria builds the Autocomplete collection while the popover is closed, inside
+    // a hidden <template>, and hideable fields return null during that pass. Keep the
+    // list off-document and mark the pass so SearchField, TextField, and Input do not
+    // mount (no form name, no auto-focus) until the popover opens. There is no document
+    // during SSR, so the label appears after hydration. A virtualized list only
+    // registers its mounted window.
+    const collectionTarget = typeof document !== "undefined" ? document.createElement("div") : null;
 
     watch(
       () => present.value && controller.isOpen.value,
@@ -554,7 +574,12 @@ export const AutocompletePopover = defineComponent({
     );
 
     return () => {
-      if (!present.value) return null;
+      if (!present.value) {
+        if (!collectionTarget) return null;
+        return h(Teleport, { to: collectionTarget }, [
+          h(HiddenCollection, {}, () => slots.default?.()),
+        ]);
+      }
       const presence = toHeroDataAttrs({
         entering: phase.value === "entering",
         exiting: phase.value === "exiting",

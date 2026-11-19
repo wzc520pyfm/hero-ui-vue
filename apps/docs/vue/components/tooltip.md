@@ -53,10 +53,17 @@ The official `render` callback is not ported. The demo uses `class` and extra DO
 
 ### Global CSS
 
+To customize the Tooltip component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
 ```css
 @layer components {
   .tooltip {
-    @apply rounded-full;
+    @apply rounded-xl shadow-lg;
+  }
+
+  .tooltip__trigger {
+    @apply cursor-help;
   }
 }
 ```
@@ -134,9 +141,9 @@ Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pa
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `showArrow` | `boolean` | `false` | Whether to show the arrow |
+| `showArrow` | `boolean` | `false` | Whether to show the arrow indicator |
 | `offset` | `number` | `3` (`7` with arrow) | Distance from the trigger |
-| `placement` | `"top" \| "bottom" \| "left" \| "right"` (and variants) | `"top"` | Placement |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"` (and variants) | `"top"` | Placement of the tooltip |
 | `class` | `string` | - | CSS classes |
 
 ### Tooltip.Trigger / Tooltip.Arrow

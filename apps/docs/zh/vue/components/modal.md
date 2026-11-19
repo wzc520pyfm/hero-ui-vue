@@ -112,17 +112,24 @@ export default () => (
 
 ### 全局 CSS
 
-可以使用 `@layer components` 指令自定义 Modal 的类名。
-[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
 
 ```css
 @layer components {
+  .modal__backdrop {
+    @apply bg-gradient-to-br from-black/50 to-black/70;
+  }
+
   .modal__dialog {
-    @apply rounded-3xl shadow-xl;
+    @apply rounded-2xl border border-white/10 shadow-2xl;
   }
 
   .modal__header {
-    @apply font-semibold;
+    @apply text-center;
+  }
+
+  .modal__close-trigger {
+    @apply rounded-full bg-white/10 hover:bg-white/20;
   }
 }
 ```

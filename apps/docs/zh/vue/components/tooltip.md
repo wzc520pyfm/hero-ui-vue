@@ -70,10 +70,16 @@ export default () => (
 
 ### 全局 CSS
 
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
 ```css
 @layer components {
   .tooltip {
-    @apply rounded-full;
+    @apply rounded-xl shadow-lg;
+  }
+
+  .tooltip__trigger {
+    @apply cursor-help;
   }
 }
 ```
@@ -134,9 +140,9 @@ Tooltip 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/h
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `showArrow` | `boolean` | `false` | 是否显示箭头 |
+| `showArrow` | `boolean` | `false` | 是否显示箭头指示器 |
 | `offset` | `number` | `3`（带箭头时为 `7`） | 与触发器的距离 |
-| `placement` | `"top" \| "bottom" \| "left" \| "right"`（及变体） | `"top"` | 位置 |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"`（及变体） | `"top"` | Tooltip 的位置 |
 | `class` | `string` | - | CSS 类名 |
 
 ### Tooltip.Trigger / Tooltip.Arrow

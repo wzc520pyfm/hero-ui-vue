@@ -129,25 +129,29 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 
 #### 基础与布局类 [!toc]
 
-- `.pagination` - 根导航容器
-- `.pagination__summary` - 左侧摘要文本
+- `.pagination` - 根导航容器（flex 布局）
+- `.pagination__summary` - 左侧信息文本容器
 - `.pagination__content` - 分页项容器
 - `.pagination__item` - 单项包裹层
-- `.pagination__link` - 页码按钮
-- `.pagination__link--nav` - 上一页 / 下一页修饰类
-- `.pagination__ellipsis` - 省略号
+- `.pagination__link` - 页码按钮（ghost 按钮样式）
+- `.pagination__link--nav` - 导航按钮修饰符（Previous/Next）
+- `.pagination__ellipsis` - 省略号指示器
 
 #### 尺寸类 [!toc]
 
-- `.pagination--sm` / `.pagination--md` / `.pagination--lg`
+- `.pagination--sm` - 小尺寸变体
+- `.pagination--md` - 中尺寸变体（默认）
+- `.pagination--lg` - 大尺寸变体
 
 ### 交互状态
 
-- 当前页：`[data-active="true"]` 或 `[aria-current="page"]`
-- Hover：`:hover` 或 `[data-hovered="true"]`
-- Focus：`:focus-visible` 或 `[data-focus-visible="true"]`
-- Disabled：`:disabled` 或 `[aria-disabled="true"]`
-- Pressed：`:active` 或 `[data-pressed="true"]`
+组件同时支持 CSS 伪类与 data 属性，便于灵活定制：
+
+- **Active page**：`[data-active="true"]` 或 `[aria-current="page"]`
+- **Hover**：`:hover` 或 `[data-hovered="true"]`
+- **Focus**：`:focus-visible` 或 `[data-focus-visible="true"]`
+- **Disabled**：`:disabled` 或 `[aria-disabled="true"]`
+- **Pressed**：`:active` 或 `[data-pressed="true"]`
 
 ## API 参考
 

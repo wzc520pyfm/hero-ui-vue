@@ -9,6 +9,7 @@ import {
   type PropType,
   type StyleValue,
 } from "vue";
+import { isHiddenCollection } from "../selection/host";
 import { BehaviorElement, toHeroDataAttrs } from "@hero-ui-vue/behavior";
 import { textFieldVariants } from "@heroui/styles";
 import {
@@ -145,6 +146,8 @@ export const TextField = defineComponent({
     change: (_value: string) => true,
   },
   setup(props, { emit, slots }) {
+    // RAC TextField is createHideableComponent. Skip it during a closed collection pass.
+    if (isHiddenCollection()) return () => null;
     const attrs = useAttrs();
     const form = useOptionalForm();
     const isDisabled = useInheritedDisabled(computed(() => props.isDisabled));

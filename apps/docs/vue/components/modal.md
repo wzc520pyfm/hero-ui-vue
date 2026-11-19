@@ -93,16 +93,25 @@ export default () => (
 ### Global CSS
 
 To customize the Modal component classes, you can use the `@layer components` directive.
+
 [Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
 
 ```css
 @layer components {
+  .modal__backdrop {
+    @apply bg-gradient-to-br from-black/50 to-black/70;
+  }
+
   .modal__dialog {
-    @apply rounded-3xl shadow-xl;
+    @apply rounded-2xl border border-white/10 shadow-2xl;
   }
 
   .modal__header {
-    @apply font-semibold;
+    @apply text-center;
+  }
+
+  .modal__close-trigger {
+    @apply rounded-full bg-white/10 hover:bg-white/20;
   }
 }
 ```

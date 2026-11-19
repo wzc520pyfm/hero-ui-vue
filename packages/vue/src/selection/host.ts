@@ -1,4 +1,4 @@
-import type { ComputedRef, InjectionKey } from "vue";
+import { inject, type ComputedRef, type InjectionKey } from "vue";
 import type { Key, Selection, SelectionMode } from "./keys";
 
 export type ListBoxHostContext = {
@@ -42,3 +42,17 @@ export type CollectionInputContext = {
 export const collectionInputContextKey: InjectionKey<CollectionInputContext> = Symbol(
   "hero-ui-vue.collection-input",
 );
+
+/**
+ * True while a closed picker renders its collection off-document.
+ * React Aria wraps that pass in a hidden `<template>` and `createHideableComponent`
+ * makes SearchField, TextField, and Input return null, so their form name and
+ * auto-focus never mount until the popover opens.
+ */
+export const hiddenCollectionContextKey: InjectionKey<true> = Symbol(
+  "hero-ui-vue.hidden-collection",
+);
+
+export function isHiddenCollection(): boolean {
+  return inject(hiddenCollectionContextKey, false) === true;
+}

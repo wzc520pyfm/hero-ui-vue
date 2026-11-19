@@ -37,6 +37,12 @@ export default () => (
 
 <Demo name="breadcrumbs/CustomSeparator" />
 
+### Render Function
+
+React `render={(props) => <ol {...props} data-custom="foo" />}` maps to `as` plus fallthrough attributes. The list defaults to `"ol"` and each item defaults to `"li"`.
+
+<Demo name="breadcrumbs/RenderFunction" />
+
 ## Customization
 
 ### Tailwind CSS
@@ -99,7 +105,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | --- | --- |
 | `separator` | same prop; Vue templates can also use the `#separator` slot |
 | `isDisabled` | `is-disabled` / `isDisabled` |
-| `render` | `as` plus extra DOM attributes (the official render-function callback is not ported) |
+| `render` | `as` plus fallthrough attributes such as `data-custom` (list default `"ol"`, item default `"li"`) |
 | `className` | `class` |
 
 The last `Breadcrumbs.Item` is the current page (`data-current="true"`, `aria-current="page"`). Omit `href` on that item, matching the official examples.

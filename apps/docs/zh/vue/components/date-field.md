@@ -28,9 +28,61 @@ export default () => (
 
 ## 示例
 
-### 受控
+### 带图标
+
+日历与箭头图标是 Gravity UI 的 MIT 路径，内联在文档里。
+
+<Demo name="date-field/WithPrefixIconZh" />
+
+<Demo name="date-field/WithSuffixIconZh" />
+
+<Demo name="date-field/WithPrefixAndSuffixZh" />
+
+### 变体
+
+`DateField.Group` 的 `variant` 为 `"primary"`（默认）或 `"secondary"`。
+
+<Demo name="date-field/VariantsZh" />
+
+### 表面样式
+
+放在 [Surface](/zh/vue/components/surface) 内时，给 `DateField.Group` 设置 `variant="secondary"`。
+
+<Demo name="date-field/OnSurfaceZh" />
+
+### 带描述
+
+<Demo name="date-field/WithDescriptionZh" />
+
+### 必填字段
+
+<Demo name="date-field/RequiredZh" />
+
+### 禁用
+
+<Demo name="date-field/DisabledZh" />
+
+### 宽度充满
+
+<Demo name="date-field/FullWidthZh" />
+
+### 表单校验
+
+<Demo name="date-field/InvalidZh" />
+
+### 受控组件
 
 <Demo name="date-field/Controlled" />
+
+### 表单示例
+
+<Demo name="date-field/FormExampleZh" />
+
+### 带校验
+
+<Demo name="date-field/WithValidationZh" />
+
+`parseDate` 和 `parseZonedDateTime` 不是公开的 Vue 导出，`DateField` 也没有 `as`，因此官方的时间粒度与渲染函数示例仍略过。公开的日期值仍是 `CalendarDate`。
 
 ## 自定义样式
 

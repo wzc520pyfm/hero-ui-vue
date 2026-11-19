@@ -45,7 +45,7 @@ export default () => (
 
 ### Required
 
-`isRequired` sets the native `required` attribute on the input. `FieldError` stays empty: ComboBox does not register a field with `Form`.
+`is-required` sets the native `required` attribute and registers the combo box with `Form`. Submitting an empty value shows `FieldError`.
 
 <Demo name="combo-box/Required" />
 
@@ -117,6 +117,21 @@ Use the `menu-trigger` prop to control when the popover opens. `focus` (the defa
 
 <Demo name="combo-box/FormValue" />
 
+### Validation Behavior
+
+`validation-behavior` controls how validation is displayed:
+
+- `native` (default): blocks form submission when the value is missing or invalid
+- `aria`: shows errors in realtime and does not block submission
+
+<Demo name="combo-box/ValidationBehavior" />
+
+### Custom Validation
+
+`validate` receives `{ inputValue, selectedKey, selectedKeys }`. Return an error message when the value is invalid, or `true` when it is valid.
+
+<Demo name="combo-box/CustomValidation" />
+
 ### Read Only
 
 <Demo name="combo-box/ReadOnly" />
@@ -132,10 +147,6 @@ Use the `menu-trigger` prop to control when the popover opens. `focus` (the defa
 When used inside a [Surface](/vue/components/surface), use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
 
 <Demo name="combo-box/InSurface" />
-
-### Omitted
-
-`validationBehavior` and `validate` are not public ComboBox props, and ComboBox does not register with `Form`, so the official Validation Behavior and Custom Validation examples are omitted. `isRequired`, `isInvalid`, and `name` remain.
 
 ## Customization
 
@@ -196,8 +207,10 @@ Official ComboBox documents both `value` / `onChange` and the single-select alia
 | `variant` | `variant` (`"primary" \| "secondary"`, default `"primary"`) |
 | `fullWidth` | `full-width` (default `false`) |
 | `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
+| `validate` | `validate` (`{ inputValue, selectedKey, selectedKeys }`) |
+| `validationBehavior` | `validation-behavior` (`"native" \| "aria"`, default `"native"`) |
 
-The RAC `items` render is `ListBox.Collection`, not a separate collection layer. `validate` and `validationBehavior` are not public props, and ComboBox does not register with `Form` / `FieldError`. `isRequired` / `isInvalid` / `name` are supported. A closed popover unmounts its options; `default-input-value` shows a selected label before that menu mounts.
+The RAC `items` render is `ListBox.Collection`, not a separate collection layer. `validate` and `validationBehavior` register the combo box with `Form` / `FieldError`. `isRequired` / `isInvalid` / `name` are supported. A closed popover unmounts its options; `default-input-value` shows a selected label before that menu mounts.
 
 ## API Reference
 

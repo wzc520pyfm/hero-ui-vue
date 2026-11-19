@@ -193,6 +193,11 @@ export const Input = defineComponent({
       if (props.isRequired !== undefined) return props.isRequired;
       return props.required ?? collectionInput?.isRequired?.value ?? field?.isRequired.value ?? false;
     });
+    // Official `validationBehavior="aria"` keeps `aria-required` and does not set the
+    // native `required` attribute, so the browser does not block submit.
+    const nativeRequired = computed(
+      () => isRequired.value && field?.validationBehavior.value !== "aria",
+    );
     const isInvalid = computed(() => {
       if (props.isInvalid !== undefined) return props.isInvalid;
       return collectionInput?.isInvalid?.value ?? field?.isInvalid.value ?? false;
@@ -315,7 +320,7 @@ export const Input = defineComponent({
         step: props.step,
         disabled: isDisabled.value || undefined,
         readonly: isReadOnly.value || undefined,
-        required: isRequired.value || undefined,
+        required: nativeRequired.value || undefined,
         autofocus: autoFocus.value || undefined,
         "aria-invalid": isInvalid.value ? "true" : undefined,
         "aria-required": isRequired.value ? "true" : undefined,
@@ -331,6 +336,11 @@ export const Input = defineComponent({
         onFocus: (event: FocusEvent) => {
           collectionInput?.onFocus?.();
           const native = attrs.onFocus as ((event: FocusEvent) => void) | undefined;
+          native?.(event);
+        },
+        onInvalid: (event: Event) => {
+          collectionInput?.onInvalid?.(event);
+          const native = attrs.onInvalid as ((event: Event) => void) | undefined;
           native?.(event);
         },
       },

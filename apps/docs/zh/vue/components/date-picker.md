@@ -56,9 +56,39 @@ export default () => (
 
 ## 示例
 
-### 受控
+### 禁用
+
+<Demo name="date-picker/DisabledZh" />
+
+### 受控组件
 
 <Demo name="date-picker/ControlledZh" />
+
+### 表单校验
+
+<Demo name="date-picker/WithValidationZh" />
+
+### 表单示例
+
+<Demo name="date-picker/FormExampleZh" />
+
+### 自定义指示器
+
+箭头是 Gravity UI 路径（MIT），内联在文档里。
+
+<Demo name="date-picker/WithCustomIndicatorZh" />
+
+### 渲染函数
+
+官方 `render` 保持默认元素并加上 `data-custom`。`Label` 使用 `as`。DatePicker 没有 `as`。
+
+<Demo name="date-picker/RenderFunctionZh" />
+
+### 国际化日历
+
+<Demo name="date-picker/InternationalCalendarZh" />
+
+DatePicker 的作用域插槽是 `{ state: { value } }`，没有官方的 `state.timeValue` / `state.setTimeValue`，因此格式选项示例仍略过。
 
 ## 自定义样式
 

@@ -35,6 +35,50 @@ export default () => (
 
 <Demo name="tag-group/Removable" />
 
+### Sizes
+
+<Demo name="tag-group/Sizes" />
+
+### Variants
+
+<Demo name="tag-group/Variants" />
+
+### Disabled
+
+<Demo name="tag-group/Disabled" />
+
+### Selection Modes
+
+<Demo name="tag-group/SelectionModes" />
+
+### Controlled
+
+<Demo name="tag-group/Controlled" />
+
+### With Error Message
+
+<Demo name="tag-group/WithErrorMessage" />
+
+### With List Data
+
+`useListData` is not a public Vue export. This example keeps the same list, selection, and remove behavior in component state, and still uses `TagGroup.List` `items` plus `EmptyState`.
+
+<Demo name="tag-group/WithListData" />
+
+### With Prefix
+
+<Demo name="tag-group/WithPrefix" />
+
+### With Remove Button
+
+<Demo name="tag-group/WithRemoveButton" />
+
+### Render Function
+
+Official `render` keeps the default `div` and adds `data-custom`. TagGroup has no `as` prop, so the attribute falls through.
+
+<Demo name="tag-group/RenderFunction" />
+
 ## Customization
 
 ### Tailwind CSS

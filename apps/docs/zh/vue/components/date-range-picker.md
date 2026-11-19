@@ -52,6 +52,40 @@ export default () => (
 )
 ```
 
+## 示例
+
+### 禁用
+
+<Demo name="date-range-picker/DisabledZh" />
+
+### 受控组件
+
+<Demo name="date-range-picker/ControlledZh" />
+
+### 表单校验
+
+<Demo name="date-range-picker/WithValidationZh" />
+
+### 表单示例
+
+<Demo name="date-range-picker/FormExampleZh" />
+
+### 自定义指示器
+
+<Demo name="date-range-picker/WithCustomIndicatorZh" />
+
+### 渲染函数
+
+官方 `render` 保持默认 `div` 并加上 `data-custom`。DateRangePicker 没有 `as`。
+
+<Demo name="date-range-picker/RenderFunctionZh" />
+
+### 国际化日历
+
+<Demo name="date-range-picker/InternationalCalendarZh" />
+
+作用域插槽是 `{ state: { value } }`，没有官方的 `state.timeRange` / `state.setTimeRange`，因此格式选项示例仍略过。
+
 ## 自定义样式
 
 ### Tailwind CSS

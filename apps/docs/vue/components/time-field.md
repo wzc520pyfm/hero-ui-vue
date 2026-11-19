@@ -28,9 +28,61 @@ export default () => (
 
 ## Examples
 
+### With Icons
+
+The clock and chevron are Gravity UI paths (MIT), inlined in the docs.
+
+<Demo name="time-field/WithPrefixIcon" />
+
+<Demo name="time-field/WithSuffixIcon" />
+
+<Demo name="time-field/WithPrefixAndSuffix" />
+
+### On Surface
+
+<Demo name="time-field/OnSurface" />
+
+### With Description
+
+<Demo name="time-field/WithDescription" />
+
+### Required Field
+
+<Demo name="time-field/Required" />
+
+### Disabled State
+
+<Demo name="time-field/Disabled" />
+
+### Full Width
+
+<Demo name="time-field/FullWidth" />
+
+### Validation
+
+<Demo name="time-field/Invalid" />
+
 ### Seconds
 
 <Demo name="time-field/Seconds" />
+
+### Controlled
+
+<Demo name="time-field/Controlled" />
+
+### Form Example
+
+<Demo name="time-field/FormExample" />
+
+### With Validation
+
+<Demo name="time-field/WithValidation" />
+
+### Render Function
+
+Official `render` keeps the default `div` and adds `data-custom`. TimeField has no `as` prop, so the attribute falls through.
+
+<Demo name="time-field/RenderFunction" />
 
 ## Customization
 
@@ -88,4 +140,4 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `granularity` | default `"minute"`; `"second"` shows a seconds segment |
 | `hourCycle` | `12 \| 24`, otherwise from the locale |
 
-`Time`, `CalendarDateTime`, and `ZonedDateTime` are valid `TimeValue`s and are re-exported from `@hero-ui-vue/vue`. Official `minValue`, `maxValue`, and `validate` are supported. `hideTimeZone` defaults to `false`. When `locale` is omitted, the field inherits `I18nProvider`.
+`Time`, `CalendarDateTime`, `ZonedDateTime`, and `parseTime` are valid time helpers and are re-exported from `@hero-ui-vue/vue`. Official `minValue`, `maxValue`, and `validate` are supported. `hideTimeZone` defaults to `false`. When `locale` is omitted, the field inherits `I18nProvider`.

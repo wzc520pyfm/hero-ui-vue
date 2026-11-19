@@ -52,6 +52,40 @@ export default () => (
 )
 ```
 
+## Examples
+
+### Disabled
+
+<Demo name="date-range-picker/Disabled" />
+
+### Controlled
+
+<Demo name="date-range-picker/Controlled" />
+
+### Validation
+
+<Demo name="date-range-picker/WithValidation" />
+
+### Form Example
+
+<Demo name="date-range-picker/FormExample" />
+
+### Custom Indicator
+
+<Demo name="date-range-picker/WithCustomIndicator" />
+
+### Render Function
+
+Official `render` keeps the default `div` and adds `data-custom`. DateRangePicker has no `as` prop.
+
+<Demo name="date-range-picker/RenderFunction" />
+
+### International Calendar
+
+<Demo name="date-range-picker/InternationalCalendar" />
+
+The scoped slot exposes `{ state: { value } }`. It does not expose official `state.timeRange` / `state.setTimeRange`, so the Format Options example stays omitted.
+
 ## Customization
 
 ### Tailwind CSS

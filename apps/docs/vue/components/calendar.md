@@ -33,13 +33,17 @@ export default () => (
 
 ## Examples
 
-### Controlled
+### Disabled
 
-<Demo name="calendar/Controlled" />
+<Demo name="calendar/Disabled" />
 
-### Multiple Selection
+### Read Only
 
-<Demo name="calendar/Multiple" />
+<Demo name="calendar/ReadOnly" />
+
+### Default Value
+
+<Demo name="calendar/DefaultValue" />
 
 ### Year Picker
 
@@ -47,11 +51,59 @@ The default anatomy does not include a year picker. Compose `YearPickerTrigger` 
 
 <Demo name="calendar/YearPicker" />
 
+### Controlled
+
+<Demo name="calendar/Controlled" />
+
+### Min and Max Dates
+
+<Demo name="calendar/MinMaxDates" />
+
+### Unavailable Dates
+
+<Demo name="calendar/UnavailableDates" />
+
+### Weeks in Month
+
+<Demo name="calendar/WeeksInMonth" />
+
+### Week View
+
+<Demo name="calendar/WeekView" />
+
+### Day View
+
+<Demo name="calendar/DayView" />
+
+### Multiple Selection
+
+<Demo name="calendar/Multiple" />
+
+### Focused Value
+
+<Demo name="calendar/FocusedValue" />
+
+### Cell Indicators
+
+<Demo name="calendar/WithIndicators" />
+
+### Custom Navigation Icons
+
+<Demo name="calendar/CustomIcons" />
+
 ### Multiple Months
 
 Use `visible-duration="{ months: 2 }"` and a second `Calendar.Grid` with `offset="{ months: 1 }"`.
 
 <Demo name="calendar/MultiMonth" />
+
+### Real-World Example
+
+<Demo name="calendar/BookingCalendar" />
+
+### International Calendars
+
+<Demo name="calendar/InternationalCalendar" />
 
 ## Customization
 
@@ -101,4 +153,4 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | GridHeader / GridBody children `(day) =>` / `(date) =>` | scoped slots `{ day }` / `{ date }` |
 | `NavButton slot="previous" \| "next"` | same `slot` prop |
 
-`selectionMode` is `"single"` (default, value `DateValue | null`) or `"multiple"` (`DateValue[]`). Date math uses `@internationalized/date`; `CalendarDate`, `today`, and `getLocalTimeZone` are re-exported from `@hero-ui-vue/vue`. Wrap a subtree in `I18nProvider` (Vue provide/inject, not React) to set `locale`, including Unicode calendar extensions such as `hi-IN-u-ca-indian`. A component `locale` prop still wins. `firstDayOfWeek` remains a Calendar prop, as in official docs. `visibleDuration` supports `{ months }`, `{ weeks }`, and `{ days }`; week and day views also apply official `.calendar--week-view` / `.calendar--day-view` classes from `@heroui/styles`. `YearPickerGrid` `visibleYears` follows official v3: the prop if set, otherwise the inclusive year span when both `minValue` and `maxValue` are set, otherwise `20`. Pass `format` (for example `{ year: "2-digit" }`) to change year labels. YearPicker parts are optional and are not in the default anatomy.
+`selectionMode` is `"single"` (default, value `DateValue | null`) or `"multiple"` (`DateValue[]`). Date math uses `@internationalized/date`; `CalendarDate`, `today`, `getLocalTimeZone`, `parseDate`, `isToday`, `isWeekend`, and `useLocale` are re-exported from `@hero-ui-vue/vue`. Wrap a subtree in `I18nProvider` (Vue provide/inject, not React) to set `locale`, including Unicode calendar extensions such as `hi-IN-u-ca-indian`. A component `locale` prop still wins. `firstDayOfWeek` remains a Calendar prop, as in official docs. `visibleDuration` supports `{ months }`, `{ weeks }`, and `{ days }`; week and day views also apply official `.calendar--week-view` / `.calendar--day-view` classes from `@heroui/styles`. `YearPickerGrid` `visibleYears` follows official v3: the prop if set, otherwise the inclusive year span when both `minValue` and `maxValue` are set, otherwise `20`. Pass `format` (for example `{ year: "2-digit" }`) to change year labels. YearPicker parts are optional and are not in the default anatomy.

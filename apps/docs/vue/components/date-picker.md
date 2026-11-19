@@ -56,9 +56,39 @@ export default () => (
 
 ## Examples
 
+### Disabled
+
+<Demo name="date-picker/Disabled" />
+
 ### Controlled
 
 <Demo name="date-picker/Controlled" />
+
+### Validation
+
+<Demo name="date-picker/WithValidation" />
+
+### Form Example
+
+<Demo name="date-picker/FormExample" />
+
+### Custom Indicator
+
+The chevron is a Gravity UI path (MIT), inlined in the docs.
+
+<Demo name="date-picker/WithCustomIndicator" />
+
+### Render Function
+
+Official `render` keeps the default elements and adds `data-custom`. `Label` uses `as`. DatePicker has no `as` prop.
+
+<Demo name="date-picker/RenderFunction" />
+
+### International Calendar
+
+<Demo name="date-picker/InternationalCalendar" />
+
+DatePicker's scoped slot exposes `{ state: { value } }`. It does not expose official `state.timeValue` / `state.setTimeValue`, so the Format Options example stays omitted.
 
 ## Customization
 

@@ -2,6 +2,7 @@ import { CalendarDate, parseZonedDateTime } from "@internationalized/date";
 import { mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
+import { isWeekend, parseDate, parseTime } from "../index";
 import { I18nProvider } from "../i18n";
 import { DateField } from "./index";
 
@@ -261,6 +262,26 @@ describe("DateField", () => {
       .filter((item) => item.attributes("data-type") === "literal")
       .map((item) => item.text());
     expect(literals.join("")).toContain(".");
+    wrapper.unmount();
+  });
+
+  it("maps official render to as without leaking the prop, and re-exports the date parsers", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(DateField, { as: "section", "data-custom": "date-field", locale: "en-US" }, () => "Date");
+        },
+      }),
+    );
+    const root = wrapper.get("[data-slot='date-field']");
+    expect(root.element.tagName).toBe("SECTION");
+    expect(root.attributes("data-custom")).toBe("date-field");
+    expect(root.attributes("as")).toBeUndefined();
+    expect(parseDate("2025-02-03").toString()).toBe("2025-02-03");
+    expect(parseZonedDateTime("2025-02-03T08:45:00[America/Los_Angeles]").hour).toBe(8);
+    expect(parseTime("09:00").hour).toBe(9);
+    expect(isWeekend(parseDate("2025-02-08"), "en-US")).toBe(true);
     wrapper.unmount();
   });
 });

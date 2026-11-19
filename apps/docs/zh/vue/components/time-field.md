@@ -28,9 +28,61 @@ export default () => (
 
 ## 示例
 
+### 带图标
+
+时钟与箭头是 Gravity UI 路径（MIT），内联在文档里。
+
+<Demo name="time-field/WithPrefixIconZh" />
+
+<Demo name="time-field/WithSuffixIconZh" />
+
+<Demo name="time-field/WithPrefixAndSuffixZh" />
+
+### 表面样式
+
+<Demo name="time-field/OnSurfaceZh" />
+
+### 带描述
+
+<Demo name="time-field/WithDescriptionZh" />
+
+### 必填字段
+
+<Demo name="time-field/RequiredZh" />
+
+### 禁用
+
+<Demo name="time-field/DisabledZh" />
+
+### 宽度充满
+
+<Demo name="time-field/FullWidthZh" />
+
+### 表单校验
+
+<Demo name="time-field/InvalidZh" />
+
 ### 秒
 
 <Demo name="time-field/Seconds" />
+
+### 受控组件
+
+<Demo name="time-field/ControlledZh" />
+
+### 表单示例
+
+<Demo name="time-field/FormExampleZh" />
+
+### 带校验
+
+<Demo name="time-field/WithValidationZh" />
+
+### 渲染函数
+
+官方 `render` 保持默认 `div` 并加上 `data-custom`。TimeField 没有 `as`，该属性会透传。
+
+<Demo name="time-field/RenderFunctionZh" />
 
 ## 自定义样式
 

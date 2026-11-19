@@ -82,7 +82,17 @@ Inside a [Surface](/vue/components/surface), use `variant="secondary"` on `DateF
 
 <Demo name="date-field/WithValidation" />
 
-`parseDate` and `parseZonedDateTime` are not public Vue exports, and `DateField` has no `as` prop, so the official Granularity and Render Function examples stay omitted. `CalendarDate` remains the public date value.
+### Granularity
+
+`parseDate` and `parseZonedDateTime` are re-exported from `@hero-ui-vue/vue`. `CalendarDate` remains a public date value.
+
+<Demo name="date-field/Granularity" />
+
+### Render Function
+
+Official `render` maps to `as` on `DateField` and `Label`. `DateField.Group` and `DateField.Input` stay `div`s, so `data-custom` falls through.
+
+<Demo name="date-field/RenderFunction" />
 
 ## Customization
 
@@ -139,6 +149,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `DateField.Input` children `{(segment) => …}` | default scoped slot `{ segment }` (`v-slot="{ segment }"`). Legacy `v-slot="segment"` still works because the payload also spreads segment fields |
 | `name` (ISO 8601) | same, renders a hidden input |
 | `granularity` | default `"day"` |
+| `render` | `as` (default `"div"`) plus fallthrough attributes |
 | `hourCycle` | `12 \| 24`, otherwise from the locale |
 
 Works with already-shipped [Label](/vue/components/label), [Description](/vue/components/description), and [FieldError](/vue/components/field-error). Arrow keys increment a segment; typing digits fills it; Left / Right move between segments. `hideTimeZone` defaults to `false`, matching official DateField / TimeField docs. `minValue`, `maxValue`, and `validate` are supported. When `locale` is omitted, the field inherits [I18nProvider](/vue/components/calendar).

@@ -484,6 +484,10 @@ export {
   isSameDay,
   isSameMonth,
   isToday,
+  isWeekend,
+  parseDate,
+  parseTime,
+  parseZonedDateTime,
   toCalendarDate,
 } from "@internationalized/date";
 export type { DateValue, DayOfWeek } from "@internationalized/date";

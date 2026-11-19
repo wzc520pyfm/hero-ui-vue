@@ -21,7 +21,7 @@ description: 在紧凑空间中组织信息的可折叠内容面板
 | `hideSeparator` | `hide-separator` / `hideSeparator` |
 | `onPress` | `@press` |
 | `useDisclosureGroupNavigation` | 已从 `@hero-ui-vue/vue` 导出 |
-| `render` | `as` 与额外 DOM 属性（官方 render 回调未移植） |
+| `render` | `as` 与额外 DOM 属性（`data-custom` 等会透传） |
 | `className` | `class` |
 
 官方 React 示例中的 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
@@ -74,6 +74,12 @@ export default () => (
 ### 自定义指示器
 
 <Demo name="accordion/CustomIndicatorZh" />
+
+### 渲染函数
+
+官方 `render` 对应 `as` 以及会透传的属性（例如 `data-custom`）。Gravity UI 图标是内联的 MIT 路径。
+
+<Demo name="accordion/RenderFunctionZh" />
 
 ### FAQ 布局
 

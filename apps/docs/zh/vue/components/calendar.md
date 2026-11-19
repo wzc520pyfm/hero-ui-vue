@@ -33,13 +33,17 @@ export default () => (
 
 ## 示例
 
-### 受控
+### 禁用
 
-<Demo name="calendar/Controlled" />
+<Demo name="calendar/DisabledZh" />
 
-### 多选
+### 只读
 
-<Demo name="calendar/Multiple" />
+<Demo name="calendar/ReadOnlyZh" />
+
+### 默认值
+
+<Demo name="calendar/DefaultValueZh" />
 
 ### 年份选择器
 
@@ -47,11 +51,59 @@ export default () => (
 
 <Demo name="calendar/YearPicker" />
 
-### 多个月份
+### 受控组件
+
+<Demo name="calendar/Controlled" />
+
+### 日期范围限制
+
+<Demo name="calendar/MinMaxDatesZh" />
+
+### 不可用日期
+
+<Demo name="calendar/UnavailableDatesZh" />
+
+### 月份周数
+
+<Demo name="calendar/WeeksInMonthZh" />
+
+### 周视图
+
+<Demo name="calendar/WeekViewZh" />
+
+### 日视图
+
+<Demo name="calendar/DayViewZh" />
+
+### 多选
+
+<Demo name="calendar/Multiple" />
+
+### 聚焦值
+
+<Demo name="calendar/FocusedValueZh" />
+
+### 单元格标记
+
+<Demo name="calendar/WithIndicatorsZh" />
+
+### 自定义导航图标
+
+<Demo name="calendar/CustomIconsZh" />
+
+### 多月份展示
 
 使用 `visible-duration="{ months: 2 }"`，并为第二个月的 `Calendar.Grid` 传入 `offset="{ months: 1 }"`。
 
 <Demo name="calendar/MultiMonth" />
+
+### 典型场景
+
+<Demo name="calendar/BookingCalendarZh" />
+
+### 国际化日历
+
+<Demo name="calendar/InternationalCalendarZh" />
 
 ## 自定义样式
 

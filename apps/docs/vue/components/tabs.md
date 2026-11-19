@@ -161,7 +161,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `selectedKey` / `defaultSelectedKey` / `onSelectionChange` | `v-model:selected-key` + `@selection-change` |
 | `variant` / `orientation` / `align` | same names |
 | `onPress` | `@press` |
-| `render` + Next.js `Link` | `href` (and optional `as`) on `Tabs.Tab`. The Next.js `Link` render example is deferred; this port does not depend on Next.js |
+| `render` | `as` on `Tabs` (default `"div"`), `Tabs.Tab` (default `"button"`, or `"a"` when `href` is set), and `Tabs.Panel` (default `"div"`). `Tabs.List` does not declare `as`. The Next.js `Link` render example is deferred; this port does not depend on Next.js |
 | `className` | `class` |
 
 ## API Reference
@@ -176,6 +176,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `selectedKey` | `string \| number` | - | Controlled selected tab key (`v-model:selected-key`) |
 | `defaultSelectedKey` | `string \| number` | first enabled tab | Default selected tab key |
 | `class` | `string` | - | Additional CSS classes |
+| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render` |
 
 Emits: `update:selectedKey`, `selection-change`.
 
@@ -194,10 +195,26 @@ Emits: `update:selectedKey`, `selection-change`.
 | `isDisabled` | `boolean` | `false` | Whether the tab is disabled |
 | `href` | `string` | - | When set, the tab is rendered as an anchor |
 | `class` | `string` | - | Additional CSS classes |
+| `as` | `string \| object` | `"button"` | Host element. Defaults to `"a"` when `href` is set. Vue stand-in for official `render` |
 
-### Tabs.Separator / Tabs.Indicator / Tabs.Panel / Tabs.ListContainer
+### Tabs.Separator
 
-`Separator` and `Indicator` accept `class`. `Panel` `id` is the panel identifier matching the tab id. `ListContainer` enables overflow scrolling (ScrollShadow + chevrons); without it, `Tabs.List` is a plain tab list.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | Additional CSS classes |
+
+### Tabs.Panel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `id` | `string \| number` | - | Panel identifier matching the tab id |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Panel content |
+| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render` |
+
+### Tabs.Indicator / Tabs.ListContainer
+
+`Indicator` accepts `class`. `ListContainer` enables overflow scrolling (ScrollShadow + chevrons); without it, `Tabs.List` is a plain tab list. Official `Tabs.List` `render` stays omitted: `Tabs.List` does not declare `as`.
 
 Keyboard: Left/Right (or Up/Down when vertical), Home, and End move selection and skip disabled tabs.
 

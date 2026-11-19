@@ -100,8 +100,19 @@ DisclosureGroup 组件使用以下 CSS 类（[查看源码样式](https://github
 | `allowsMultipleExpanded` | `boolean` | `false` | 是否允许多项同时展开 |
 | `isDisabled` | `boolean` | `false` | 是否禁用组内所有 Disclosure |
 | `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `VNode` | - | 要渲染的 Disclosure 项 |
+| `@expanded-change` | `(keys: Set) => void` | - | 展开项变化时的回调 |
 
 事件：`update:expandedKeys`、`expanded-change`（`Set`）。
+
+### Render Props
+
+使用 render prop 模式时，提供以下值：
+
+| Prop | 类型 | 描述 |
+| --- | --- | --- |
+| `expandedKeys` | `Set` | 当前展开项的 key |
+| `isDisabled` | `boolean` | 分组是否禁用 |
 
 ### useDisclosureGroupNavigation
 

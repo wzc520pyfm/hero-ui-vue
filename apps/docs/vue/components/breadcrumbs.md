@@ -121,6 +121,8 @@ The last `Breadcrumbs.Item` is the current page (`data-current="true"`, `aria-cu
 | `separator` | `string \| VNode` | chevron-right icon | Custom separator between breadcrumb items |
 | `isDisabled` | `boolean` | `false` | Whether all breadcrumb links are disabled |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | The breadcrumb items |
+| `as` | `string \| object` | `"ol"` | Host element. Vue stand-in for official `render` |
 
 The `#separator` slot is an additional Vue way to pass a custom separator.
 
@@ -130,6 +132,8 @@ The `#separator` slot is an additional Vue way to pass a custom separator.
 | --- | --- | --- | --- |
 | `href` | `string` | - | The URL to link to (omit for the current page) |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Item content or render function. The scoped slot receives `{ isCurrent }` |
+| `as` | `string \| object` | `"li"` | Host element. Vue stand-in for official `render` |
 
 Items compose the already-shipped [Link](/vue/components/link) component. Link itself was not restyled in this batch.
 

@@ -99,6 +99,8 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 |------|------|---------|-------------|
 | `class` | `string` | - | Tailwind CSS classes applied to the root element. |
 | `default slot` | `slot content` | - | Fieldset content (legend, groups, descriptions, actions). |
+| `disabled` | `boolean` | `false` | Disables every control in the fieldset, including controls that render as a `div` (RadioGroup, CheckboxGroup, Slider). |
+| `as` | `string \| object` | `"fieldset"` | Host element. Vue stand-in for official `render`. |
 | `nativeProps` | `Record<string, unknown>` | Supports native fieldset attributes and events. |
 
 ### Fieldset.Legend
@@ -107,6 +109,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 |------|------|---------|-------------|
 | `class` | `string` | - | Tailwind classes for the legend element. |
 | `default slot` | `slot content` | - | Legend content, usually plain text. |
+| `as` | `string \| object` | `"legend"` | Host element. Vue stand-in for official `render`. |
 | `nativeProps` | `Record<string, unknown>` |  - | Native legend attributes. |
 
 ### Fieldset.Group
@@ -115,6 +118,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 |------|------|---------|-------------|
 | `class` | `string` | - | Layout and spacing classes for grouped fields. |
 | `default slot` | `slot content` | - | Form controls to group inside the fieldset. |
+| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render`. |
 | `nativeProps` | `Record<string, unknown>` | - | Native div attributes. |
 
 ### Fieldset.Actions
@@ -123,6 +127,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 |------|------|---------|-------------|
 | `class` | `string` | - | Tailwind classes to align action buttons or text. |
 | `default slot` | `slot content` | - | Action buttons or helper text. |
+| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render`. |
 | `nativeProps` | `Record<string, unknown>` | - | Native div attributes. |
 
 ## Related Components

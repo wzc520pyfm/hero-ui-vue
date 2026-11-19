@@ -99,6 +99,8 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 |------|------|--------|------|
 | `class` | `string` | - | 应用于根元素的 Tailwind CSS 类 |
 | `default slot` | `slot content` | - | Fieldset 内容（图例、分组、描述、操作） |
+| `disabled` | `boolean` | `false` | 禁用 fieldset 内的所有控件，包括以 `div` 渲染的组件（RadioGroup、CheckboxGroup、Slider）。 |
+| `as` | `string \| object` | `"fieldset"` | 宿主元素。官方 `render` 的 Vue 对应。 |
 | `nativeProps` | `Record<string, unknown>` | 支持原生 fieldset 属性与事件 |
 
 ### Fieldset.Legend
@@ -107,6 +109,7 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 |------|------|--------|------|
 | `class` | `string` | - | 图例元素的 Tailwind 类 |
 | `default slot` | `slot content` | - | 图例内容，通常为纯文本 |
+| `as` | `string \| object` | `"legend"` | 宿主元素。官方 `render` 的 Vue 对应。 |
 | `nativeProps` | `Record<string, unknown>` |  - | 原生 legend 属性 |
 
 ### Fieldset.Group
@@ -115,6 +118,7 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 |------|------|--------|------|
 | `class` | `string` | - | 分组字段的布局与间距类 |
 | `default slot` | `slot content` | - | fieldset 内要分组的表单控件 |
+| `as` | `string \| object` | `"div"` | 宿主元素。官方 `render` 的 Vue 对应。 |
 | `nativeProps` | `Record<string, unknown>` | - | 原生 div 属性 |
 
 ### Fieldset.Actions
@@ -123,6 +127,7 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 |------|------|--------|------|
 | `class` | `string` | - | 对齐操作按钮或文本的 Tailwind 类 |
 | `default slot` | `slot content` | - | 操作按钮或辅助文本 |
+| `as` | `string \| object` | `"div"` | 宿主元素。官方 `render` 的 Vue 对应。 |
 | `nativeProps` | `Record<string, unknown>` | - | 原生 div 属性 |
 
 ## 相关组件

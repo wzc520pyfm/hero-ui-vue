@@ -100,8 +100,19 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `allowsMultipleExpanded` | `boolean` | `false` | Whether multiple items can be expanded simultaneously |
 | `isDisabled` | `boolean` | `false` | Whether all disclosures in the group are disabled |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Disclosure items to render |
+| `@expanded-change` | `(keys: Set) => void` | - | Handler called when expanded items change |
 
 Emits: `update:expandedKeys`, `expanded-change` (`Set`).
+
+### Render Props
+
+When using the render prop pattern, these values are provided:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `expandedKeys` | `Set` | Currently expanded item keys |
+| `isDisabled` | `boolean` | Whether the group is disabled |
 
 ### useDisclosureGroupNavigation
 

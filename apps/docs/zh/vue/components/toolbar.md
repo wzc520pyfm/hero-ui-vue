@@ -80,7 +80,13 @@ HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件�
 | `aria-labelledby` | `string` | - | 用于标注该 Toolbar 的元素 id |
 | `class` | `string` | - | 额外的 CSS 类名 |
 
-默认插槽可接收 `{ orientation }`。
+### Render Props
+
+使用渲染 prop 模式时，会提供以下值：
+
+| Prop | 类型 | 描述 |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | 当前 Toolbar 的方向 |
 
 ## 相关组件
 

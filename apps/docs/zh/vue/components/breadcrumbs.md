@@ -121,6 +121,8 @@ Breadcrumbs 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `separator` | `string \| VNode` | 向右箭头图标 | 面包屑项之间的自定义分隔符 |
 | `isDisabled` | `boolean` | `false` | 是否禁用所有面包屑链接 |
 | `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `VNode` | - | 面包屑项 |
+| `as` | `string \| object` | `"ol"` | 宿主元素。官方 `render` 的 Vue 对应 |
 
 `#separator` 插槽是 Vue 下传入自定义分隔符的另一种方式。
 
@@ -130,6 +132,8 @@ Breadcrumbs 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | --- | --- | --- | --- |
 | `href` | `string` | - | 链接 URL（当前页可省略） |
 | `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `VNode` | - | 项内容或 render 函数。作用域插槽收到 `{ isCurrent }` |
+| `as` | `string \| object` | `"li"` | 宿主元素。官方 `render` 的 Vue 对应 |
 
 内部复用已实现的 [Link](/zh/vue/components/link) 组件。本批未重新样式化 Link。
 

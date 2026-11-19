@@ -80,7 +80,13 @@ Official Iconify icons in toolbar demos are replaced with short text labels (`B`
 | `aria-labelledby` | `string` | - | The id of an element that labels the toolbar |
 | `class` | `string` | - | Additional CSS classes |
 
-The default slot may receive `{ orientation }`.
+### Render Props
+
+When using the render prop pattern, these values are provided:
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | The current orientation of the toolbar |
 
 ## Related Components
 

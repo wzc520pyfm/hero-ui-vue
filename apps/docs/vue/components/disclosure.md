@@ -154,6 +154,7 @@ Emits: `update:isExpanded`, `expanded-change`.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `class` | `string` | - | Additional CSS classes |
+| `as` | `string \| object` | `"div"` | Host element |
 
 ### Disclosure.Indicator
 

@@ -263,9 +263,19 @@ Heading automatically associates `aria-labelledby` when present.
 | `children` | slot | - | Custom close button |
 | `class` | `string` | - | CSS classes |
 
-### Modal.Heading / Modal.Icon
+### Modal.Heading
 
-These parts accept `class` and the default slot. `Icon` can take a custom icon child.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Heading content |
+| `class` | `string` | - | CSS classes |
+
+### Modal.Icon
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | slot | - | Custom icon |
+| `class` | `string` | - | CSS classes |
 
 ### useOverlayState Hook
 

@@ -195,6 +195,7 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | `isDisabled` | `boolean` | `false` | Whether this item is disabled |
 | `variant` | `"default" \| "danger"` | inherits | Item variant |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Item content or render function |
 | `as` | `string \| Component` | `"div"` | Item element. Vue stand-in for React `render` |
 
 Render props: `isSelected`, `isFocused`, `isDisabled`, `isPressed`.

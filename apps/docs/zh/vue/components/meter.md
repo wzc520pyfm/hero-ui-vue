@@ -133,6 +133,7 @@ HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件�
 | `formatOptions` | `Intl.NumberFormatOptions` | `{style: 'percent'}` | 数值展示的格式化选项 |
 | `valueLabel` | `string \| number` | - | 自定义数值标签内容 |
 | `isDisabled` | `boolean` | - | 是否禁用 |
+| `default slot` | `VNode` | - | 内容或渲染 prop |
 
 模板中请使用 `format-options`。默认 `{style: 'percent'}` 会格式化 0–1 比例。
 

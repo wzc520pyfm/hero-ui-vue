@@ -79,6 +79,10 @@ HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件�
 | `aria-label` | `string` | - | Toolbar 的无障碍标签 |
 | `aria-labelledby` | `string` | - | 用于标注该 Toolbar 的元素 id |
 | `class` | `string` | - | 额外的 CSS 类名 |
+| `default slot` | `VNode` | - | 内容或渲染 prop |
+| `as` | `string \| object` | `"div"` | 宿主元素 |
+
+官方 Toolbar 没有 `render` 行。`as` 只替换宿主元素，不是官方 `render` 的对应。
 
 ### Render Props
 

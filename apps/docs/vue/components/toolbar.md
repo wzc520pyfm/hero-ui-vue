@@ -79,6 +79,10 @@ Official Iconify icons in toolbar demos are replaced with short text labels (`B`
 | `aria-label` | `string` | - | An accessible label for the toolbar |
 | `aria-labelledby` | `string` | - | The id of an element that labels the toolbar |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Content or render prop |
+| `as` | `string \| object` | `"div"` | Host element |
+
+Official Toolbar has no `render` row. `as` replaces the host element and is not an official-`render` mapping.
 
 ### Render Props
 

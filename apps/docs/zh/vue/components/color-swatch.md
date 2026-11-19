@@ -91,6 +91,9 @@ ColorSwatch 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `class` | `string` | - | 附加 CSS 类 |
 | `shape` | `"circle" \| "square"` | `"circle"` | swatch 形状 |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | swatch 尺寸 |
+| `style` | `StyleValue` | - | 对象形式的行内样式，应用在 `--color-swatch-current` 之后 |
+| `renderStyle` | `(state: { color: Color }) => StyleValue` | - | 官方函数形式的 `style`。收到 `{ color }`，并应用在 `--color-swatch-current` 之后 |
+| `aria-label` | `string` | - | swatch 的无障碍标签 |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSwatchRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
 
 ### Style Render
@@ -110,8 +113,6 @@ ColorSwatch 组件使用以下 CSS 类（[查看源码样式](https://github.com
 - `color.toString("hex")` - 返回十六进制颜色字符串
 - `color.getChannelValue("alpha")` - 返回 alpha 通道数值
 
-下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`style`、`aria-label`。
-
 ## Vue API 映射
 
 | 官方 React | Hero UI Vue |
@@ -121,12 +122,12 @@ ColorSwatch 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `shape` | `"circle"`（默认）或 `"square"` |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`（默认 `"md"`） |
 | `parseColor` | 从 `@hero-ui-vue/vue` 重新导出 |
-| `style` 函数 | `renderStyle`（`(state: { color: Color }) => StyleValue`）。Vue 会规范化函数形式的 `style` |
+| `style` 函数 | `renderStyle`（`(state: { color: Color }) => StyleValue`）。模板里写成 `render-style` |
 | `render` | `as` 加上透传属性，例如 `data-custom` |
 
 ### Style Render
 
-官方把 `style` 作为函数传入时，Vue 映射为 `renderStyle`。Vue 会先规范化函数形式的 `style`。请把该函数写成 `renderStyle`。它收到 `{ color }`，并应用在 `--color-swatch-current` 之后。
+官方把 `style` 作为函数传入时，写成 `renderStyle`（模板里是 `render-style`）。它收到 `{ color }`，并应用在 `--color-swatch-current` 之后。对象形式的 `style` 是另一条行内样式。
 
 ```vue
 <ColorSwatch

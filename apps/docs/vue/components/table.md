@@ -238,12 +238,14 @@ Vue ports of the official Table API. There is no React Aria / RAC runtime.
 |------|------|---------|-------------|
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant. Primary has a gray background container; secondary is flat with transparent rows. |
 | `class` | `string` | - | Additional CSS classes for the root container |
+| `default slot` | `VNode` | - | Table content (ScrollContainer, Footer, etc.) |
 
 ### Table.ScrollContainer
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Table.Content element |
 
 ### Table.Content
 
@@ -270,6 +272,7 @@ Events: `@selection-change`, `@sort-change`, `@expanded-change`.
 |------|------|---------|-------------|
 | `columns` | `T[]` | - | Dynamic column data for the scoped-slot pattern |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Static columns or render prop |
 
 The default slot may be a render function (`#default="column"`).
 
@@ -283,6 +286,7 @@ The default slot may be a render function (`#default="column"`).
 | `defaultWidth` | `string \| number` | - | Default width for resizable columns (`number` or `"1fr"`) |
 | `minWidth` | `number` | - | Minimum width for resizable columns |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Column content or render prop with sort direction |
 
 The default scoped slot receives `{ sortDirection, allowsSorting, isResizing }`.
 
@@ -293,6 +297,7 @@ The default scoped slot receives `{ sortDirection, allowsSorting, isResizing }`.
 | `items` | `T[]` | - | Dynamic row data for the scoped-slot pattern |
 | `renderEmptyState` | `() => any` | - | Content to display when the table is empty (`#empty` is also supported) |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Static rows or render prop |
 
 ### Table.Row
 
@@ -302,6 +307,7 @@ The default scoped slot receives `{ sortDirection, allowsSorting, isResizing }`.
 | `textValue` | `string` | - | Plain-text value for the row |
 | `isDisabled` | `boolean` | `false` | Whether the row is disabled |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Row cells |
 
 Nested `Table.Collection` / `Table.Row` children are flattened into sibling rows when the parent is expanded.
 
@@ -311,6 +317,7 @@ Nested `Table.Collection` / `Table.Row` children are flattened into sibling rows
 |------|------|---------|-------------|
 | `textValue` | `string` | - | Plain-text value for the cell |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Cell content |
 
 The default scoped slot receives `{ hasChildItems, isDisabled, isExpanded, isTreeColumn }`.
 
@@ -323,6 +330,7 @@ Renders a sortable column label with an ascending/descending indicator. Use it i
 | `sortDirection` | `"ascending" \| "descending"` | - | Current sort direction. Passed through from the `Table.Column` scoped slot. |
 | `showIndicator` | `boolean` | `true` | Whether to render the sort indicator icon when a direction is set. |
 | `class` | `string` | - | Additional CSS classes for the wrapper. |
+| `default slot` | `VNode` | - | Column label content |
 
 A custom indicator can be provided with the `#indicator` slot.
 
@@ -331,14 +339,24 @@ A custom indicator can be provided with the `#indicator` slot.
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Footer content (for example pagination) |
 
 ### Table.ColumnResizer
 
 Drag handle rendered inside a resizable `Table.Column`.
 
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+
 ### Table.ResizableContainer
 
 Wrapper that enables column resizing around `Table.Content`.
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Table.Content element |
 
 ### Table.LoadMore
 
@@ -346,12 +364,18 @@ Wrapper that enables column resizing around `Table.Content`.
 |------|------|---------|-------------|
 | `isLoading` | `boolean` | `false` | Whether data is currently loading |
 | `scrollOffset` | `number` | `0` | Intersection observer root margin in px (used by official stories) |
+| `default slot` | `VNode` | - | Loading indicator content |
 
 Event: `@load-more`.
 
 ### Table.LoadMoreContent
 
 Styled container for the loading indicator inside `Table.LoadMore` (for example [Spinner](/vue/components/spinner)).
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Loading indicator content (for example Spinner) |
 
 ### Table.Collection
 
@@ -360,6 +384,7 @@ Used to render dynamic rows or cells from an `items` list, including nested chil
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `items` | `T[]` | `[]` | Collection items |
+| `default slot` | `VNode` | - | Render prop for each item |
 
 The default slot is `#default="item"`.
 

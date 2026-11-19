@@ -139,6 +139,7 @@ Official Meter / ProgressBar / ProgressCircle expose `value` only (no `onChange`
 | `formatOptions` | `Intl.NumberFormatOptions` | `{style: 'percent'}` | Number format for the value display |
 | `valueLabel` | `string \| number` | - | Custom value label content |
 | `isDisabled` | `boolean` | - | Whether the progress bar is disabled |
+| `default slot` | `VNode` | - | Content or render prop |
 
 ### Render props (default scoped slot)
 

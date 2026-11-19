@@ -212,7 +212,10 @@ DOM 部分提供以下 `data-slot`：`sheet-overlay`、`sheet-backdrop`、`sheet
 | `snapPoints` | `Array<number \| string>` | - | 分段吸附位置；末尾的全高度哨兵会被丢弃 |
 | `isDetached` | `boolean` | `false` | 内边距与圆角（悬浮） |
 | `isDismissable` | `boolean` | `true` | 是否允许遮罩 / Escape 关闭 |
+| `placement` | `"bottom" \| "top" \| "left" \| "right"` | `"bottom"` | 屏幕的物理边缘 |
+| `@open-change` | `(open: boolean) => void` | - | 请求打开或关闭时调用 |
 | `onClose` / `@close` | `() => void` | - | 关闭时回调 |
+| `default slot` | `VNode` | - | 组合部分 |
 
 `Sheet.NestedRoot` 必须放在父级 Sheet 内。嵌套面板打开时父级带有 `data-has-descendants`。嵌套面板不会再次锁定页面滚动。
 
@@ -222,7 +225,7 @@ DOM 部分提供以下 `data-slot`：`sheet-overlay`、`sheet-backdrop`、`sheet
 
 ### Sheet.Backdrop / Sheet.Content / Sheet.Dialog / 其他部件
 
-Backdrop 的 `variant` 为 `"opaque" | "blur" | "transparent"`。Content 接受 `placement`。Dialog 默认 `role` 为 `"dialog"`。Header、Heading、Body、Footer、Handle 与 CloseTrigger 接受 `class` 和默认插槽。Handle 在没有子节点时渲染默认横条。CloseTrigger 的 `@press` 会与关闭一起执行。
+Backdrop 的 `variant` 为 `"opaque" | "blur" | "transparent"`。根组件的 `placement` 会设置 Content 与 Dialog 上的 `data-placement`。Dialog 默认 `role` 为 `"dialog"`。Header、Heading、Body、Footer、Handle 与 CloseTrigger 接受 `class` 和默认插槽。Handle 在没有子节点时渲染默认横条。CloseTrigger 的 `@press` 会与关闭一起执行。
 
 ## Sheet 与 Drawer
 

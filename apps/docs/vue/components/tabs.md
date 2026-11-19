@@ -106,7 +106,7 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The Tabs component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tabs.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.tabs` - Base tabs container
 - `.tabs__list-container` - Tab list container wrapper
@@ -118,11 +118,19 @@ The Tabs component uses these CSS classes ([View source styles](https://github.c
 - `.tabs__panel` - Tab panel content
 - `.tabs__indicator` - Tab indicator
 
-#### Orientation / variant / alignment
+#### Orientation Attributes [!toc]
 
-- `.tabs[data-orientation="horizontal"]` / `.tabs[data-orientation="vertical"]`
-- `.tabs--secondary` - Underline indicator
-- `.tabs--align-start` / `.tabs--align-end`
+- `.tabs[data-orientation="horizontal"]` - Horizontal tab layout (default)
+- `.tabs[data-orientation="vertical"]` - Vertical tab layout
+
+#### Variant Classes [!toc]
+
+- `.tabs--secondary` - Secondary variant with underline indicator
+
+#### Alignment Classes [!toc]
+
+- `.tabs--align-start` - Aligns tab content to the start
+- `.tabs--align-end` - Aligns tab content to the end
 
 ### Interactive States
 

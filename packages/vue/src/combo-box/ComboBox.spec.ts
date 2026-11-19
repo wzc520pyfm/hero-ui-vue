@@ -309,6 +309,65 @@ describe("ComboBox", () => {
     wrapper.unmount();
   });
 
+  it("reads a closed option label without mounting a listbox on the page", async () => {
+    const wrapper = mountCombo({ defaultSelectedKey: "cat" });
+    await nextTick();
+    await flushPromises();
+    expect((wrapper.get("input").element as HTMLInputElement).value).toBe("Cat");
+    expect(document.querySelector("[data-slot='combo-box-popover']")).toBeNull();
+    expect(document.querySelector("[data-slot='list-box-item']")).toBeNull();
+    wrapper.unmount();
+  });
+
+  it("reads a closed label from option text when textValue is omitted", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ComboBox, { defaultSelectedKey: "cat" }, () => [
+              h(ComboBox.InputGroup, () => [h(Input, { "aria-label": "Animal" })]),
+              h(ComboBox.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [
+                  h(ListBox.Item, { id: "cat" }, () => "Cat"),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    expect((wrapper.get("input").element as HTMLInputElement).value).toBe("Cat");
+    expect(document.querySelector("[data-slot='list-box-item']")).toBeNull();
+    wrapper.unmount();
+  });
+
+  it("shows closed multiple labels on ComboBox.Value from the option collection", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ComboBox, { selectionMode: "multiple", defaultValue: ["cat", "dog"] }, () => [
+              h(ComboBox.InputGroup, () => [h(Input, { "aria-label": "Animal" }), h(ComboBox.Value)]),
+              h(ComboBox.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [
+                  h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                  h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box-value']").text()).toBe("Cat, Dog");
+    expect(document.querySelector("[data-slot='combo-box-popover']")).toBeNull();
+    wrapper.unmount();
+  });
+
   it("writes the selected key or the input text into the named hidden input", async () => {
     const keyWrapper = mountCombo({ defaultOpen: true, name: "animal", formValue: "key" });
     await nextTick();

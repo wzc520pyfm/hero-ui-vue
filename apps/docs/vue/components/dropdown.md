@@ -83,14 +83,6 @@ Icon paths match the official Gravity UI glyphs. Vue keeps an explicit `Dropdown
 
 <Demo name="dropdown/Selection" />
 
-### With Submenus
-
-<Demo name="dropdown/Submenu" />
-
-### Long Press Trigger
-
-<Demo name="dropdown/LongPress" />
-
 ### Single With Custom Indicator
 
 `Dropdown.ItemIndicator`'s scoped slot receives `{ isSelected }`.
@@ -109,6 +101,10 @@ Official `slot="keyboard"` is a React Aria collection slot, not a Vue slot. Rend
 
 <Demo name="dropdown/WithKeyboardShortcuts" />
 
+### With Submenus
+
+<Demo name="dropdown/Submenu" />
+
 ### With Custom Submenu Indicator
 
 <Demo name="dropdown/WithCustomSubmenuIndicator" />
@@ -118,6 +114,10 @@ Official `slot="keyboard"` is a React Aria collection slot, not a Vue slot. Rend
 A trigger that is not a single `Button` stays a real box (`role="button"`, `tabindex="0"`) so an avatar can open the menu. Icon paths are the Gravity UI glyphs, inlined.
 
 <Demo name="dropdown/CustomTrigger" />
+
+### Long Press Trigger
+
+<Demo name="dropdown/LongPress" />
 
 ## Customization
 

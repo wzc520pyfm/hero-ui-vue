@@ -77,8 +77,6 @@ export default () => (
 
 ### 默认选中项
 
-关闭的弹出层会卸载选项，因此在菜单挂载前输入框读不到选中项文案。此示例同时设置 `default-input-value`。选项挂载后，未被编辑过的单选输入框会填入选中项文本。
-
 <Demo name="combo-box/DefaultSelectedKeyZh" />
 
 ### 允许自定义值
@@ -327,7 +325,7 @@ ComboBox 实现 ARIA ComboBox 模式，并提供：
 | `validate` | `validate`（`{ inputValue, selectedKey, selectedKeys }`） |
 | `validationBehavior` | `validation-behavior`（`"native" \| "aria"`，默认 `"native"`） |
 
-RAC 的 `items` 渲染对应 `ListBox.Collection`，不是单独的集合层。`validate` 和 `validationBehavior` 会向 `Form` / `FieldError` 注册。仍支持 `isRequired` / `isInvalid` / `name`。关闭的弹出层会卸载选项；在菜单挂载前用 `default-input-value` 显示选中文案。
+RAC 的 `items` 渲染对应 `ListBox.Collection`，不是单独的集合层。`validate` 和 `validationBehavior` 会向 `Form` / `FieldError` 注册。仍支持 `isRequired` / `isInvalid` / `name`。关闭的输入框会从选项集合读取选中文案（`textValue` 或选项文本），不必先打开弹出层。这段集合渲染留在文档之外，因此页面上不会出现第二个列表框。SSR 期间不会构建集合，文案在水合之后出现。虚拟列表只登记已挂载窗口里的选项，窗口外的选中 key 仍显示 key 本身。
 
 ## 相关组件
 

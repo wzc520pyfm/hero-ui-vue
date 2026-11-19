@@ -127,7 +127,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/pagination.css)）：
 
-#### 基础与布局
+#### 基础与布局类 [!toc]
 
 - `.pagination` - 根导航容器
 - `.pagination__summary` - 左侧摘要文本
@@ -137,7 +137,7 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 - `.pagination__link--nav` - 上一页 / 下一页修饰类
 - `.pagination__ellipsis` - 省略号
 
-#### 尺寸类
+#### 尺寸类 [!toc]
 
 - `.pagination--sm` / `.pagination--md` / `.pagination--lg`
 

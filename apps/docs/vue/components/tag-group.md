@@ -27,14 +27,6 @@ export default () => (
 
 ## Examples
 
-### Selection
-
-<Demo name="tag-group/Selection" />
-
-### Removable
-
-<Demo name="tag-group/Removable" />
-
 ### Sizes
 
 <Demo name="tag-group/Sizes" />
@@ -78,6 +70,18 @@ export default () => (
 Official `render` maps to `as` on TagGroup (default `div`) plus `data-custom`.
 
 <Demo name="tag-group/RenderFunction" />
+
+### Selection
+
+The live TagGroup page does not include this heading. Selection modes on that page are under Selection Modes.
+
+<Demo name="tag-group/Selection" />
+
+### Removable
+
+The live TagGroup page does not include this heading. Removal on that page is under With Remove Button.
+
+<Demo name="tag-group/Removable" />
 
 ## Customization
 

@@ -27,14 +27,6 @@ export default () => (
 
 ## 示例
 
-### 选择
-
-<Demo name="tag-group/Selection" />
-
-### 可删除
-
-<Demo name="tag-group/Removable" />
-
 ### 尺寸
 
 <Demo name="tag-group/SizesZh" />
@@ -78,6 +70,18 @@ export default () => (
 官方 `render` 对应 TagGroup 的 `as`（默认 `div`）加上 `data-custom`。
 
 <Demo name="tag-group/RenderFunctionZh" />
+
+### 选择
+
+线上 TagGroup 页面没有这个标题。该页的选择模式在「选择模式」下。
+
+<Demo name="tag-group/Selection" />
+
+### 可删除
+
+线上 TagGroup 页面没有这个标题。该页的移除在「带移除按钮」下。
+
+<Demo name="tag-group/Removable" />
 
 ## 自定义样式
 

@@ -11,7 +11,7 @@ const animals = [
 ];
 </script>
 <template>
-  <ComboBox is-read-only class="w-[256px]" default-selected-key="cat" default-input-value="Cat">
+  <ComboBox is-read-only class="w-[256px]" default-selected-key="cat">
     <Label>Favorite Animal</Label>
     <ComboBox.InputGroup>
       <Input placeholder="Search animals..." />

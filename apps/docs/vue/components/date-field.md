@@ -70,6 +70,12 @@ Inside a [Surface](/vue/components/surface), use `variant="secondary"` on `DateF
 
 <Demo name="date-field/Invalid" />
 
+### Granularity
+
+`parseDate` and `parseZonedDateTime` are re-exported from `@hero-ui-vue/vue`. `CalendarDate` remains a public date value.
+
+<Demo name="date-field/Granularity" />
+
 ### Controlled
 
 <Demo name="date-field/Controlled" />
@@ -81,12 +87,6 @@ Inside a [Surface](/vue/components/surface), use `variant="secondary"` on `DateF
 ### With Validation
 
 <Demo name="date-field/WithValidation" />
-
-### Granularity
-
-`parseDate` and `parseZonedDateTime` are re-exported from `@hero-ui-vue/vue`. `CalendarDate` remains a public date value.
-
-<Demo name="date-field/Granularity" />
 
 ### Render Function
 

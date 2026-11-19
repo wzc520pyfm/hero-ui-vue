@@ -88,27 +88,21 @@ The Select component supports two visual variants:
 
 <Demo name="select/ControlledOpen" />
 
-### With Clear Button
-
-Because ARIA treats trigger children as presentational, `Select.ClearButton` is a pointer affordance (`span`, `aria-hidden`). When it is composed, Backspace / Delete on the closed trigger also clears.
-
-<Demo name="select/ClearButton" />
-
 ### Asynchronous Loading
 
 `useAsyncList` is the Vue stand-in for React Stately `useAsyncList`. `ListBox.Collection` maps React Aria `Collection` (default slot `{ item, index }`). `ListBox.LoadMoreItem` maps `ListBoxLoadMoreItem`; listen with `@load-more`.
 
 <Demo name="select/AsynchronousLoading" />
 
-### Collection virtualization
-
-The live Select page does not publish a virtualization section, and it does not combine virtualization with asynchronous loading. `ListBox.Collection` inside `Virtualizer` and `ListLayout` mounts only the rows in the scroll window (`rowHeight` 50). That is the same fixed-row window as Autocomplete and Table, not the React Aria absolute `Virtualizer`. The list is the scrollport because the Select popover in the pinned styles does not set a max height.
-
-<Demo name="select/Virtualization" />
-
 ### Custom Indicator
 
 <Demo name="select/CustomIndicator" />
+
+### With Clear Button
+
+Because ARIA treats trigger children as presentational, `Select.ClearButton` is a pointer affordance (`span`, `aria-hidden`). When it is composed, Backspace / Delete on the closed trigger also clears.
+
+<Demo name="select/ClearButton" />
 
 ### Custom Value
 
@@ -127,6 +121,12 @@ React `render={(props) => <div {...props} data-custom="foo" />}` maps to the `as
 When used inside a [Surface](/vue/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
 
 <Demo name="select/OnSurface" />
+
+### Collection virtualization
+
+The live Select page does not publish a virtualization section, and it does not combine virtualization with asynchronous loading. `ListBox.Collection` inside `Virtualizer` and `ListLayout` mounts only the rows in the scroll window (`rowHeight` 50). That is the same fixed-row window as Autocomplete and Table, not the React Aria absolute `Virtualizer`. The list is the scrollport because the Select popover in the pinned styles does not set a max height.
+
+<Demo name="select/Virtualization" />
 
 ## Customization
 

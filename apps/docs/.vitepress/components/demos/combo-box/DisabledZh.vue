@@ -2,7 +2,7 @@
 import { ComboBox, Input, Label, ListBox } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <ComboBox is-disabled class="w-[256px]" default-selected-key="cat" default-input-value="猫">
+  <ComboBox is-disabled class="w-[256px]" default-selected-key="cat">
     <Label>最喜欢的动物</Label>
     <ComboBox.InputGroup>
       <Input placeholder="搜索动物…" />

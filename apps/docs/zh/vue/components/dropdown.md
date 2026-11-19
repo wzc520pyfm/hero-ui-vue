@@ -83,14 +83,6 @@ export default () => (
 
 <Demo name="dropdown/Selection" />
 
-### 含子菜单
-
-<Demo name="dropdown/Submenu" />
-
-### 长按触发
-
-<Demo name="dropdown/LongPress" />
-
 ### 单选自定义指示器
 
 `Dropdown.ItemIndicator` 的作用域插槽提供 `{ isSelected }`。
@@ -109,6 +101,10 @@ export default () => (
 
 <Demo name="dropdown/WithKeyboardShortcutsZh" />
 
+### 含子菜单
+
+<Demo name="dropdown/Submenu" />
+
 ### 自定义子菜单指示器
 
 <Demo name="dropdown/WithCustomSubmenuIndicatorZh" />
@@ -118,6 +114,10 @@ export default () => (
 当触发器里不是单个 `Button` 时，触发器本身是可聚焦的盒子（`role="button"`、`tabindex="0"`），这样头像也能打开菜单。图标路径是内联的 Gravity UI 字形。
 
 <Demo name="dropdown/CustomTriggerZh" />
+
+### 长按触发
+
+<Demo name="dropdown/LongPress" />
 
 ## 自定义样式
 

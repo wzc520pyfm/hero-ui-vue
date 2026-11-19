@@ -100,28 +100,6 @@ export default () => (
 
 <Demo name="table/ColumnResizingZh" />
 
-### 拖放
-
-线上 HeroUI Table 页面没有拖放示例。heroui.com 上的 `Table.Content` 继承 [React Aria Table](https://react-spectrum.adobe.com/react-aria/Table.html#drag-and-drop)，该指南中的可重排表格就是下面这个示例的 Vue 映射。
-
-`useDragAndDrop({ getItems, onReorder })` 返回交给 `Table.Content` 的 `dragAndDropHooks`。拖动手柄是带 `slot="drag"` 的 `Button`。没有 `useListData`；在 `onReorder` 里更新你自己的数组。`getItems` 只接收被拖动的 key。React Aria 的第二个参数（集合节点）不会传入——官方示例是从自己的列表里查找行，本示例也是这样做的。
-
-拖动 ≡ 手柄，或聚焦后按 Enter，再用 Arrow Up / Arrow Down 移动，最后按 Enter 放下。Escape 取消。如果被拖动的行已选中，所有选中行会一起移动。点击行即可选中（`selection-mode="multiple"`）。
-
-行与行之间的指示线为 `[data-drop-target="true"]`，高度是 `dropIndicatorThickness`（默认 2）。被拖动的行带有 `[data-dragging="true"]`。用 `Virtualizer`、`TableLayout` 和 `layout-options` 可以改厚度。
-
-<Demo name="table/Reorder" />
-
-下列 React Aria Table 拖放示例不在 HeroUI Table 页面上，也尚未移植：
-
-- 来自表格外部的放置（`onInsert`、`onRootDrop`、`acceptedDragTypes`）
-- 在层级之间移动行（`onMove`）
-- 自定义 `renderDragPreview`
-- 用 Tab 在不同集合之间移动的屏幕阅读器拖放模式
-- 拖动过程中的虚拟滚动自动滚动
-
-支持 `onItemDrop`。传入后，行的中部成为 “on” 目标，该行会带上 `[data-drop-target="true"]`。React Aria 的文件夹放置示例没有放在本页。
-
 ### 空状态
 
 在 `Table.Body` 上使用 `render-empty-state` 在没有数据时显示自定义内容。也支持 `#empty` 插槽。
@@ -143,6 +121,28 @@ export default () => (
 该示例中的官方 Iconify 图标已替换为 [Avatar](/zh/vue/components/avatar)、[Chip](/zh/vue/components/chip) 和 [Button](/zh/vue/components/button)。
 
 <Demo name="table/CustomCellsZh" />
+
+### 拖放
+
+线上 HeroUI Table 页面没有拖放示例。heroui.com 上的 `Table.Content` 继承 [React Aria Table](https://react-spectrum.adobe.com/react-aria/Table.html#drag-and-drop)，该指南中的可重排表格就是下面这个示例的 Vue 映射。
+
+`useDragAndDrop({ getItems, onReorder })` 返回交给 `Table.Content` 的 `dragAndDropHooks`。拖动手柄是带 `slot="drag"` 的 `Button`。没有 `useListData`；在 `onReorder` 里更新你自己的数组。`getItems` 只接收被拖动的 key。React Aria 的第二个参数（集合节点）不会传入——官方示例是从自己的列表里查找行，本示例也是这样做的。
+
+拖动 ≡ 手柄，或聚焦后按 Enter，再用 Arrow Up / Arrow Down 移动，最后按 Enter 放下。Escape 取消。如果被拖动的行已选中，所有选中行会一起移动。点击行即可选中（`selection-mode="multiple"`）。
+
+行与行之间的指示线为 `[data-drop-target="true"]`，高度是 `dropIndicatorThickness`（默认 2）。被拖动的行带有 `[data-dragging="true"]`。用 `Virtualizer`、`TableLayout` 和 `layout-options` 可以改厚度。
+
+<Demo name="table/Reorder" />
+
+下列 React Aria Table 拖放示例不在 HeroUI Table 页面上，也尚未移植：
+
+- 来自表格外部的放置（`onInsert`、`onRootDrop`、`acceptedDragTypes`）
+- 在层级之间移动行（`onMove`）
+- 自定义 `renderDragPreview`
+- 用 Tab 在不同集合之间移动的屏幕阅读器拖放模式
+- 拖动过程中的虚拟滚动自动滚动
+
+支持 `onItemDrop`。传入后，行的中部成为 “on” 目标，该行会带上 `[data-drop-target="true"]`。React Aria 的文件夹放置示例没有放在本页。
 
 ## 自定义样式
 
@@ -171,7 +171,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法，以便组件变�
 
 Table 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/table.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 - `.table-root` - 根容器（不用 `.table`，因为 `table` 是 Tailwind 的 `display: table` 工具类）
 - `.table__scroll-container` - 横向滚动包裹层
 - `.table__content` - `<table>` 元素
@@ -182,7 +182,7 @@ Table 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/her
 - `.table__cell` - 数据单元格（`<td>`）
 - `.table__footer` - 页脚容器（在 table 元素之外）
 
-#### 高级类
+#### 进阶类 [!toc]
 - `.table__column-resizer` - 列宽拖动手柄
 - `.table__resizable-container` - 启用列宽调整的包裹层
 - `.table__load-more` - 无限滚动哨兵行
@@ -190,7 +190,7 @@ Table 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/her
 - `.table__sortable-column-header` - 可排序列表头包裹层
 - `.table__sortable-column-indicator` - 排序 chevron（`data-direction`）
 
-#### 变体类
+#### 变体类 [!toc]
 - `.table-root--primary` - 灰色背景、卡片式表体（默认）
 - `.table-root--secondary` - 无背景，独立圆角表头
 

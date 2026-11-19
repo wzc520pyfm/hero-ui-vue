@@ -132,10 +132,10 @@ The ListBox component uses these CSS classes ([View source styles](https://githu
 
 The component supports both CSS pseudo-classes and data attributes for flexibility:
 
-- Hover: `:hover` or `[data-hovered="true"]` on item
-- Focus: `:focus-visible` or `[data-focus-visible="true"]` on item
-- Selected: `[data-selected="true"]` on item
-- Disabled: `:disabled` or `[data-disabled="true"]` on item
+- **Hover**: `:hover` or `[data-hovered="true"]` on item
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` on item
+- **Selected**: `[data-selected="true"]` on item
+- **Disabled**: `:disabled` or `[data-disabled="true"]` on item
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/list-box) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -173,10 +173,10 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | --- | --- | --- | --- |
 | `selectionMode` | `"none" \| "single" \| "multiple"` | `"single"` | Selection behavior |
 | `selectedKeys` / `defaultSelectedKeys` | `"all" \| Set<Key>` | - | Selection (`v-model:selected-keys`) |
-| `disabledKeys` | `Iterable<Key>` | - | Keys that cannot be selected |
+| `disabledKeys` | `Iterable<Key>` | - | Keys of disabled items |
 | `items` | `readonly unknown[]` | - | Collection. The default slot receives `{ item, index }` |
 | `variant` | `"default" \| "danger"` | `"default"` | Visual variant |
-| `class` | `string` | - | CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `as` | `string \| Component` | `"div"` | Root element. Vue stand-in for React `render` |
 
 `@action` receives the item key. `@selection-change` receives the next selection.
@@ -185,11 +185,11 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `id` | `Key` | - | Item key |
-| `textValue` | `string` | - | Typeahead text |
-| `isDisabled` | `boolean` | `false` | Disabled item |
+| `id` | `Key` | - | Unique identifier for the item |
+| `textValue` | `string` | - | Text value for accessibility and typeahead |
+| `isDisabled` | `boolean` | `false` | Whether this item is disabled |
 | `variant` | `"default" \| "danger"` | inherits | Item variant |
-| `class` | `string` | - | CSS classes |
+| `class` | `string` | - | Additional CSS classes |
 | `as` | `string \| Component` | `"div"` | Item element. Vue stand-in for React `render` |
 
 Render props: `isSelected`, `isFocused`, `isDisabled`, `isPressed`.

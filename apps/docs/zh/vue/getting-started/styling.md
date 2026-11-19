@@ -116,7 +116,7 @@ HeroUI 使用 [BEM 方法论](https://bem.info/en/methodology/) 来保持类名�
 /* Modifier */
 .button--primary { }
 .button--lg { }
-.accordion--outline { }
+.accordion--surface { }
 ```
 
 **全局自定义组件：**
@@ -284,7 +284,7 @@ const buttonStyles = css`
 ## 组件类名参考
 
 - **Button：** `.button`、`.button--{variant}`、`.button--{size}`、`.button--icon-only`
-- **Accordion：** `.accordion`、`.accordion__item`、`.accordion__trigger`、`.accordion__panel`、`.accordion--outline`
+- **Accordion：** `.accordion`、`.accordion__item`、`.accordion__trigger`、`.accordion__panel`、`.accordion--surface`
 
 > **注意：** 完整的类名参考请查看各组件文档：[Button](/vue/components/button#css-classes)、[Accordion](/vue/components/accordion#css-classes)
 

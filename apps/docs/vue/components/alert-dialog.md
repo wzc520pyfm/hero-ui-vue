@@ -120,29 +120,49 @@ To customize the AlertDialog component classes, you can use the `@layer componen
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
 The AlertDialog component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/alert-dialog.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
-- `.alert-dialog__trigger`, `.alert-dialog__backdrop`, `.alert-dialog__container`, `.alert-dialog__dialog`
-- `.alert-dialog__header`, `.alert-dialog__heading`, `.alert-dialog__body`, `.alert-dialog__footer`
-- `.alert-dialog__icon`, `.alert-dialog__close-trigger`
+- `.alert-dialog__trigger` - Trigger element that opens the alert dialog
+- `.alert-dialog__backdrop` - Overlay backdrop behind the dialog
+- `.alert-dialog__container` - Positioning wrapper with placement support
+- `.alert-dialog__dialog` - Dialog content container
+- `.alert-dialog__header` - Header section for icon and title
+- `.alert-dialog__heading` - Heading text styles
+- `.alert-dialog__body` - Main content area
+- `.alert-dialog__footer` - Footer section for actions
+- `.alert-dialog__icon` - Icon container with status colors
+- `.alert-dialog__close-trigger` - Close button element
 
-#### Backdrop Variants
+#### Backdrop Variants [!toc]
 
-- `.alert-dialog__backdrop--opaque` (default), `.alert-dialog__backdrop--blur`, `.alert-dialog__backdrop--transparent`
+- `.alert-dialog__backdrop--opaque` - Opaque colored backdrop (default)
+- `.alert-dialog__backdrop--blur` - Blurred backdrop with glass effect
+- `.alert-dialog__backdrop--transparent` - Transparent backdrop (no overlay)
 
-#### Status Variants (Icon)
+#### Status Variants (Icon) [!toc]
 
-- `.alert-dialog__icon--default`, `--accent`, `--success`, `--warning`, `--danger`
+- `.alert-dialog__icon--default` - Default gray status
+- `.alert-dialog__icon--accent` - Accent blue status
+- `.alert-dialog__icon--success` - Success green status
+- `.alert-dialog__icon--warning` - Warning orange status
+- `.alert-dialog__icon--danger` - Danger red status
 
 ### Interactive States
 
-Focus, hover, pressed, `[data-entering]`, `[data-exiting]`, and `[data-placement="*"]` match the official reference.
+The component supports these interactive states:
+
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` - Applied to trigger, dialog, and close button
+- **Hover**: `:hover` or `[data-hovered="true"]` - Applied to close button on hover
+- **Active**: `:active` or `[data-pressed="true"]` - Applied to close button when pressed
+- **Entering**: `[data-entering]` - Applied during dialog opening animation
+- **Exiting**: `[data-exiting]` - Applied during dialog closing animation
+- **Placement**: `[data-placement="*"]` - Applied based on dialog position (auto, top, center, bottom)
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/alert-dialog) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.

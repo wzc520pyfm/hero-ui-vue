@@ -141,7 +141,7 @@ ColorField inherits all props from React Aria's [ColorField](https://react-aria.
 | `class` | `string \| (values: ColorFieldRenderProps) => string` | - | CSS classes for styling, supports render props. |
 | `fullWidth` | `boolean` | `false` | Whether the color field should take full width of its container |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorFieldRenderProps>` | - | Overrides the default DOM element with a custom render function.|
-| `name` | `string` | - | Form field name |
+| `name` | `string` | - | Name of the input element, for HTML form submission. |
 
 #### Value Props
 

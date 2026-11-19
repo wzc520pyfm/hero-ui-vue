@@ -103,7 +103,7 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The Accordion component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/accordion.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.accordion` - Base accordion container
 - `.accordion__body` - Content body container
@@ -113,11 +113,11 @@ The Accordion component uses these CSS classes ([View source styles](https://git
 - `.accordion__panel` - Collapsible panel container
 - `.accordion__trigger` - Clickable trigger button
 
-#### Variant Classes
+#### Variant Classes [!toc]
 
 - `.accordion--surface` - Surface variant with background and rounding
 
-#### State Classes
+#### State Classes [!toc]
 
 - `.accordion__trigger[aria-expanded="true"]` - Expanded state
 - `.accordion__panel[aria-hidden="false"]` - Panel visible state
@@ -125,10 +125,12 @@ The Accordion component uses these CSS classes ([View source styles](https://git
 
 ### Interactive States
 
-- Hover: `:hover` on trigger
-- Focus: `:focus-visible` or `[data-focus-visible="true"]` on trigger
-- Disabled: `:disabled` or `[aria-disabled="true"]` on trigger
-- Expanded: `[aria-expanded="true"]` on trigger
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Hover**: `:hover` or `[data-hovered="true"]` on trigger
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` on trigger
+- **Disabled**: `:disabled` or `[aria-disabled="true"]` on trigger
+- **Expanded**: `[aria-expanded="true"]` on trigger
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/accordion) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.

@@ -184,8 +184,8 @@ The Table component uses these CSS classes ([View source styles](https://github.
 - `.table__resizable-container` - Wrapper enabling column resizing
 - `.table__load-more` - Sentinel row for infinite scrolling
 - `.table__load-more-content` - Styled container for the loading indicator
-- `.table__sortable-column-header` - Sortable column label wrapper
-- `.table__sortable-column-indicator` - Sort chevron (`data-direction`)
+- `.table__sortable-column-header` - Wrapper for the sortable column label and indicator
+- `.table__sortable-column-indicator` - Sort direction chevron (flips via `[data-direction="descending"]`)
 
 #### Variant Classes
 - `.table-root--primary` - Gray background container with card-style body (default)
@@ -322,7 +322,7 @@ Renders a sortable column label with an ascending/descending indicator. Use it i
 |------|------|---------|-------------|
 | `sortDirection` | `"ascending" \| "descending"` | - | Current sort direction. Passed through from the `Table.Column` scoped slot. |
 | `showIndicator` | `boolean` | `true` | Whether to render the sort indicator icon when a direction is set. |
-| `class` | `string` | - | Additional CSS classes |
+| `class` | `string` | - | Additional CSS classes for the wrapper. |
 
 A custom indicator can be provided with the `#indicator` slot.
 

@@ -124,7 +124,7 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The Modal component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/modal.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.modal__trigger` - Trigger element that opens the modal
 - `.modal__backdrop` - Overlay backdrop behind the modal
@@ -135,13 +135,13 @@ The Modal component uses these CSS classes ([View source styles](https://github.
 - `.modal__footer` - Footer section for actions
 - `.modal__close-trigger` - Close button element
 
-#### Backdrop Variants
+#### Backdrop Variants [!toc]
 
 - `.modal__backdrop--opaque` - Opaque colored backdrop (default)
 - `.modal__backdrop--blur` - Blurred backdrop with glass effect
 - `.modal__backdrop--transparent` - Transparent backdrop (no overlay)
 
-#### Scroll Variants
+#### Scroll Variants [!toc]
 
 - `.modal__container--scroll-outside` - Enables scrolling the entire modal
 - `.modal__dialog--scroll-inside` - Constrains modal height for body scrolling
@@ -150,12 +150,14 @@ The Modal component uses these CSS classes ([View source styles](https://github.
 
 ### Interactive States
 
-- Focus: `:focus-visible` or `[data-focus-visible="true"]` on trigger, dialog, and close button
-- Hover: `:hover` or `[data-hovered="true"]` on the close button
-- Active: `:active` or `[data-pressed="true"]` on the close button
-- Entering: `[data-entering]` during opening
-- Exiting: `[data-exiting]` during closing
-- Placement: `[data-placement="*"]`
+The component supports these interactive states:
+
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` - Applied to trigger, dialog, and close button
+- **Hover**: `:hover` or `[data-hovered="true"]` - Applied to close button on hover
+- **Active**: `:active` or `[data-pressed="true"]` - Applied to close button when pressed
+- **Entering**: `[data-entering]` - Applied during modal opening animation
+- **Exiting**: `[data-exiting]` - Applied during modal closing animation
+- **Placement**: `[data-placement="*"]` - Applied based on modal position (auto, top, center, bottom)
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/modal) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.

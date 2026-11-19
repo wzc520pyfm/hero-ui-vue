@@ -246,7 +246,7 @@ ComboBox 组件使用以下 CSS 类（[查看源码样式](https://github.com/he
 | `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `ReactNode \| RenderFunction` | - | ComboBox 内容或 render 函数 |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ComboBoxRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
-| `name` | `string` | - | 表单字段名 |
+| `name` | `string` | - | 提交 HTML 表单时 input 的 name |
 
 ### ComboBox.InputGroup
 

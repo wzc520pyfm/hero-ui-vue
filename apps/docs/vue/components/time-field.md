@@ -164,7 +164,7 @@ TimeField inherits all props from React Aria's [TimeField](https://react-aria.ad
 | `class` | `string \| (values: TimeFieldRenderProps) => string` | - | CSS classes for styling, supports render props. |
 | `fullWidth` | `boolean` | `false` | Whether the time field should take full width of its container |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, TimeFieldRenderProps>` | - | Overrides the default DOM element with a custom render function.|
-| `name` | `string` | - | Form field name |
+| `name` | `string` | - | Name of the input element, for HTML form submission. Submits as ISO 8601 string. |
 
 #### Value Props
 

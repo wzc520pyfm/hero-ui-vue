@@ -164,7 +164,7 @@ DateField 继承 React Aria [DateField](https://react-aria.adobe.com/DateField.m
 | `class` | `string \| (values: DateFieldRenderProps) => string` | - | 用于样式的 CSS 类，支持渲染 prop。 |
 | `fullWidth` | `boolean` | `false` | 日期字段是否占满容器宽度。 |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, DateFieldRenderProps>` | - | 使用自定义渲染函数覆盖默认 DOM 元素。|
-| `name` | `string` | - | 表单字段名 |
+| `name` | `string` | - | 输入元素的 name，用于 HTML 表单提交；以 ISO 8601 字符串提交。 |
 
 #### Value Props
 

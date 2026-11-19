@@ -296,7 +296,7 @@ Root props match Select's value / open / field-state model (`v-model`, `v-model:
 | `variant` | `"primary" \| "secondary"`             | `"primary"`         | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
 | `class` | `string`                                | -                  | Additional CSS classes                                   |
 | `default slot` | `ReactNode \| RenderFunction`           | -                  | Autocomplete content or render function                        |
-| `name` | `string` | - | Form field name |
+| `name` | `string` | - | The name of the input, used when submitting an HTML form |
 
 ### Autocomplete.Trigger
 

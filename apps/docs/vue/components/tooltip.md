@@ -70,7 +70,7 @@ To customize the Tooltip component classes, you can use the `@layer components` 
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### Global Delay Configuration
 
@@ -97,16 +97,18 @@ Values support CSS time units such as `ms` and `s`. The `delay` and `closeDelay`
 
 The Tooltip component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tooltip.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.tooltip` - Base tooltip styles with animations
 - `.tooltip__trigger` - Trigger element styles
 
 ### Interactive States
 
-- Entering: `[data-entering]`
-- Exiting: `[data-exiting]`
-- Placement: `[data-placement="*"]`
+The component supports animation states:
+
+- **Entering**: `[data-entering]` - Applied during tooltip appearance
+- **Exiting**: `[data-exiting]` - Applied during tooltip disappearance
+- **Placement**: `[data-placement="*"]` - Applied based on tooltip position
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/tooltip) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -132,8 +134,8 @@ Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pa
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `children` | slot | - | Trigger and content |
-| `delay` | `number` | `1500` or CSS variable | Open delay in milliseconds |
-| `closeDelay` | `number` | `500` or CSS variable | Close delay in milliseconds |
+| `delay` | `number` | `1500` or CSS variable | Delay in milliseconds before showing tooltip; configured globally with `--tooltip-delay` |
+| `closeDelay` | `number` | `500` or CSS variable | Delay in milliseconds before hiding tooltip; configured globally with `--tooltip-close-delay` |
 | `trigger` | `"hover" \| "focus"` | `"hover"` | How the tooltip is triggered |
 | `isDisabled` | `boolean` | `false` | Whether the tooltip is disabled |
 

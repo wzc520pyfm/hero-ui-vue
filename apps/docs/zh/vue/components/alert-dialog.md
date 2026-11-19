@@ -140,29 +140,49 @@ export default () => (
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
-AlertDialog 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/alert-dialog.css)）：
+AlertDialog 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/alert-dialog.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
-- `.alert-dialog__trigger`、`.alert-dialog__backdrop`、`.alert-dialog__container`、`.alert-dialog__dialog`
-- `.alert-dialog__header`、`.alert-dialog__heading`、`.alert-dialog__body`、`.alert-dialog__footer`
-- `.alert-dialog__icon`、`.alert-dialog__close-trigger`
+- `.alert-dialog__trigger` - 打开警告对话框的触发元素
+- `.alert-dialog__backdrop` - 对话框背后的遮罩层
+- `.alert-dialog__container` - 支持 placement 的定位包裹层
+- `.alert-dialog__dialog` - 对话框内容容器
+- `.alert-dialog__header` - 图标与标题的头部区域
+- `.alert-dialog__heading` - 标题文本样式
+- `.alert-dialog__body` - 主内容区域
+- `.alert-dialog__footer` - 操作按钮的底部区域
+- `.alert-dialog__icon` - 带状态色的图标容器
+- `.alert-dialog__close-trigger` - 关闭按钮元素
 
-#### 遮罩变体
+#### 遮罩变体 [!toc]
 
-- `.alert-dialog__backdrop--opaque`（默认）、`.alert-dialog__backdrop--blur`、`.alert-dialog__backdrop--transparent`
+- `.alert-dialog__backdrop--opaque` - 不透明彩色遮罩（默认）
+- `.alert-dialog__backdrop--blur` - 带玻璃效果的模糊遮罩
+- `.alert-dialog__backdrop--transparent` - 透明遮罩（无覆盖层）
 
-#### 状态变体（图标）
+#### 状态变体（图标）[!toc]
 
-- `.alert-dialog__icon--default`、`--accent`、`--success`、`--warning`、`--danger`
+- `.alert-dialog__icon--default` - 默认灰色状态
+- `.alert-dialog__icon--accent` - 强调蓝色状态
+- `.alert-dialog__icon--success` - 成功绿色状态
+- `.alert-dialog__icon--warning` - 警告橙色状态
+- `.alert-dialog__icon--danger` - 危险红色状态
 
 ### 交互状态
 
-聚焦、悬停、按下、`[data-entering]`、`[data-exiting]` 与 `[data-placement="*"]` 与官方一致。
+该组件支持以下交互状态：
+
+- **Focus**：`:focus-visible` 或 `[data-focus-visible="true"]` — 应用于 trigger、dialog 和 close 按钮
+- **Hover**：`:hover` 或 `[data-hovered="true"]` — 应用于 close 按钮悬停时
+- **Active**：`:active` 或 `[data-pressed="true"]` — 应用于 close 按钮按下时
+- **Entering**：`[data-entering]` — 对话框打开动画期间
+- **Exiting**：`[data-exiting]` — 对话框关闭动画期间
+- **Placement**：`[data-placement="*"]` — 根据对话框位置应用（auto、top、center、bottom）
 
 ## API 参考
 

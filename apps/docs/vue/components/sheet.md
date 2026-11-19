@@ -128,33 +128,57 @@ Use `@layer components` to customize the Sheet BEM classes.
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to keep component styles reusable and easy to customize.
 
 ### CSS Classes
 
-#### Base Classes
+#### Base Classes [!toc]
 
-- `.sheet__overlay`, `.sheet__backdrop`, `.sheet__content`, `.sheet__dialog`
-- `.sheet__header`, `.sheet__heading`, `.sheet__body`, `.sheet__footer`
-- `.sheet__handle`, `.sheet__handle-bar`, `.sheet__close-trigger`
+- `.sheet__overlay` - Modal overlay container
+- `.sheet__backdrop` - Backdrop behind the sheet
+- `.sheet__content` - Sheet sizing and stacking wrapper
+- `.sheet__dialog` - Dialog surface
+- `.sheet__header` - Header section
+- `.sheet__heading` - Dialog title
+- `.sheet__body` - Content area that scrolls after full expansion
+- `.sheet__footer` - Footer actions
+- `.sheet__handle` - Draggable handle area
+- `.sheet__handle-bar` - Default visual grip
+- `.sheet__close-trigger` - Close button
 
-#### Backdrop Variants
+#### Backdrop Variants [!toc]
 
-- `.sheet__backdrop--opaque` (default), `--blur`, `--transparent`
+- `.sheet__backdrop--opaque` - Dimmed backdrop (default)
+- `.sheet__backdrop--blur` - Blurred backdrop
+- `.sheet__backdrop--transparent` - Transparent backdrop
 
 Only the bottom-most sheet in a nested stack dims the page.
 
-#### Placement Variants
+#### Placement Variants [!toc]
 
-- `.sheet__content--bottom` / `.sheet__dialog--bottom` (default), `--top`, `--left`, `--right`
+- `.sheet__content--bottom`, `.sheet__dialog--bottom` - Bottom edge (default)
+- `.sheet__content--top`, `.sheet__dialog--top` - Top edge
+- `.sheet__content--left`, `.sheet__dialog--left` - Left edge
+- `.sheet__content--right`, `.sheet__dialog--right` - Right edge
 
 ### Interactive States
 
-`[data-dragging]`, `[data-expanded]`, `[data-has-descendants]`, `[data-detached]`, `[data-snap-points]`, `[data-entering]`, `[data-exiting]`, `[data-closed]`, plus close-button hover/focus/disabled states.
+- `[data-focus-visible="true"]` - Keyboard focus on the close button; native fallback uses `:focus-visible:not([data-focused])`
+- `:hover`, `[data-hovered="true"]` - Close button hover
+- `:disabled`, `[aria-disabled="true"]` - Disabled close button
+- `[data-has-descendants]` - Parent sheet with an open nested sheet
+- `[data-detached]` - Inset spacing and rounded corners
+- `[data-snap-points]` - Sheet configured with partial snap points
+- `[data-entering]`, `[data-exiting]` - Opening and closing lifecycle states on the overlay and backdrop
+- `[data-closed]` - Retained closed overlay; pointer interaction is disabled
+
+This port does not set `[data-dragging]` or `[data-expanded]`. Handle dismiss stays the existing movement threshold, not the official React Aria drag physics.
 
 ### Data Attributes
 
-Rendered parts expose `data-slot`: `sheet-overlay`, `sheet-backdrop`, `sheet-content`, `sheet-dialog`, `sheet-header`, `sheet-heading`, `sheet-body`, `sheet-footer`, `sheet-handle`, `sheet-handle-bar`, and `sheet-close-trigger`. The root, trigger, and close wrappers do not add DOM elements.
+The rendered parts expose `data-slot`: `sheet-overlay`, `sheet-backdrop`, `sheet-content`, `sheet-dialog`, `sheet-header`, `sheet-heading`, `sheet-body`, `sheet-footer`, `sheet-handle`, `sheet-handle-bar`, and `sheet-close-trigger`. The root, trigger, and close wrappers do not add DOM elements.
+
+`Sheet.Content` exposes `data-placement`, `data-detached`, `data-snap-points`, and `data-has-descendants`. The overlay and backdrop expose `data-entering` and `data-exiting`; the overlay also exposes `data-closed`. This port does not set `data-position`, `data-expanded`, or `data-stack-index`.
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/sheet) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.

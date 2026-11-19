@@ -254,7 +254,7 @@ Asynchronous loading, custom indicator, custom value, render function (`as`), in
 | `isInvalid` | `boolean`                               | -                  | Whether the select value is invalid                      |
 | `autoComplete` | `string`                                | -                  | Describes the type of autocomplete functionality         |
 | `fullWidth` | `boolean`                               | `false`             | Whether the select should take full width of its container |
-| `name` | `string` | - | Form field name |
+| `name` | `string` | - | The name of the input, used when submitting an HTML form |
 | `variant` | `"primary" \| "secondary"`             | `"primary"`         | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
 | `class` | `string`                                | -                  | Additional CSS classes                                   |
 | `default slot` | `ReactNode \| RenderFunction`           | -                  | Select content or render function                        |

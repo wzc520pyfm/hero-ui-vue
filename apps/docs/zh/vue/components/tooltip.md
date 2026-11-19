@@ -86,18 +86,20 @@ export default () => (
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### 全局延迟配置
 
-默认主题将打开延迟设为 `1500ms`，关闭延迟设为 `500ms`。可在全局样式中覆盖这些 CSS 变量：
+你可以通过定义 CSS 变量，为应用中所有 Tooltip 设置默认的显示与隐藏延迟：
 
 ```css
+/* 在你的全局 CSS 文件中 */
 :root {
   --tooltip-delay: 1500ms;
   --tooltip-close-delay: 500ms;
 }
 
+/* 也可以为浅色/深色主题设置不同的值 */
 .light, [data-theme="light"] {
   --tooltip-delay: 1200ms;
 }
@@ -107,22 +109,24 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。
 }
 ```
 
-值支持 `ms`、`s` 等 CSS 时间单位。单个 Tooltip 上的 `delay` 与 `closeDelay` 会覆盖全局设置。
+值支持 `ms`、`s` 等 CSS 时间单位。在单个 Tooltip 上指定 `delay` 或 `closeDelay` 时，会覆盖这些全局设置。
 
 ### CSS 类
 
-Tooltip 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tooltip.css)）：
+Tooltip 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tooltip.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
-- `.tooltip` - 带动画的基础样式
-- `.tooltip__trigger` - 触发器样式
+- `.tooltip` - 带动画的基础 Tooltip 样式
+- `.tooltip__trigger` - 触发元素样式
 
 ### 交互状态
 
-- 进入：`[data-entering]`
-- 退出：`[data-exiting]`
-- 位置：`[data-placement="*"]`
+组件支持以下动画相关状态：
+
+- **进入**：`[data-entering]` — Tooltip 出现过程中应用
+- **离开**：`[data-exiting]` — Tooltip 消失过程中应用
+- **位置**：`[data-placement="*"]` — 根据 Tooltip 位置应用
 
 ## API 参考
 
@@ -131,8 +135,8 @@ Tooltip 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/h
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `children` | 插槽 | - | 触发器与内容 |
-| `delay` | `number` | `1500` 或 CSS 变量 | 打开延迟（毫秒） |
-| `closeDelay` | `number` | `500` 或 CSS 变量 | 关闭延迟（毫秒） |
+| `delay` | `number` | `1500` 或 CSS 变量 | 显示 Tooltip 前的延迟（毫秒）；可通过 `--tooltip-delay` CSS 变量全局配置 |
+| `closeDelay` | `number` | `500` 或 CSS 变量 | 隐藏 Tooltip 前的延迟（毫秒）；可通过 `--tooltip-close-delay` CSS 变量全局配置 |
 | `trigger` | `"hover" \| "focus"` | `"hover"` | 触发方式 |
 | `isDisabled` | `boolean` | `false` | 是否禁用 |
 

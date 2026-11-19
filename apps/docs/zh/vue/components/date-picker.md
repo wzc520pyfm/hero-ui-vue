@@ -172,7 +172,7 @@ DatePicker 继承 React Aria [DatePicker](https://react-aria.adobe.com/DatePicke
 | `maxValue` | `DateValue` | - | 最大可选日期 |
 | `default slot` | `ReactNode \| (values: DatePickerRenderProps) => ReactNode` | - | 组合内容或 render 函数 |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, DatePickerRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
-| `name` | `string` | - | 表单字段名 |
+| `name` | `string` | - | HTML 表单提交时使用的 name |
 
 ### Composition Parts
 

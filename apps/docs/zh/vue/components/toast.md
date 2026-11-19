@@ -130,30 +130,42 @@ export default {
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
-Toast 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/toast.css)）：
+Toast 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/toast.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
-- `.toast`、`.toast-region`
-- `.toast__content`、`.toast__indicator`、`.toast__title`、`.toast__description`
-- `.toast__action`、`.toast__close-button`
+- `.toast` — Toast 根容器
+- `.toast-region` — Toast 区域容器
+- `.toast__content` — 包裹标题与说明的内容容器
+- `.toast__indicator` — 图标/指示器容器
+- `.toast__title` — Toast 标题文本
+- `.toast__description` — Toast 说明文本
+- `.toast__action` — 操作按钮容器
+- `.toast__close-button` — 关闭按钮容器
 
-#### 变体类
+#### 变体类 [!toc]
 
-- `.toast--default`、`.toast--accent`、`.toast--success`、`.toast--warning`、`.toast--danger`
+- `.toast--default` — 默认灰色变体
+- `.toast--accent` — 强调蓝色变体
+- `.toast--success` — 成功绿色变体
+- `.toast--warning` — 警告黄/橙色变体
+- `.toast--danger` — 危险红色变体
 
 ### 交互状态
 
-- 最前：`[data-frontmost]`
-- 序号：`[data-index]`
-- 位置：`[data-placement="*"]`
-- 进入 / 退出：`[data-entering]`、`[data-exiting]`
-- 展开：`[data-expanded]`
-- 隐藏：`[data-hidden]`（超出 `maxVisibleToasts`）
+组件支持多种状态：
+
+- **最前**：`[data-frontmost]` — 应用于堆叠中最上层可见的 Toast
+- **索引**：`[data-index]` — 基于 Toast 在堆叠中的位置
+- **放置**：`[data-placement="*"]` — 基于 Toast 区域的放置位置
+- **进入中**：`[data-entering]` — Toast 首次绘制时应用
+- **退出中**：`[data-exiting]` — 关闭中的 Toast 播放退出过渡时应用
+- **展开**：`[data-expanded]` — 堆叠展开时应用于每个 Toast
+- **隐藏**：`[data-hidden]` — 应用于超出 `maxVisibleToasts` 的 Toast
 
 ## API 参考
 
@@ -161,14 +173,14 @@ Toast 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/her
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `placement` | `"top start" \| "top" \| "top end" \| "bottom start" \| "bottom" \| "bottom end"` | `"bottom"` | 区域位置 |
-| `gap` | `number` | `12` | Toast 间距（像素） |
-| `isExpanded` | `boolean` | `false` | 强制展开堆叠（不会暂停计时器） |
-| `maxVisibleToasts` | `number` | `3` | 最多可见数量 |
-| `hotkey` | `string[]` | `["altKey", "KeyT"]` | 将焦点移到区域（`Alt+T`）。传 `[]` 可禁用 |
-| `scaleFactor` | `number` | `0.05` | 堆叠缩放 |
-| `width` | `number \| string` | `460` | 宽度 |
-| `queue` | `ToastQueue` | 默认 `toastQueue` | 自定义队列 |
+| `placement` | `"top start" \| "top" \| "top end" \| "bottom start" \| "bottom" \| "bottom end"` | `"bottom"` | Toast 区域的放置位置 |
+| `gap` | `number` | `12` | Toast 之间的间距（像素） |
+| `isExpanded` | `boolean` | `false` | 强制堆叠保持展开布局（不会暂停计时器） |
+| `maxVisibleToasts` | `number` | `3` | 同时最多显示的 Toast 数量 |
+| `hotkey` | `string[]` | `["altKey", "KeyT"]` | 将焦点移入 Toast 区域并展开堆叠的快捷键。修饰键使用 `KeyboardEvent` 布尔属性名（如 `"altKey"`），其他按键使用 `event.code`（如 `"KeyT"`）。未列出的修饰键必须处于松开状态，因此 `Alt`+`T` 不会在 `Ctrl`+`Alt`+`T` 时触发。传 `[]` 可禁用 |
+| `scaleFactor` | `number` | `0.05` | 堆叠 Toast 的缩放系数（0–1） |
+| `width` | `number \| string` | `460` | Toast 宽度（像素或 CSS 值） |
+| `queue` | `ToastQueue` | 默认 `toastQueue` | 自定义 Toast 队列实例 |
 | 默认插槽 | `{ toast, isLoading }` | 默认布局 | 自定义渲染 |
 
 悬停或聚焦区域时会暂停自动关闭计时器。
@@ -177,7 +189,7 @@ Toast 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/her
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `toast` | `QueuedToast` | 必填 | 队列项 |
+| `toast` | `QueuedToast` | 必填 | 来自队列的 Toast 数据（必填） |
 | `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | 视觉变体 |
 | `placement` / `scaleFactor` | 继承 | - | 通常由 Provider 继承 |
 
@@ -192,8 +204,8 @@ Content、Indicator、Title、Description、ActionButton 与 CloseButton 接受 
 | 选项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `exitDuration` | `number` | `300` | 关闭中的 Toast 为播放退出动画而保持挂载的时长（0 表示立即移除） |
-| `maxVisibleToasts` | `number` | `3` | 视觉上限 |
-| `wrapUpdate` | `(fn: () => void) => void` | - | 包裹状态更新 |
+| `maxVisibleToasts` | `number` | `3` | 同时最多显示的 Toast 数量（仅视觉） |
+| `wrapUpdate` | `(fn: () => void) => void` | - | 包裹状态更新的函数（例如 `document.startViewTransition`）；默认直接应用更新并由 CSS transition 驱动动画 |
 
 #### 方法
 

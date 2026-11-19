@@ -74,13 +74,13 @@ To customize the Popover component classes, you can use the `@layer components` 
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
 The Popover component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/popover.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.popover` - Base popover container styles
 - `.popover__dialog` - Dialog content wrapper
@@ -89,10 +89,12 @@ The Popover component uses these CSS classes ([View source styles](https://githu
 
 ### Interactive States
 
-- Entering: `[data-entering]`
-- Exiting: `[data-exiting]`
-- Placement: `[data-placement="*"]`
-- Focus: `:focus-visible` or `[data-focus-visible="true"]`
+The component supports animation states:
+
+- **Entering**: `[data-entering]` - Applied during popover appearance
+- **Exiting**: `[data-exiting]` - Applied during popover disappearance
+- **Placement**: `[data-placement="*"]` - Applied based on popover position
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]`
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/popover) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -127,7 +129,7 @@ Popover is non-modal: it does not lock body scroll. Escape and outside pointer d
 | --- | --- | --- | --- |
 | `placement` | `"top" \| "bottom" \| "left" \| "right"` (and variants) | `"bottom"` | Placement relative to the trigger |
 | `offset` | `number` | `8` | Distance from the trigger |
-| `shouldFlip` | `boolean` | `true` | Flip when there is not enough space |
+| `shouldFlip` | `boolean` | `true` | Whether popover can change orientation to fit |
 | `portalContainer` | `HTMLElement` | - | Custom portal container |
 | `class` | `string` | - | CSS classes |
 

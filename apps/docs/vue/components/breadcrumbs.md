@@ -78,22 +78,24 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The Breadcrumbs component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/breadcrumbs.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.breadcrumbs` - Base breadcrumbs container
 - `.breadcrumbs__item` - Individual breadcrumb item wrapper
 - `.breadcrumbs__link` - Breadcrumb link element
 - `.breadcrumbs__separator` - Separator icon between items
 
-#### State Classes
+#### State Classes [!toc]
 
 - `.breadcrumbs__link[data-current="true"]` - Current page indicator (not a link)
 
 ### Interactive States
 
-- Current: `[data-current="true"]` on the link (indicates the current page)
-- Hover: link elements support standard hover states
-- Disabled: `isDisabled` disables all links
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Current**: `[data-current="true"]` on link (indicates current page)
+- **Hover**: Link elements support standard hover states
+- **Disabled**: `isDisabled` prop disables all links
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/breadcrumbs) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.

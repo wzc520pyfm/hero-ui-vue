@@ -93,22 +93,24 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 Breadcrumbs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/breadcrumbs.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
-- `.breadcrumbs` - 基础面包屑容器
-- `.breadcrumbs__item` - 单项包裹层
+- `.breadcrumbs` - 面包屑根容器
+- `.breadcrumbs__item` - 单个面包屑项包装器
 - `.breadcrumbs__link` - 面包屑链接元素
-- `.breadcrumbs__separator` - 项之间的分隔图标
+- `.breadcrumbs__separator` - 项之间的分隔符图标
 
-#### 状态类
+#### 状态类 [!toc]
 
-- `.breadcrumbs__link[data-current="true"]` - 当前页指示（不是链接）
+- `.breadcrumbs__link[data-current="true"]` - 当前页指示（非链接）
 
 ### 交互状态
 
-- Current：链接上的 `[data-current="true"]` 表示当前页
-- Hover：链接支持常规悬停
-- Disabled：`isDisabled` 会禁用全部链接
+组件同时支持 CSS 伪类与 data 属性：
+
+- **Current**：链接上的 `[data-current="true"]`（表示当前页）
+- **Hover**：链接元素支持标准 hover 状态
+- **Disabled**：`isDisabled` 属性禁用所有链接
 
 ## API 参考
 

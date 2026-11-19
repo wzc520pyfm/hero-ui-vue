@@ -113,30 +113,42 @@ To customize the Toast component classes, you can use the `@layer components` di
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
 The Toast component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/toast.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
-- `.toast`, `.toast-region`
-- `.toast__content`, `.toast__indicator`, `.toast__title`, `.toast__description`
-- `.toast__action`, `.toast__close-button`
+- `.toast` - Base toast container
+- `.toast-region` - Toast region container
+- `.toast__content` - Content wrapper for title and description
+- `.toast__indicator` - Icon/indicator container
+- `.toast__title` - Toast title text
+- `.toast__description` - Toast description text
+- `.toast__action` - Action button container
+- `.toast__close-button` - Close button container
 
-#### Variant Classes
+#### Variant Classes [!toc]
 
-- `.toast--default`, `.toast--accent`, `.toast--success`, `.toast--warning`, `.toast--danger`
+- `.toast--default` - Default gray variant
+- `.toast--accent` - Accent blue variant
+- `.toast--success` - Success green variant
+- `.toast--warning` - Warning yellow/orange variant
+- `.toast--danger` - Danger red variant
 
 ### Interactive States
 
-- Frontmost: `[data-frontmost]`
-- Index: `[data-index]`
-- Placement: `[data-placement="*"]`
-- Entering / exiting: `[data-entering]`, `[data-exiting]`
-- Expanded: `[data-expanded]`
-- Hidden: `[data-hidden]` (beyond `maxVisibleToasts`)
+The component supports various states:
+
+- **Frontmost**: `[data-frontmost]` - Applied to the topmost visible toast
+- **Index**: `[data-index]` - Applied based on toast position in stack
+- **Placement**: `[data-placement="*"]` - Applied based on toast region placement
+- **Entering**: `[data-entering]` - Applied on first paint of a new toast
+- **Exiting**: `[data-exiting]` - Applied while a closing toast plays its exit transition
+- **Expanded**: `[data-expanded]` - Applied to every toast while the stack is expanded
+- **Hidden**: `[data-hidden]` - Applied to toasts beyond `maxVisibleToasts`
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/toast) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -162,14 +174,14 @@ Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pa
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `placement` | `"top start" \| "top" \| "top end" \| "bottom start" \| "bottom" \| "bottom end"` | `"bottom"` | Region placement |
-| `gap` | `number` | `12` | Gap between toasts in pixels |
-| `isExpanded` | `boolean` | `false` | Force the expanded stack layout (does not pause timers) |
-| `maxVisibleToasts` | `number` | `3` | Maximum visible toasts |
-| `hotkey` | `string[]` | `["altKey", "KeyT"]` | Focuses the region (`Alt+T`). Pass `[]` to disable |
-| `scaleFactor` | `number` | `0.05` | Scale of stacked toasts |
-| `width` | `number \| string` | `460` | Toast width |
-| `queue` | `ToastQueue` | the default `toastQueue` | Custom queue |
+| `placement` | `"top start" \| "top" \| "top end" \| "bottom start" \| "bottom" \| "bottom end"` | `"bottom"` | Placement of the toast region |
+| `gap` | `number` | `12` | The gap between toasts in pixels |
+| `isExpanded` | `boolean` | `false` | Force the stack into its expanded layout (does not pause timers) |
+| `maxVisibleToasts` | `number` | `3` | Maximum number of toasts to display at once |
+| `hotkey` | `string[]` | `["altKey", "KeyT"]` | Hotkey that moves focus to the toast region and expands the stack. Modifiers match `KeyboardEvent` boolean properties (e.g. `"altKey"`), other keys match `event.code` (e.g. `"KeyT"`). Modifiers you leave out must be up, so `Alt`+`T` does not also fire on `Ctrl`+`Alt`+`T`. Pass `[]` to disable |
+| `scaleFactor` | `number` | `0.05` | Scale factor for stacked toasts (0-1) |
+| `width` | `number \| string` | `460` | Width of the toast in pixels or CSS value |
+| `queue` | `ToastQueue` | the default `toastQueue` | Custom toast queue instance |
 | default slot | `{ toast, isLoading }` | default layout | Custom render |
 
 Hovering or focusing the region pauses auto-dismiss timers.
@@ -178,7 +190,7 @@ Hovering or focusing the region pauses auto-dismiss timers.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `toast` | `QueuedToast` | required | Queue item |
+| `toast` | `QueuedToast` | required | Toast data from queue (required) |
 | `variant` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"default"` | Visual variant |
 | `placement` / `scaleFactor` | inherited | - | Usually inherited from Provider |
 
@@ -193,8 +205,8 @@ A `ToastQueue` stores state outside the component tree so you can trigger toasts
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `exitDuration` | `number` | `300` | How long a closing toast stays mounted for its exit animation (0 removes immediately) |
-| `maxVisibleToasts` | `number` | `3` | Visual limit |
-| `wrapUpdate` | `(fn: () => void) => void` | - | Wrap state updates |
+| `maxVisibleToasts` | `number` | `3` | Maximum number of toasts to display at once (visual only) |
+| `wrapUpdate` | `(fn: () => void) => void` | - | Function to wrap state updates (e.g. `document.startViewTransition`); by default updates are applied directly and animated with CSS transitions |
 
 #### Methods
 

@@ -116,7 +116,7 @@ HeroUI uses [BEM methodology](https://bem.info/en/methodology/) for consistent c
 /* Modifier */
 .button--primary { }
 .button--lg { }
-.accordion--outline { }
+.accordion--surface { }
 ```
 
 **Customizing components globally:**
@@ -284,7 +284,7 @@ For scoped styles, use CSS Modules:
 ## Component Classes Reference
 
 - **Button:** `.button`, `.button--{variant}`, `.button--{size}`, `.button--icon-only`
-- **Accordion:** `.accordion`, `.accordion__item`, `.accordion__trigger`, `.accordion__panel`, `.accordion--outline`
+- **Accordion:** `.accordion`, `.accordion__item`, `.accordion__trigger`, `.accordion__panel`, `.accordion--surface`
 
 > **Note:** See component docs for complete class references: [Button](/vue/components/button#css-classes), [Accordion](/vue/components/accordion#css-classes)
 

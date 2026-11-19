@@ -96,30 +96,55 @@ To customize the Drawer component classes, you can use the `@layer components` d
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
 
 The Drawer component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/drawer.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
-- `.drawer__trigger`, `.drawer__backdrop`, `.drawer__content`, `.drawer__dialog`
-- `.drawer__header`, `.drawer__heading`, `.drawer__body`, `.drawer__footer`
-- `.drawer__handle`, `.drawer__close-trigger`
+- `.drawer__trigger` - Trigger element that opens the drawer
+- `.drawer__backdrop` - Overlay backdrop behind the drawer
+- `.drawer__content` - Positioning wrapper for the drawer panel
+- `.drawer__dialog` - The drawer panel itself
+- `.drawer__header` - Header section for titles
+- `.drawer__heading` - Main title text
+- `.drawer__body` - Main scrollable content area
+- `.drawer__footer` - Footer section for actions
+- `.drawer__handle` - Visual drag handle indicator
+- `.drawer__close-trigger` - Close button element
 
-#### Backdrop Variants
+#### Backdrop Variants [!toc]
 
-- `.drawer__backdrop--opaque` (default), `--blur`, `--transparent`
+- `.drawer__backdrop--opaque` - Opaque colored backdrop (default)
+- `.drawer__backdrop--blur` - Blurred backdrop with glass effect
+- `.drawer__backdrop--transparent` - Transparent backdrop (no overlay)
 
-#### Placement Variants
+#### Placement Variants [!toc]
 
-- `.drawer__content--bottom` (default), `--top`, `--left`, `--right`
-- `.drawer__dialog--bottom`, `--top`, `--left`, `--right`
+- `.drawer__content--bottom` - Slides up from the bottom edge (default)
+- `.drawer__content--top` - Slides down from the top edge
+- `.drawer__content--left` - Slides in from the left edge
+- `.drawer__content--right` - Slides in from the right edge
+
+#### Dialog Variants [!toc]
+
+- `.drawer__dialog--top` - Slides down from the top edge
+- `.drawer__dialog--bottom` - Slides up from the bottom edge
+- `.drawer__dialog--left` - Slides in from the left edge
+- `.drawer__dialog--right` - Slides in from the right edge
 
 ### Interactive States
 
-Focus, hover, pressed, `[data-entering]`, `[data-exiting]`, and `[data-placement="*"]`.
+The component supports these interactive states:
+
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` - Applied to trigger and close button
+- **Hover**: `:hover` or `[data-hovered="true"]` - Applied to close button on hover
+- **Active**: `:active` or `[data-pressed="true"]` - Applied to trigger and close button when pressed
+- **Entering**: `[data-entering]` - Applied during drawer opening animation
+- **Exiting**: `[data-exiting]` - Applied during drawer closing animation
+- **Placement**: `[data-placement="*"]` - Applied based on drawer position (top, bottom, left, right)
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/drawer) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.

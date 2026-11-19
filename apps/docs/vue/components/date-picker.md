@@ -74,6 +74,8 @@ export default () => (
 
 ### Custom Indicator
 
+`DatePicker.TriggerIndicator` renders the default `IconCalendar` when no children are provided. Pass children to replace it.
+
 The chevron is a Gravity UI path (MIT), inlined in the docs.
 
 <Demo name="date-picker/WithCustomIndicator" />
@@ -85,6 +87,10 @@ Official `render` keeps the default elements and adds `data-custom`. `Label` use
 <Demo name="date-picker/RenderFunction" />
 
 ### International Calendar
+
+By default, DatePicker displays dates using the calendar system for the user's locale. You can override this by wrapping your DatePicker with `I18nProvider` and setting the [Unicode calendar locale extension](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/calendar#adding_a_calendar_in_the_locale_string).
+
+The example below shows the Indian calendar system:
 
 <Demo name="date-picker/InternationalCalendar" />
 

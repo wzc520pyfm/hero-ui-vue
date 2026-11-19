@@ -61,17 +61,25 @@ export default () => (
 
 ### 不可用日期
 
+使用 `isDateUnavailable` 阻止周末、节假日或已预订时段等日期。
+
 <Demo name="calendar/UnavailableDatesZh" />
 
 ### 月份周数
+
+将 `weeksInMonth` 设为固定值（如 `6`）可在月份切换时保持网格高度稳定。在非公历 locale 中请谨慎使用，类似 `firstDayOfWeek`。
 
 <Demo name="calendar/WeeksInMonthZh" />
 
 ### 周视图
 
+设置 `visibleDuration={{ weeks: n }}` 可一次显示一周或多周。导航按可见周范围前进。显示多周时使用 `pageBehavior="single"` 可每次移动一周。
+
 <Demo name="calendar/WeekViewZh" />
 
 ### 日视图
+
+设置 `visibleDuration={{ days: n }}` 可显示连续日期的滚动窗口。导航按可见日范围前进。显示多天时使用 `pageBehavior="single"` 可每次移动一天。
 
 <Demo name="calendar/DayViewZh" />
 
@@ -81,13 +89,19 @@ export default () => (
 
 ### 聚焦值
 
+使用 `focusedValue` 与 `onFocusChange` 以编程方式控制聚焦日期。
+
 <Demo name="calendar/FocusedValueZh" />
 
 ### 单元格标记
 
+可自定义 `Calendar.Cell` 子节点，并使用 `Calendar.CellIndicator` 显示事件等元数据。
+
 <Demo name="calendar/WithIndicatorsZh" />
 
 ### 自定义导航图标
+
+向 `Calendar.NavButton` 传入子节点以替换默认 chevron 图标。
 
 <Demo name="calendar/CustomIconsZh" />
 
@@ -102,6 +116,10 @@ export default () => (
 <Demo name="calendar/BookingCalendarZh" />
 
 ### 国际化日历
+
+默认情况下，Calendar 使用用户 locale 的历法系统显示日期。可用 `I18nProvider` 包裹 Calendar 并设置 [Unicode 历法 locale 扩展](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/calendar#adding_a_calendar_in_the_locale_string) 来覆盖。
+
+以下示例展示印度历法系统：
 
 <Demo name="calendar/InternationalCalendarZh" />
 

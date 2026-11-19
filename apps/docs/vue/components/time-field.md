@@ -30,6 +30,8 @@ export default () => (
 
 ### With Icons
 
+Add prefix or suffix icons to enhance the time field.
+
 The clock and chevron are Gravity UI paths (MIT), inlined in the docs.
 
 <Demo name="time-field/WithPrefixIcon" />
@@ -39,6 +41,8 @@ The clock and chevron are Gravity UI paths (MIT), inlined in the docs.
 <Demo name="time-field/WithPrefixAndSuffix" />
 
 ### On Surface
+
+When used inside a [Surface](https://heroui.com/docs/react/components/surface) component, use `variant="secondary"` on TimeField.Group to apply the lower emphasis variant suitable for surface backgrounds.
 
 <Demo name="time-field/OnSurface" />
 
@@ -60,6 +64,8 @@ The clock and chevron are Gravity UI paths (MIT), inlined in the docs.
 
 ### Validation
 
+Use `isInvalid` together with `FieldError` to surface validation messages.
+
 <Demo name="time-field/Invalid" />
 
 ### Seconds
@@ -68,13 +74,19 @@ The clock and chevron are Gravity UI paths (MIT), inlined in the docs.
 
 ### Controlled
 
+Control the value to synchronize with other components or state management.
+
 <Demo name="time-field/Controlled" />
 
 ### Form Example
 
+Complete form example with validation and submission handling.
+
 <Demo name="time-field/FormExample" />
 
 ### With Validation
+
+TimeField supports validation with `minValue`, `maxValue`, and custom validation logic.
 
 <Demo name="time-field/WithValidation" />
 

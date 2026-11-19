@@ -61,17 +61,25 @@ The default anatomy does not include a year picker. Compose `YearPickerTrigger` 
 
 ### Unavailable Dates
 
+Use `isDateUnavailable` to block dates such as weekends, holidays, or booked slots.
+
 <Demo name="calendar/UnavailableDates" />
 
 ### Weeks in Month
+
+Set `weeksInMonth` to a fixed value (for example, `6`) to keep the grid height stable when navigating between months. Use with care in non-Gregorian locales, similar to `firstDayOfWeek`.
 
 <Demo name="calendar/WeeksInMonth" />
 
 ### Week View
 
+Set `visibleDuration={{ weeks: n }}` to show one or more weeks at a time. Navigation advances by the visible week range. Use `pageBehavior="single"` to move one week at a time when showing multiple weeks.
+
 <Demo name="calendar/WeekView" />
 
 ### Day View
+
+Set `visibleDuration={{ days: n }}` to show a rolling window of consecutive days. Navigation advances by the visible day range. Use `pageBehavior="single"` to move one day at a time when showing multiple days.
 
 <Demo name="calendar/DayView" />
 
@@ -81,13 +89,19 @@ The default anatomy does not include a year picker. Compose `YearPickerTrigger` 
 
 ### Focused Value
 
+Programmatically control which date is focused using `focusedValue` and `onFocusChange`.
+
 <Demo name="calendar/FocusedValue" />
 
 ### Cell Indicators
 
+You can customize `Calendar.Cell` children and use `Calendar.CellIndicator` to display metadata like events.
+
 <Demo name="calendar/WithIndicators" />
 
 ### Custom Navigation Icons
+
+Pass children to `Calendar.NavButton` to replace the default chevron icons.
 
 <Demo name="calendar/CustomIcons" />
 
@@ -102,6 +116,10 @@ Use `visible-duration="{ months: 2 }"` and a second `Calendar.Grid` with `offset
 <Demo name="calendar/BookingCalendar" />
 
 ### International Calendars
+
+By default, Calendar displays dates using the calendar system for the user's locale. You can override this by wrapping your Calendar with `I18nProvider` and setting the [Unicode calendar locale extension](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/calendar#adding_a_calendar_in_the_locale_string).
+
+The example below shows the Indian calendar system:
 
 <Demo name="calendar/InternationalCalendar" />
 

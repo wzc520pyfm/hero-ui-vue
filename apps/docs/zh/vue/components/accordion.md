@@ -49,7 +49,7 @@ export default () => (
 
 ## 示例
 
-### Surface
+### 表面样式
 
 <Demo name="accordion/SurfaceZh" />
 
@@ -65,7 +65,7 @@ export default () => (
 
 <Demo name="accordion/DisabledZh" />
 
-### 受控
+### 受控组件
 
 官方受控示例同样使用 `useDisclosureGroupNavigation` 做上一项 / 下一项控制。
 
@@ -81,7 +81,7 @@ export default () => (
 
 <Demo name="accordion/RenderFunctionZh" />
 
-### FAQ 布局
+### 常见问题布局
 
 <Demo name="accordion/FAQZh" />
 

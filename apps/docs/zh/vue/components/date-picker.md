@@ -74,6 +74,8 @@ export default () => (
 
 ### 自定义指示器
 
+未提供 children 时，`DatePicker.TriggerIndicator` 渲染默认 `IconCalendar`。传入 children 可替换。
+
 箭头是 Gravity UI 路径（MIT），内联在文档里。
 
 <Demo name="date-picker/WithCustomIndicatorZh" />
@@ -85,6 +87,10 @@ export default () => (
 <Demo name="date-picker/RenderFunctionZh" />
 
 ### 国际化日历
+
+默认情况下，DatePicker 使用用户 locale 的日历系统显示日期。可用 `I18nProvider` 包裹并设置 [Unicode 日历 locale 扩展](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/calendar#adding_a_calendar_in_the_locale_string) 覆盖。
+
+以下示例展示印度日历系统：
 
 <Demo name="date-picker/InternationalCalendarZh" />
 

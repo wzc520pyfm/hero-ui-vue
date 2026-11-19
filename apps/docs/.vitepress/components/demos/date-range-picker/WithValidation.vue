@@ -27,7 +27,7 @@ function onChange(next: DateRange | null) {
         <DateRangePicker.Trigger><DateRangePicker.TriggerIndicator /></DateRangePicker.Trigger>
       </DateField.Suffix>
     </DateField.Group>
-    <FieldError>Please choose a valid range in the future.</FieldError>
+    <FieldError>Select a valid range starting today or later.</FieldError>
     <DateRangePicker.Popover>
       <RangeCalendar aria-label="Booking period">
           <RangeCalendar.Header>

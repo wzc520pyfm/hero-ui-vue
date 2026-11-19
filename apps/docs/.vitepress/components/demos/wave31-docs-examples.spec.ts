@@ -28,6 +28,7 @@ import DateFieldRender from "./date-field/RenderFunction.vue";
 import DateFieldRenderZh from "./date-field/RenderFunctionZh.vue";
 import DatePickerRender from "./date-picker/RenderFunction.vue";
 import TagRender from "./tag-group/RenderFunction.vue";
+import TagRenderZh from "./tag-group/RenderFunctionZh.vue";
 import TagSizes from "./tag-group/Sizes.vue";
 import TimeRender from "./time-field/RenderFunction.vue";
 import TimeValidation from "./time-field/WithValidation.vue";
@@ -75,6 +76,20 @@ describe("wave 31 docs examples", () => {
   it("ports tag, time, and picker examples the public API can express", () => {
     expect(mount(TagSizes).text()).toContain("Small");
     expect(mount(TagRender).get("[data-slot='tag-group']").attributes("data-custom")).toBe("foo");
+    const tagZh = mount(TagRenderZh);
+    expect(tagZh.text()).toContain("资讯");
+    expect(tagZh.text()).toContain("旅行");
+    expect(tagZh.text()).toContain("游戏");
+    expect(tagZh.text()).toContain("购物");
+    expect(tagZh.text()).not.toContain("News");
+    const rangeValidation = readFileSync(
+      join(import.meta.dirname, "date-range-picker/WithValidation.vue"),
+      "utf8",
+    );
+    const rangeForm = readFileSync(join(import.meta.dirname, "date-range-picker/FormExample.vue"), "utf8");
+    expect(rangeValidation).toContain("Select a valid range starting today or later.");
+    expect(rangeValidation).not.toContain("Please choose a valid range in the future.");
+    expect(rangeForm).toContain("Please choose a valid range in the future.");
     expect(mount(TimeRender).get("[data-slot='time-field']").attributes("data-custom")).toBe("foo");
     expect(mount(TimeValidation).text()).toContain("Enter a time between 9:00 AM and 5:00 PM");
     expect(mount(DatePickerRender).get("[data-custom='date-picker-trigger']").element.tagName).toBe("BUTTON");
@@ -112,5 +127,15 @@ describe("wave 31 docs examples", () => {
     expect(css).toContain('font-family: "Inter Fallback"');
     expect(css).toContain("size-adjust: 107.12%");
     expect(css).toContain("size-adjust: 134.59%");
+    const calendar = readFileSync(join(docsRoot, "vue/components/calendar.md"), "utf8");
+    const calendarZh = readFileSync(join(docsRoot, "zh/vue/components/calendar.md"), "utf8");
+    expect(calendar).toContain("Set `weeksInMonth` to a fixed value");
+    expect(calendar).toContain("The example below shows the Indian calendar system:");
+    expect(calendarZh).toContain("将 `weeksInMonth` 设为固定值");
+    expect(calendarZh).toContain("以下示例展示印度历法系统：");
+    const accordionZh = readFileSync(join(docsRoot, "zh/vue/components/accordion.md"), "utf8");
+    expect(accordionZh).toContain("### 表面样式");
+    expect(accordionZh).toContain("### 受控组件");
+    expect(accordionZh).toContain("### 常见问题布局");
   });
 });

@@ -121,6 +121,7 @@ Official examples that use `@gravity-ui/icons` or `@iconify/react` are rewritten
 | `id` | `string \| number` | - | Item key when used inside `DisclosureGroup` |
 | `class` | `string` | - | Additional CSS classes |
 | `as` | `string \| object` | `"div"` | Host element |
+| default slot | `VNode` | - | Content to render |
 
 Emits: `update:isExpanded`, `expanded-change`.
 
@@ -138,6 +139,7 @@ Emits: `update:isExpanded`, `expanded-change`.
 | `isDisabled` | `boolean` | - | Whether the trigger is disabled |
 | `class` | `string` | - | Additional CSS classes |
 | `@press` | `(e: PressEvent) => void` | - | Additional press handler |
+| default slot | `VNode` | - | Trigger content |
 
 ### Disclosure.Content
 
@@ -145,6 +147,7 @@ Emits: `update:isExpanded`, `expanded-change`.
 | --- | --- | --- | --- |
 | `class` | `string` | - | Additional CSS classes |
 | `as` | `string \| object` | `"div"` | Host element |
+| default slot | `VNode` | - | Content to show/hide |
 
 ### Disclosure.Body
 
@@ -157,7 +160,7 @@ Emits: `update:isExpanded`, `expanded-change`.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `class` | `string` | - | Additional CSS classes |
-| default slot | `VNode` | chevron | Custom indicator icon |
+| default slot | `VNode` | chevron | Custom indicator icon. It receives `data-expanded` and the official rotation styles |
 
 ### Render / slot props
 

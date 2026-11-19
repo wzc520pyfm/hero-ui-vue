@@ -121,6 +121,7 @@ Disclosure 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | `id` | `string \| number` | - | 在 `DisclosureGroup` 中作为 item key |
 | `class` | `string` | - | 附加 CSS 类 |
 | `as` | `string \| object` | `"div"` | 宿主元素 |
+| 默认插槽 | `VNode` | - | 要渲染的内容 |
 
 事件：`update:isExpanded`、`expanded-change`。
 
@@ -138,10 +139,28 @@ Disclosure 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | `isDisabled` | `boolean` | - | 是否禁用触发器 |
 | `class` | `string` | - | 附加 CSS 类 |
 | `@press` | `(e: PressEvent) => void` | - | 额外的按压处理 |
+| 默认插槽 | `VNode` | - | 触发器内容 |
 
-### Disclosure.Content / Body / Indicator
+### Disclosure.Content
 
-`Content` 与 `Body` 接受 `class`。`Indicator` 可通过默认插槽传入自定义图标（会带上 `data-expanded` 与官方旋转样式）。
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 附加 CSS 类 |
+| `as` | `string \| object` | `"div"` | 宿主元素 |
+| 默认插槽 | `VNode` | - | 显示/隐藏的内容 |
+
+### Disclosure.Body
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 附加 CSS 类 |
+
+### Disclosure.Indicator
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 附加 CSS 类 |
+| 默认插槽 | `VNode` | chevron | 自定义指示器图标。会带上 `data-expanded` 与官方旋转样式 |
 
 ### 插槽参数
 

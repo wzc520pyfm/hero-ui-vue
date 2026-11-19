@@ -118,23 +118,51 @@ Popover 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-in
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `children` | 插槽 | - | 触发器与内容 |
-| `isOpen` / `defaultOpen` | `boolean` | - / `false` | 打开状态（`v-model:is-open`） |
+| `children` | 插槽 | - | 触发器与内容元素 |
+| `isOpen` | `boolean` | - | 控制 Popover 是否可见（受控，`v-model:is-open`） |
+| `defaultOpen` | `boolean` | `false` | 初始打开状态（非受控） |
+| `@open-change` | `(isOpen: boolean) => void` | - | 打开状态变化时调用 |
 | `state` | `UseOverlayStateReturn` | - | 共享浮层状态 |
 
 ### Popover.Content
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `placement` | `"top" \| "bottom" \| "left" \| "right"`（及变体） | `"bottom"` | 相对触发器的位置 |
-| `offset` | `number` | `8` | 与触发器的距离 |
+| `children` | 插槽 | - | 在 Popover 中展示的内容 |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"`（及变体） | `"bottom"` | Popover 的位置 |
+| `offset` | `number` | `8` | 与触发元素的距离 |
 | `shouldFlip` | `boolean` | `true` | 是否允许 Popover 改变方向以适配空间 |
 | `portalContainer` | `HTMLElement` | - | 自定义传送门容器 |
-| `class` | `string` | - | CSS 类名 |
+| `class` | `string` | - | 额外的 CSS 类名 |
 
-### Popover.Dialog / Popover.Trigger / Popover.Arrow / Popover.Heading
+`isOpen`、`defaultOpen` 与 `@open-change` 也可以写在 Content 上。
 
-这些部件接受 `class` 和默认插槽。Arrow 在没有子节点时渲染官方路径。
+### Popover.Dialog
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 对话框内容 |
+| `class` | `string` | - | 额外的 CSS 类名 |
+
+### Popover.Trigger
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 触发 Popover 的元素 |
+| `class` | `string` | - | 额外的 CSS 类名 |
+
+### Popover.Arrow
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 自定义箭头元素 |
+| `class` | `string` | - | 额外的 CSS 类名 |
+
+没有子节点时，Arrow 渲染官方路径。
+
+### Popover.Heading
+
+Heading 接受 `class` 和默认插槽。
 
 ## 相关组件
 

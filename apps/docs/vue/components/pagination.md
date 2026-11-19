@@ -161,10 +161,28 @@ Official Iconify custom-icon examples are rewritten with docs demo icons. Anatom
 | --- | --- | --- | --- |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | Size of the pagination items |
 | `class` | `string` | - | Additional CSS classes |
+| default slot | `VNode` | - | Pagination parts (Summary, Content) |
 
-### Pagination.Summary / Content / Item
+### Pagination.Summary
 
-These parts accept `class` and the default slot.
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | Additional CSS classes |
+| default slot | `VNode` | - | Summary content (e.g., "Showing 1-10 of 120") |
+
+### Pagination.Content
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | Additional CSS classes |
+| default slot | `VNode` | - | Pagination items |
+
+### Pagination.Item
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | Additional CSS classes |
+| default slot | `VNode` | - | Item content (Link, Previous, Next, or Ellipsis) |
 
 ### Pagination.Link
 
@@ -174,6 +192,7 @@ These parts accept `class` and the default slot.
 | `isDisabled` | `boolean` | `false` | Whether the link is disabled |
 | `@press` | `(e: PressEvent) => void` | - | Press handler |
 | `class` | `string` | - | Additional CSS classes |
+| default slot | `VNode` | - | Page number content |
 
 ### Pagination.Previous / Pagination.Next
 
@@ -182,13 +201,14 @@ These parts accept `class` and the default slot.
 | `isDisabled` | `boolean` | `false` | Whether the button is disabled |
 | `@press` | `(e: PressEvent) => void` | - | Press handler |
 | `class` | `string` | - | Additional CSS classes |
+| default slot | `VNode` | - | Button content (compose with PreviousIcon/NextIcon) |
 
 ### Pagination.PreviousIcon / Pagination.NextIcon
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `class` | `string` | - | Additional CSS classes |
-| default slot | `VNode` | default chevron | Custom icon that replaces the default chevron |
+| default slot | `VNode` | Default chevron SVG | Custom icon to replace the default chevron |
 
 ### Pagination.Ellipsis
 

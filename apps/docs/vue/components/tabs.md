@@ -197,7 +197,7 @@ Emits: `update:selectedKey`, `selection-change`.
 
 ### Tabs.Separator / Tabs.Indicator / Tabs.Panel / Tabs.ListContainer
 
-`Separator` and `Indicator` accept `class`. `Panel` requires an `id` matching its tab. `ListContainer` enables overflow scrolling (ScrollShadow + chevrons); without it, `Tabs.List` is a plain tab list.
+`Separator` and `Indicator` accept `class`. `Panel` `id` is the panel identifier matching the tab id. `ListContainer` enables overflow scrolling (ScrollShadow + chevrons); without it, `Tabs.List` is a plain tab list.
 
 Keyboard: Left/Right (or Up/Down when vertical), Home, and End move selection and skip disabled tabs.
 

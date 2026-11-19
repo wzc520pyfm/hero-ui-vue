@@ -1,6 +1,6 @@
 ---
 title: Pagination 分页
-description: 可组合的页码链接、上一页 / 下一页按钮与省略号指示
+description: 分页导航：可组合的页码链接、上一页/下一页按钮与省略号指示器。
 ---
 
 ## 用法
@@ -26,6 +26,8 @@ description: 可组合的页码链接、上一页 / 下一页按钮与省略号�
 官方 Iconify 自定义图标示例已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
 
 ## 组件结构
+
+导入 Pagination 组件后，可通过点号访问各个子部分。
 
 ```tsx
 import { Pagination } from "@hero-ui-vue/vue";
@@ -88,7 +90,7 @@ export default () => (
 
 ### 自定义图标
 
-可通过向 `PreviousIcon` 与 `NextIcon` 传入自定义子节点来替换默认箭头。
+可通过向 `PreviousIcon` 与 `NextIcon` 传入自定义子元素来替换默认 chevron 图标。
 
 <Demo name="pagination/CustomIconsZh" />
 
@@ -100,8 +102,7 @@ export default () => (
 
 ### 全局 CSS
 
-可使用 `@layer components` 指令自定义 Pagination 组件类。
-[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
 
 ```css
 @layer components {
@@ -161,10 +162,28 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | --- | --- | --- | --- |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | 分页控件的尺寸 |
 | `class` | `string` | - | 额外的 CSS 类 |
+| 默认插槽 | `VNode` | - | 分页部件（Summary、Content 等） |
 
-### Pagination.Summary / Content / Item
+### Pagination.Summary
 
-这些部件接受 `class` 和默认插槽。
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 CSS 类 |
+| 默认插槽 | `VNode` | - | 摘要内容（例如 "Showing 1-10 of 120"） |
+
+### Pagination.Content
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 CSS 类 |
+| 默认插槽 | `VNode` | - | 分页项 |
+
+### Pagination.Item
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 CSS 类 |
+| 默认插槽 | `VNode` | - | 项内容（Link、Previous、Next 或 Ellipsis） |
 
 ### Pagination.Link
 
@@ -174,6 +193,7 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | `isDisabled` | `boolean` | `false` | 是否禁用链接 |
 | `@press` | `(e: PressEvent) => void` | - | 按下事件处理函数 |
 | `class` | `string` | - | 额外的 CSS 类 |
+| 默认插槽 | `VNode` | - | 页码内容 |
 
 ### Pagination.Previous / Pagination.Next
 
@@ -182,13 +202,14 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | `isDisabled` | `boolean` | `false` | 是否禁用按钮 |
 | `@press` | `(e: PressEvent) => void` | - | 按下事件处理函数 |
 | `class` | `string` | - | 额外的 CSS 类 |
+| 默认插槽 | `VNode` | - | 按钮内容（可与 PreviousIcon/NextIcon 组合） |
 
 ### Pagination.PreviousIcon / Pagination.NextIcon
 
 | Prop | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
 | `class` | `string` | - | 额外的 CSS 类 |
-| 默认插槽 | `VNode` | 默认 chevron | 用于替换默认 chevron 的自定义图标 |
+| 默认插槽 | `VNode` | Default chevron SVG | 用于替换默认 chevron 的自定义图标 |
 
 ### Pagination.Ellipsis
 

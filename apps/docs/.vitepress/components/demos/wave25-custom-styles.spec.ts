@@ -20,6 +20,7 @@ import SpinnerStyles from "./spinner/CustomStyles.vue";
 import SurfaceStyles from "./surface/CustomStyles.vue";
 import SurfaceStylesZh from "./surface/CustomStylesZh.vue";
 import TextAreaStyles from "./textarea/CustomStyles.vue";
+import TextAreaStylesZh from "./textarea/CustomStylesZh.vue";
 import ToggleStyles from "./toggle-button/CustomStyles.vue";
 import ToggleStylesZh from "./toggle-button/CustomStylesZh.vue";
 
@@ -78,8 +79,14 @@ describe("wave 25 custom-style demos", () => {
     expect(mount(SurfaceStylesZh).text()).toContain("账单概览");
 
     const notes = mount(TextAreaStyles);
+    expect(notes.get("textarea").attributes("aria-label")).toBe("Notes");
     expect(notes.get("textarea").attributes("placeholder")).toBe("Add a note...");
     expect(notes.get("textarea").classes()).toContain("rounded-xl");
+
+    const notesZh = mount(TextAreaStylesZh);
+    expect(notesZh.get("textarea").attributes("aria-label")).toBe("备注");
+    expect(notesZh.get("textarea").attributes("placeholder")).toBe("添加备注…");
+    expect(notesZh.get("textarea").classes()).toContain("rounded-xl");
 
     expect(mount(ToggleStyles).text()).toContain("Save article");
     expect(mount(ToggleStylesZh).text()).toContain("收藏文章");

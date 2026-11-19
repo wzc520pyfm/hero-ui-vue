@@ -44,7 +44,7 @@ TextArea 组件支持两种视觉变体：
 
 ### Tailwind CSS
 
-<Demo name="textarea/CustomStyles" />
+<Demo name="textarea/CustomStylesZh" />
 
 ### 全局 CSS
 

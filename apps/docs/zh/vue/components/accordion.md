@@ -122,21 +122,21 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/accordion.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
-- `.accordion` - 基础手风琴容器
-- `.accordion__body` - 内容区内层
+- `.accordion` - Accordion 根容器
+- `.accordion__body` - 正文容器
 - `.accordion__heading` - 标题包裹层
 - `.accordion__indicator` - 展开/收起指示图标
-- `.accordion__item` - 单个手风琴项
+- `.accordion__item` - 单个 Accordion 项
 - `.accordion__panel` - 可折叠面板容器
 - `.accordion__trigger` - 可点击的触发按钮
 
-#### 变体类
+#### 变体类 [!toc]
 
 - `.accordion--surface` - Surface 变体（背景与圆角）
 
-#### 状态类
+#### 状态类 [!toc]
 
 - `.accordion__trigger[aria-expanded="true"]` - 展开状态
 - `.accordion__panel[aria-hidden="false"]` - 面板可见状态
@@ -144,10 +144,12 @@ Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 
 ### 交互状态
 
-- Hover：触发器上的 `:hover`
-- Focus：`:focus-visible` 或 `[data-focus-visible="true"]`
-- Disabled：`:disabled` 或 `[aria-disabled="true"]`
-- Expanded：触发器上的 `[aria-expanded="true"]`
+该组件同时支持 CSS 伪类与 data 属性：
+
+- **悬停**：触发器上 `:hover` 或 `[data-hovered="true"]`
+- **聚焦**：触发器上 `:focus-visible` 或 `[data-focus-visible="true"]`
+- **禁用**：触发器上 `:disabled` 或 `[aria-disabled="true"]`
+- **展开**：触发器上 `[aria-expanded="true"]`
 
 ## API 参考
 
@@ -160,7 +162,7 @@ Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 | `expandedKeys` | `Iterable` | - | 受控展开 keys（`v-model:expanded-keys`） |
 | `isDisabled` | `boolean` | `false` | 是否禁用整个手风琴 |
 | `variant` | `"default" \| "surface"` | `"default"` | 视觉变体 |
-| `hideSeparator` | `boolean` | `false` | 隐藏项之间的分隔线 |
+| `hideSeparator` | `boolean` | `false` | 是否隐藏 Accordion 项之间的分隔线 |
 | `class` | `string` | - | 附加 CSS 类 |
 
 事件：`update:expandedKeys`、`expanded-change`。

@@ -132,7 +132,7 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 - `.pagination` - 根导航容器（flex 布局）
 - `.pagination__summary` - 左侧信息文本容器
 - `.pagination__content` - 分页项容器
-- `.pagination__item` - 单项包裹层
+- `.pagination__item` - 单个分页项包裹层
 - `.pagination__link` - 页码按钮（ghost 按钮样式）
 - `.pagination__link--nav` - 导航按钮修饰符（Previous/Next）
 - `.pagination__ellipsis` - 省略号指示器
@@ -159,7 +159,7 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 
 | Prop | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | 分页项尺寸 |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | 分页控件的尺寸 |
 | `class` | `string` | - | 附加 CSS 类 |
 
 ### Pagination.Link

@@ -128,12 +128,12 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 ### 交互状态
 
-该组件同时支持 CSS 伪类与 data 属性：
+组件同时支持 CSS 伪类与 data 属性：
 
-- 悬停：列表项上 `:hover` 或 `[data-hovered="true"]`
-- 聚焦：列表项上 `:focus-visible` 或 `[data-focus-visible="true"]`
-- 已选中：列表项上 `[data-selected="true"]`
-- 禁用：列表项上 `:disabled` 或 `[data-disabled="true"]`
+- **悬停**：列表项上 `:hover` 或 `[data-hovered="true"]`
+- **聚焦**：列表项上 `:focus-visible` 或 `[data-focus-visible="true"]`
+- **已选中**：列表项上 `[data-selected="true"]`
+- **禁用**：列表项上 `:disabled` 或 `[data-disabled="true"]`
 
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/list-box)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
@@ -171,10 +171,10 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 | --- | --- | --- | --- |
 | `selectionMode` | `"none" \| "single" \| "multiple"` | `"single"` | 选择模式 |
 | `selectedKeys` / `defaultSelectedKeys` | `"all" \| Set<Key>` | - | 选中项（`v-model:selected-keys`） |
-| `disabledKeys` | `Iterable<Key>` | - | 不可选的 key |
+| `disabledKeys` | `Iterable<Key>` | - | 禁用项的 key。 |
 | `items` | `readonly unknown[]` | - | 集合。默认插槽收到 `{ item, index }` |
 | `variant` | `"default" \| "danger"` | `"default"` | 视觉变体 |
-| `class` | `string` | - | CSS 类 |
+| `class` | `string` | - | 额外的 Tailwind CSS 类。 |
 | `as` | `string \| Component` | `"div"` | 根元素。React `render` 的 Vue 对应 |
 
 `@action` 收到列表项 key。`@selection-change` 收到下一次选择。

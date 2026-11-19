@@ -90,25 +90,27 @@ export default () => (
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
-Popover 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/popover.css)）：
+Popover 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/popover.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
-- `.popover` - 弹出框容器
+- `.popover` - Popover 根容器样式
 - `.popover__dialog` - 对话框内容包裹层
-- `.popover__heading` - 标题样式
-- `.popover__trigger` - 触发器样式
+- `.popover__heading` - 标题文本样式
+- `.popover__trigger` - 触发元素样式
 
 ### 交互状态
 
-- 进入：`[data-entering]`
-- 退出：`[data-exiting]`
-- 位置：`[data-placement="*"]`
-- 聚焦：`:focus-visible` 或 `[data-focus-visible="true"]`
+组件支持以下动画相关状态：
+
+- **进入**：`[data-entering]` — Popover 出现过程中应用
+- **离开**：`[data-exiting]` — Popover 消失过程中应用
+- **位置**：`[data-placement="*"]` — 根据 Popover 位置应用
+- **焦点**：`:focus-visible` 或 `[data-focus-visible="true"]`
 
 ## API 参考
 
@@ -126,7 +128,7 @@ Popover 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/h
 | --- | --- | --- | --- |
 | `placement` | `"top" \| "bottom" \| "left" \| "right"`（及变体） | `"bottom"` | 相对触发器的位置 |
 | `offset` | `number` | `8` | 与触发器的距离 |
-| `shouldFlip` | `boolean` | `true` | 空间不足时翻转 |
+| `shouldFlip` | `boolean` | `true` | 是否允许 Popover 改变方向以适配空间 |
 | `portalContainer` | `HTMLElement` | - | 自定义传送门容器 |
 | `class` | `string` | - | CSS 类名 |
 

@@ -254,7 +254,7 @@ React 的 `render` 对应 `as`（默认 `"div"`）加上透传属性。`Select.V
 | `class` | `string`                                | -                 | 额外的 CSS 类。                                   |
 | `default slot` | `ReactNode \| RenderFunction`           | -                 | Select 内容或渲染函数。                           |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SelectRenderProps>` | - | 使用自定义渲染函数覆盖默认 DOM 元素。|
-| `name` | `string` | - | 表单字段名 |
+| `name` | `string` | - | 输入框名称，用于提交 HTML 表单。 |
 
 ### Select.Trigger
 | Prop        | 类型                          | 默认值 | 描述                        |

@@ -147,7 +147,7 @@ ColorField 继承 React Aria [ColorField](https://react-aria.adobe.com/ColorFiel
 | `class` | `string \| (values: ColorFieldRenderProps) => string` | - | CSS 类，支持 render props |
 | `fullWidth` | `boolean` | `false` | 是否占满容器宽度 |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorFieldRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
-| `name` | `string` | - | 表单字段名 |
+| `name` | `string` | - | HTML 表单提交时 input 元素的名称 |
 
 #### Value Props
 

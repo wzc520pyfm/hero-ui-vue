@@ -184,46 +184,46 @@ export default () => (
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法，以便组件变体和状态可复用、易定制。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
-Table 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/table.css)）：
+Table 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/table.css)）：
 
 #### 基础类 [!toc]
-- `.table-root` - 根容器（不用 `.table`，因为 `table` 是 Tailwind 的 `display: table` 工具类）
+- `.table-root` - 根容器（命名为 `table-root` 而非 `table`，因为 `table` 是 Tailwind CSS 内置的 `display: table` 工具类）
 - `.table__scroll-container` - 横向滚动包裹层与自定义滚动条
 - `.table__content` - `<table>` 元素
-- `.table__header` - 表头（`<thead>`）
+- `.table__header` - 表头行（`<thead>`）
 - `.table__column` - 列表头单元格（`<th>`）
 - `.table__body` - 表体（`<tbody>`）
 - `.table__row` - 行（`<tr>`）
 - `.table__cell` - 数据单元格（`<td>`）
-- `.table__footer` - 页脚容器（在 table 元素之外）
+- `.table__footer` - 表底容器（位于 table 外部）
 
 #### 进阶类 [!toc]
-- `.table__column-resizer` - 列宽拖动手柄
+- `.table__column-resizer` - 列宽拖拽手柄
 - `.table__resizable-container` - 启用列宽调整的包裹层
-- `.table__load-more` - 无限滚动哨兵行
-- `.table__load-more-content` - 加载指示器容器
-- `.table__sortable-column-header` - 可排序列表头包裹层
-- `.table__sortable-column-indicator` - 排序 chevron（`data-direction`）
+- `.table__load-more` - 无限滚动的哨兵行
+- `.table__load-more-content` - 加载指示器的样式容器
+- `.table__sortable-column-header` - 可排序列标签与指示器的包裹层
+- `.table__sortable-column-indicator` - 排序方向 chevron（通过 `[data-direction="descending"]` 翻转）
 
 #### 变体类 [!toc]
-- `.table-root--primary` - 灰色背景、卡片式表体（默认）
+- `.table-root--primary` - 灰色背景容器与卡片式表体（默认）
 - `.table-root--secondary` - 无背景，独立圆角表头
 
 ### 交互状态
 
-Table 同时支持 CSS 伪类和 data 属性：
+Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制：
 
-- **悬停**：`:hover` 或 `[data-hovered="true"]`
-- **选中**：`[data-selected="true"]`
-- **焦点**：`:focus-visible` 或 `[data-focus-visible="true"]`
-- **禁用**：`:disabled` 或 `[aria-disabled="true"]`
-- **可排序**：`[data-allows-sorting="true"]`
-- **拖拽**：`[data-dragging="true"]`
-- **放置目标**：`[data-drop-target="true"]`
+- **悬停**：`:hover` 或 `[data-hovered="true"]`（行背景变化）
+- **已选中**：`[data-selected="true"]`（行高亮）
+- **聚焦**：`:focus-visible` 或 `[data-focus-visible="true"]`（行、列与单元格的内嵌焦点环）
+- **禁用**：`:disabled` 或 `[aria-disabled="true"]`（降低透明度）
+- **可排序**：`[data-allows-sorting="true"]`（列上的交互指针样式）
+- **拖动中**：`[data-dragging="true"]`（降低透明度）
+- **放置目标**：`[data-drop-target="true"]`（强调色背景）
 
 ## API 参考
 
@@ -319,7 +319,7 @@ Table 同时支持 CSS 伪类和 data 属性：
 |------|------|---------|------|
 | `sortDirection` | `"ascending" \| "descending"` | - | 当前排序方向。请从 `Table.Column` 的作用域插槽中透传。 |
 | `showIndicator` | `boolean` | `true` | 当存在排序方向时是否渲染指示器图标。 |
-| `class` | `string` | - | 额外 CSS 类 |
+| `class` | `string` | - | 包裹元素的额外 CSS 类。 |
 
 自定义指示器可通过 `#indicator` 插槽提供。
 

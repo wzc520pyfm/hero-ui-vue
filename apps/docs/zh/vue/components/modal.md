@@ -136,44 +136,46 @@ export default () => (
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法，以便变体与状态可复用、易于自定义。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
-Modal 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/modal.css)）：
+Modal 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/modal.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
-- `.modal__trigger` - 打开模态框的触发器
-- `.modal__backdrop` - 对话框后的遮罩
-- `.modal__container` - 带位置支持的定位容器
-- `.modal__dialog` - 对话框内容容器
-- `.modal__header` - 标题与图标的头部
-- `.modal__body` - 主体内容
-- `.modal__footer` - 操作区
-- `.modal__close-trigger` - 关闭按钮
+- `.modal__trigger` — 打开 Modal 的触发元素
+- `.modal__backdrop` — Modal 背后的遮罩层
+- `.modal__container` — 支持 placement 的定位包裹层
+- `.modal__dialog` — Modal 内容容器
+- `.modal__header` — 标题与图标区域
+- `.modal__body` — 主内容区域
+- `.modal__footer` — 操作区域
+- `.modal__close-trigger` — 关闭按钮元素
 
-#### 遮罩变体
+#### 遮罩变体 [!toc]
 
-- `.modal__backdrop--opaque` - 不透明遮罩（默认）
-- `.modal__backdrop--blur` - 模糊玻璃遮罩
-- `.modal__backdrop--transparent` - 透明遮罩
+- `.modal__backdrop--opaque` — 不透明有色遮罩（默认）
+- `.modal__backdrop--blur` — 带玻璃效果的模糊遮罩
+- `.modal__backdrop--transparent` — 透明遮罩（无叠加层）
 
-#### 滚动变体
+#### 滚动变体 [!toc]
 
-- `.modal__container--scroll-outside` - 整个模态框滚动
-- `.modal__dialog--scroll-inside` - 限制高度，仅主体滚动
-- `.modal__body--scroll-inside` - 仅主体可滚动
-- `.modal__body--scroll-outside` - 允许整页滚动
+- `.modal__container--scroll-outside` — 允许整个 Modal 滚动
+- `.modal__dialog--scroll-inside` — 限制 Modal 高度，由 body 区域滚动
+- `.modal__body--scroll-inside` — 仅 body 区域可滚动
+- `.modal__body--scroll-outside` — 允许整页滚动
 
 ### 交互状态
 
-- 聚焦：触发器、对话框和关闭按钮上的 `:focus-visible` 或 `[data-focus-visible="true"]`
-- 悬停：关闭按钮上的 `:hover` 或 `[data-hovered="true"]`
-- 按下：关闭按钮上的 `:active` 或 `[data-pressed="true"]`
-- 进入：`[data-entering]`
-- 退出：`[data-exiting]`
-- 位置：`[data-placement="*"]`
+组件支持以下交互状态：
+
+- **焦点**：`:focus-visible` 或 `[data-focus-visible="true"]` — 应用于触发器、对话框与关闭按钮
+- **悬停**：`:hover` 或 `[data-hovered="true"]` — 应用于关闭按钮悬停
+- **按下**：`:active` 或 `[data-pressed="true"]` — 应用于关闭按钮按下
+- **进入**：`[data-entering]` — Modal 打开动画期间
+- **离开**：`[data-exiting]` — Modal 关闭动画期间
+- **位置**：`[data-placement="*"]` — 基于 Modal 位置（auto、top、center、bottom）
 
 ## API 参考
 

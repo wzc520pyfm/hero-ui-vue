@@ -258,7 +258,7 @@ Autocomplete 组件使用以下 CSS 类（[查看源码样式](https://github.co
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体。`primary` 为默认带阴影样式；`secondary` 为低强调无阴影，适用于 Surface 内 |
 | `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `ReactNode \| RenderFunction` | - | 内容或 render 函数 |
-| `name` | `string` | - | 表单字段名 |
+| `name` | `string` | - | 提交 HTML 表单时使用的名称 |
 
 ### Autocomplete.Trigger
 

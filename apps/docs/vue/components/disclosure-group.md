@@ -64,14 +64,16 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The DisclosureGroup component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/disclosure-group.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.disclosure-group` - Base container styles with layout containment
 
 ### Interactive States
 
-- Disabled: `:disabled` or `[aria-disabled="true"]` on the entire group
-- Expanded Management: Automatically manages expanded state on child Disclosure items
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Disabled**: `:disabled` or `[aria-disabled="true"]` on entire group
+- **Expanded Management**: Automatically manages `[data-expanded]` states on child Disclosure items
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/disclosure-group) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.

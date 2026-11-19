@@ -113,30 +113,55 @@ export default () => (
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
 
-Drawer 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/drawer.css)）：
+Drawer 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/drawer.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
-- `.drawer__trigger`、`.drawer__backdrop`、`.drawer__content`、`.drawer__dialog`
-- `.drawer__header`、`.drawer__heading`、`.drawer__body`、`.drawer__footer`
-- `.drawer__handle`、`.drawer__close-trigger`
+- `.drawer__trigger` - 打开抽屉的触发元素
+- `.drawer__backdrop` - 抽屉背后的遮罩层
+- `.drawer__content` - 抽屉面板的定位包裹层
+- `.drawer__dialog` - 抽屉面板本身
+- `.drawer__header` - 标题区域
+- `.drawer__heading` - 主标题文本
+- `.drawer__body` - 主可滚动内容区域
+- `.drawer__footer` - 操作按钮区域
+- `.drawer__handle` - 视觉拖拽手柄指示器
+- `.drawer__close-trigger` - 关闭按钮元素
 
-#### 遮罩变体
+#### 遮罩变体 [!toc]
 
-- `.drawer__backdrop--opaque`（默认）、`--blur`、`--transparent`
+- `.drawer__backdrop--opaque` - 不透明彩色遮罩（默认）
+- `.drawer__backdrop--blur` - 模糊遮罩，玻璃效果
+- `.drawer__backdrop--transparent` - 透明遮罩（无覆盖层）
 
-#### 位置变体
+#### 位置变体 [!toc]
 
-- `.drawer__content--bottom`（默认）、`--top`、`--left`、`--right`
-- `.drawer__dialog--bottom`、`--top`、`--left`、`--right`
+- `.drawer__content--bottom` - 从底部边缘滑入（默认）
+- `.drawer__content--top` - 从顶部边缘滑入
+- `.drawer__content--left` - 从左侧边缘滑入
+- `.drawer__content--right` - 从右侧边缘滑入
+
+#### 对话框变体 [!toc]
+
+- `.drawer__dialog--top` - 从顶部边缘滑入
+- `.drawer__dialog--bottom` - 从底部边缘滑入
+- `.drawer__dialog--left` - 从左侧边缘滑入
+- `.drawer__dialog--right` - 从右侧边缘滑入
 
 ### 交互状态
 
-聚焦、悬停、按下、`[data-entering]`、`[data-exiting]` 与 `[data-placement="*"]`。
+组件支持以下交互状态：
+
+- **Focus**：`:focus-visible` 或 `[data-focus-visible="true"]` - 应用于触发器与关闭按钮
+- **Hover**：`:hover` 或 `[data-hovered="true"]` - 悬停时应用于关闭按钮
+- **Active**：`:active` 或 `[data-pressed="true"]` - 按下时应用于触发器与关闭按钮
+- **Entering**：`[data-entering]` - 抽屉打开动画期间
+- **Exiting**：`[data-exiting]` - 抽屉关闭动画期间
+- **Placement**：`[data-placement="*"]` - 根据抽屉位置（top、bottom、left、right）应用
 
 ## API 参考
 

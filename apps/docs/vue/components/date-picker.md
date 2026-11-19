@@ -168,7 +168,7 @@ DatePicker inherits all props from React Aria [DatePicker](https://react-aria.ad
 | `maxValue` | `DateValue` | - | Maximum selectable date. |
 | `default slot` | `ReactNode \| (values: DatePickerRenderProps) => ReactNode` | - | Composed content or render function. |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, DatePickerRenderProps>` | - | Overrides the default DOM element with a custom render function.|
-| `name` | `string` | - | Form field name |
+| `name` | `string` | - | Name used for HTML form submission. |
 
 ### Composition Parts
 

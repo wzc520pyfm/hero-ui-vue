@@ -270,7 +270,7 @@ See the mapping table above for the root. `ComboBox.InputGroup`, `ComboBox.Trigg
 | `class` | `string` | - | Additional CSS classes |
 | `default slot` | `ReactNode \| RenderFunction` | - | ComboBox content or render function |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ComboBoxRenderProps>` | - | Overrides the default DOM element with a custom render function.|
-| `name` | `string` | - | Form field name |
+| `name` | `string` | - | The name of the input, used when submitting an HTML form |
 
 ### ComboBox.InputGroup
 

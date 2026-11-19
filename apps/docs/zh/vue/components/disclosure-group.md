@@ -63,6 +63,8 @@ export default () => (
 @layer components {
   .disclosure-group {
     @apply w-full;
+
+    /* Performance optimization */
     contain: layout style;
   }
 }
@@ -76,14 +78,16 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 DisclosureGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/disclosure-group.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
-- `.disclosure-group` - 带布局 containment 的基础容器
+- `.disclosure-group` - 基础容器样式，含布局 containment
 
 ### 交互状态
 
-- Disabled：整个组上的 `:disabled` 或 `[aria-disabled="true"]`
-- 展开管理：自动协调子 Disclosure 的展开状态
+组件同时支持 CSS 伪类与 data 属性：
+
+- **Disabled**：整个分组上 `:disabled` 或 `[aria-disabled="true"]`
+- **Expanded Management**：自动管理子 Disclosure 项上的 `[data-expanded]` 状态
 
 ## API 参考
 
@@ -93,8 +97,8 @@ DisclosureGroup 组件使用以下 CSS 类（[查看源码样式](https://github
 | --- | --- | --- | --- |
 | `expandedKeys` | `Set \| Iterable` | - | 当前展开项（受控，`v-model:expanded-keys`） |
 | `defaultExpandedKeys` | `Iterable` | - | 初始展开项（非受控） |
-| `allowsMultipleExpanded` | `boolean` | `false` | 是否允许同时展开多项 |
-| `isDisabled` | `boolean` | `false` | 是否禁用组内全部 Disclosure |
+| `allowsMultipleExpanded` | `boolean` | `false` | 是否允许多项同时展开 |
+| `isDisabled` | `boolean` | `false` | 是否禁用组内所有 Disclosure |
 | `class` | `string` | - | 附加 CSS 类 |
 
 事件：`update:expandedKeys`、`expanded-change`（`Set`）。

@@ -160,7 +160,7 @@ DateField inherits all props from React Aria's [DateField](https://react-aria.ad
 | `class` | `string \| (values: DateFieldRenderProps) => string` | - | CSS classes for styling, supports render props. |
 | `fullWidth` | `boolean` | `false` | Whether the date field should take full width of its container |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, DateFieldRenderProps>` | - | Overrides the default DOM element with a custom render function.|
-| `name` | `string` | - | Form field name |
+| `name` | `string` | - | Name of the input element, for HTML form submission. Submits as ISO 8601 string. |
 
 #### Value Props
 

@@ -150,33 +150,57 @@ export default () => (
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。
+HeroUI 使用 [BEM](https://bem.info/en/methodology/) 命名规范，使组件样式易于复用和自定义。
 
 ### CSS 类
 
-#### 基础类
+#### 基础类 [!toc]
 
-- `.sheet__overlay`、`.sheet__backdrop`、`.sheet__content`、`.sheet__dialog`
-- `.sheet__header`、`.sheet__heading`、`.sheet__body`、`.sheet__footer`
-- `.sheet__handle`、`.sheet__handle-bar`、`.sheet__close-trigger`
+- `.sheet__overlay` - 模态遮罩容器
+- `.sheet__backdrop` - 面板后方的背景遮罩
+- `.sheet__content` - 控制面板尺寸与堆叠的容器
+- `.sheet__dialog` - 对话框表面
+- `.sheet__header` - 头部区域
+- `.sheet__heading` - 对话框标题
+- `.sheet__body` - 完全展开后可滚动的内容区域
+- `.sheet__footer` - 底部操作区域
+- `.sheet__handle` - 可拖动的手柄区域
+- `.sheet__handle-bar` - 默认手柄指示条
+- `.sheet__close-trigger` - 关闭按钮
 
-#### 遮罩变体
+#### 遮罩变体 [!toc]
 
-- `.sheet__backdrop--opaque`（默认）、`--blur`、`--transparent`
+- `.sheet__backdrop--opaque` - 暗色遮罩（默认）
+- `.sheet__backdrop--blur` - 模糊背景遮罩
+- `.sheet__backdrop--transparent` - 透明背景遮罩
 
-嵌套堆叠中只有最底层的 Sheet 会给页面着色。
+嵌套时，仅最底层面板显示背景遮罩。
 
-#### 位置变体
+#### 位置变体 [!toc]
 
-- `.sheet__content--bottom` / `.sheet__dialog--bottom`（默认）、`--top`、`--left`、`--right`
+- `.sheet__content--bottom`, `.sheet__dialog--bottom` - 底部（默认）
+- `.sheet__content--top`, `.sheet__dialog--top` - 顶部
+- `.sheet__content--left`, `.sheet__dialog--left` - 左侧
+- `.sheet__content--right`, `.sheet__dialog--right` - 右侧
 
 ### 交互状态
 
-`[data-dragging]`、`[data-expanded]`、`[data-has-descendants]`、`[data-detached]`、`[data-snap-points]`、`[data-entering]`、`[data-exiting]`、`[data-closed]`，以及关闭按钮的悬停/聚焦/禁用状态。
+- `[data-focus-visible="true"]` - 关闭按钮的键盘焦点；原生回退选择器为 `:focus-visible:not([data-focused])`
+- `:hover`, `[data-hovered="true"]` - 关闭按钮悬停
+- `:disabled`, `[aria-disabled="true"]` - 关闭按钮禁用
+- `[data-has-descendants]` - 存在已打开的嵌套面板
+- `[data-detached]` - 面板与边缘留有间距，并使用圆角
+- `[data-snap-points]` - 面板配置了部分展开吸附点
+- `[data-entering]`, `[data-exiting]` - 打开与关闭的生命周期状态（在 overlay 与 backdrop 上）
+- `[data-closed]` - 保留的已关闭遮罩，禁用指针交互
+
+本移植不设置 `[data-dragging]` 或 `[data-expanded]`。手柄关闭仍是现有的位移阈值，不是官方 React Aria 的拖拽物理。
 
 ### 数据属性
 
-渲染部件暴露 `data-slot`：`sheet-overlay`、`sheet-backdrop`、`sheet-content`、`sheet-dialog`、`sheet-header`、`sheet-heading`、`sheet-body`、`sheet-footer`、`sheet-handle`、`sheet-handle-bar`、`sheet-close-trigger`。根节点、Trigger 与 Close 包裹器不额外产生 DOM。
+DOM 部分提供以下 `data-slot`：`sheet-overlay`、`sheet-backdrop`、`sheet-content`、`sheet-dialog`、`sheet-header`、`sheet-heading`、`sheet-body`、`sheet-footer`、`sheet-handle`、`sheet-handle-bar` 和 `sheet-close-trigger`。根组件、Trigger 和 Close 不添加 DOM 元素。
+
+`Sheet.Content` 提供 `data-placement`、`data-detached`、`data-snap-points` 和 `data-has-descendants`。Overlay 与 backdrop 提供 `data-entering` 和 `data-exiting`；overlay 还提供 `data-closed`。本移植不设置 `data-position`、`data-expanded` 或 `data-stack-index`。
 
 ## API 参考
 

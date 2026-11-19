@@ -33,9 +33,101 @@ export default () => (
 
 ## Examples
 
+### Disabled
+
+<Demo name="range-calendar/Disabled" />
+
+### Year Picker
+
+`RangeCalendar.YearPickerTrigger`, `RangeCalendar.YearPickerGrid`, and their body/cell subcomponents provide an integrated year navigation pattern.
+
+<Demo name="range-calendar/YearPicker" />
+
+### Default Value
+
+<Demo name="range-calendar/DefaultValue" />
+
 ### Controlled
 
 <Demo name="range-calendar/Controlled" />
+
+### Min and Max Dates
+
+<Demo name="range-calendar/MinMaxDates" />
+
+### Unavailable Dates
+
+Use `isDateUnavailable` to block dates such as weekends, holidays, or booked slots.
+
+<Demo name="range-calendar/UnavailableDates" />
+
+### Anchor-Based Unavailable Dates
+
+When selecting a range, `isDateUnavailable` receives a second argument, `anchorDate`, set to the first selected date. Use it to limit which end dates are valid (for example, within 7 days of the start).
+
+<Demo name="range-calendar/AnchorUnavailableDates" />
+
+### Weeks in Month
+
+Set `weeksInMonth` to a fixed value (for example, `6`) to keep the grid height stable when navigating between months.
+
+<Demo name="range-calendar/WeeksInMonth" />
+
+### Week View
+
+Set <code v-pre>visibleDuration={{ weeks: n }}</code> to show one or more weeks at a time. Navigation advances by the visible week range. Use `pageBehavior="single"` to move one week at a time when showing multiple weeks.
+
+<Demo name="range-calendar/WeekView" />
+
+### Day View
+
+Set <code v-pre>visibleDuration={{ days: n }}</code> to show a rolling window of consecutive days. Navigation advances by the visible day range. Use `pageBehavior="single"` to move one day at a time when showing multiple days.
+
+<Demo name="range-calendar/DayView" />
+
+### Allows Non-Contiguous Ranges
+
+Enable `allowsNonContiguousRanges` to allow selection across unavailable dates.
+
+<Demo name="range-calendar/AllowsNonContiguousRanges" />
+
+### Read Only
+
+<Demo name="range-calendar/ReadOnly" />
+
+### Invalid
+
+<Demo name="range-calendar/Invalid" />
+
+### Focused Value
+
+<Demo name="range-calendar/FocusedValue" />
+
+### Cell Indicators
+
+You can customize `RangeCalendar.Cell` children and use `RangeCalendar.CellIndicator` to display metadata like events.
+
+<Demo name="range-calendar/WithIndicators" />
+
+### Real-World Example
+
+<Demo name="range-calendar/BookingCalendar" />
+
+### Multiple Months
+
+Render multiple grids with `visibleDuration` and `offset` for booking and planning experiences.
+
+<Demo name="range-calendar/MultipleMonths" />
+
+### International Calendars
+
+By default, RangeCalendar displays dates using the calendar system for the user's locale. You can override this by wrapping your RangeCalendar with `I18nProvider` and setting the [Unicode calendar locale extension](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/calendar#adding_a_calendar_in_the_locale_string).
+
+The example below shows the Indian calendar system:
+
+<Demo name="range-calendar/InternationalCalendar" />
+
+**Note:** The `onChange` event always returns a date in the same calendar system as the `value` or `defaultValue` (Gregorian if no value is provided), regardless of the displayed locale.
 
 ## Customization
 

@@ -156,6 +156,40 @@ Autocomplete 通过 `Virtualizer` 支持虚拟化，只渲染视口内的行。�
 
 <Demo name="autocomplete/CustomStylesZh" />
 
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 Autocomplete 组件类。
+
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .autocomplete {
+    @apply flex flex-col gap-1;
+  }
+
+  .autocomplete__trigger {
+    @apply rounded-lg border border-border bg-surface p-2;
+  }
+
+  .autocomplete__value {
+    @apply text-current;
+  }
+
+  .autocomplete__clear-button {
+    @apply text-muted hover:text-foreground;
+  }
+
+  .autocomplete__indicator {
+    @apply text-muted;
+  }
+
+  .autocomplete__popover {
+    @apply rounded-lg border border-border bg-surface p-2;
+  }
+}
+```
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/autocomplete)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
 :::

@@ -63,6 +63,12 @@ Pass `ListLayout` and `layout-options` (`rowHeight` 50, matching the live exampl
 
 <Demo name="list-box/CustomCheckIcon" />
 
+### Render Function
+
+React `render={(props) => <div {...props} data-custom="true" />}` on `ListBox`, and `render={(props) => <span {...props} data-custom="foo" />}` on each `ListBox.Item`, map to the `as` prop plus fallthrough attributes. `as` replaces the element (default `"div"` for the list and for each item). The component still applies list behavior, classes, and ARIA onto that host. Item content render props stay on the scoped slot.
+
+<Demo name="list-box/RenderFunction" />
+
 ## Customization
 
 ### Tailwind CSS
@@ -147,6 +153,7 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | `onAction` | `@action` |
 | `selectionMode` | `selection-mode` (default `"single"`) |
 | `className` | `class` |
+| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
 | `items` + render function `(user) => …` | `:items` + default slot `{ item, index }` |
 | `layout` / `layoutOptions` | `:layout` / `:layout-options` |
 | `ListBox.Item` / `ItemIndicator` render props | scoped slot `{ isSelected, isFocused, isDisabled, isPressed }` |
@@ -155,7 +162,6 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 
 ### Not yet ported
 
-- **Render function.** Official `render` replaces the ListBox or item element (`data-custom` on a `div` or `span`). `ListBox` and `ListBox.Item` have no `as` prop, so that example is not on this page.
 - Gravity UI / Iconify icons are not dependencies. File-action examples keep `Label`, `Description`, and `Kbd`. Controlled selection and the custom indicator use a text checkmark in the `ItemIndicator` slot.
 - `headingHeight`, `estimatedHeadingHeight`, and `loaderHeight` are official `ListLayout` options this virtualization example does not use, and they are not implemented. `dropIndicatorThickness` is not implemented on `ListLayout`. Table row reorder reads it from `TableLayout`.
 
@@ -171,6 +177,7 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | `items` | `readonly unknown[]` | - | Collection. The default slot receives `{ item, index }` |
 | `variant` | `"default" \| "danger"` | `"default"` | Visual variant |
 | `class` | `string` | - | CSS classes |
+| `as` | `string \| Component` | `"div"` | Root element. Vue stand-in for React `render` |
 
 `@action` receives the item key. `@selection-change` receives the next selection.
 
@@ -183,6 +190,7 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | `isDisabled` | `boolean` | `false` | Disabled item |
 | `variant` | `"default" \| "danger"` | inherits | Item variant |
 | `class` | `string` | - | CSS classes |
+| `as` | `string \| Component` | `"div"` | Item element. Vue stand-in for React `render` |
 
 Render props: `isSelected`, `isFocused`, `isDisabled`, `isPressed`.
 

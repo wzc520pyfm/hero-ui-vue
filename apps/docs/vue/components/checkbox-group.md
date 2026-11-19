@@ -34,7 +34,7 @@ export default () => (
 
 ### In Surface
 
-When used inside a [Surface](/docs/react/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
+When used inside a [Surface](/vue/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
 
 <Demo name="checkbox-group/OnSurface" />
 

@@ -24,7 +24,7 @@ The TextArea component supports two visual variants:
 
 ### In Surface
 
-When used inside a [Surface](/docs/react/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
+When used inside a [Surface](/vue/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
 
 <Demo name="textarea/OnSurface" />
 
@@ -129,7 +129,7 @@ TextArea accepts all standard HTML `<textarea>` attributes plus the following:
 | `fullWidth` | `boolean` | `false` | Whether the textarea should take full width of its container |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
 
-> For validation props like `isInvalid`, `isRequired`, and error handling, use **[TextField](/docs/react/components/text-field)** with TextArea as a child component.
+> For validation props like `isInvalid`, `isRequired`, and error handling, use **[TextField](/vue/components/text-field)** with TextArea as a child component.
 
 ## Related Showcases
 

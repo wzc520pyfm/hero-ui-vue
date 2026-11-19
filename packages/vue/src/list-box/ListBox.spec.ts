@@ -1,5 +1,5 @@
 import { mount, flushPromises } from "@vue/test-utils";
-import { defineComponent, h, nextTick, ref } from "vue";
+import { defineComponent, h, markRaw, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { EmptyState } from "../empty-state";
 import { Header } from "../header";
@@ -216,6 +216,107 @@ describe("ListBox", () => {
     await nextTick();
     expect(loads.value).toBe(1);
     globalThis.IntersectionObserver = Original;
+    wrapper.unmount();
+  });
+
+  it("maps the official render function to as and fallthrough data-custom", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              ListBox,
+              {
+                "aria-label": "Users",
+                as: "div",
+                "data-custom": "true",
+                selectionMode: "single",
+                class: "w-[220px]",
+              },
+              () => [
+                h(
+                  ListBox.Item,
+                  { id: "1", as: "span", "data-custom": "foo", textValue: "Bob" },
+                  () => "Bob",
+                ),
+                h(
+                  ListBox.Item,
+                  { id: "2", as: "span", "data-custom": "bar", textValue: "Fred" },
+                  () => "Fred",
+                ),
+                h(
+                  ListBox.Item,
+                  { id: "3", as: "span", "data-custom": "baz", textValue: "Martha" },
+                  () => "Martha",
+                ),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const root = wrapper.get("[data-slot='list-box']");
+    expect(root.element.tagName).toBe("DIV");
+    expect(root.attributes("data-custom")).toBe("true");
+    expect(root.attributes("as")).toBeUndefined();
+    expect(root.attributes("role")).toBe("listbox");
+    expect(root.attributes("aria-label")).toBe("Users");
+    expect(root.classes()).toContain("list-box");
+    expect(root.classes()).toContain("w-[220px]");
+    const items = wrapper.findAll("[data-slot='list-box-item']");
+    expect(items.map((item) => item.element.tagName)).toEqual(["SPAN", "SPAN", "SPAN"]);
+    expect(items.map((item) => item.attributes("data-custom"))).toEqual(["foo", "bar", "baz"]);
+    expect(items[0].attributes("role")).toBe("option");
+    expect(items[0].attributes("as")).toBeUndefined();
+    expect(items[0].attributes("data-selected")).toBeUndefined();
+    pointerClick(items[1].element);
+    await nextTick();
+    expect(items[1].attributes("data-selected")).toBe("true");
+    expect(items[1].attributes("aria-selected")).toBe("true");
+    expect(items[0].attributes("data-selected")).toBeUndefined();
+    expect(items[2].attributes("data-selected")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("renders a component host for ListBox and ListBox.Item", () => {
+    const Host = markRaw(
+      defineComponent({
+        name: "CustomListHost",
+        inheritAttrs: false,
+        setup(_, { attrs, slots }) {
+          return () => h("section", { ...attrs, "data-testid": "list-host" }, slots.default?.());
+        },
+      }),
+    );
+    const ItemHost = markRaw(
+      defineComponent({
+        name: "CustomItemHost",
+        inheritAttrs: false,
+        setup(_, { attrs, slots }) {
+          return () => h("a", { ...attrs, "data-testid": "item-host" }, slots.default?.());
+        },
+      }),
+    );
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Users", as: Host }, () =>
+              h(ListBox.Item, { id: "1", as: ItemHost, textValue: "Bob" }, () => "Bob"),
+            );
+        },
+      }),
+    );
+    const root = wrapper.get("[data-testid='list-host']");
+    expect(root.element.tagName).toBe("SECTION");
+    expect(root.attributes("data-slot")).toBe("list-box");
+    expect(root.attributes("role")).toBe("listbox");
+    expect(root.attributes("aria-label")).toBe("Users");
+    const item = wrapper.get("[data-testid='item-host']");
+    expect(item.element.tagName).toBe("A");
+    expect(item.attributes("data-slot")).toBe("list-box-item");
+    expect(item.attributes("role")).toBe("option");
+    expect(item.text()).toBe("Bob");
     wrapper.unmount();
   });
 });

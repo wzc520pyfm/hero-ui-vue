@@ -8,6 +8,8 @@ import CustomStyles from "./list-box/CustomStyles.vue";
 import Disabled from "./list-box/Disabled.vue";
 import Multiple from "./list-box/Multiple.vue";
 import Sections from "./list-box/Sections.vue";
+import RenderFunction from "./list-box/RenderFunction.vue";
+import RenderFunctionZh from "./list-box/RenderFunctionZh.vue";
 import Virtualization from "./list-box/Virtualization.vue";
 import VirtualizationZh from "./list-box/VirtualizationZh.vue";
 
@@ -145,5 +147,34 @@ describe("wave 20 ListBox docs demos", () => {
     expect(styled.className).toContain("data-[focused=true]:bg-accent/10");
     expect(styled.className).toContain("data-[selected=true]:bg-accent/5");
     styles.unmount();
+  });
+
+  it("renders the official ListBox render function as a div and item spans", async () => {
+    const english = mount(RenderFunction, { attachTo: document.body });
+    const list = english.get("[data-slot='list-box']");
+    expect(list.element.tagName).toBe("DIV");
+    expect(list.attributes("aria-label")).toBe("Users");
+    expect(list.attributes("data-custom")).toBe("true");
+    expect(list.classes()).toContain("w-[220px]");
+    const rows = english.findAll("[data-slot='list-box-item']");
+    expect(rows.map((row) => row.element.tagName)).toEqual(["SPAN", "SPAN", "SPAN"]);
+    expect(rows.map((row) => row.attributes("data-custom"))).toEqual(["foo", "bar", "baz"]);
+    expect(english.text()).toContain("bob@heroui.com");
+    expect(english.text()).toContain("martha@heroui.com");
+    pointerClick(itemByText("Fred")!);
+    await nextTick();
+    expect(itemByText("Fred")?.getAttribute("data-selected")).toBe("true");
+    expect(itemByText("Bob")?.getAttribute("data-selected")).toBeNull();
+    english.unmount();
+
+    const chinese = mount(RenderFunctionZh, { attachTo: document.body });
+    const chineseList = chinese.get("[data-slot='list-box']");
+    expect(chineseList.attributes("aria-label")).toBe("用户");
+    expect(chineseList.element.tagName).toBe("DIV");
+    expect(chineseList.attributes("data-custom")).toBe("true");
+    const chineseRows = chinese.findAll("[data-slot='list-box-item']");
+    expect(chineseRows.map((row) => row.attributes("data-custom"))).toEqual(["foo", "bar", "baz"]);
+    expect(chineseRows.every((row) => row.element.tagName === "SPAN")).toBe(true);
+    chinese.unmount();
   });
 });

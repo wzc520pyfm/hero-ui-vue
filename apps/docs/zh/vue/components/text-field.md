@@ -5,7 +5,7 @@ description: 便于组合的文本字段，包含标签、说明与内联校验�
 
 ## 用法
 
-<Demo name="textfield/Basic" />
+<Demo name="textfield/BasicZh" />
 
 ## 组件结构
 
@@ -30,39 +30,39 @@ export default () => (
 
 在 [Surface](/zh/vue/components/surface) 内使用时，请在 Input 或 TextArea 组件上使用 `variant="secondary"`，以应用适合表面背景的低强调变体。
 
-<Demo name="textfield/OnSurface" />
+<Demo name="textfield/OnSurfaceZh" />
 
 ### 带描述
 
-<Demo name="textfield/WithDescription" />
+<Demo name="textfield/WithDescriptionZh" />
 
 ### 必填字段
 
-<Demo name="textfield/Required" />
+<Demo name="textfield/RequiredZh" />
 
 ### 禁用状态
 
-<Demo name="textfield/Disabled" />
+<Demo name="textfield/DisabledZh" />
 
 ### 宽度充满
 
-<Demo name="textfield/FullWidth" />
+<Demo name="textfield/FullWidthZh" />
 
 ### 表单校验
 
 将 `isInvalid` 与 `FieldError` 配合使用，以展示校验消息。
 
-<Demo name="textfield/Validation" />
+<Demo name="textfield/ValidationZh" />
 
 ### 受控组件
 
 控制 value 以同步计数器、预览或格式化逻辑。
 
-<Demo name="textfield/Controlled" />
+<Demo name="textfield/ControlledZh" />
 
 ### 错误信息
 
-<Demo name="textfield/WithError" />
+<Demo name="textfield/WithErrorZh" />
 
 ### 文本域
 
@@ -72,11 +72,11 @@ export default () => (
 
 ### Input 类型
 
-<Demo name="textfield/InputTypes" />
+<Demo name="textfield/InputTypesZh" />
 
 ### 渲染函数
 
-<Demo name="textfield/RenderFunction" />
+<Demo name="textfield/RenderFunctionZh" />
 
 ## 自定义样式
 

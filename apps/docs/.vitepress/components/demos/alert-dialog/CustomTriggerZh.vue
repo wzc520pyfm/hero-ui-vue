@@ -1,0 +1,35 @@
+<script setup lang="ts">
+import { AlertDialog, Button } from "@hero-ui-vue/vue";
+import { TrashBin } from "../../icons";
+</script>
+<template>
+  <AlertDialog>
+    <AlertDialog.Trigger class="group flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-xs select-none hover:bg-surface-secondary">
+      <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-danger-soft text-danger-soft-foreground">
+        <TrashBin class="size-6" />
+      </div>
+      <div class="flex flex-1 flex-col gap-0.5">
+        <p class="text-sm font-semibold">删除条目</p>
+        <p class="text-xs text-muted">永久移除此条目</p>
+      </div>
+    </AlertDialog.Trigger>
+    <AlertDialog.Backdrop>
+      <AlertDialog.Container>
+        <AlertDialog.Dialog class="sm:max-w-[360px]">
+          <AlertDialog.CloseTrigger />
+          <AlertDialog.Header>
+            <AlertDialog.Icon />
+            <AlertDialog.Heading>要删除此条目吗？</AlertDialog.Heading>
+          </AlertDialog.Header>
+          <AlertDialog.Body>
+            <p>使用 <code>AlertDialog.Trigger</code> 可在标准按钮之外自定义触发区域。此示例展示带图标与说明文字的卡片式触发器。</p>
+          </AlertDialog.Body>
+          <AlertDialog.Footer>
+            <Button slot="close" variant="secondary">取消</Button>
+            <Button slot="close" variant="danger">删除条目</Button>
+          </AlertDialog.Footer>
+        </AlertDialog.Dialog>
+      </AlertDialog.Container>
+    </AlertDialog.Backdrop>
+  </AlertDialog>
+</template>

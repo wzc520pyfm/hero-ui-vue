@@ -5,7 +5,7 @@ description: 自动完成是可搜索的选择器，会从列表中过滤选项
 
 ## 用法
 
-<Demo name="autocomplete/Basic" />
+<Demo name="autocomplete/BasicZh" />
 
 ## 解剖结构
 
@@ -44,23 +44,23 @@ export default () => (
 
 ### 变体
 
-<Demo name="autocomplete/Variants" />
+<Demo name="autocomplete/VariantsZh" />
 
 ### 全宽
 
-<Demo name="autocomplete/FullWidth" />
+<Demo name="autocomplete/FullWidthZh" />
 
 ### 带描述
 
-<Demo name="autocomplete/WithDescription" />
+<Demo name="autocomplete/WithDescriptionZh" />
 
 ### 必填
 
-<Demo name="autocomplete/Required" />
+<Demo name="autocomplete/RequiredZh" />
 
 ### 禁用
 
-<Demo name="autocomplete/Disabled" />
+<Demo name="autocomplete/DisabledZh" />
 
 ### 禁用选项
 
@@ -84,11 +84,11 @@ export default () => (
 
 ### 受控
 
-<Demo name="autocomplete/Controlled" />
+<Demo name="autocomplete/ControlledZh" />
 
 ### 受控多选
 
-<Demo name="autocomplete/ControlledMultiple" />
+<Demo name="autocomplete/ControlledMultipleZh" />
 
 ### 受控打开
 
@@ -98,29 +98,29 @@ export default () => (
 
 把 `Autocomplete.Filter` 绑到 `:input-value="list.filterText"` 与 `@input-change="list.setFilterText"`。过滤文本变化时 `useAsyncList` 会中止上一次请求。`#empty` 对应 React 的 `renderEmptyState`。
 
-<Demo name="autocomplete/AsynchronousFiltering" />
+<Demo name="autocomplete/AsynchronousFilteringZh" />
 
 ### 自定义指示器
 
-<Demo name="autocomplete/CustomIndicator" />
+<Demo name="autocomplete/CustomIndicatorZh" />
 
 ### 自定义展示值
 
 可以用作用域插槽自定义展示值。`state.selectedItems` 与 React render prop 一致。
 
-<Demo name="autocomplete/CustomValue" />
+<Demo name="autocomplete/CustomValueZh" />
 
 ### 表面样式
 
 放在 [Surface](/zh/vue/components/surface) 里时，使用 `variant="secondary"`。
 
-<Demo name="autocomplete/OnSurface" />
+<Demo name="autocomplete/OnSurfaceZh" />
 
 ### 虚拟滚动
 
 Autocomplete 通过 `Virtualizer` 支持虚拟化，只渲染视口内的行。从 `@hero-ui-vue/vue` 导入 `Virtualizer` 和 `ListLayout`，并传入 `layout-options`（线上示例的 `rowHeight` 为 50）。这与表格一样是固定行高窗口，不是 React Aria 的绝对定位 `Virtualizer`。列表会先按姓名或邮箱过滤，再做窗口化，与线上示例一致。
 
-<Demo name="autocomplete/Virtualization" />
+<Demo name="autocomplete/VirtualizationZh" />
 
 ## 高级示例
 
@@ -128,27 +128,27 @@ Autocomplete 通过 `Virtualizer` 支持虚拟化，只渲染视口内的行。�
 
 触发器根据 `state.selectedItems` 渲染所选用户的头像。
 
-<Demo name="autocomplete/UserSelection" />
+<Demo name="autocomplete/UserSelectionZh" />
 
 ### 用户多选
 
 已选成员渲染为可移除的 `TagGroup` 标签。在标签移除按钮上按下不会切换菜单。线上示例同时传入 `defaultValue` 和从空数组开始的受控 `value`，因此显示的是受控值。
 
-<Demo name="autocomplete/UserSelectionMultiple" />
+<Demo name="autocomplete/UserSelectionMultipleZh" />
 
 ### 地点搜索
 
 `Autocomplete.Filter` 的 `filter` 接收选项文本和输入值。加载标记跟随查询，并在短暂延迟后清除，因此空状态可以先显示 “Searching...”，再显示 “No cities found”。
 
-<Demo name="autocomplete/LocationSearch" />
+<Demo name="autocomplete/LocationSearchZh" />
 
 ### 标签组选择
 
-<Demo name="autocomplete/TagGroupSelection" />
+<Demo name="autocomplete/TagGroupSelectionZh" />
 
 ### 邮件收件人
 
-<Demo name="autocomplete/EmailRecipients" />
+<Demo name="autocomplete/EmailRecipientsZh" />
 
 ## 自定义样式
 

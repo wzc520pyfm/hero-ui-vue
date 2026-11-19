@@ -5,7 +5,7 @@ description: 进度条用于展示某项操作随时间变化的确定或不确�
 
 ## 用法
 
-<Demo name="progress-bar/Basic" />
+<Demo name="progress-bar/BasicZh" />
 
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/progress-bar)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/progress-bar)。
@@ -58,17 +58,17 @@ export default () => (
 
 不需要可见标签时，请使用 `aria-label` 保证可访问性。
 
-<Demo name="progress-bar/WithoutLabel" />
+<Demo name="progress-bar/WithoutLabelZh" />
 
 ### 不确定进度
 
-<Demo name="progress-bar/Indeterminate" />
+<Demo name="progress-bar/IndeterminateZh" />
 
 ### 自定义数值范围
 
 使用 `minValue`、`maxValue` 和 `formatOptions` 自定义取值范围与展示格式。
 
-<Demo name="progress-bar/CustomValue" />
+<Demo name="progress-bar/CustomValueZh" />
 
 ## 自定义样式
 

@@ -5,7 +5,7 @@ description: Slider 允许用户在范围内选择一个或多个值。
 
 ## 用法
 
-<Demo name="slider/Default" />
+<Demo name="slider/DefaultZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/slider) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -59,7 +59,7 @@ export default () => (
 
 圆点从 `minValue` 开始排列。如果 `maxValue` 不在步进位置上，则不会在该端点额外添加圆点。范围无效或所需圆点超过 1,000 个时，不渲染指示点。
 
-<Demo name="slider/WithSteps" />
+<Demo name="slider/WithStepsZh" />
 
 ### 刻度标签
 
@@ -67,29 +67,29 @@ export default () => (
 
 通过子内容自定义标签。未提供子内容时，标签会使用 Slider 的区域设置和 `formatOptions` 格式化数值。超出范围或数值非有限的标签不会渲染。刻度标签仅用于展示，不会改变数值或步进吸附行为。
 
-<Demo name="slider/WithMarks" />
+<Demo name="slider/WithMarksZh" />
 
 ### 步进指示点与刻度标签
 
 圆点和标签可以独立组合。步进支持小数；此示例使用 `step={0.1}`，并在 `0`、`0.5` 和 `1` 处显示标签。
 
-<Demo name="slider/WithStepsAndMarks" />
+<Demo name="slider/WithStepsAndMarksZh" />
 
 ### 带指示点与标签的范围滑块
 
 单个滑块控制点下，从最小值到当前选中值之间的圆点和标签会获得 `data-filled="true"`。范围滑块中，仅第一个和最后一个控制点之间的圆点和标签会获得该属性，包含两个端点。
 
-<Demo name="slider/RangeWithStepsAndMarks" />
+<Demo name="slider/RangeWithStepsAndMarksZh" />
 
 ### 垂直指示点与标签
 
 圆点和标签会自动适配 `orientation="vertical"`。请为垂直滑块提供具有明确高度的容器。水平方向的指示点和标签也会根据区域设置适配从右到左的排列方向。
 
-<Demo name="slider/VerticalWithStepsAndMarks" />
+<Demo name="slider/VerticalWithStepsAndMarksZh" />
 
 ### 禁用
 
-<Demo name="slider/Disabled" />
+<Demo name="slider/DisabledZh" />
 
 ### 范围滑块结构
 
@@ -116,33 +116,33 @@ export default () => (
 
 ### 垂直方向
 
-<Demo name="slider/Vertical" />
+<Demo name="slider/VerticalZh" />
 
 ### 范围选择
 
-<Demo name="slider/Range" />
+<Demo name="slider/RangeZh" />
 
 ### 受控数值
 
 使用 `value` 和 `onChange` 控制数值。
 
-<Demo name="slider/Controlled" />
+<Demo name="slider/ControlledZh" />
 
 ### 自定义数值格式
 
 使用 `formatOptions` 格式化显示的数值。此示例将数值格式化为美元。
 
-<Demo name="slider/CustomValueFormatting" />
+<Demo name="slider/CustomValueFormattingZh" />
 
 ### 自定义输出展示
 
 自定义 `Slider.Output`，控制已选数值的展示方式。
 
-<Demo name="slider/CustomOutput" />
+<Demo name="slider/CustomOutputZh" />
 
 ### 渲染函数
 
-<Demo name="slider/RenderFunction" />
+<Demo name="slider/RenderFunctionZh" />
 
 ## 自定义样式
 

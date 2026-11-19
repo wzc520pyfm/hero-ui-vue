@@ -5,7 +5,7 @@ description: 搜索输入字段，包含清除按钮与搜索图标。
 
 ## 用法
 
-<Demo name="search-field/Basic" />
+<Demo name="search-field/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/search-field) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -52,69 +52,69 @@ SearchField 组件支持两种视觉变体：
 - **`primary`**（默认）— 带阴影的标准样式，适用于大多数场景
 - **`secondary`** — 低强调、无阴影，适合在 Surface 等表面背景上使用
 
-<Demo name="search-field/Variants" />
+<Demo name="search-field/VariantsZh" />
 
 ### 表面样式
 
 在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"`，以应用适合表面背景的低强调变体。
 
-<Demo name="search-field/OnSurface" />
+<Demo name="search-field/OnSurfaceZh" />
 
 ### 带描述
 
-<Demo name="search-field/WithDescription" />
+<Demo name="search-field/WithDescriptionZh" />
 
 ### 必填字段
 
-<Demo name="search-field/Required" />
+<Demo name="search-field/RequiredZh" />
 
 ### 禁用状态
 
-<Demo name="search-field/Disabled" />
+<Demo name="search-field/DisabledZh" />
 
 ### 宽度充满
 
-<Demo name="search-field/FullWidth" />
+<Demo name="search-field/FullWidthZh" />
 
 ### 表单校验
 
 将 `isInvalid` 与 `FieldError` 配合使用，以展示校验消息。
 
-<Demo name="search-field/Validation" />
+<Demo name="search-field/ValidationZh" />
 
 ### 受控组件
 
 控制 value 以与其他组件同步或执行自定义格式化。
 
-<Demo name="search-field/Controlled" />
+<Demo name="search-field/ControlledZh" />
 
 ### 表单示例
 
 完整的表单集成示例，包含校验与提交处理。
 
-<Demo name="search-field/FormExample" />
+<Demo name="search-field/FormExampleZh" />
 
 ### 带校验
 
 通过受控 value 实现自定义校验逻辑。
 
-<Demo name="search-field/WithValidation" />
+<Demo name="search-field/WithValidationZh" />
 
 ### 自定义图标
 
 自定义搜索图标与清除按钮图标。
 
-<Demo name="search-field/CustomIcons" />
+<Demo name="search-field/CustomIconsZh" />
 
 ### 键盘快捷键
 
 添加快捷键以快速聚焦搜索框。
 
-<Demo name="search-field/WithKeyboardShortcut" />
+<Demo name="search-field/WithKeyboardShortcutZh" />
 
 ### 渲染函数
 
-<Demo name="search-field/RenderFunction" />
+<Demo name="search-field/RenderFunctionZh" />
 
 ## 自定义样式
 

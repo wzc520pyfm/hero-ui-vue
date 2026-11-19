@@ -5,7 +5,7 @@ description: 在内容区块之间进行视觉分隔。
 
 ## 用法
 
-<Demo name="separator/Basic" />
+<Demo name="separator/BasicZh" />
 
 
 ## 示例
@@ -42,7 +42,7 @@ Separator 组件会根据不同的表面背景自动适配，以获得更好的�
 
 ### 渲染函数
 
-<Demo name="separator/RenderFunction" />
+<Demo name="separator/RenderFunctionZh" />
 
 
 ## 自定义样式

@@ -34,7 +34,7 @@ export default () => (
 
 ### 变体
 
-<Demo name="color-swatch-picker/Variants" />
+<Demo name="color-swatch-picker/VariantsZh" />
 
 ### 尺寸
 
@@ -54,7 +54,7 @@ export default () => (
 
 ### 受控
 
-<Demo name="color-swatch-picker/Controlled" />
+<Demo name="color-swatch-picker/ControlledZh" />
 
 ### 自定义指示器
 

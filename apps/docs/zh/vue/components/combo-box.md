@@ -5,7 +5,7 @@ description: 组合框将文本输入与列表框结合，允许用户过滤选�
 
 ## 用法
 
-<Demo name="combo-box/Basic" />
+<Demo name="combo-box/BasicZh" />
 
 ## 解剖结构
 
@@ -35,17 +35,69 @@ export default () => (
 
 ## 示例
 
-### 菜单触发方式
+### 宽度充满
 
-使用 `menu-trigger` 控制弹出层何时打开。`focus`（默认）在输入框聚焦时打开，`input` 在输入时打开，`manual` 仅在按下触发按钮或使用方向键时打开。
+<Demo name="combo-box/FullWidthZh" />
 
-<Demo name="combo-box/MenuTrigger" />
+### 带描述
 
-### 在 Surface 中使用
+<Demo name="combo-box/WithDescriptionZh" />
 
-当组合框放在[Surface](/zh/vue/components/surface)内时，使用 `variant="secondary"` 应用适合表面背景的较低强调样式。
+### 必填
 
-<Demo name="combo-box/InSurface" />
+`isRequired` 会给输入框设置原生 `required`。`FieldError` 保持为空：ComboBox 不会向 `Form` 注册字段。
+
+<Demo name="combo-box/RequiredZh" />
+
+### 禁用
+
+<Demo name="combo-box/DisabledZh" />
+
+### 含禁用选项
+
+<Demo name="combo-box/WithDisabledOptionsZh" />
+
+### 分组选项
+
+<Demo name="combo-box/WithSectionsZh" />
+
+### 受控组件
+
+<Demo name="combo-box/ControlledZh" />
+
+### 受控输入值
+
+<Demo name="combo-box/ControlledInputValueZh" />
+
+### 异步加载
+
+`useAsyncList` 对应 React Stately 的 `useAsyncList`。`ListBox.Collection` 对应 RAC 的 `items` 渲染（`#default` 接收 `{ item, index }`）。`ListBox` 的 `#empty` 渲染 `EmptyState`，`ListBox.LoadMoreItem` 通过 `@load-more` 监听。
+
+<Demo name="combo-box/AsynchronousLoadingZh" />
+
+### 默认选中项
+
+关闭的弹出层会卸载选项，因此在菜单挂载前输入框读不到选中项文案。此示例同时设置 `default-input-value`。选项挂载后，未被编辑过的单选输入框会填入选中项文本。
+
+<Demo name="combo-box/DefaultSelectedKeyZh" />
+
+### 允许自定义值
+
+<Demo name="combo-box/AllowsCustomValueZh" />
+
+### 自定义指示器
+
+触发器图标是 Gravity UI 的 `chevrons-expand-vertical`（MIT），内联在文档中，与 Select 自定义指示器示例使用同一路径。
+
+<Demo name="combo-box/CustomIndicatorZh" />
+
+### 自定义展示值
+
+<Demo name="combo-box/CustomValueZh" />
+
+### 自定义过滤
+
+<Demo name="combo-box/CustomFilteringZh" />
 
 ### 渲染函数
 
@@ -53,9 +105,37 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 
 <Demo name="combo-box/RenderFunctionZh" />
 
-### 推迟的官方示例
+### 菜单触发方式
 
-异步加载、RAC `items` 集合渲染以及 Gravity UI 图标已省略或改写为已导出组件。上方渲染函数示例是官方 DOM `render`，映射为 `as`。
+使用 `menu-trigger` 控制弹出层何时打开。`focus`（默认）在输入框聚焦时打开，`input` 在输入时打开，`manual` 仅在按下触发按钮或使用方向键时打开。
+
+<Demo name="combo-box/MenuTriggerZh" />
+
+### 表单值
+
+`form-value` 决定隐藏域提交选中项的 key（`"key"`，默认）还是输入文本（`"text"`）。设置 `allows-custom-value` 时始终提交文本。
+
+<Demo name="combo-box/FormValueZh" />
+
+### 只读
+
+<Demo name="combo-box/ReadOnlyZh" />
+
+### 多选
+
+`selection-mode="multiple"` 在选择时保持弹出层打开。`ComboBox.Value` 列出已选文案，并把同一模式传给 `ListBox`。值是 `Key[]`，通过 `v-model` 控制。
+
+<Demo name="combo-box/MultipleSelectionZh" />
+
+### 在 Surface 中使用
+
+当组合框放在[Surface](/zh/vue/components/surface)内时，使用 `variant="secondary"` 应用适合表面背景的较低强调样式。
+
+<Demo name="combo-box/InSurfaceZh" />
+
+### 略过
+
+公开的 ComboBox API 没有 `validationBehavior` 和 `validate`，也不会向 `Form` 注册，因此官方的校验行为与自定义校验示例略过。仍支持 `isRequired`、`isInvalid` 和 `name`。
 
 ## 自定义样式
 
@@ -110,7 +190,7 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 | `fullWidth` | `full-width`（默认 `false`） |
 | `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
 
-RAC `items` 集合渲染层未单独移植，请组合 `ListBox` 子项。完整的原生 `validate` / `validationBehavior` 未完全移植，保留 `isRequired` / `isInvalid` / `name`。
+RAC 的 `items` 渲染对应 `ListBox.Collection`，不是单独的集合层。公开 API 没有 `validate` 和 `validationBehavior`，ComboBox 也不会向 `Form` / `FieldError` 注册。仍支持 `isRequired` / `isInvalid` / `name`。关闭的弹出层会卸载选项；在菜单挂载前用 `default-input-value` 显示选中文案。
 
 ## 相关组件
 

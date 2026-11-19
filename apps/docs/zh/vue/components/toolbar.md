@@ -5,21 +5,21 @@ description: 用于承载可交互控件的容器，并支持方向键导航。
 
 ## 用法
 
-<Demo name="toolbar/Basic" />
+<Demo name="toolbar/BasicZh" />
 
 ## 示例
 
 ### 垂直方向
 
-<Demo name="toolbar/Vertical" />
+<Demo name="toolbar/VerticalZh" />
 
 ### 附着模式
 
-<Demo name="toolbar/Attached" />
+<Demo name="toolbar/AttachedZh" />
 
 ### 与 ButtonGroup 组合
 
-<Demo name="toolbar/WithButtonGroup" />
+<Demo name="toolbar/WithButtonGroupZh" />
 
 ## 自定义样式
 

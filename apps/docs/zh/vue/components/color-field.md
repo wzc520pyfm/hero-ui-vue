@@ -5,7 +5,7 @@ description: 颜色输入字段，支持标签、描述与验证
 
 ## 用法
 
-<Demo name="color-field/Basic" />
+<Demo name="color-field/BasicZh" />
 
 ## 解剖结构
 
@@ -31,39 +31,45 @@ export default () => (
 
 ### 变体
 
-<Demo name="color-field/Variants" />
+<Demo name="color-field/VariantsZh" />
 
 ### 在 Surface 上
 
-<Demo name="color-field/OnSurface" />
+<Demo name="color-field/OnSurfaceZh" />
 
 ### 带描述
 
-<Demo name="color-field/WithDescription" />
+<Demo name="color-field/WithDescriptionZh" />
 
 ### 必填
 
-<Demo name="color-field/Required" />
+<Demo name="color-field/RequiredZh" />
 
 ### 禁用
 
-<Demo name="color-field/Disabled" />
+<Demo name="color-field/DisabledZh" />
 
 ### 全宽
 
-<Demo name="color-field/FullWidth" />
+<Demo name="color-field/FullWidthZh" />
 
 ### 校验
 
-<Demo name="color-field/Invalid" />
+<Demo name="color-field/InvalidZh" />
 
 ### 通道编辑
 
-<Demo name="color-field/ChannelEditing" />
+<Demo name="color-field/ChannelEditingZh" />
 
 ### 受控
 
-<Demo name="color-field/Controlled" />
+<Demo name="color-field/ControlledZh" />
+
+### 表单示例
+
+包含验证与提交处理的完整表单示例。
+
+<Demo name="color-field/FormExampleZh" />
 
 ### 渲染函数
 
@@ -132,7 +138,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-field.c
 
 可与已提供的 [Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error) 和 [ColorSwatch](/zh/vue/components/color-swatch) 组合。前缀色块未传 `color` 时继承字段值。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。
 
-官方表单示例仍略过。`color.toString("hex")` 为小写，与官方示例 `const hex = color.toString('hex'); // "#3b82f6"` 一致。
+`color.toString("hex")` 为小写，与官方示例 `const hex = color.toString('hex'); // "#3b82f6"` 一致。
 
 ## 相关组件
 

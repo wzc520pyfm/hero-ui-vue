@@ -5,7 +5,7 @@ description: 显示当前页面在层级结构中位置的导航面包屑
 
 ## 用法
 
-<Demo name="breadcrumbs/Basic" />
+<Demo name="breadcrumbs/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/breadcrumbs) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -46,11 +46,11 @@ export default () => (
 
 ### 禁用状态
 
-<Demo name="breadcrumbs/Disabled" />
+<Demo name="breadcrumbs/DisabledZh" />
 
 ### 自定义分隔符
 
-<Demo name="breadcrumbs/CustomSeparator" />
+<Demo name="breadcrumbs/CustomSeparatorZh" />
 
 ## 自定义样式
 

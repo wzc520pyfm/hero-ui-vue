@@ -5,7 +5,7 @@ description: 接受标准 HTML 属性的原生单行文本输入组件
 
 ## 用法
 
-<Demo name="input/Basic" />
+<Demo name="input/BasicZh" />
 
 <Callout>
   <p>校验、标签与错误消息请参阅 <a href="./text-field"><strong>TextField</strong></a>。</p>
@@ -20,25 +20,25 @@ Input 组件支持两种视觉变体：
 - **`primary`**（默认）- 标准样式带阴影，适用于大多数场景
 - **`secondary`** - 低强调变体无阴影，适用于 Surface 组件内
 
-<Demo name="input/Variants" />
+<Demo name="input/VariantsZh" />
 
 ### 表面样式
 
 在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
 
-<Demo name="input/OnSurface" />
+<Demo name="input/OnSurfaceZh" />
 
 ### 宽度充满
 
-<Demo name="input/FullWidth" />
+<Demo name="input/FullWidthZh" />
 
 ### 输入类型
 
-<Demo name="input/Types" />
+<Demo name="input/TypesZh" />
 
 ### 受控组件
 
-<Demo name="input/Controlled" />
+<Demo name="input/ControlledZh" />
 
 ## 自定义样式
 

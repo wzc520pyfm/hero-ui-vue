@@ -5,7 +5,7 @@ description: 向用户展示临时通知与消息，支持自动消失与可定�
 
 ## 用法
 
-<Demo name="toast/Default" />
+<Demo name="toast/DefaultZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/toast) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -51,39 +51,39 @@ export default () => (
 
 ### 变体
 
-<Demo name="toast/Variants" />
+<Demo name="toast/VariantsZh" />
 
 ### 放置位置
 
-<Demo name="toast/Placements" />
+<Demo name="toast/PlacementsZh" />
 
 ### 展开堆叠
 
-<Demo name="toast/Expanded" />
+<Demo name="toast/ExpandedZh" />
 
 ### 简单 Toast
 
-<Demo name="toast/Simple" />
+<Demo name="toast/SimpleZh" />
 
 ### 自定义指示器
 
-<Demo name="toast/CustomIndicator" />
+<Demo name="toast/CustomIndicatorZh" />
 
 ### 自定义 Toast 渲染
 
-<Demo name="toast/CustomToast" />
+<Demo name="toast/CustomToastZh" />
 
 ### Promise 与加载中
 
-<Demo name="toast/Promise" />
+<Demo name="toast/PromiseZh" />
 
 ### 回调
 
-<Demo name="toast/Callbacks" />
+<Demo name="toast/CallbacksZh" />
 
 ### 自定义队列
 
-<Demo name="toast/CustomQueue" />
+<Demo name="toast/CustomQueueZh" />
 
 ### 配置
 

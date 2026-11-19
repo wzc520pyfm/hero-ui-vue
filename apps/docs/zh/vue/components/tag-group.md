@@ -5,7 +5,7 @@ description: 标签组是一组可聚焦的标签、分类、关键词或过滤�
 
 ## 用法
 
-<Demo name="tag-group/Basic" />
+<Demo name="tag-group/BasicZh" />
 
 ## 解剖结构
 

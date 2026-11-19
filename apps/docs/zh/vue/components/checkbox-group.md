@@ -5,7 +5,7 @@ description: 用于管理多个复选框选择的复选框组组件
 
 ## 用法
 
-<Demo name="checkbox-group/Basic" />
+<Demo name="checkbox-group/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/checkbox-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -50,23 +50,23 @@ export default () => (
 
 在 [Surface](/zh/vue/components/surface) 组件内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
 
-<Demo name="checkbox-group/OnSurface" />
+<Demo name="checkbox-group/OnSurfaceZh" />
 
 ### 禁用
 
-<Demo name="checkbox-group/Disabled" />
+<Demo name="checkbox-group/DisabledZh" />
 
 ### 半选状态
 
-<Demo name="checkbox-group/Indeterminate" />
+<Demo name="checkbox-group/IndeterminateZh" />
 
 ### 受控组件
 
-<Demo name="checkbox-group/Controlled" />
+<Demo name="checkbox-group/ControlledZh" />
 
 ### 表单校验
 
-<Demo name="checkbox-group/Validation" />
+<Demo name="checkbox-group/ValidationZh" />
 
 ### 功能扩展示例
 
@@ -74,11 +74,11 @@ export default () => (
 
 ### 自定义指示器
 
-<Demo name="checkbox-group/WithCustomIndicator" />
+<Demo name="checkbox-group/WithCustomIndicatorZh" />
 
 ### 渲染函数
 
-<Demo name="checkbox-group/RenderFunction" />
+<Demo name="checkbox-group/RenderFunctionZh" />
 
 ## 自定义样式
 

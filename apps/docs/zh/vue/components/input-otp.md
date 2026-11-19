@@ -5,7 +5,7 @@ description: 用于验证码与安全认证的一次性密码输入组件
 
 ## 用法
 
-<Demo name="input-otp/Basic" />
+<Demo name="input-otp/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/input-otp) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -58,51 +58,51 @@ InputOTP 组件支持两种视觉变体：
 - **`primary`**（默认）- 标准样式带阴影，适用于大多数场景
 - **`secondary`** - 低强调变体无阴影，适用于 Surface 组件内
 
-<Demo name="input-otp/Variants" />
+<Demo name="input-otp/VariantsZh" />
 
 ### 表面样式
 
 在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
 
-<Demo name="input-otp/OnSurface" />
+<Demo name="input-otp/OnSurfaceZh" />
 
 ### 禁用状态
 
-<Demo name="input-otp/Disabled" />
+<Demo name="input-otp/DisabledZh" />
 
 ### 四位验证码
 
-<Demo name="input-otp/FourDigits" />
+<Demo name="input-otp/FourDigitsZh" />
 
 ### 受控组件
 
 控制 value 以与状态同步、清空输入或实现自定义校验。
 
-<Demo name="input-otp/Controlled" />
+<Demo name="input-otp/ControlledZh" />
 
 ### 输入完成回调
 
 使用 `onComplete` 回调在所有 slot 填满时触发操作。
 
-<Demo name="input-otp/OnComplete" />
+<Demo name="input-otp/OnCompleteZh" />
 
 ### 表单示例
 
 完整的双因素认证表单，含校验与提交。
 
-<Demo name="input-otp/FormExample" />
+<Demo name="input-otp/FormExampleZh" />
 
 ### 限定格式
 
 使用 `pattern` prop 限制输入字符。HeroUI 导出 `REGEXP_ONLY_CHARS`、`REGEXP_ONLY_DIGITS` 等常用模式。
 
-<Demo name="input-otp/WithPattern" />
+<Demo name="input-otp/WithPatternZh" />
 
 ### 带校验
 
 配合 `isInvalid` 与校验消息展示错误。
 
-<Demo name="input-otp/WithValidation" />
+<Demo name="input-otp/WithValidationZh" />
 
 ## 自定义样式
 

@@ -5,7 +5,7 @@ description: 用于补充内容与操作的滑出面板
 
 ## 用法
 
-<Demo name="drawer/Basic" />
+<Demo name="drawer/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/drawer) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -53,7 +53,7 @@ export default () => (
 
 ### 弹出位置
 
-<Demo name="drawer/Placements" />
+<Demo name="drawer/PlacementsZh" />
 
 ### 不可关闭
 
@@ -65,19 +65,19 @@ export default () => (
 
 ### 受控模式
 
-<Demo name="drawer/Controlled" />
+<Demo name="drawer/ControlledZh" />
 
 ### 搭配表单
 
-<Demo name="drawer/WithForm" />
+<Demo name="drawer/WithFormZh" />
 
 ### 导航抽屉
 
-<Demo name="drawer/Navigation" />
+<Demo name="drawer/NavigationZh" />
 
 ### 遮罩变体
 
-<Demo name="drawer/BackdropVariants" />
+<Demo name="drawer/BackdropVariantsZh" />
 
 ## 自定义样式
 

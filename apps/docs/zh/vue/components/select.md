@@ -5,7 +5,7 @@ description: 选择器展示可折叠的选项列表，并允许用户选择其�
 
 ## 用法
 
-<Demo name="select/Basic" />
+<Demo name="select/BasicZh" />
 
 ## 解剖结构
 
@@ -46,23 +46,23 @@ Select 支持两种视觉变体：
 - **`primary`**（默认）— 带阴影的标准样式
 - **`secondary`** — 无阴影的低强调样式，适合放在 Surface 里
 
-<Demo name="select/Variants" />
+<Demo name="select/VariantsZh" />
 
 ### 全宽
 
-<Demo name="select/FullWidth" />
+<Demo name="select/FullWidthZh" />
 
 ### 带描述
 
-<Demo name="select/WithDescription" />
+<Demo name="select/WithDescriptionZh" />
 
 ### 必填
 
-<Demo name="select/Required" />
+<Demo name="select/RequiredZh" />
 
 ### 禁用
 
-<Demo name="select/Disabled" />
+<Demo name="select/DisabledZh" />
 
 ### 禁用选项
 
@@ -78,11 +78,11 @@ Select 支持两种视觉变体：
 
 ### 受控
 
-<Demo name="select/Controlled" />
+<Demo name="select/ControlledZh" />
 
 ### 受控多选
 
-<Demo name="select/ControlledMultiple" />
+<Demo name="select/ControlledMultipleZh" />
 
 ### 受控打开
 
@@ -98,7 +98,7 @@ Select 支持两种视觉变体：
 
 `useAsyncList` 对应 React Stately 的 `useAsyncList`。`ListBox.Collection` 对应 React Aria 的 `Collection`（默认插槽参数为 `{ item, index }`）。`ListBox.LoadMoreItem` 对应 `ListBoxLoadMoreItem`，用 `@load-more` 监听。
 
-<Demo name="select/AsynchronousLoading" />
+<Demo name="select/AsynchronousLoadingZh" />
 
 ### 集合虚拟化
 
@@ -108,25 +108,25 @@ Select 支持两种视觉变体：
 
 ### 自定义指示器
 
-<Demo name="select/CustomIndicator" />
+<Demo name="select/CustomIndicatorZh" />
 
 ### 自定义展示值
 
 `Select.Value` 的作用域插槽包含 `state.selectedItems`，每一项都有 `key` 与 `textValue`。
 
-<Demo name="select/CustomValue" />
+<Demo name="select/CustomValueZh" />
 
 ### 渲染函数
 
 React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as` 属性加上透传属性。`as` 替换根元素（默认 `"div"`）。
 
-<Demo name="select/RenderFunction" />
+<Demo name="select/RenderFunctionZh" />
 
 ### 表面样式
 
 放在 [Surface](/zh/vue/components/surface) 里时，使用 `variant="secondary"`，这是适合表面背景的低强调变体。
 
-<Demo name="select/OnSurface" />
+<Demo name="select/OnSurfaceZh" />
 
 ## 自定义样式
 

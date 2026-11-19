@@ -5,7 +5,7 @@ description: 将相关输入控件与前后缀元素组合，以增强表单字�
 
 ## 用法
 
-<Demo name="input-group/Default" />
+<Demo name="input-group/DefaultZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/input-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -53,107 +53,107 @@ InputGroup 组件支持两种视觉变体：
 - **`primary`**（默认）- 标准样式带阴影，适用于大多数场景
 - **`secondary`** - 低强调变体无阴影，适用于 Surface 组件内
 
-<Demo name="input-group/Variants" />
+<Demo name="input-group/VariantsZh" />
 
 ### 表面样式
 
 在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
 
-<Demo name="input-group/OnSurface" />
+<Demo name="input-group/OnSurfaceZh" />
 
 ### 后缀加载状态
 
 在后缀显示加载 spinner 以表示正在处理。
 
-<Demo name="input-group/WithLoadingSuffix" />
+<Demo name="input-group/WithLoadingSuffixZh" />
 
 ### 必填字段
 
 InputGroup 会遵循父级 TextField 的必填状态。
 
-<Demo name="input-group/Required" />
+<Demo name="input-group/RequiredZh" />
 
 ### 禁用状态
 
 InputGroup 会遵循父级 TextField 的禁用状态。
 
-<Demo name="input-group/Disabled" />
+<Demo name="input-group/DisabledZh" />
 
 ### 宽度充满
 
-<Demo name="input-group/FullWidth" />
+<Demo name="input-group/FullWidthZh" />
 
 ### 文字前缀
 
 使用文字作为前缀，例如货币符号或协议前缀。
 
-<Demo name="input-group/WithTextPrefix" />
+<Demo name="input-group/WithTextPrefixZh" />
 
 ### 文字后缀
 
 使用文字作为后缀，例如域名后缀或单位。
 
-<Demo name="input-group/WithTextSuffix" />
+<Demo name="input-group/WithTextSuffixZh" />
 
 ### 图标前缀与文字后缀
 
 组合图标前缀与文字后缀。
 
-<Demo name="input-group/WithIconPrefixAndTextSuffix" />
+<Demo name="input-group/WithIconPrefixAndTextSuffixZh" />
 
 ### 复制按钮后缀
 
 在后缀中加入交互按钮，例如复制按钮。
 
-<Demo name="input-group/WithCopySuffix" />
+<Demo name="input-group/WithCopySuffixZh" />
 
 ### 图标前缀与复制按钮
 
 组合图标前缀与交互式后缀按钮。
 
-<Demo name="input-group/WithIconPrefixAndCopySuffix" />
+<Demo name="input-group/WithIconPrefixAndCopySuffixZh" />
 
 ### 密码可见性切换
 
 在后缀中使用按钮切换密码可见性。
 
-<Demo name="input-group/PasswordWithToggle" />
+<Demo name="input-group/PasswordWithToggleZh" />
 
 ### 键盘快捷键
 
 使用 [Kbd](/zh/vue/components/kbd) 组件展示键盘快捷键。
 
-<Demo name="input-group/WithKeyboardShortcut" />
+<Demo name="input-group/WithKeyboardShortcutZh" />
 
 ### 徽章后缀
 
 在后缀中加入徽章或 chip，用于展示状态或标签。
 
-<Demo name="input-group/WithBadgeSuffix" />
+<Demo name="input-group/WithBadgeSuffixZh" />
 
 ### 表单校验
 
 InputGroup 会自动反映父级 TextField 的无效状态。
 
-<Demo name="input-group/Invalid" />
+<Demo name="input-group/InvalidZh" />
 
 ### 前缀图标
 
 在输入框前添加图标。
 
-<Demo name="input-group/WithPrefixIcon" />
+<Demo name="input-group/WithPrefixIconZh" />
 
 ### 后缀图标
 
 在输入框后添加图标。
 
-<Demo name="input-group/WithSuffixIcon" />
+<Demo name="input-group/WithSuffixIconZh" />
 
 ### 前缀与后缀
 
 同时组合前缀与后缀。
 
-<Demo name="input-group/WithPrefixAndSuffix" />
+<Demo name="input-group/WithPrefixAndSuffixZh" />
 
 ### 文本域
 

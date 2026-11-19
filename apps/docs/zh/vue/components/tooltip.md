@@ -5,7 +5,7 @@ description: 当用户悬停或聚焦某个元素时，展示提示性文本。
 
 ## 用法
 
-<Demo name="tooltip/Basic" />
+<Demo name="tooltip/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/tooltip) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -60,7 +60,7 @@ export default () => (
 
 官方 `render` 回调未移植。示例改用 `class` 与额外 DOM 属性。
 
-<Demo name="tooltip/RenderFunction" />
+<Demo name="tooltip/RenderFunctionZh" />
 
 ## 自定义样式
 

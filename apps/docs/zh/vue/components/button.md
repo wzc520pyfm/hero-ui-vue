@@ -5,29 +5,29 @@ description: 可点击的按钮组件，支持多种变体与状态
 
 ## 用法
 
-<Demo name="button/Basic" />
+<Demo name="button/BasicZh" />
 
 
 ## 示例
 
 ### 变体
 
-<Demo name="button/Variants" />
+<Demo name="button/VariantsZh" />
 
 
 ### 尺寸
 
-<Demo name="button/Sizes" />
+<Demo name="button/SizesZh" />
 
 
 ### 带图标
 
-<Demo name="button/WithIcons" />
+<Demo name="button/WithIconsZh" />
 
 
 ### 仅图标
 
-<Demo name="button/IconOnly" />
+<Demo name="button/IconOnlyZh" />
 
 
 ### 加载中
@@ -37,7 +37,7 @@ description: 可点击的按钮组件，支持多种变体与状态
 
 ### 加载中（点击触发）
 
-<Demo name="button/LoadingState" />
+<Demo name="button/LoadingStateZh" />
 
 
 ### 宽度充满
@@ -47,31 +47,31 @@ description: 可点击的按钮组件，支持多种变体与状态
 
 ### 禁用状态
 
-<Demo name="button/Disabled" />
+<Demo name="button/DisabledZh" />
 
 
 ### 社交媒体按钮
 
-<Demo name="button/Social" />
+<Demo name="button/SocialZh" />
 
 
 ### 渲染函数
 
-<Demo name="button/RenderFunction" />
+<Demo name="button/RenderFunctionZh" />
 
 
 ### 添加自定义变体
 
 可通过包装组件并添加自定义变体来扩展 HeroUI 组件。
 
-<Demo name="button/CustomVariants" />
+<Demo name="button/CustomVariantsZh" />
 
 
 ### 添加涟漪效果
 
 官方 React 示例在 `Button` 内嵌套 `m3-ripple`（仅限 React）。Vue 移植版用一个小型 Vue 组件实现相同的墨水涟漪，并嵌套在 Button 默认插槽中——按下（或键盘激活）即可看到涟漪从按压点扩散。
 
-<Demo name="button/RippleEffect" />
+<Demo name="button/RippleEffectZh" />
 
 
 ## 自定义样式

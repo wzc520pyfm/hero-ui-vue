@@ -5,7 +5,7 @@ description: 提供表面级样式与子组件上下文的容器组件。
 
 ## 用法
 
-<Demo name="surface/Basic" />
+<Demo name="surface/BasicZh" />
 
 
 ## 示例
@@ -18,14 +18,14 @@ Surface 提供描述 prominence 层级的语义变体：
 - **`secondary`** - 中等 prominence（bg-surface-secondary）
 - **`tertiary`** - 较高 prominence（bg-surface-tertiary）
 
-<Demo name="surface/Variants" />
+<Demo name="surface/VariantsZh" />
 
 
 ### 搭配表单
 
 在 Surface 内使用表单组件时，请使用 `variant="secondary"` 以应用适合表面背景的低强调变体。
 
-<Demo name="surface/WithFormComponents" />
+<Demo name="surface/WithFormComponentsZh" />
 
 
 ## 自定义样式

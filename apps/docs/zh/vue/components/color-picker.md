@@ -5,7 +5,7 @@ description: 可组合的颜色选择器，在多个颜色组件间同步颜色�
 
 ## 用法
 
-<Demo name="color-picker/Basic" />
+<Demo name="color-picker/BasicZh" />
 
 ## 解剖结构
 
@@ -36,21 +36,21 @@ export default () => (
 
 ### 受控
 
-<Demo name="color-picker/Controlled" />
+<Demo name="color-picker/ControlledZh" />
 
 ### 带色块
 
-<Demo name="color-picker/WithSwatches" />
+<Demo name="color-picker/WithSwatchesZh" />
 
 ### 带输入框
 
 使用 [ColorField](/zh/vue/components/color-field) 编辑单个通道，并用 [Select](/zh/vue/components/select) 切换色彩空间。
 
-<Demo name="color-picker/WithFields" />
+<Demo name="color-picker/WithFieldsZh" />
 
 ### 带滑块
 
-<Demo name="color-picker/WithSliders" />
+<Demo name="color-picker/WithSlidersZh" />
 
 ## 自定义样式
 

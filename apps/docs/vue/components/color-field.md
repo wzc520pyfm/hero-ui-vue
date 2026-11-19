@@ -65,6 +65,10 @@ export default () => (
 
 <Demo name="color-field/Controlled" />
 
+### Form Example
+
+<Demo name="color-field/FormExample" />
+
 ### Render Function
 
 React `render={(props) => <div {...props} data-custom="foo" />}` on `ColorField` and on `ColorField.Group` maps to `as` plus fallthrough attributes. `as` replaces the element (default `"div"`). Field behavior and classes stay on that host.
@@ -134,4 +138,4 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 
 Works with already-shipped [Label](/vue/components/label), [Description](/vue/components/description), [FieldError](/vue/components/field-error), and [ColorSwatch](/vue/components/color-swatch). A prefix swatch with no `color` inherits the field value. Inside [ColorPicker](/vue/components/color-picker), the field inherits the shared color when no local value is passed.
 
-The official form example stays omitted. `color.toString("hex")` is lowercase, matching official examples such as `const hex = color.toString('hex'); // "#3b82f6"`.
+`color.toString("hex")` is lowercase, matching official examples such as `const hex = color.toString('hex'); // "#3b82f6"`.

@@ -45,12 +45,12 @@ description: 用于显示标签、状态与分类的小型信息徽章
 
 ### 状态类型
 
-<Demo name="chip/Statuses" />
+<Demo name="chip/StatusesZh" />
 
 
 ### 带图标
 
-<Demo name="chip/WithIcon" />
+<Demo name="chip/WithIconZh" />
 
 
 ## 自定义样式

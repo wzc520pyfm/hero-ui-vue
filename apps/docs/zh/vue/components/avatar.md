@@ -5,7 +5,7 @@ description: 显示用户头像，支持自定义 fallback 内容
 
 ## 用法
 
-<Demo name="avatar/Basic" />
+<Demo name="avatar/BasicZh" />
 
 
 ::: info
@@ -57,7 +57,7 @@ export default () => (
 
 ### 回退内容
 
-<Demo name="avatar/Fallback" />
+<Demo name="avatar/FallbackZh" />
 
 
 ## 自定义样式
@@ -66,7 +66,7 @@ export default () => (
 
 在 `Avatar.Image` 上使用 `asChild`，即可与自定义图片组件组合。以下示例使用 Next.js `Image` 以实现优化加载。请将 `src` 传给 `Avatar.Image`，以便跟踪加载状态，并在图片就绪前显示回退内容。
 
-<Demo name="avatar/CustomImageComponent" />
+<Demo name="avatar/CustomImageComponentZh" />
 
 
 ### Tailwind CSS

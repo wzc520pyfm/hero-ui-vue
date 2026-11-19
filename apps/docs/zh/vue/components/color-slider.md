@@ -5,7 +5,7 @@ description: 颜色滑块允许用户调整颜色值的单个通道
 
 ## 用法
 
-<Demo name="color-slider/Basic" />
+<Demo name="color-slider/BasicZh" />
 
 ## 解剖结构
 
@@ -27,27 +27,27 @@ export default () => (
 
 ### 禁用
 
-<Demo name="color-slider/Disabled" />
+<Demo name="color-slider/DisabledZh" />
 
 ### 垂直
 
-<Demo name="color-slider/Vertical" />
+<Demo name="color-slider/VerticalZh" />
 
 ### 受控
 
-<Demo name="color-slider/Controlled" />
+<Demo name="color-slider/ControlledZh" />
 
 ### HSL 通道
 
-<Demo name="color-slider/Channels" />
+<Demo name="color-slider/ChannelsZh" />
 
 ### Alpha 通道
 
-<Demo name="color-slider/AlphaChannel" />
+<Demo name="color-slider/AlphaChannelZh" />
 
 ### RGB 通道
 
-<Demo name="color-slider/RgbChannels" />
+<Demo name="color-slider/RgbChannelsZh" />
 
 ### 渲染函数
 

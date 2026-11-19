@@ -45,7 +45,13 @@ const labels = computed(() =>
     : { view: "View code", hide: "Hide code", copy: "Copy", copied: "Copied" },
 );
 const controlsCopy = computed(() => chromeCopy(isZh.value));
-const controls = computed(() => demoControlCatalog[props.name]);
+function controlCatalogName(name: string): string {
+  if (demoControlCatalog[name]) return name;
+  if (name.endsWith("Zh") && demoControlCatalog[name.slice(0, -2)]) return name.slice(0, -2);
+  return name;
+}
+
+const controls = computed(() => demoControlCatalog[controlCatalogName(props.name)]);
 const controlsId = computed(() => `demo-controls-${props.name.replace(/[^a-z0-9]+/gi, "-")}`);
 const changedProps = computed(() =>
   controls.value ? getChangedProps(controls.value, controlValues.value) : {},
@@ -89,8 +95,8 @@ watch(
   (name) => {
     const key = Object.keys(modules).find((item) => item.endsWith(`/${name}.vue`));
     Comp.value = key ? defineAsyncComponent(modules[key] as () => Promise<{ default: Component }>) : null;
-    const controls = demoControlCatalog[name];
-    controlValues.value = controls ? getInitialControlValues(controls) : {};
+    const catalog = demoControlCatalog[controlCatalogName(name)];
+    controlValues.value = catalog ? getInitialControlValues(catalog) : {};
   },
   { immediate: true },
 );

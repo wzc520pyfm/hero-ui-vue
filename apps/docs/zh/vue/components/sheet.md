@@ -66,11 +66,11 @@ export default () => (
 
 ### 位置
 
-<Demo name="sheet/Placements" />
+<Demo name="sheet/PlacementsZh" />
 
 ### 吸附点
 
-<Demo name="sheet/SnapPoints" />
+<Demo name="sheet/SnapPointsZh" />
 
 ### 连续吸附点
 
@@ -82,7 +82,7 @@ export default () => (
 
 ### 遮罩变体
 
-<Demo name="sheet/BackdropVariants" />
+<Demo name="sheet/BackdropVariantsZh" />
 
 ### 不可关闭
 
@@ -94,15 +94,15 @@ export default () => (
 
 ### 搭配表单
 
-<Demo name="sheet/WithForm" />
+<Demo name="sheet/WithFormZh" />
 
 ### 悬浮面板
 
-<Demo name="sheet/Detached" />
+<Demo name="sheet/DetachedZh" />
 
 ### 受控状态
 
-<Demo name="sheet/Controlled" />
+<Demo name="sheet/ControlledZh" />
 
 ### 拖动手柄
 

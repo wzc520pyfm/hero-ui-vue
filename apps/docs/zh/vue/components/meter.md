@@ -5,7 +5,7 @@ description: Meter 表示已知范围内的数量，或一个比例值。
 
 ## 用法
 
-<Demo name="meter/Basic" />
+<Demo name="meter/BasicZh" />
 
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/meter)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/meter)。
@@ -57,13 +57,13 @@ export default () => (
 
 不需要可见标签时，请使用 `aria-label` 保证可访问性。
 
-<Demo name="meter/WithoutLabel" />
+<Demo name="meter/WithoutLabelZh" />
 
 ### 自定义取值范围与格式
 
 使用 `minValue`、`maxValue` 和 `formatOptions` 自定义取值范围与展示格式。
 
-<Demo name="meter/CustomValue" />
+<Demo name="meter/CustomValueZh" />
 
 ## 自定义样式
 

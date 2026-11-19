@@ -5,7 +5,7 @@ description: 用于布尔状态的开关组件。
 
 ## 用法
 
-<Demo name="switch/Basic" />
+<Demo name="switch/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/switch) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -69,7 +69,7 @@ export default () => (
 
 ### 尺寸
 
-<Demo name="switch/Sizes" />
+<Demo name="switch/SizesZh" />
 
 ### 带图标
 
@@ -77,47 +77,47 @@ export default () => (
 
 ### 禁用
 
-<Demo name="switch/Disabled" />
+<Demo name="switch/DisabledZh" />
 
 ### 无标签
 
-<Demo name="switch/WithoutLabel" />
+<Demo name="switch/WithoutLabelZh" />
 
 ### 带描述
 
-<Demo name="switch/WithDescription" />
+<Demo name="switch/WithDescriptionZh" />
 
 ### 默认选中
 
-<Demo name="switch/DefaultSelected" />
+<Demo name="switch/DefaultSelectedZh" />
 
 ### 受控组件
 
-<Demo name="switch/Controlled" />
+<Demo name="switch/ControlledZh" />
 
 ### 标签位置
 
-<Demo name="switch/LabelPosition" />
+<Demo name="switch/LabelPositionZh" />
 
 ### 分组
 
-<Demo name="switch/Group" />
+<Demo name="switch/GroupZh" />
 
 ### 横向分组
 
-<Demo name="switch/GroupHorizontal" />
+<Demo name="switch/GroupHorizontalZh" />
 
 ### 表单集成
 
-<Demo name="switch/Form" />
+<Demo name="switch/FormZh" />
 
 ### 渲染属性
 
-<Demo name="switch/RenderProps" />
+<Demo name="switch/RenderPropsZh" />
 
 ### 渲染函数
 
-<Demo name="switch/RenderFunction" />
+<Demo name="switch/RenderFunctionZh" />
 
 ## 自定义样式
 

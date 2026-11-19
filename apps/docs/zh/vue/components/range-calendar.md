@@ -5,7 +5,7 @@ description: 范围日历展示一个或多个日期网格，并允许用户选�
 
 ## 用法
 
-<Demo name="range-calendar/Basic" />
+<Demo name="range-calendar/BasicZh" />
 
 ## 解剖结构
 

@@ -5,7 +5,7 @@ description: 列表框展示一组选项，并允许用户选择其中一项或�
 
 ## 用法
 
-<Demo name="list-box/Basic" />
+<Demo name="list-box/BasicZh" />
 
 ## 解剖结构
 
@@ -49,7 +49,7 @@ Gravity UI 的 `SquarePlus`、`Pencil`、`TrashBin` 未引入。列表项保留�
 
 `v-model:selected-keys` 对应 `selectedKeys` / `onSelectionChange`。Gravity UI 的 `Check` 改为 `ItemIndicator` 插槽里的文本勾号（`isSelected`）。演示文案与英文页面一致；线上中文示例的状态行是「已选：… / 无」。
 
-<Demo name="list-box/Controlled" />
+<Demo name="list-box/ControlledZh" />
 
 ### 虚拟滚动
 
@@ -61,7 +61,7 @@ ListBox 通过 [Virtualizer](https://react-aria.adobe.com/Virtualizer) 支持虚
 
 ### 自定义勾选图标
 
-<Demo name="list-box/CustomCheckIcon" />
+<Demo name="list-box/CustomCheckIconZh" />
 
 ### 渲染函数
 

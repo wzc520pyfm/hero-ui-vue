@@ -5,7 +5,7 @@ description: 复选框允许用户从列表中选择多项，或标记单个项�
 
 ## 用法
 
-<Demo name="checkbox/Basic" />
+<Demo name="checkbox/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/checkbox) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -49,55 +49,55 @@ Checkbox 组件支持两种视觉变体：
 - **`primary`**（默认）- 标准样式与默认背景，适用于大多数场景
 - **`secondary`** - 低强调变体，适用于 Surface 组件内
 
-<Demo name="checkbox/Variants" />
+<Demo name="checkbox/VariantsZh" />
 
 ### 全圆角
 
-<Demo name="checkbox/FullRounded" />
+<Demo name="checkbox/FullRoundedZh" />
 
 ### 禁用
 
-<Demo name="checkbox/Disabled" />
+<Demo name="checkbox/DisabledZh" />
 
 ### 外部标签
 
-<Demo name="checkbox/ExternalLabel" />
+<Demo name="checkbox/ExternalLabelZh" />
 
 ### 带描述
 
-<Demo name="checkbox/WithDescription" />
+<Demo name="checkbox/WithDescriptionZh" />
 
 ### 默认选中
 
-<Demo name="checkbox/DefaultSelected" />
+<Demo name="checkbox/DefaultSelectedZh" />
 
 ### 无效状态
 
-<Demo name="checkbox/Invalid" />
+<Demo name="checkbox/InvalidZh" />
 
 ### 受控组件
 
-<Demo name="checkbox/Controlled" />
+<Demo name="checkbox/ControlledZh" />
 
 ### 半选状态
 
-<Demo name="checkbox/Indeterminate" />
+<Demo name="checkbox/IndeterminateZh" />
 
 ### 表单集成
 
-<Demo name="checkbox/Form" />
+<Demo name="checkbox/FormZh" />
 
 ### 渲染属性
 
-<Demo name="checkbox/RenderProps" />
+<Demo name="checkbox/RenderPropsZh" />
 
 ### 渲染函数
 
-<Demo name="checkbox/RenderFunction" />
+<Demo name="checkbox/RenderFunctionZh" />
 
 ### 自定义指示器
 
-<Demo name="checkbox/CustomIndicator" />
+<Demo name="checkbox/CustomIndicatorZh" />
 
 ## 自定义样式
 

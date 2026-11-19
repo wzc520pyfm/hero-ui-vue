@@ -5,7 +5,7 @@ description: 向用户展示重要消息与通知，并提供状态指示
 
 ## 用法
 
-<Demo name="alert/Basic" />
+<Demo name="alert/BasicZh" />
 
 
 ::: info

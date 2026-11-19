@@ -1,0 +1,23 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import { ColorSlider, ColorSwatch, Label, parseColor } from "@hero-ui-vue/vue";
+
+const color = ref(parseColor("hsl(200, 100%, 50%)"));
+</script>
+<template>
+  <div class="flex w-full max-w-xs flex-col gap-4">
+    <ColorSlider channel="hue" v-model="color">
+      <Label>色相</Label>
+      <ColorSlider.Output />
+      <ColorSlider.Track>
+        <ColorSlider.Thumb />
+      </ColorSlider.Track>
+    </ColorSlider>
+    <div class="flex items-center gap-2">
+      <ColorSwatch :color="color" size="sm" />
+      <p class="text-sm text-muted">
+        当前颜色： <code class="font-mono">{{ color.toString("hsl") }}</code>
+      </p>
+    </div>
+  </div>
+</template>

@@ -5,7 +5,7 @@ description: 数字输入字段，包含增减按钮、校验与国际化格式�
 
 ## 用法
 
-<Demo name="number-field/Basic" />
+<Demo name="number-field/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/number-field) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -56,81 +56,81 @@ NumberField 组件支持两种视觉变体：
 - **`primary`**（默认）— 带阴影的标准样式，适用于大多数场景
 - **`secondary`** — 低强调、无阴影，适合在 Surface 等表面背景上使用
 
-<Demo name="number-field/Variants" />
+<Demo name="number-field/VariantsZh" />
 
 ### 表面样式
 
 在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"`，以应用适合表面背景的低强调变体。
 
-<Demo name="number-field/OnSurface" />
+<Demo name="number-field/OnSurfaceZh" />
 
 ### 带描述
 
-<Demo name="number-field/WithDescription" />
+<Demo name="number-field/WithDescriptionZh" />
 
 ### 必填字段
 
-<Demo name="number-field/Required" />
+<Demo name="number-field/RequiredZh" />
 
 ### 禁用状态
 
-<Demo name="number-field/Disabled" />
+<Demo name="number-field/DisabledZh" />
 
 ### 宽度充满
 
-<Demo name="number-field/FullWidth" />
+<Demo name="number-field/FullWidthZh" />
 
 ### 表单校验
 
 将 `isInvalid` 与 `FieldError` 配合使用，以展示校验消息。
 
-<Demo name="number-field/Validation" />
+<Demo name="number-field/ValidationZh" />
 
 ### 受控组件
 
 控制 value 以与其他组件同步或执行自定义格式化。
 
-<Demo name="number-field/Controlled" />
+<Demo name="number-field/ControlledZh" />
 
 ### 步进值
 
 配置增减步进值以实现精确控制。
 
-<Demo name="number-field/WithStep" />
+<Demo name="number-field/WithStepZh" />
 
 ### 格式化选项
 
 支持将数字格式化为货币、百分比、小数或单位，并具备国际化能力。
 
-<Demo name="number-field/WithFormatOptions" />
+<Demo name="number-field/WithFormatOptionsZh" />
 
 ### 表单示例
 
 完整的表单集成示例，包含校验与提交处理。
 
-<Demo name="number-field/FormExample" />
+<Demo name="number-field/FormExampleZh" />
 
 ### 带校验
 
 通过受控 value 实现自定义校验逻辑。
 
-<Demo name="number-field/WithValidation" />
+<Demo name="number-field/WithValidationZh" />
 
 ### 自定义图标
 
 自定义增减按钮图标。
 
-<Demo name="number-field/CustomIcons" />
+<Demo name="number-field/CustomIconsZh" />
 
 ### 步进箭头
 
 使用垂直布局的 chevron 图标，呈现不同的视觉风格。
 
-<Demo name="number-field/WithChevrons" />
+<Demo name="number-field/WithChevronsZh" />
 
 ### 渲染函数
 
-<Demo name="number-field/RenderFunction" />
+<Demo name="number-field/RenderFunctionZh" />
 
 ## 自定义样式
 

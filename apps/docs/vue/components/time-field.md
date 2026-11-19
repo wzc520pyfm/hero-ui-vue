@@ -32,6 +32,39 @@ export default () => (
 
 <Demo name="time-field/Seconds" />
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="time-field/CustomStyles" />
+
+### Global CSS
+
+TimeField has minimal default styling. Override the `.time-field` class to customize the container styling.
+
+```css
+@layer components {
+  .time-field {
+    @apply flex flex-col gap-1;
+
+    &[data-invalid="true"],
+    &[aria-invalid="true"] {
+      [data-slot="description"] {
+        @apply hidden;
+      }
+    }
+
+    [data-slot="label"] {
+      @apply w-fit;
+    }
+
+    [data-slot="description"] {
+      @apply px-1;
+    }
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([time-field.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/time-field.css), [date-input-group.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-input-group.css))

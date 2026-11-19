@@ -546,7 +546,7 @@ export type {
 } from "./color";
 
 export { ColorSwatch } from "./color-swatch";
-export type { ColorSwatchShape, ColorSwatchSize } from "./color-swatch";
+export type { ColorSwatchRenderProps, ColorSwatchShape, ColorSwatchSize } from "./color-swatch";
 
 export {
   ColorSwatchPicker,

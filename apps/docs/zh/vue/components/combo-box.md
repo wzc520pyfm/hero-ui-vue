@@ -51,6 +51,37 @@ export default () => (
 
 异步加载、自定义 `items` 集合渲染以及 Gravity UI 图标已省略或改写为已导出组件。
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="combo-box/CustomStylesZh" />
+
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 ComboBox 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .combo-box {
+    @apply flex flex-col gap-1;
+  }
+
+  .combo-box__input-group {
+    @apply relative inline-flex items-center;
+  }
+
+  .combo-box__trigger {
+    @apply absolute right-0 text-muted;
+  }
+
+  .combo-box__popover {
+    @apply rounded-lg border border-border bg-surface p-2;
+  }
+}
+```
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/combo-box)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
 :::

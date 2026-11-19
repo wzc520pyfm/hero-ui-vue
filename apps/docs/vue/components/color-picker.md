@@ -52,6 +52,33 @@ Use [ColorField](/vue/components/color-field) to edit individual channels, with 
 
 <Demo name="color-picker/WithSliders" />
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="color-picker/CustomStyles" />
+
+### Global CSS
+
+To customize the ColorPicker component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
+```css
+@layer components {
+  .color-picker {
+    @apply inline-flex;
+  }
+
+  .color-picker__trigger {
+    @apply inline-flex items-center gap-4 rounded-lg;
+  }
+
+  .color-picker__popover {
+    @apply p-4 rounded-xl;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-picker.css))

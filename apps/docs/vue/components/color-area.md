@@ -37,6 +37,29 @@ export default () => (
 
 <Demo name="color-area/Controlled" />
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="color-area/CustomStyles" />
+
+### Global CSS
+
+To customize the ColorArea component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
+```css
+@layer components {
+  .color-area {
+    @apply rounded-3xl;
+  }
+
+  .color-area__thumb {
+    @apply size-5 border-4;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-area.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-area.css))

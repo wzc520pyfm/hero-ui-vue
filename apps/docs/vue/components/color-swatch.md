@@ -23,6 +23,37 @@ The swatch uses a checkerboard behind `--color-swatch-current`, so semi-transpar
 
 <Demo name="color-swatch/Transparency" />
 
+### Render Function
+
+You can use the `style` render props to access the color value and create custom visual effects.
+
+<Demo name="color-swatch/RenderFunction" />
+
+### Accessibility
+
+Use `colorName` to provide a custom accessible name for the color, and `aria-label` to add context about how the color is used.
+
+<Demo name="color-swatch/Accessibility" />
+
+## Customization
+
+### Tailwind CSS
+
+<Demo name="color-swatch/CustomStyles" />
+
+### Global CSS
+
+To customize the ColorSwatch component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
+```css
+@layer components {
+  .color-swatch {
+    @apply border-2 border-white;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-swatch.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch.css))
@@ -47,7 +78,9 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `shape` | `"circle"` (default) or `"square"` |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` (default `"md"`) |
 | `parseColor` | Re-exported from `@hero-ui-vue/vue` (in-tree Color math; see notes below) |
+| `style` function | `renderStyle` (`(state: { color: Color }) => StyleValue`). Vue normalizes a function `style` |
+| `render` | `as` plus fallthrough attributes such as `data-custom` |
 
 `parseColor` / `Color` live in `@hero-ui-vue/vue`. `@internationalized/color` is not published on npm, and this port does not depend on RAC / `@react-stately/color`. The same parse / channel / conversion surface is implemented in-tree, including official-style `getColorName(locale)`, `getChannelName(channel, locale)`, and `getHueName(locale)` (OKLCH classification with English strings; no React runtime). `toString("hex")` / `toString("hexa")` use lowercase digits, matching official Hero UI examples such as `"#3b82f6"`. A caller-provided `aria-label` is never overwritten; otherwise `color-name`, then `getColorName()`, is used.
 
-Official [render function](https://heroui.com/docs/react/components/color-swatch) / Tailwind customization examples are omitted here (no React render props).
+The Render Function demo maps the official `render` prop to `as` plus fallthrough attributes. Tailwind customization uses `class`. The glow and gradient examples pass the official `style` render prop as `renderStyle`, which receives `{ color }` and is applied after `--color-swatch-current`.

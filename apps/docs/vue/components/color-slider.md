@@ -49,6 +49,37 @@ export default () => (
 
 <Demo name="color-slider/RgbChannels" />
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="color-slider/CustomStyles" />
+
+### Global CSS
+
+To customize the ColorSlider component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
+```css
+@layer components {
+  .color-slider {
+    @apply flex flex-col gap-2;
+  }
+
+  .color-slider__output {
+    @apply text-muted text-sm;
+  }
+
+  .color-slider__track {
+    @apply relative h-5 w-full rounded-full;
+  }
+
+  .color-slider__thumb {
+    @apply size-4 rounded-full border-3 border-white shadow-overlay;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-slider.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-slider.css))

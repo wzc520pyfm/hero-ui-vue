@@ -60,6 +60,36 @@ export default () => (
 
 <Demo name="date-picker/Controlled" />
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="date-picker/CustomStylesZh" />
+
+### 全局 CSS
+
+使用 `@layer components` 自定义 DatePicker 基础类。
+
+```css
+@layer components {
+  .date-picker {
+    @apply inline-flex flex-col gap-1;
+  }
+
+  .date-picker__trigger {
+    @apply inline-flex items-center justify-between;
+  }
+
+  .date-picker__trigger-indicator {
+    @apply text-muted;
+  }
+
+  .date-picker__popover {
+    @apply min-w-[var(--trigger-width)] p-0;
+  }
+}
+```
+
 ## 样式参考
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[date-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-picker.css)）

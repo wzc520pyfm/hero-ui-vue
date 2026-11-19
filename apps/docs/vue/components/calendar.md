@@ -53,6 +53,30 @@ Use `visible-duration="{ months: 2 }"` and a second `Calendar.Grid` with `offset
 
 <Demo name="calendar/MultiMonth" />
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="calendar/CustomStyles" />
+
+### Global CSS
+
+```css
+@layer components {
+  .calendar {
+    @apply w-72 rounded-2xl border border-border bg-surface p-3 shadow-sm;
+  }
+
+  .calendar__heading {
+    @apply text-sm font-semibold text-default-700;
+  }
+
+  .calendar__cell[data-selected="true"] {
+    @apply bg-accent text-accent-foreground;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([calendar.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/calendar.css))

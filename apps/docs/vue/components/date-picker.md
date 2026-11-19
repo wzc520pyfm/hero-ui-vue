@@ -60,6 +60,36 @@ export default () => (
 
 <Demo name="date-picker/Controlled" />
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="date-picker/CustomStyles" />
+
+### Global CSS
+
+To customize DatePicker base classes, use `@layer components`.
+
+```css
+@layer components {
+  .date-picker {
+    @apply inline-flex flex-col gap-1;
+  }
+
+  .date-picker__trigger {
+    @apply inline-flex items-center justify-between;
+  }
+
+  .date-picker__trigger-indicator {
+    @apply text-muted;
+  }
+
+  .date-picker__popover {
+    @apply min-w-[var(--trigger-width)] p-0;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([date-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-picker.css))

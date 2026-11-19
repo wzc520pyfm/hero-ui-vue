@@ -56,6 +56,33 @@ export default () => (
 
 <Demo name="color-swatch-picker/Controlled" />
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="color-swatch-picker/CustomStyles" />
+
+### Global CSS
+
+To customize the ColorSwatchPicker component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
+```css
+@layer components {
+  .color-swatch-picker {
+    @apply gap-4;
+  }
+
+  .color-swatch-picker__item {
+    @apply shadow-md;
+  }
+
+  .color-swatch-picker__swatch {
+    @apply border-2 border-white;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-swatch-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch-picker.css))

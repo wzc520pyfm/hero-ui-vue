@@ -37,6 +37,32 @@ export default () => (
 
 <Demo name="range-calendar/Controlled" />
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="range-calendar/CustomStylesZh" />
+
+### 全局 CSS
+
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .range-calendar {
+    @apply w-80 rounded-2xl border border-border bg-surface p-3 shadow-sm;
+  }
+
+  .range-calendar__heading {
+    @apply text-sm font-semibold text-default;
+  }
+
+  .range-calendar__cell[data-selected="true"] .range-calendar__cell-button {
+    @apply bg-accent text-accent-foreground;
+  }
+}
+```
+
 ## 样式参考
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[range-calendar.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/range-calendar.css)）

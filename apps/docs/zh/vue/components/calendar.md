@@ -53,6 +53,30 @@ export default () => (
 
 <Demo name="calendar/MultiMonth" />
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="calendar/CustomStylesZh" />
+
+### 全局 CSS
+
+```css
+@layer components {
+  .calendar {
+    @apply w-72 rounded-2xl border border-border bg-surface p-3 shadow-sm;
+  }
+
+  .calendar__heading {
+    @apply text-sm font-semibold text-default-700;
+  }
+
+  .calendar__cell[data-selected="true"] {
+    @apply bg-accent text-accent-foreground;
+  }
+}
+```
+
 ## 样式参考
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[calendar.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/calendar.css)）

@@ -92,7 +92,7 @@ export default () => (
 
 ### Professions Picker
 
-Official `ListBox` / `Virtualizer` / `EmptyState` / `TagGroup` usage is deferred. The demo below uses already-exported components.
+Combine a search field and a virtualized list inside a sheet with a 355px initial snap point. Selecting an occupation updates the value and closes the sheet.
 
 <Demo name="sheet/ProfessionsPicker" />
 
@@ -176,7 +176,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 
 Numeric snap points are treated as px; a trailing `1` / `"1"` / `"100%"` sentinel is dropped. This port uses the first snap as the initial CSS height and a simplified handle-drag dismiss rather than full React Aria sheet physics. Official Gravity UI / Iconify icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
-The official Professions Picker demo uses `ListBox`, `Virtualizer`, `EmptyState`, and (in some revisions) `TagGroup`. Those components are not exported yet (later batches), so the live demo is rewritten with `SearchField` and a simple list.
+The Professions Picker demo uses the exported `SearchField`, `ListBox`, `Virtualizer`, `ListLayout`, and `EmptyState`. The empty-state magnifier is the Gravity UI MIT path inlined in the docs icons, not an Iconify dependency. Sheet drag physics remain the simplified handle-drag dismiss described above; the example still opens at the official `355px` snap.
 
 ## API Reference
 

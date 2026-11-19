@@ -52,6 +52,33 @@ export default () => (
 
 <Demo name="color-picker/WithSliders" />
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="color-picker/CustomStylesZh" />
+
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 ColorPicker 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .color-picker {
+    @apply inline-flex;
+  }
+
+  .color-picker__trigger {
+    @apply inline-flex items-center gap-4 rounded-lg;
+  }
+
+  .color-picker__popover {
+    @apply p-4 rounded-xl;
+  }
+}
+```
+
 ## 样式参考
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-picker.css)）

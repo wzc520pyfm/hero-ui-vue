@@ -35,6 +35,36 @@ export default () => (
 
 <Demo name="tag-group/Removable" />
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="tag-group/CustomStylesZh" />
+
+### 全局 CSS
+
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .tag-group {
+    @apply flex flex-col gap-2;
+  }
+
+  .tag-group__list {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .tag {
+    @apply rounded-full px-3 py-1;
+  }
+
+  .tag__remove-button {
+    @apply ml-1;
+  }
+}
+```
+
 ## 样式参考
 
 样式源文件：[tag-group.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tag-group.css)、[tag.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/tag.css)。

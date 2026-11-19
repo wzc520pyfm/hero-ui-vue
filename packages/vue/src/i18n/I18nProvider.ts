@@ -33,9 +33,11 @@ export function resolveLocale(locale?: string | null) {
 }
 
 /**
- * Official Hero UI documents RAC `I18nProvider` for Calendar / DateField locale
- * (including Unicode calendar extensions). This Vue mapping is provide/inject only
- * — it does not import React or react-aria-components.
+ * Official Hero UI documents RAC `I18nProvider` for locale
+ * (including Unicode calendar extensions). This Vue mapping is provide/inject.
+ * Descendants resolve locale through it for calendars, date and time fields,
+ * number fields, and sliders. Empty date segments use that locale's placeholders
+ * instead of always showing English `yyyy` / `mm` / `dd`. It does not import React.
  */
 export function useLocale() {
   const i18n = useI18n();

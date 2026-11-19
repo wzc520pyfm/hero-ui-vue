@@ -57,6 +57,8 @@ export const TagGroupRoot = defineComponent({
     size: { type: String as PropType<TagSize>, default: "md" },
     variant: { type: String as PropType<TagVariant>, default: "default" },
     onRemove: { type: Function as PropType<(keys: Set<Key>) => void>, default: undefined },
+    /** Vue stand-in for official `render={(props) => <div {...props} />}`. */
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
   },
   emits: {
     "update:selectedKeys": (_value: Selection) => true,
@@ -175,7 +177,7 @@ export const TagGroupRoot = defineComponent({
 
     return () =>
       h(
-        "div",
+        props.as as string,
         {
           ...omitClass(attrs as Record<string, unknown>),
           class: groupSlots.base({ class: normalizeClass(attrs.class) }),

@@ -78,7 +78,7 @@ export default () => (
 
 ### Render Function
 
-Official `render` keeps the default `div` and adds `data-custom`. DateRangePicker has no `as` prop.
+Official `render` maps to `as` on DateRangePicker (default `div`) plus `data-custom`.
 
 <Demo name="date-range-picker/RenderFunction" />
 
@@ -128,9 +128,64 @@ To customize DateRangePicker base classes, use `@layer components`.
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([date-range-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-range-picker.css))
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.date-range-picker`, `.date-range-picker__trigger`, `.date-range-picker__range-separator`, `.date-range-picker__popover`
+### CSS Classes
+
+DateRangePicker uses these classes in `packages/styles/components/date-range-picker.css`:
+
+- `.date-range-picker` - Root wrapper.
+- `.date-range-picker__trigger` - Trigger part that opens the popover.
+- `.date-range-picker__trigger-indicator` - Default/custom indicator slot.
+- `.date-range-picker__range-separator` - Separator between start and end date inputs.
+- `.date-range-picker__popover` - Popover content wrapper.
+
+### Interactive States
+
+DateRangePicker supports React Aria data attributes and pseudo states:
+
+- **Open**: `[data-open="true"]` on trigger.
+- **Disabled**: `[data-disabled="true"]` or `[aria-disabled="true"]` on trigger.
+- **Focus visible**: `:focus-visible` or `[data-focus-visible="true"]` on trigger.
+- **Hover**: `:hover` or `[data-hovered="true"]` on trigger.
+
+## API Reference
+
+### DateRangePicker
+
+DateRangePicker inherits all props from React Aria [DateRangePicker](https://react-aria.adobe.com/DateRangePicker).
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `{ start: DateValue; end: DateValue } \| null` | - | Controlled selected date range value. |
+| `defaultValue` | `{ start: DateValue; end: DateValue } \| null` | - | Default selected range in uncontrolled mode. |
+| `@change` | `(value: { start: DateValue; end: DateValue } \| null) => void` | - | Called when selected range changes. |
+| `isOpen` | `boolean` | - | Controlled popover open state. |
+| `defaultOpen` | `boolean` | `false` | Initial popover open state. |
+| `@open-change` | `(isOpen: boolean) => void` | - | Called when popover open state changes. |
+| `isDisabled` | `boolean` | `false` | Disables range selection and trigger interactions. |
+| `isInvalid` | `boolean` | - | Marks the field as invalid for validation state. |
+| `minValue` | `DateValue` | - | Minimum selectable date. |
+| `maxValue` | `DateValue` | - | Maximum selectable date. |
+| `startName` | `string` | - | Name used for the start date in HTML form submission. |
+| `endName` | `string` | - | Name used for the end date in HTML form submission. |
+| `default slot` | `ReactNode \| (values: DateRangePickerRenderProps) => ReactNode` | - | Composed content or render function. |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, DateRangePickerRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+### Composition Parts
+
+| Component | Description |
+|-----------|-------------|
+| `DateRangePicker.Root` | Root date range picker container and state owner. |
+| `DateRangePicker.Trigger` | Trigger button, usually rendered inside `DateField.Suffix`. |
+| `DateRangePicker.TriggerIndicator` | Indicator slot with default calendar icon. |
+| `DateRangePicker.RangeSeparator` | Separator part between start and end date inputs. |
+| `DateRangePicker.Popover` | Popover wrapper for `RangeCalendar` content. |
+
+### Related packages
+- [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) — date types (`CalendarDate`, `CalendarDateTime`, `ZonedDateTime`) and utilities used by all date components
+- [`I18nProvider`](https://react-aria.adobe.com/I18nProvider) — override locale for a subtree
+- [`useLocale`](https://react-aria.adobe.com/useLocale) — read the current locale and layout direction
 
 ## Related Components
 

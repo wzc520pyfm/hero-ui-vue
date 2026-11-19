@@ -7,7 +7,7 @@ description: 选择器展示可折叠的选项列表，并允许用户选择其�
 
 <Demo name="select/BasicZh" />
 
-## 解剖结构
+## 组件结构
 
 ```tsx
 import { Description, Header, Label, ListBox, Select } from "@hero-ui-vue/vue";
@@ -48,7 +48,7 @@ Select 支持两种视觉变体：
 
 <Demo name="select/VariantsZh" />
 
-### 全宽
+### 宽度充满
 
 <Demo name="select/FullWidthZh" />
 
@@ -64,7 +64,7 @@ Select 支持两种视觉变体：
 
 <Demo name="select/DisabledZh" />
 
-### 禁用选项
+### 含禁用选项
 
 <Demo name="select/DisabledOptions" />
 
@@ -72,11 +72,11 @@ Select 支持两种视觉变体：
 
 <Demo name="select/Multiple" />
 
-### 分组
+### 分组选项
 
 <Demo name="select/Sections" />
 
-### 受控
+### 受控组件
 
 <Demo name="select/ControlledZh" />
 
@@ -84,11 +84,11 @@ Select 支持两种视觉变体：
 
 <Demo name="select/ControlledMultipleZh" />
 
-### 受控打开
+### 受控展开状态
 
 <Demo name="select/ControlledOpen" />
 
-### 清除按钮
+### 带清除按钮
 
 由于 ARIA 将触发器子级视为表现性内容，`Select.ClearButton` 是指针辅助（`span`，`aria-hidden`）。组合该按钮后，关闭状态下的 Backspace / Delete 也会清空选择。
 
@@ -136,10 +136,43 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 
 ## 样式参考
 
-样式源文件：[select.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/select.css)。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
-- `.select`、`.select__trigger`、`.select__value`、`.select__clear-button`、`.select__indicator`、`.select__popover`
-- 变体：`.select--primary`、`.select--secondary`
+### CSS 类
+
+Select 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/select.css)）：
+
+#### 基础类 [!toc]
+
+- `.select` - Select 根容器
+- `.select__trigger` - 打开下拉的触发按钮
+- `.select__value` - 当前显示的值或占位符
+- `.select__clear-button` - 触发器内的可选清除控件
+- `.select__indicator` - 下拉指示图标
+- `.select__popover` - 弹出层容器
+
+#### 变体类 [!toc]
+
+- `.select--primary` - Primary 变体，带阴影（默认）
+- `.select--secondary` - Secondary 变体，无阴影，适合在 Surface 上使用
+
+#### 状态类 [!toc]
+
+- `.select[data-invalid="true"]` - 无效状态
+- `.select__trigger[data-focus-visible="true"]` - 触发器聚焦状态
+- `.select__trigger[data-disabled="true"]` - 触发器禁用状态
+- `.select__value[data-placeholder="true"]` - 占位符状态
+- `.select__clear-button[data-empty="true"]` - 无选中项时隐藏清除控件
+- `.select__indicator[data-open="true"]` - 展开时的指示器状态
+
+### 交互状态
+
+该组件同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制：
+
+- **悬停**：触发器上的 `:hover` 或 `[data-hovered="true"]`
+- **聚焦**：触发器上的 `:focus-visible` 或 `[data-focus-visible="true"]`
+- **禁用**：Select 上的 `:disabled` 或 `[data-disabled="true"]`
+- **展开**：指示器上的 `[data-open="true"]`
 
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/select)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
@@ -169,8 +202,89 @@ React 的 `render` 对应 `as`（默认 `"div"`）加上透传属性。`Select.V
 ## API 参考
 
 根组件支持 `v-model`、`v-model:is-open`、`selectionMode`、`placeholder`、`disabledKeys`、`isDisabled` / `isInvalid` / `isRequired`、`fullWidth`、`variant`、`name`、`as`。`Select.Value` 的 render props：`defaultChildren`、`isPlaceholder`、`selectedItems`、`selectedText`、`state.selectedItems`。自定义指示器把子节点包在 `data-slot="select-indicator"` 里。
+`Virtualizer` 接受 `layout`（`ListLayout` 或 `TableLayout`）和 `layout-options`（`rowHeight`、`estimatedRowHeight`、`headingHeight`、`estimatedHeadingHeight`、`loaderHeight`、`gap`、`padding`）。`ListLayout` 激活时，`ListBox.Collection` 和 `ListBox` 的 `items` 只渲染可见窗口。`dropIndicatorThickness` 是 `TableLayout` 的选项。
 
-`Virtualizer` 接受 `layout`（`ListLayout` 或 `TableLayout`）和 `layout-options`（`rowHeight`、`estimatedRowHeight`、`gap`、`padding`）。`ListLayout` 激活时，`ListBox.Collection` 和 `ListBox` 的 `items` 只渲染可见窗口。
+### Select
+| Prop            | 类型                                    | 默认值            | 描述                                              |
+| --------------- | --------------------------------------- | ----------------- | ------------------------------------------------- |
+| `placeholder` | `string`                                | `'Select an item'` | Select 为空时显示的占位符文本。                   |
+| `selectionMode` | `"single" \| "multiple"`                | `"single"`         | 启用单选或多选。                                  |
+| `isOpen` | `boolean`                               | -                 | 设置菜单是否打开（受控）。                        |
+| `defaultOpen` | `boolean`                               | -                 | 设置菜单默认是否打开（非受控）。                  |
+| `@open-change` | `(isOpen: boolean) => void`             | -                 | 展开状态变化时的事件处理函数。                    |
+| `disabledKeys` | `Iterable<Key>`                         | -                 | 禁用条目的 key。                                  |
+| `isDisabled` | `boolean`                               | -                 | Select 是否禁用。                                 |
+| `value` | `Key \| Key[] \| null`                  | -                 | 当前值（受控）。                                  |
+| `defaultValue` | `Key \| Key[] \| null`                  | -                 | 默认值（非受控）。                                |
+| `@change` | `(value: Key \| Key[] \| null) => void` | -                 | 值变化时的事件处理函数。                          |
+| `@clear` | `() => void`                            | -                 | 清除选择时的事件处理函数。                        |
+| `isRequired` | `boolean`                               | -                 | 用户输入是否必填。                                |
+| `isInvalid` | `boolean`                               | -                 | Select 的值是否无效。                             |
+| `autoComplete` | `string`                                | -                 | 描述自动完成行为类型。                            |
+| `fullWidth` | `boolean`                               | `false`            | Select 是否占满容器宽度。                         |
+| `variant` | `"primary" \| "secondary"`             | `"primary"`        | 视觉变体。`primary` 为默认带阴影样式。`secondary` 为低强调、无阴影变体，适合在 Surface 上使用。 |
+| `class` | `string`                                | -                 | 额外的 CSS 类。                                   |
+| `default slot` | `ReactNode \| RenderFunction`           | -                 | Select 内容或渲染函数。                           |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SelectRenderProps>` | - | 使用自定义渲染函数覆盖默认 DOM 元素。|
+| `name` | `string` | - | 表单字段名 |
+
+### Select.Trigger
+| Prop        | 类型                          | 默认值 | 描述                        |
+| ----------- | ----------------------------- | ------ | --------------------------- |
+| `class` | `string`                      | -      | 额外的 CSS 类。             |
+| `default slot` | `ReactNode \| RenderFunction` | -      | 触发器内容或渲染函数。      |
+
+### Select.Value
+| Prop        | 类型                          | 默认值 | 描述                      |
+| ----------- | ----------------------------- | ------ | ------------------------- |
+| `class` | `string`                      | -      | 额外的 CSS 类。           |
+| `default slot` | `ReactNode \| RenderFunction` | -      | 值区域内容或渲染函数。    |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SelectValueRenderProps>` | - | 使用自定义渲染函数覆盖默认 DOM 元素。|
+
+### Select.Indicator
+| Prop        | 类型        | 默认值 | 描述              |
+| ----------- | ----------- | ------ | ----------------- |
+| `class` | `string`    | -      | 额外的 CSS 类。   |
+| `default slot` | `ReactNode` | -      | 自定义指示器内容。 |
+
+### Select.ClearButton
+| Prop        | 类型                      | 默认值 | 描述                            |
+| ----------- | ------------------------- | ------ | ------------------------------- |
+| `class` | `string`                  | -      | 额外的 CSS 类。                 |
+| `default slot` | `ReactNode`               | -      | 自定义内容，替代默认图标。      |
+
+`Select.ClearButton` 渲染为 `span`，因此可以放在 `Select.Trigger`（button）内部而不会形成嵌套 button。选择为空时会自动隐藏。
+
+### Select.Popover
+| Prop        | 类型                                                                                                                                                                                                                                                                                                                     | 默认值    | 描述                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | ----------------------------------------- |
+| `placement` | `"bottom" \| "bottom left" \| "bottom right" \| "bottom start" \| "bottom end" \| "top" \| "top left" \| "top right" \| "top start" \| "top end" \| "left" \| "left top" \| "left bottom" \| "start" \| "start top" \| "start bottom" \| "right" \| "right top" \| "right bottom" \| "end" \| "end top" \| "end bottom"` | `"bottom"` | 弹出层相对触发器的位置。                  |
+| `class` | `string`                                                                                                                                                                                                                                                                                                                 | -         | 额外的 CSS 类。                           |
+| `default slot` | `ReactNode`                                                                                                                                                                                                                                                                                                              | -         | 子内容。                                  |
+
+### RenderProps
+
+对 `Select.Value` 使用渲染函数时，会提供以下值：
+
+| Prop              | 类型          | 描述                        |
+| ----------------- | ------------- | --------------------------- |
+| `state` | `SelectState` | Select 的状态。            |
+| `selectedItems` | `Node[]`      | 当前已选中的条目。          |
+
+## 无障碍
+
+Select 组件实现 ARIA 列表框模式，并提供：
+
+- 完整的键盘导航支持
+- 选择变化时的屏幕阅读器播报
+- 合理的焦点管理
+- 禁用状态支持
+- 输入首字母快速定位（typeahead）
+- 与 HTML 表单的集成
+
+更多信息见 [React Aria Select 文档](https://react-spectrum.adobe.com/react-aria/Select.html)。
+
+下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`onClick`、`defaultChildren`、`isPlaceholder`。
 
 ## 相关组件
 

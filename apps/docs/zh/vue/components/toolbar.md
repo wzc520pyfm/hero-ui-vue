@@ -13,7 +13,7 @@ description: 用于承载可交互控件的容器，并支持方向键导航。
 
 <Demo name="toolbar/VerticalZh" />
 
-### 附着模式
+### 组合模式
 
 <Demo name="toolbar/AttachedZh" />
 

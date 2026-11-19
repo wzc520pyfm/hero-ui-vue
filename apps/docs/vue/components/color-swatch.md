@@ -56,11 +56,58 @@ To customize the ColorSwatch component classes, you can use the `@layer componen
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-swatch.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch.css))
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.color-swatch`, `.color-swatch--circle`, `.color-swatch--square`
-- `.color-swatch--xs`, `.color-swatch--sm`, `.color-swatch--md`, `.color-swatch--lg`, `.color-swatch--xl`
-- `--color-swatch-current`
+### CSS Classes
+
+The ColorSwatch component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch.css)):
+
+#### Base Classes [!toc]
+- `.color-swatch` - Base swatch styles with checkered background for transparency
+
+#### Shape Classes [!toc]
+- `.color-swatch--circle` - Circular shape (default)
+- `.color-swatch--square` - Square shape with rounded corners
+
+#### Size Classes [!toc]
+- `.color-swatch--xs` - Extra small (16px)
+- `.color-swatch--sm` - Small (24px)
+- `.color-swatch--md` - Medium (32px, default)
+- `.color-swatch--lg` - Large (36px)
+- `.color-swatch--xl` - Extra large (40px)
+
+## API Reference
+
+### ColorSwatch
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string \| Color` | - | The color value to display (hex, rgb, hsl, etc.) |
+| `colorName` | `string` | - | Accessible name for the color (overrides auto-generated description) |
+| `class` | `string` | - | Additional CSS classes |
+| `shape` | `"circle" \| "square"` | `"circle"` | Shape of the swatch |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Size of the swatch |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSwatchRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+### Style Render Props
+
+The official style render function maps to Vue `renderStyle`. The function receives `{ color }`:
+
+```vue
+<ColorSwatch
+  color="#0485F7"
+  :render-style="({ color }) => ({
+    boxShadow: `0 4px 14px ${color.toString('css')}80`,
+  })"
+/>
+```
+
+The `color` object provides methods like:
+- `color.toString("css")` - Returns CSS color string
+- `color.toString("hex")` - Returns hex color string
+- `color.getChannelValue("alpha")` - Returns alpha channel value
+
+These official rows are omitted because the Vue public API does not expose that prop, event, or part: `style`, `aria-label`.
 
 ## Related Components
 

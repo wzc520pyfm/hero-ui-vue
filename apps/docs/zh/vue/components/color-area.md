@@ -7,7 +7,7 @@ description: 二维颜色选择器，允许用户从渐变区域中选择颜色
 
 <Demo name="color-area/Basic" />
 
-## 解剖结构
+## 组件结构
 
 ```tsx
 import { ColorArea } from "@hero-ui-vue/vue";
@@ -21,7 +21,7 @@ export default () => (
 
 ## 示例
 
-### 点阵
+### 带定位点
 
 <Demo name="color-area/WithDots" />
 
@@ -33,7 +33,7 @@ export default () => (
 
 <Demo name="color-area/Disabled" />
 
-### 受控
+### 受控组件
 
 <Demo name="color-area/Controlled" />
 
@@ -68,15 +68,58 @@ React 的 `render={(props) => <div {...props} data-custom="slider" />}`（ColorA
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-area.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-area.css)）
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
-- `.color-area`、`.color-area--show-dots`、`.color-area__thumb`
-- `--color-area-background`、`--color-area-thumb-color`
+### CSS 类
 
-相关：[ColorSlider](/zh/vue/components/color-slider)、[ColorPicker](/zh/vue/components/color-picker)、[ColorSwatch](/zh/vue/components/color-swatch)。
+ColorArea 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-area.css)）：
+
+#### 基础类 [!toc]
+- `.color-area` - 渐变背景与内阴影的基础样式
+- `.color-area--show-dots` - 添加点阵网格覆盖层以精确选色
+
+#### 元素类 [!toc]
+- `.color-area__thumb` - 可拖拽的滑块指示器
+
+### 交互状态
+
+组件同时支持 CSS 伪类与 data 属性：
+
+- **Disabled**：`[data-disabled="true"]`
+- **Focus**：`[data-focus-visible="true"]`
+- **Dragging**：`[data-dragging="true"]`（仅 thumb）
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-area)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-area)。
 :::
+
+## API 参考
+
+### ColorArea
+
+继承自 [React Aria ColorArea](https://react-spectrum.adobe.com/react-aria/ColorArea.html)。
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `value` | `string \| Color` | - | 当前颜色值（受控） |
+| `defaultValue` | `string \| Color` | - | 默认颜色值（非受控） |
+| `@change` | `(color: Color) => void` | - | 拖拽过程中颜色变化时的回调 |
+| `xChannel` | `ColorChannel` | `"saturation"` | 水平轴的颜色通道 |
+| `yChannel` | `ColorChannel` | `"brightness"` | 垂直轴的颜色通道 |
+| `colorSpace` | `ColorSpace` | - | 通道使用的颜色空间 |
+| `isDisabled` | `boolean` | `false` | 是否禁用 |
+| `showDots` | `boolean` | `false` | 是否显示点阵网格覆盖层 |
+| `class` | `string` | - | 附加 CSS 类 |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorAreaRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+
+### ColorArea.Thumb
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorThumbRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+
+下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`onChangeEnd`、`style`。
 
 ## Vue API 映射
 

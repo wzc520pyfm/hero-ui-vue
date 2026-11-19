@@ -7,7 +7,7 @@ description: 颜色滑块允许用户调整颜色值的单个通道
 
 <Demo name="color-slider/BasicZh" />
 
-## 解剖结构
+## 组件结构
 
 ```tsx
 import { ColorSlider, Label } from "@hero-ui-vue/vue";
@@ -29,11 +29,11 @@ export default () => (
 
 <Demo name="color-slider/DisabledZh" />
 
-### 垂直
+### 垂直方向
 
 <Demo name="color-slider/VerticalZh" />
 
-### 受控
+### 受控组件
 
 <Demo name="color-slider/ControlledZh" />
 
@@ -41,7 +41,7 @@ export default () => (
 
 <Demo name="color-slider/ChannelsZh" />
 
-### Alpha 通道
+### 透明度通道
 
 <Demo name="color-slider/AlphaChannelZh" />
 
@@ -88,15 +88,101 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-slider.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-slider.css)）
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
-- `.color-slider`、`.color-slider__output`、`.color-slider__track`、`.color-slider__thumb`
-- `--track-start-color`、`--track-end-color`
+### CSS 类
 
-相关：[ColorArea](/zh/vue/components/color-area)、[ColorPicker](/zh/vue/components/color-picker)、[Label](/zh/vue/components/label)。
+ColorSlider 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-slider.css)）：
+
+#### 基础类 [!toc]
+- `.color-slider` - 基础滑块容器
+- `.color-slider__output` - 显示当前值的输出元素
+- `.color-slider__track` - 带颜色渐变的轨道元素
+- `.color-slider__thumb` - 显示当前颜色的滑块元素
+
+#### 状态类 [!toc]
+- `.color-slider[data-disabled="true"]` - 禁用滑块状态
+- `.color-slider[data-orientation="vertical"]` - 垂直方向
+- `.color-slider__thumb[data-dragging="true"]` - 滑块正在拖拽
+- `.color-slider__thumb[data-focus-visible="true"]` - 滑块键盘聚焦
+- `.color-slider__thumb[data-disabled="true"]` - 禁用滑块状态
+
+### 交互状态
+
+组件同时支持 CSS 伪类与 data 属性：
+
+- **Hover**：滑块上的 `:hover` 或 `[data-hovered="true"]`
+- **Focus**：滑块上的 `:focus-visible` 或 `[data-focus-visible="true"]`
+- **Dragging**：滑块上的 `[data-dragging="true"]`
+- **Disabled**：滑块或 thumb 上的 `:disabled` 或 `[data-disabled="true"]`
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-slider)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-slider)。
 :::
+
+## API 参考
+
+### ColorSlider
+
+继承自 [React Aria ColorSlider](https://react-spectrum.adobe.com/react-aria/ColorSlider.html)。
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `channel` | `ColorChannel` | - | 滑块操作的颜色通道（hue、saturation、lightness、brightness、alpha、red、green、blue） |
+| `colorSpace` | `ColorSpace` | - | 颜色空间（hsl、hsb、rgb）。默认为值的颜色空间 |
+| `value` | `string \| Color` | - | 当前颜色值（受控） |
+| `defaultValue` | `string \| Color` | - | 默认颜色值（非受控） |
+| `@change` | `(value: Color) => void` | - | 拖拽过程中值变化时的回调 |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | 滑块方向 |
+| `isDisabled` | `boolean` | - | 是否禁用 |
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode \| RenderFunction` | - | 滑块内容或 render 函数 |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSliderRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+
+### ColorSlider.Output
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode \| RenderFunction` | - | 输出内容或 render 函数 |
+
+### ColorSlider.Track
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode \| RenderFunction` | - | 轨道内容或 render 函数 |
+
+### ColorSlider.Thumb
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `ReactNode \| RenderFunction` | - | 滑块内容或 render 函数 |
+
+### Render Props
+
+使用 render 函数时，提供以下值：
+
+| Prop | 类型 | 描述 |
+|------|------|------|
+| `orientation` | `"horizontal" \| "vertical"` | 滑块方向 |
+| `isDisabled` | `boolean` | 是否禁用 |
+
+## 无障碍
+
+ColorSlider 组件实现 ARIA slider 模式，提供：
+
+- 完整键盘导航支持（方向键、Home、End、Page Up/Down）
+- 值变化的屏幕阅读器播报
+- 正确的焦点管理
+- 禁用状态支持
+- 通过隐藏 input 元素集成 HTML 表单
+- 支持 locale 感知值格式化的国际化
+
+更多信息请参阅 [React Aria ColorSlider 文档](https://react-spectrum.adobe.com/react-aria/ColorSlider.html)。
+
+下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`onChangeEnd`、`aria-label`、`style`、`state`、`color`。
 
 ## Vue API 映射
 

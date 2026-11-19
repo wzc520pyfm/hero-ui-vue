@@ -250,7 +250,7 @@ html:not(.dark) .moon { display: none; }
   display: grid;
   grid-template-columns: minmax(0, var(--docs-main-width)) var(--docs-toc-width);
   justify-content: center;
-  padding: 88px 0 48px;
+  padding: 88px 0 64px;
 }
 .docs-content { min-width: 0; padding: 0 32px; }
 .doc-toc { width: var(--docs-toc-width); padding: 8px 20px 0 16px; }
@@ -282,7 +282,7 @@ html:not(.dark) .moon { display: none; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin: 0 0 24px;
+  margin: 0 0 16px;
 }
 .doc-page-head__row {
   display: flex;
@@ -456,6 +456,7 @@ html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
   background: transparent;
 }
 .vp-doc th { color: var(--foreground, var(--docs-fg)); font-weight: 500; padding-block: 10px; }
+.vp-doc :is(th, td):last-child { padding-inline-end: 0; }
 .vp-doc :where(ul, ol):not(:where(.not-prose, .not-prose *)) { padding-left: 16px; margin: 0 0 1.25em; }
 .vp-doc :where(ul):not(:where(.not-prose, .not-prose *)) { list-style: disc; }
 .vp-doc :where(ol):not(:where(.not-prose, .not-prose *)) { list-style: decimal; }
@@ -762,7 +763,7 @@ html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
     z-index: 45;
     background: rgba(0, 0, 0, 0.35);
   }
-  .docs-content-wrap { padding: 24px 0 40px; }
+  .docs-content-wrap { padding: 24px 0 64px; }
   .docs-content { padding: 0 20px; }
   .doc-page-head h1 { font-size: 28px; line-height: 36px; }
   .doc-toc-bar { top: var(--docs-header-height); }

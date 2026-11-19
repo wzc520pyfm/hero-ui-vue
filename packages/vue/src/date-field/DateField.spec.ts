@@ -284,4 +284,50 @@ describe("DateField", () => {
     expect(isWeekend(parseDate("2025-02-08"), "en-US")).toBe(true);
     wrapper.unmount();
   });
+
+  it("uses locale placeholders for an empty field instead of the English fallback", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "de-DE" }, () =>
+              h(DateField, { shouldForceLeadingZeros: true }, () =>
+                h(DateField.Group, () =>
+                  h(DateField.Input, null, {
+                    default: ({ segment }: { segment: { type: string } }) =>
+                      h(DateField.Segment, { segment }),
+                  }),
+                ),
+              ),
+            );
+        },
+      }),
+    );
+    expect(editable(wrapper, "day").text()).toBe("tt");
+    expect(editable(wrapper, "month").text()).toBe("mm");
+    expect(editable(wrapper, "year").text()).toBe("jjjj");
+    wrapper.unmount();
+
+    const chinese = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "zh-CN" }, () =>
+              h(DateField, () =>
+                h(DateField.Group, () =>
+                  h(DateField.Input, null, {
+                    default: ({ segment }: { segment: { type: string } }) =>
+                      h(DateField.Segment, { segment }),
+                  }),
+                ),
+              ),
+            );
+        },
+      }),
+    );
+    expect(editable(chinese, "year").text()).toBe("年");
+    expect(editable(chinese, "month").text()).toBe("月");
+    expect(editable(chinese, "day").text()).toBe("日");
+    chinese.unmount();
+  });
 });

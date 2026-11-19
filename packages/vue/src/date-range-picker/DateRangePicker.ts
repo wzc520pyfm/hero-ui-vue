@@ -65,6 +65,8 @@ const DateRangePickerRoot = defineComponent({
     name: { type: String, default: undefined },
     fullWidth: { type: Boolean, default: false },
     validationBehavior: { type: String as PropType<ValidationBehavior>, default: undefined },
+    /** Vue stand-in for official `render={(props) => <div {...props} />}`. */
+    as: { type: [String, Object] as PropType<string | object>, default: "div" },
   },
   emits: {
     "update:modelValue": (_value: DateRangePickerValue) => true,
@@ -171,7 +173,7 @@ const DateRangePickerRoot = defineComponent({
 
     return () =>
       h(
-        "div",
+        props.as as string,
         {
           ...omitClass(attrs as Record<string, unknown>),
           class: rangeSlots.base({ class: normalizeClass(attrs.class) }),

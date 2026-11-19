@@ -1,6 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick } from "vue";
 import { describe, expect, it } from "vitest";
+import { Header } from "../header";
 import { ListLayout, Virtualizer } from "../table";
 import { ListBox } from "./index";
 
@@ -105,6 +106,32 @@ describe("ListLayout virtualization", () => {
       await nextTick();
     }
     expect(itemNames(wrapper)).not.toContain("User 1");
+    wrapper.unmount();
+  });
+
+  it("sizes section headers and load-more rows from ListLayout options", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              {
+                layout: ListLayout,
+                layoutOptions: { rowHeight: 40, headingHeight: 28, loaderHeight: 36 },
+              },
+              () =>
+                h(ListBox, { "aria-label": "Users", style: { height: "200px", overflow: "auto" } }, () => [
+                  h(ListBox.Section, () => [h(Header, () => "People"), h(ListBox.Item, { id: "a" }, () => "Ada")]),
+                  h(ListBox.LoadMoreItem, { isLoading: true }),
+                ]),
+            );
+        },
+      }),
+    );
+    await nextTick();
+    expect((wrapper.get("[data-slot='header']").element as HTMLElement).style.height).toBe("28px");
+    expect((wrapper.get("[data-slot='list-box-load-more']").element as HTMLElement).style.height).toBe("36px");
     wrapper.unmount();
   });
 });

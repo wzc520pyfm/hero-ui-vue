@@ -47,7 +47,7 @@ export default () => (
 
 ### Year Picker
 
-The default anatomy does not include a year picker. Compose `YearPickerTrigger` in the header and `YearPickerGrid` / `YearPickerGridBody` / `YearPickerCell` when you need it.
+`Calendar.YearPickerTrigger`, `Calendar.YearPickerGrid`, and their body/cell subcomponents provide an integrated year navigation pattern. The default anatomy does not include that panel; compose those parts when you need it.
 
 <Demo name="calendar/YearPicker" />
 
@@ -149,10 +149,121 @@ The example below shows the Indian calendar system:
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([calendar.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/calendar.css))
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.calendar`, `.calendar--week-view`, `.calendar--day-view`, `.calendar__header`, `.calendar__heading`, `.calendar__nav-button`, `.calendar__grid`, `.calendar__cell`, `.calendar__cell-indicator`
-- Year picker: `.calendar-year-picker__trigger`, `.calendar-year-picker__year-grid`, `.calendar-year-picker__year-cell`
+### CSS Classes
+
+Calendar uses these classes in `packages/styles/components/calendar.css` and `packages/styles/components/calendar-year-picker.css`:
+
+- `.calendar` - Root container.
+- `.calendar__header` - Header row containing nav buttons and heading.
+- `.calendar__heading` - Current month label.
+- `.calendar__nav-button` - Previous/next navigation controls.
+- `.calendar__grid` - Main day grid.
+- `.calendar__grid-header` - Weekday header row wrapper.
+- `.calendar__grid-body` - Date rows wrapper.
+- `.calendar__header-cell` - Weekday header cell.
+- `.calendar__cell` - Interactive day cell.
+- `.calendar__cell-indicator` - Dot indicator inside a day cell.
+- `.calendar-year-picker__trigger` - Year picker toggle button.
+- `.calendar-year-picker__trigger-heading` - Heading text inside year picker trigger.
+- `.calendar-year-picker__trigger-indicator` - Indicator icon inside year picker trigger.
+- `.calendar-year-picker__year-grid` - Overlay grid of selectable years.
+- `.calendar-year-picker__year-cell` - Individual year option.
+
+### Interactive States
+
+Calendar supports both pseudo-classes and React Aria data attributes:
+
+- **Selected**: `[data-selected="true"]`
+- **Today**: `[data-today="true"]`
+- **Unavailable**: `[data-unavailable="true"]`
+- **Outside month**: `[data-outside-month="true"]`
+- **Hovered**: `:hover` or `[data-hovered="true"]`
+- **Pressed**: `:active` or `[data-pressed="true"]`
+- **Focus visible**: `:focus-visible` or `[data-focus-visible="true"]`
+- **Disabled**: `:disabled` or `[data-disabled="true"]`
+
+## API Reference
+
+### Calendar
+
+Calendar inherits all props from React Aria [Calendar](https://react-spectrum.adobe.com/react-aria/Calendar.html).
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `selectionMode` | `'single' \| 'multiple'` | `'single'` | Whether one or many dates can be selected. |
+| `value` | `DateValue \| null` or `DateValue[] \| null` | - | Controlled selected date(s). Use an array when `selectionMode` is `multiple`. |
+| `defaultValue` | `DateValue \| null` or `DateValue[] \| null` | - | Initial selected date(s) (uncontrolled). |
+| `@change` | `(value: DateValue \| null)` or `(value: DateValue[] \| null) => void` | - | Called when selection changes. |
+| `focusedValue` | `DateValue` | - | Controlled focused date. |
+| `@focus-change` | `(value: DateValue) => void` | - | Called when focus moves to another date. |
+| `minValue` | `DateValue` | Calendar-aware `1900-01-01` | Earliest selectable date. |
+| `maxValue` | `DateValue` | Calendar-aware `2099-12-31` | Latest selectable date. |
+| `weeksInMonth` | `number` | - | The number of weeks in a month. This overrides the default set by the locale. |
+| `isDateUnavailable` | `(date: DateValue) => boolean` | - | Marks dates as unavailable. |
+| `firstDayOfWeek` | `'sun' \| 'mon' \| 'tue' \| 'wed' \| 'thu' \| 'fri' \| 'sat'` | - | Overrides the locale default for the first day of the week. |
+| `pageBehavior` | `'visible' \| 'single'` | `'visible'` | Whether paging advances by the visible duration or one unit at a time. |
+| `selectionAlignment` | `'start' \| 'center' \| 'end'` | `'center'` | Aligns the visible range to the selection on initial render. |
+| `isDisabled` | `boolean` | `false` | Disables interaction and selection. |
+| `isReadOnly` | `boolean` | `false` | Keeps content readable but prevents selection changes. |
+| `isInvalid` | `boolean` | `false` | Marks the calendar as invalid for validation UI. |
+| `visibleDuration` | `{months?: number; weeks?: number; days?: number}` | `{months: 1}` | Visible time range. Use `{ months: n }` for month view, `{ weeks: n }` for week view, or `{ days: n }` for day view. |
+| `defaultYearPickerOpen` | `boolean` | `false` | Initial open state of internal year picker. |
+| `isYearPickerOpen` | `boolean` | - | Controlled year picker open state. |
+| `@year-picker-open-change` | `(isOpen: boolean) => void` | - | Called when year picker open state changes. |
+
+### Composition Parts
+
+| Component | Description |
+|-----------|-------------|
+| `Calendar.Header` | Header container for navigation and heading. |
+| `Calendar.Heading` | Formatted heading for the visible range. Supports `offset` (for multi-month layouts) and `format` (month/year/day options). |
+| `Calendar.NavButton` | Previous/next navigation control (`slot=\"previous\"` or `slot=\"next\"`). |
+| `Calendar.Grid` | Day grid for one month (`offset` supported for multi-month layouts). |
+| `Calendar.GridHeader` | Weekday header container. |
+| `Calendar.GridBody` | Date cell body container. |
+| `Calendar.HeaderCell` | Weekday label cell. |
+| `Calendar.Cell` | Individual date cell. |
+| `Calendar.CellIndicator` | Optional indicator element for custom metadata. |
+| `Calendar.YearPickerTrigger` | Trigger to toggle year-picker mode. |
+| `Calendar.YearPickerTriggerHeading` | Localized heading content inside the year-picker trigger. |
+| `Calendar.YearPickerTriggerIndicator` | Toggle icon inside the year-picker trigger. |
+| `Calendar.YearPickerGrid` | Overlay year selection grid container. |
+| `Calendar.YearPickerGridBody` | Body renderer for year grid cells. |
+| `Calendar.YearPickerCell` | Individual year option cell. |
+
+### Year Picker Parts
+
+Year picker subcomponents inherit formatting props from React Aria [`useCalendarHeading`](https://react-aria.adobe.com/useCalendar#usecalendarheading) and [`useCalendarYearPicker`](https://react-aria.adobe.com/useCalendar#usecalendaryearpicker).
+
+| Component | Prop | Type | Default | Description |
+|-----------|------|------|---------|-------------|
+| `Calendar.YearPickerTriggerHeading` | `format` | `DateFormatterOptions` | - | Customize month/year label (e.g. `{month: 'short'}`). |
+| `Calendar.YearPickerTriggerHeading` | `offset` | `{months?: number}` | - | Shift the heading relative to the focused date (multi-month layouts). |
+| `Calendar.YearPickerGrid` | `format` | `DateFormatterOptions` | `{year: 'numeric'}` | Customize year cell labels (era, calendar system, etc.). |
+| `Calendar.YearPickerGrid` | `visibleYears` | `number` | min–max span or `20` | Number of years shown in the sliding window. Defaults to the full range between `minValue` and `maxValue` when both are set. |
+
+### Calendar.Cell Render Props
+
+When `Calendar.Cell` children is a function, React Aria render props are available:
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `formattedDate` | `string` | Localized day label for the cell. |
+| `isSelected` | `boolean` | Whether the date is selected. |
+| `isUnavailable` | `boolean` | Whether the date is unavailable. |
+| `isDisabled` | `boolean` | Whether the cell is disabled. |
+| `isOutsideMonth` | `boolean` | Whether the date belongs to adjacent month. |
+
+For a complete list of supported calendar systems and their identifiers, see:
+- [React Aria Calendar Implementations](https://react-aria.adobe.com/internationalized/date/Calendar#implementations)
+- [React Aria International Calendars](https://react-aria.adobe.com/Calendar#international-calendars)
+
+### Related packages
+- [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) — date types (`CalendarDate`, `CalendarDateTime`, `ZonedDateTime`) and utilities used by all date components
+- [`I18nProvider`](https://react-aria.adobe.com/I18nProvider) — override locale for a subtree
+- [`useLocale`](https://react-aria.adobe.com/useLocale) — read the current locale and layout direction
 
 ## Related Components
 

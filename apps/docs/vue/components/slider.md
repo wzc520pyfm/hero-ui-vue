@@ -219,14 +219,14 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | Official React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange` / `onChangeEnd` | `v-model` + `@change` / `@change-end` |
-| `formatOptions` + locale | `locale` + `Intl.NumberFormat`; direction from `document.dir`; I18nProvider not ported |
+| `formatOptions` + locale | `locale` or `I18nProvider`, then `Intl.NumberFormat`; direction from `document.dir` |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
 | `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ::: tip
-Mark and fill direction follow `document.documentElement.dir`. Formatting uses `Intl.NumberFormat` and an optional `locale` prop. `I18nProvider` / `isRTL` are not ported.
+Mark and fill direction follow `document.documentElement.dir`. Formatting uses `Intl.NumberFormat`. Pass `locale`, or wrap the slider in `I18nProvider`.
 :::
 
 ## API Reference

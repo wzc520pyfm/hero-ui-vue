@@ -7,7 +7,7 @@ description: 组合 DateField、RangeCalendar 与弹出层的日期范围选择�
 
 <Demo name="date-range-picker/BasicZh" />
 
-## 解剖结构
+## 组件结构
 
 ```tsx
 import { DateField, DateRangePicker, Label, RangeCalendar } from "@hero-ui-vue/vue";
@@ -78,7 +78,7 @@ export default () => (
 
 ### 渲染函数
 
-官方 `render` 保持默认 `div` 并加上 `data-custom`。DateRangePicker 没有 `as`。
+官方 `render` 对应 DateRangePicker 的 `as`（默认 `div`）加上 `data-custom`。
 
 <Demo name="date-range-picker/RenderFunctionZh" />
 
@@ -128,14 +128,68 @@ export default () => (
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[date-range-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-range-picker.css)）
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
-- `.date-range-picker`、`.date-range-picker__trigger`、`.date-range-picker__range-separator`、`.date-range-picker__popover`
+### CSS 类
 
-相关：[RangeCalendar](/zh/vue/components/range-calendar)、[DatePicker](/zh/vue/components/date-picker)、[DateField](/zh/vue/components/date-field)。
+DateRangePicker 在 `packages/styles/components/date-range-picker.css` 中使用以下类：
+
+- `.date-range-picker` - 根包裹层
+- `.date-range-picker__trigger` - 打开 popover 的触发器部分
+- `.date-range-picker__trigger-indicator` - 默认/自定义指示器 slot
+- `.date-range-picker__range-separator` - 开始与结束日期输入之间的分隔符
+- `.date-range-picker__popover` - Popover 内容包裹层
+
+### 交互状态
+
+DateRangePicker 支持 React Aria data 属性与伪状态：
+
+- **Open**：触发器上 `[data-open="true"]`
+- **Disabled**：触发器上 `[data-disabled="true"]` 或 `[aria-disabled="true"]`
+- **Focus visible**：触发器上 `:focus-visible` 或 `[data-focus-visible="true"]`
+- **Hover**：触发器上 `:hover` 或 `[data-hovered="true"]`
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/date-range-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
 :::
+
+## API 参考
+
+### DateRangePicker
+
+DateRangePicker 继承 React Aria [DateRangePicker](https://react-aria.adobe.com/DateRangePicker) 的所有 props。
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|---------|-------------|
+| `value` | `{ start: DateValue; end: DateValue } \| null` | - | 受控选中日期范围值 |
+| `defaultValue` | `{ start: DateValue; end: DateValue } \| null` | - | 非受控模式下的默认选中范围 |
+| `@change` | `(value: { start: DateValue; end: DateValue } \| null) => void` | - | 选中范围变化时调用 |
+| `isOpen` | `boolean` | - | 受控 popover 打开状态 |
+| `defaultOpen` | `boolean` | `false` | 初始 popover 打开状态 |
+| `@open-change` | `(isOpen: boolean) => void` | - | popover 打开状态变化时调用 |
+| `isDisabled` | `boolean` | `false` | 禁用范围选择与触发器交互 |
+| `isInvalid` | `boolean` | - | 标记字段为无效以显示校验状态 |
+| `minValue` | `DateValue` | - | 最小可选日期 |
+| `maxValue` | `DateValue` | - | 最大可选日期 |
+| `startName` | `string` | - | HTML 表单提交时开始日期的 name |
+| `endName` | `string` | - | HTML 表单提交时结束日期的 name |
+| `default slot` | `ReactNode \| (values: DateRangePickerRenderProps) => ReactNode` | - | 组合内容或 render 函数 |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, DateRangePickerRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+
+### Composition Parts
+
+| Component | Description |
+|-----------|-------------|
+| `DateRangePicker.Root` | 根 date range picker 容器与状态所有者 |
+| `DateRangePicker.Trigger` | 触发按钮，通常渲染在 `DateField.Suffix` 内 |
+| `DateRangePicker.TriggerIndicator` | 带默认日历图标的指示器 slot |
+| `DateRangePicker.RangeSeparator` | 开始与结束日期输入之间的分隔符部分 |
+| `DateRangePicker.Popover` | `RangeCalendar` 内容的 Popover 包裹层 |
+
+### Related packages
+- [`@internationalized/date`](https://react-aria.adobe.com/internationalized/date/) — 所有日期组件使用的日期类型（`CalendarDate`、`CalendarDateTime`、`ZonedDateTime`）与工具
+- [`I18nProvider`](https://react-aria.adobe.com/I18nProvider) — 为子树覆盖 locale
+- [`useLocale`](https://react-aria.adobe.com/useLocale) — 读取当前 locale 与布局方向
 
 ## Vue API 映射
 

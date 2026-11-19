@@ -170,10 +170,44 @@ Selected teammates render as removable `TagGroup` tags. A press on the tag remov
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([autocomplete.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/autocomplete.css))
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.autocomplete`, `.autocomplete__trigger`, `.autocomplete__value`, `.autocomplete__clear-button`, `.autocomplete__indicator`, `.autocomplete__popover`, `.autocomplete__filter`
-- Variants: `.autocomplete--primary`, `.autocomplete--secondary`
+### CSS Classes
+
+The Autocomplete component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/autocomplete.css)):
+
+#### Base Classes [!toc]
+
+- `.autocomplete` - Base autocomplete container
+- `.autocomplete__trigger` - The button that triggers the autocomplete
+- `.autocomplete__value` - The displayed value or placeholder
+- `.autocomplete__clear-button` - The clear button that removes the selected value
+- `.autocomplete__indicator` - The dropdown indicator icon
+- `.autocomplete__popover` - The popover container
+- `.autocomplete__filter` - The filter wrapper
+
+#### Variant Classes [!toc]
+
+- `.autocomplete--primary` - Primary variant with shadow (default)
+- `.autocomplete--secondary` - Secondary variant without shadow, suitable for use in surfaces
+
+#### State Classes [!toc]
+
+- `.autocomplete[data-invalid="true"]` - Invalid state
+- `.autocomplete__trigger[data-focus-visible="true"]` - Focused trigger state
+- `.autocomplete__trigger[data-disabled="true"]` - Disabled trigger state
+- `.autocomplete__value[data-placeholder="true"]` - Placeholder state
+- `.autocomplete__clear-button[data-empty="true"]` - Clear button hidden when no selection
+- `.autocomplete__indicator[data-open="true"]` - Open indicator state
+
+### Interactive States
+
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Hover**: `:hover` or `[data-hovered="true"]` on trigger
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` on trigger
+- **Disabled**: `:disabled` or `[data-disabled="true"]` on autocomplete
+- **Open**: `[data-open="true"]` on indicator
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/autocomplete) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -203,8 +237,127 @@ Asynchronous filtering, custom indicator, custom value, in-surface, Tailwind, `E
 ## API Reference
 
 Root props match Select's value / open / field-state model (`v-model`, `v-model:is-open`, `selectionMode`, `disabledKeys`, `fullWidth`, `variant`, `isRequired`, `isDisabled`, `name`). `allowsEmptyCollection` is accepted so an empty list can stay open. `useFilter({ sensitivity: "base" })` returns `{ contains, startsWith, endsWith }` for `Autocomplete.Filter`.
-
 `Autocomplete.Value` also receives `state.selectedItems`. `useAsyncList()` returns `{ items, filterText, loadingState, isLoading, error, loadMore, setFilterText, reload }`. `ListBox` accepts `items` plus an `#empty` slot (or `renderEmptyState`). Wrap that list in `Virtualizer` with `ListLayout` to window large collections.
+
+### Autocomplete
+
+| Prop            | Type                                    | Default            | Description                                              |
+| --------------- | --------------------------------------- | ------------------ | -------------------------------------------------------- |
+| `placeholder` | `string`                                | `'Select an item'` | Temporary text that occupies the autocomplete when it is empty |
+| `selectionMode` | `"single" \| "multiple"`                | `"single"`         | Whether single or multiple selection is enabled          |
+| `allowsEmptyCollection` | `boolean`                        | `false`            | Whether the autocomplete allows an empty collection. When true, the autocomplete can function even with no items. |
+| `isOpen` | `boolean`                               | -                  | Sets the open state of the popover (controlled)             |
+| `defaultOpen` | `boolean`                               | -                  | Sets the default open state of the popover (uncontrolled)   |
+| `@open-change` | `(isOpen: boolean) => void`             | -                  | Handler called when the open state changes               |
+| `disabledKeys` | `Iterable<Key>`                         | -                  | Keys of disabled items                                   |
+| `isDisabled` | `boolean`                               | -                  | Whether the autocomplete is disabled                           |
+| `value` | `Key \| Key[] \| null`                  | -                  | Current value (controlled)                               |
+| `defaultValue` | `Key \| Key[] \| null`                  | -                  | Default value (uncontrolled)                             |
+| `@change` | `(value: Key \| Key[] \| null) => void` | -                  | Handler called when the value changes                    |
+| `isRequired` | `boolean`                               | -                  | Whether user input is required                           |
+| `isInvalid` | `boolean`                               | -                  | Whether the autocomplete value is invalid                      |
+| `fullWidth` | `boolean`                               | `false`             | Whether the autocomplete should take full width of its container |
+| `variant` | `"primary" \| "secondary"`             | `"primary"`         | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
+| `class` | `string`                                | -                  | Additional CSS classes                                   |
+| `default slot` | `ReactNode \| RenderFunction`           | -                  | Autocomplete content or render function                        |
+| `name` | `string` | - | Form field name |
+
+### Autocomplete.Trigger
+
+| Prop        | Type                          | Default | Description                        |
+| ----------- | ----------------------------- | ------- | ---------------------------------- |
+| `class` | `string`                      | -       | Additional CSS classes             |
+| `default slot` | `ReactNode \| RenderFunction` | -       | Trigger content or render function |
+
+### Autocomplete.Value
+
+| Prop        | Type                          | Default | Description                      |
+| ----------- | ----------------------------- | ------- | -------------------------------- |
+| `class` | `string`                      | -       | Additional CSS classes           |
+| `default slot` | `ReactNode \| RenderFunction` | -       | Value content or render function |
+
+### Autocomplete.Indicator
+
+| Prop        | Type        | Default | Description              |
+| ----------- | ----------- | ------- | ------------------------ |
+| `class` | `string`    | -       | Additional CSS classes   |
+| `default slot` | `ReactNode` | -       | Custom indicator content |
+
+### Autocomplete.ClearButton
+
+| Prop        | Type                          | Default | Description                      |
+| ----------- | ----------------------------- | ------- | -------------------------------- |
+| `class` | `string`                      | -       | Additional CSS classes           |
+
+### Autocomplete.Popover
+
+| Prop        | Type                                                                                                                                                                                                                                                                                                                     | Default    | Description                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------ |
+| `placement` | `"bottom" \| "bottom left" \| "bottom right" \| "bottom start" \| "bottom end" \| "top" \| "top left" \| "top right" \| "top start" \| "top end" \| "left" \| "left top" \| "left bottom" \| "start" \| "start top" \| "start bottom" \| "right" \| "right top" \| "right bottom" \| "end" \| "end top" \| "end bottom"` | `"bottom"` | Placement of the popover relative to the trigger |
+| `class` | `string`                                                                                                                                                                                                                                                                                                                 | -          | Additional CSS classes                           |
+| `default slot` | `ReactNode`                                                                                                                                                                                                                                                                                                              | -          | Content children                                 |
+
+### Autocomplete.Filter
+
+| Prop         | Type                                           | Default | Description                      |
+| ------------ | ---------------------------------------------- | ------- | -------------------------------- |
+| `filter` | `(text: string, input: string) => boolean`     | -       | Custom filter function           |
+| `inputValue` | `string`                                       | -       | Controlled input value          |
+| `@input-change` | `(value: string) => void`                  | -       | Handler called when input value changes |
+| `default slot` | `ReactNode`                                    | -       | Filter content (SearchField and ListBox) |
+
+### useFilter Hook
+
+The `useFilter` hook from React Aria provides filtering functions for autocomplete functionality.
+
+```tsx
+import {useFilter} from "@heroui/react";
+
+const {contains} = useFilter({sensitivity: "base"});
+
+<Autocomplete.Filter filter={contains}>
+  <SearchField>...</SearchField>
+  <ListBox>...</ListBox>
+</Autocomplete.Filter>
+```
+
+**Options:**
+
+| Option        | Type                                                         | Default      | Description                     |
+| ------------- | ------------------------------------------------------------ | ------------ | ------------------------------- |
+| `sensitivity` | `"base" \| "accent" \| "case" \| "variant"`                  | `"base"`     | Locale sensitivity for matching |
+
+**Returns:**
+
+| Function        | Type                                                | Description                     |
+| --------------- | --------------------------------------------------- | ------------------------------- |
+| `contains`      | `(string: string, substring: string) => boolean`          | Returns whether a string contains a given substring |
+| `startsWith`    | `(string: string, substring: string) => boolean`          | Returns whether a string starts with a given substring    |
+| `endsWith`      | `(string: string, substring: string) => boolean`          | Returns whether a string ends with a given substring     |
+
+### Render Props
+
+When using render functions with Autocomplete.Value, these values are provided:
+
+| Prop              | Type            | Description                                                                                                                     |
+| ----------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `state` | `SelectState`   | The state of the autocomplete. Use `state.selectedItems` for the selected collection nodes                                      |
+| `selectedItems` | `(T \| null)[]` | The values of the currently selected items                                                                                      |
+
+## Accessibility
+
+The Autocomplete component implements the ARIA select pattern with filtering and provides:
+
+- Full keyboard navigation support
+- Screen reader announcements for selection changes
+- Proper focus management
+- Support for disabled states
+- Search functionality with filtering
+- HTML form integration
+
+For more information, see the [React Aria Select documentation](https://react-spectrum.adobe.com/react-aria/Select.html).
+
+These official rows are omitted because the Vue public API does not expose that prop, event, or part: `onClick`, `ref`, `defaultChildren`, `isPlaceholder`, `selectedText`.
 
 ## Related Components
 

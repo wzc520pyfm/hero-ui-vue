@@ -192,14 +192,14 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | Official React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange` | `v-model` + `@change` (`number | undefined`) |
-| `locale` + `formatOptions` | Vue-side `locale` + `Intl.NumberFormat`; I18nProvider not ported |
+| `locale` + `formatOptions` | `locale`, or `I18nProvider`, then `Intl.NumberFormat` |
 | `className` | `class` |
 | `htmlFor` | `for` or `htmlFor` |
 | `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ::: tip
-Numeric formatting uses `Intl.NumberFormat` and an optional `locale` prop. Official `I18nProvider` is not ported.
+Numeric formatting uses `Intl.NumberFormat`. Pass `locale`, or wrap the field in `I18nProvider`.
 :::
 
 ## API Reference

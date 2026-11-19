@@ -121,4 +121,19 @@ describe("DatePicker", () => {
     expect(document.querySelector("[data-slot='date-picker-popover']")).toBeNull();
     expect(wrapper.get("[data-type='day']").text()).toBe("18");
   });
+
+  it("maps official render to as without leaking the prop", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => h(DatePicker, { as: "section", "data-custom": "picker" }, () => "Date");
+        },
+      }),
+    );
+    const root = wrapper.get("[data-slot='date-picker']");
+    expect(root.element.tagName).toBe("SECTION");
+    expect(root.attributes("data-custom")).toBe("picker");
+    expect(root.attributes("as")).toBeUndefined();
+    wrapper.unmount();
+  });
 });

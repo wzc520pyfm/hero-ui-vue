@@ -97,12 +97,91 @@ To customize the ColorSwatchPicker component classes, you can use the `@layer co
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-swatch-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch-picker.css))
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.color-swatch-picker`, `.color-swatch-picker--grid`, `.color-swatch-picker--stack`
-- `.color-swatch-picker--circle`, `.color-swatch-picker--square`
-- `.color-swatch-picker--xs` … `.color-swatch-picker--xl`
-- `.color-swatch-picker__item`, `.color-swatch-picker__swatch`, `.color-swatch-picker__indicator`
+### CSS Classes
+
+The ColorSwatchPicker component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch-picker.css)):
+
+#### Base & Structure [!toc]
+- `.color-swatch-picker` - Base container (flex layout)
+- `.color-swatch-picker__item` - Individual swatch item wrapper
+- `.color-swatch-picker__swatch` - The color swatch visual element
+
+#### Size Classes [!toc]
+- `.color-swatch-picker--xs` - Extra small (16px)
+- `.color-swatch-picker--sm` - Small (24px)
+- `.color-swatch-picker--md` - Medium (32px, default)
+- `.color-swatch-picker--lg` - Large (36px)
+- `.color-swatch-picker--xl` - Extra large (40px)
+
+#### Shape Variants [!toc]
+- `.color-swatch-picker--circle` - Circle shape (default)
+- `.color-swatch-picker--square` - Square shape with rounded corners
+
+#### Layout Classes [!toc]
+- `.color-swatch-picker--grid` - Horizontal wrapping layout (default)
+- `.color-swatch-picker--stack` - Vertical stacked layout
+
+### Interactive States
+
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Hover**: `:hover` or `[data-hovered="true"]` - Scale up to 1.1 (only when not selected)
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` - Focus ring
+- **Selected**: `[data-selected="true"]` - Inner border with same color as swatch
+- **Disabled**: `[data-disabled="true"]` - Reduced opacity
+
+## API Reference
+
+### ColorSwatchPicker
+
+Inherits from [React Aria ColorSwatchPicker](https://react-spectrum.adobe.com/react-aria/ColorSwatchPicker.html).
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string \| Color` | - | The current selected color (controlled) |
+| `defaultValue` | `string \| Color` | - | The default selected color (uncontrolled) |
+| `@change` | `(value: Color) => void` | - | Handler called when selection changes |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Size of the swatches |
+| `variant` | `"circle" \| "square"` | `"circle"` | Shape of the swatches |
+| `layout` | `"grid" \| "stack"` | `"grid"` | Layout direction |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `React.ReactNode` | - | ColorSwatchPicker.Item elements |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSwatchPickerRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+### ColorSwatchPicker.Item
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string \| Color` | **Required** | The color of the swatch |
+| `isDisabled` | `boolean` | `false` | Whether the item is disabled |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `React.ReactNode` | - | ColorSwatchPicker.Swatch element |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSwatchPickerItemRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+### ColorSwatchPicker.Swatch
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `class` | `string` | - | Additional CSS classes |
+
+### parseColor
+
+The `parseColor` function is re-exported from React Aria Components for convenience:
+
+```tsx
+import { parseColor } from '@heroui/react';
+
+// Parse hex color
+const red = parseColor('#ff0000');
+
+// Parse RGB
+const green = parseColor('rgb(0, 255, 0)');
+
+// Parse HSL
+const blue = parseColor('hsl(240, 100%, 50%)');
+```
 
 ## Related Components
 

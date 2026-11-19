@@ -7,7 +7,7 @@ description: 允许用户从预置调色板中选择颜色的 swatch 列表
 
 <Demo name="color-swatch-picker/Basic" />
 
-## 解剖结构
+## 组件结构
 
 ```tsx
 import { ColorSwatchPicker } from "@hero-ui-vue/vue";
@@ -52,7 +52,7 @@ export default () => (
 
 <Demo name="color-swatch-picker/DefaultValue" />
 
-### 受控
+### 受控组件
 
 <Demo name="color-swatch-picker/ControlledZh" />
 
@@ -97,17 +97,95 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 
 ## 样式参考
 
-HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-swatch-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch-picker.css)）
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
-- `.color-swatch-picker`、`.color-swatch-picker--grid`、`.color-swatch-picker--stack`
-- `.color-swatch-picker--circle`、`.color-swatch-picker--square`
-- `.color-swatch-picker--xs` … `.color-swatch-picker--xl`
-- `.color-swatch-picker__item`、`.color-swatch-picker__swatch`、`.color-swatch-picker__indicator`
+### CSS 类
 
-相关：[ColorSwatch](/zh/vue/components/color-swatch)、[ColorPicker](/zh/vue/components/color-picker)。
+ColorSwatchPicker 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch-picker.css)）：
+
+#### 基础与结构 [!toc]
+- `.color-swatch-picker` - 基础容器（flex 布局）
+- `.color-swatch-picker__item` - 单个 swatch 包裹层
+- `.color-swatch-picker__swatch` - swatch 视觉元素
+
+#### 尺寸类 [!toc]
+- `.color-swatch-picker--xs` - 特小（16px）
+- `.color-swatch-picker--sm` - 小（24px）
+- `.color-swatch-picker--md` - 中（32px，默认）
+- `.color-swatch-picker--lg` - 大（36px）
+- `.color-swatch-picker--xl` - 特大（40px）
+
+#### 形状变体 [!toc]
+- `.color-swatch-picker--circle` - 圆形（默认）
+- `.color-swatch-picker--square` - 圆角方形
+
+#### 布局类 [!toc]
+- `.color-swatch-picker--grid` - 横向换行网格（默认）
+- `.color-swatch-picker--stack` - 纵向堆叠
+
+### 交互状态
+
+组件同时支持 CSS 伪类与 data 属性：
+
+- **Hover**：`:hover` 或 `[data-hovered="true"]` - 缩放至 1.1（仅在未选中时）
+- **Focus**：`:focus-visible` 或 `[data-focus-visible="true"]` - 焦点环
+- **Selected**：`[data-selected="true"]` - 与 swatch 同色的内边框
+- **Disabled**：`[data-disabled="true"]` - 降低透明度
+
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-swatch-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-swatch-picker)。
 :::
+
+## API 参考
+
+### ColorSwatchPicker
+
+继承自 [React Aria ColorSwatchPicker](https://react-spectrum.adobe.com/react-aria/ColorSwatchPicker.html)。
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `value` | `string \| Color` | - | 当前选中颜色（受控） |
+| `defaultValue` | `string \| Color` | - | 默认选中颜色（非受控） |
+| `@change` | `(value: Color) => void` | - | 选中变化时的回调 |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | swatch 尺寸 |
+| `variant` | `"circle" \| "square"` | `"circle"` | swatch 形状 |
+| `layout` | `"grid" \| "stack"` | `"grid"` | 布局方向 |
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `React.ReactNode` | - | ColorSwatchPicker.Item 元素 |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSwatchPickerRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+
+### ColorSwatchPicker.Item
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `color` | `string \| Color` | **必填** | swatch 颜色 |
+| `isDisabled` | `boolean` | `false` | 是否禁用该项 |
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `React.ReactNode` | - | ColorSwatchPicker.Swatch 元素 |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSwatchPickerItemRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
+
+### ColorSwatchPicker.Swatch
+
+| Prop | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `class` | `string` | - | 附加 CSS 类 |
+
+### parseColor
+
+为方便使用，从 React Aria Components 重新导出 `parseColor` 函数：
+
+```tsx
+import { parseColor } from '@heroui/react';
+
+// 解析十六进制颜色
+const red = parseColor('#ff0000');
+
+// 解析 RGB
+const green = parseColor('rgb(0, 255, 0)');
+
+// 解析 HSL
+const blue = parseColor('hsl(240, 100%, 50%)');
+```
 
 ## Vue API 映射
 

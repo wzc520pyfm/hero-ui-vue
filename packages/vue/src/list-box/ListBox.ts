@@ -653,8 +653,12 @@ export const ListBoxLoadMoreItem = defineComponent({
       },
     );
 
-    return () =>
-      h(
+    const virtualizer = inject(tableVirtualizerContextKey, null);
+    return () => {
+      const loaderHeight = virtualizer?.isListLayout.value
+        ? resolveListLayoutOptions(virtualizer.layoutOptions.value).loaderHeight
+        : undefined;
+      return h(
         "div",
         {
           ...omitClass(attrs as Record<string, unknown>),
@@ -663,10 +667,12 @@ export const ListBoxLoadMoreItem = defineComponent({
           "aria-selected": "false",
           "data-slot": "list-box-load-more",
           "data-loading": props.isLoading ? "true" : undefined,
+          ...(loaderHeight != null ? { style: [attrs.style, { height: `${loaderHeight}px` }] } : {}),
           ref: sentinel,
         },
         slots.default?.(),
       );
+    };
   },
 });
 

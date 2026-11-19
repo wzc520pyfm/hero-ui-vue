@@ -158,11 +158,43 @@ When used inside a [Surface](/vue/components/surface) component, use `variant="s
 
 ## Styling Reference
 
-HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([select.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/select.css))
+HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
-- `.select`, `.select__trigger`, `.select__value`, `.select__clear-button`, `.select__indicator`, `.select__popover`
-- Variants: `.select--primary`, `.select--secondary`
-- States: `[data-invalid]`, `[data-placeholder]`, `[data-empty]`, `[data-open]`
+### CSS Classes
+
+The Select component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/select.css)):
+
+#### Base Classes [!toc]
+
+- `.select` - Base select container
+- `.select__trigger` - The button that triggers the select
+- `.select__value` - The displayed value or placeholder
+- `.select__clear-button` - The optional clear control inside the trigger
+- `.select__indicator` - The dropdown indicator icon
+- `.select__popover` - The popover container
+
+#### Variant Classes [!toc]
+
+- `.select--primary` - Primary variant with shadow (default)
+- `.select--secondary` - Secondary variant without shadow, suitable for use in surfaces
+
+#### State Classes [!toc]
+
+- `.select[data-invalid="true"]` - Invalid state
+- `.select__trigger[data-focus-visible="true"]` - Focused trigger state
+- `.select__trigger[data-disabled="true"]` - Disabled trigger state
+- `.select__value[data-placeholder="true"]` - Placeholder state
+- `.select__clear-button[data-empty="true"]` - Clear button hidden when no selection
+- `.select__indicator[data-open="true"]` - Open indicator state
+
+### Interactive States
+
+The component supports both CSS pseudo-classes and data attributes for flexibility:
+
+- **Hover**: `:hover` or `[data-hovered="true"]` on trigger
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` on trigger
+- **Disabled**: `:disabled` or `[data-disabled="true"]` on select
+- **Open**: `[data-open="true"]` on indicator
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/select) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -192,24 +224,99 @@ Asynchronous loading, custom indicator, custom value, render function (`as`), in
 
 ## API Reference
 
+`Select.Value` render props: `defaultChildren`, `isPlaceholder`, `selectedItems`, `selectedText`, `state.selectedItems`. Default indicator uses `data-slot="select-default-indicator"`. A custom indicator wraps its children in `data-slot="select-indicator"`.
+`Virtualizer` accepts `layout` (`ListLayout` or `TableLayout`) and `layout-options` (`rowHeight`, `estimatedRowHeight`, `headingHeight`, `estimatedHeadingHeight`, `loaderHeight`, `gap`, `padding`). `ListBox.Collection` and `ListBox`'s `items` prop render only the visible window when `ListLayout` is active. `dropIndicatorThickness` is a `TableLayout` option.
+
 ### Select
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` / `defaultValue` | `Key \| Key[] \| null` | - | `v-model` |
-| `selectionMode` | `"single" \| "multiple"` | `"single"` | Single or multiple |
-| `placeholder` | `string` | `"Select an item"` | Empty trigger text |
-| `isOpen` / `defaultOpen` | `boolean` | - | `v-model:is-open` |
-| `isDisabled` / `isInvalid` / `isRequired` | `boolean` | `false` | Field states |
-| `disabledKeys` | `Iterable<Key>` | - | Disabled option keys |
-| `fullWidth` | `boolean` | `false` | Stretch to container |
-| `variant` | `"primary" \| "secondary"` | `"primary"` | Visual variant |
-| `name` | `string` | - | Hidden input name |
-| `as` | `string \| Component` | `"div"` | Root element. Vue stand-in for React `render` |
+| Prop            | Type                                    | Default            | Description                                              |
+| --------------- | --------------------------------------- | ------------------ | -------------------------------------------------------- |
+| `placeholder` | `string`                                | `'Select an item'` | Temporary text that occupies the select when it is empty |
+| `selectionMode` | `"single" \| "multiple"`                | `"single"`         | Whether single or multiple selection is enabled          |
+| `isOpen` | `boolean`                               | -                  | Sets the open state of the menu (controlled)             |
+| `defaultOpen` | `boolean`                               | -                  | Sets the default open state of the menu (uncontrolled)   |
+| `@open-change` | `(isOpen: boolean) => void`             | -                  | Handler called when the open state changes               |
+| `disabledKeys` | `Iterable<Key>`                         | -                  | Keys of disabled items                                   |
+| `isDisabled` | `boolean`                               | -                  | Whether the select is disabled                           |
+| `value` | `Key \| Key[] \| null`                  | -                  | Current value (controlled)                               |
+| `defaultValue` | `Key \| Key[] \| null`                  | -                  | Default value (uncontrolled)                             |
+| `@change` | `(value: Key \| Key[] \| null) => void` | -                  | Handler called when the value changes                    |
+| `@clear` | `() => void`                            | -                  | Handler called when the selection is cleared             |
+| `isRequired` | `boolean`                               | -                  | Whether user input is required                           |
+| `isInvalid` | `boolean`                               | -                  | Whether the select value is invalid                      |
+| `autoComplete` | `string`                                | -                  | Describes the type of autocomplete functionality         |
+| `fullWidth` | `boolean`                               | `false`             | Whether the select should take full width of its container |
+| `name` | `string` | - | Form field name |
+| `variant` | `"primary" \| "secondary"`             | `"primary"`         | Visual variant of the component. `primary` is the default style with shadow. `secondary` is a lower emphasis variant without shadow, suitable for use in surfaces. |
+| `class` | `string`                                | -                  | Additional CSS classes                                   |
+| `default slot` | `ReactNode \| RenderFunction`           | -                  | Select content or render function                        |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SelectRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
-`Select.Value` render props: `defaultChildren`, `isPlaceholder`, `selectedItems`, `selectedText`, `state.selectedItems`. Default indicator uses `data-slot="select-default-indicator"`. A custom indicator wraps its children in `data-slot="select-indicator"`.
+### Select.Trigger
 
-`Virtualizer` accepts `layout` (`ListLayout` or `TableLayout`) and `layout-options` (`rowHeight`, `estimatedRowHeight`, `gap`, `padding`). `ListBox.Collection` and `ListBox`'s `items` prop render only the visible window when `ListLayout` is active.
+| Prop        | Type                          | Default | Description                        |
+| ----------- | ----------------------------- | ------- | ---------------------------------- |
+| `class` | `string`                      | -       | Additional CSS classes             |
+| `default slot` | `ReactNode \| RenderFunction` | -       | Trigger content or render function |
+
+### Select.Value
+
+| Prop        | Type                          | Default | Description                      |
+| ----------- | ----------------------------- | ------- | -------------------------------- |
+| `class` | `string`                      | -       | Additional CSS classes           |
+| `default slot` | `ReactNode \| RenderFunction` | -       | Value content or render function |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, SelectValueRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+### Select.Indicator
+
+| Prop        | Type        | Default | Description              |
+| ----------- | ----------- | ------- | ------------------------ |
+| `class` | `string`    | -       | Additional CSS classes   |
+| `default slot` | `ReactNode` | -       | Custom indicator content |
+
+### Select.ClearButton
+
+| Prop        | Type                      | Default | Description                                |
+| ----------- | ------------------------- | ------- | ------------------------------------------ |
+| `class` | `string`                  | -       | Additional CSS classes                     |
+| `default slot` | `ReactNode`               | -       | Custom content, replacing the default icon |
+
+`Select.ClearButton` renders as a `span` so it can live inside `Select.Trigger` (a button) without nesting buttons. It is visually hidden when the selection is empty.
+
+### Select.Popover
+
+| Prop        | Type                                                                                                                                                                                                                                                                                                                     | Default    | Description                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | ------------------------------------------------ |
+| `placement` | `"bottom" \| "bottom left" \| "bottom right" \| "bottom start" \| "bottom end" \| "top" \| "top left" \| "top right" \| "top start" \| "top end" \| "left" \| "left top" \| "left bottom" \| "start" \| "start top" \| "start bottom" \| "right" \| "right top" \| "right bottom" \| "end" \| "end top" \| "end bottom"` | `"bottom"` | Placement of the popover relative to the trigger |
+| `class` | `string`                                                                                                                                                                                                                                                                                                                 | -          | Additional CSS classes                           |
+| `default slot` | `ReactNode`                                                                                                                                                                                                                                                                                                              | -          | Content children                                 |
+
+### Render Props
+
+When using render functions with Select.Value, these values are provided:
+
+| Prop              | Type          | Description                        |
+| ----------------- | ------------- | ---------------------------------- |
+| `state` | `SelectState` | The state of the select            |
+| `selectedItems` | `Node[]`      | The currently selected items       |
+| `defaultChildren` | `string` | Placeholder or joined selected text |
+| `isPlaceholder` | `boolean` | Whether the value is empty |
+| `selectedText` | `string` | Joined selected text, empty when placeholder |
+
+## Accessibility
+
+The Select component implements the ARIA listbox pattern and provides:
+
+- Full keyboard navigation support
+- Screen reader announcements for selection changes
+- Proper focus management
+- Support for disabled states
+- Typeahead search functionality
+- HTML form integration
+
+For more information, see the [React Aria Select documentation](https://react-spectrum.adobe.com/react-aria/Select.html).
+
+These official rows are omitted because the Vue public API does not expose that event: `onClick`.
 
 ## Related Components
 

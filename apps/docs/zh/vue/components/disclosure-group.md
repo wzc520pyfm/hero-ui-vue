@@ -42,7 +42,7 @@ export default () => (
 
 ## 示例
 
-### 受控
+### 受控组件
 
 可使用 `v-model:expanded-keys` 与 `useDisclosureGroupNavigation`，用外部导航控制当前展开项。
 

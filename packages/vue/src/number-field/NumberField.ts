@@ -30,13 +30,13 @@ import {
   type ValidationBehavior,
 } from "../field";
 import { MinusIcon, PlusIcon } from "../icons";
+import { resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { numberFieldContextKey, type NumberFieldContext } from "./context";
 import {
   clampNumber,
   formatNumber,
   parseNumber,
-  resolveLocale,
   stepValue,
 } from "./parse";
 
@@ -57,10 +57,8 @@ export type NumberFieldSlotState = {
 };
 
 /**
- * NumberField formats with `Intl.NumberFormat`. Pass `locale` to pin a locale;
- * when omitted, the runtime locale from `Intl.NumberFormat().resolvedOptions().locale`
- * (typically `navigator.language`) is used. This Vue port does not include
- * I18nProvider / isRTL from vue-aria.
+ * NumberField formats with `Intl.NumberFormat`. Pass `locale` to pin a locale.
+ * When omitted, the field inherits `I18nProvider`, then the runtime locale.
  */
 export const NumberFieldRoot = defineComponent({
   name: "HeroNumberField",

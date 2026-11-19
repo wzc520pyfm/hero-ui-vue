@@ -17,7 +17,7 @@ import {
 } from "@hero-ui-vue/behavior";
 import { sliderVariants } from "@heroui/styles";
 import { useInheritedDisabled } from "../field";
-import { resolveLocale } from "../i18n";
+import { localeDirection, resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
   sliderContextKey,
@@ -31,7 +31,6 @@ import {
   formatSliderValue,
   fromValues,
   percentOf,
-  resolveDirection,
   snapToStep,
   toValues,
   valueFromPointer,
@@ -89,8 +88,8 @@ export const SliderRoot = defineComponent({
     const isDragging = ref(false);
     const draggingIndex = ref<number | null>(null);
     const trackEl = ref<HTMLElement | null>(null);
-    const direction = computed(() => resolveDirection());
     const locale = computed(() => resolveLocale(props.locale));
+    const direction = computed(() => localeDirection(locale.value));
 
     function emitValues(next: number[], end = false) {
       if (!isControlled.value) unmanaged.value = next;
@@ -216,6 +215,7 @@ export const SliderRoot = defineComponent({
       }),
       "data-orientation": props.orientation,
       "data-direction": direction.value,
+      dir: direction.value,
       ...(isDragging.value ? { "data-dragging": "true" as const } : {}),
     }));
 

@@ -53,6 +53,8 @@ export default () => (
 
 ### 受控组件
 
+使用受控的 `value` 与 `focusedValue` 进行外部状态协调与自定义快捷操作。
+
 <Demo name="calendar/Controlled" />
 
 ### 日期范围限制
@@ -85,6 +87,8 @@ export default () => (
 
 ### 多选
 
+设置 `selectionMode="multiple"` 允许选择多个日期。`value`、`defaultValue` 与 `onChange` 使用日期数组。
+
 <Demo name="calendar/Multiple" />
 
 ### 聚焦值
@@ -107,7 +111,7 @@ export default () => (
 
 ### 多月份展示
 
-使用 `visible-duration="{ months: 2 }"`，并为第二个月的 `Calendar.Grid` 传入 `offset="{ months: 1 }"`。
+使用 `visibleDuration` 与 `offset` 渲染多个月份网格，适用于预订与规划场景。
 
 <Demo name="calendar/MultiMonth" />
 
@@ -122,6 +126,8 @@ export default () => (
 以下示例展示印度历法系统：
 
 <Demo name="calendar/InternationalCalendarZh" />
+
+**注意：** 无论显示 locale 如何，`onChange` 事件始终返回与 `value` 或 `defaultValue` 相同历法系统的日期（未提供 value 时为公历）。这确保应用逻辑在单一历法系统下一致运行，同时仍以用户偏好的格式显示日期。
 
 ## 自定义样式
 

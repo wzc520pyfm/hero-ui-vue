@@ -16,14 +16,14 @@ description: Slider 允许用户在范围内选择一个或多个值。
 | 官方 React | Hero UI Vue |
 | --- | --- |
 | `value` / `onChange` / `onChangeEnd` | `v-model` + `@change` / `@change-end` |
-| `formatOptions` + locale | `locale` 或 `I18nProvider`，再用 `Intl.NumberFormat`；方向读 `document.dir` |
+| `formatOptions` + locale | `locale` 或 `I18nProvider`，再用 `Intl.NumberFormat`；方向跟这个 locale |
 | `className` | `class` |
 | `htmlFor` | `for` 或 `htmlFor` |
 | `children` scoped slot | 默认作用域插槽（`#default="{ ... }"`） |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ::: tip
-刻度与填充方向读取 `document.documentElement.dir`；格式化走 `Intl.NumberFormat` 与可选 `locale`。尚未移植 `I18nProvider` / `isRTL`。
+刻度与填充方向跟滑块解析后的 locale（先 `locale`，再 `I18nProvider`，最后运行时 locale），与 React Aria 的 `useLocale().direction` 一致。只设置 `document.documentElement.dir` 不会翻转滑块。格式化使用 `Intl.NumberFormat`。
 :::
 
 ## 组件结构

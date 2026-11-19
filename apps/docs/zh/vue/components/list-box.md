@@ -193,6 +193,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 | `isDisabled` | `boolean` | `false` | 是否禁用该项。 |
 | `variant` | `"default" \| "danger"` | 继承 | 视觉变体。 |
 | `class` | `string` | - | 额外的 Tailwind CSS 类。 |
+| `default slot` | `VNode` | - | 列表项内容或渲染函数。 |
 | `as` | `string \| Component` | `"div"` | 列表项元素。React `render` 的 Vue 对应 |
 
 渲染属性：`isSelected`、`isFocused`、`isDisabled`、`isPressed`。

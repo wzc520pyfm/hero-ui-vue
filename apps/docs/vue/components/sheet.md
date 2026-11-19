@@ -212,7 +212,10 @@ The Professions Picker demo uses the exported `SearchField`, `ListBox`, `Virtual
 | `snapPoints` | `Array<number \| string>` | - | Partial snap positions; trailing full-height sentinels are dropped |
 | `isDetached` | `boolean` | `false` | Inset spacing and rounded corners |
 | `isDismissable` | `boolean` | `true` | Allow backdrop / Escape dismiss |
+| `placement` | `"bottom" \| "top" \| "left" \| "right"` | `"bottom"` | Physical screen edge |
+| `@open-change` | `(open: boolean) => void` | - | Called when a visibility change is requested |
 | `onClose` / `@close` | `() => void` | - | Called when the sheet closes |
+| `default slot` | `VNode` | - | Compound parts |
 
 `Sheet.NestedRoot` must be rendered inside a parent Sheet. The parent gets `data-has-descendants` when the nested sheet is open. Nested sheets do not re-lock body scroll.
 
@@ -222,7 +225,7 @@ DOM-less wrappers. Trigger opens the nearest sheet (including when composed with
 
 ### Sheet.Backdrop / Sheet.Content / Sheet.Dialog / parts
 
-Backdrop `variant` is `"opaque" | "blur" | "transparent"`. Content accepts `placement`. Dialog default `role` is `"dialog"`. Header, Heading, Body, Footer, Handle, and CloseTrigger accept `class` and the default slot. Handle renders the default bar when no children are passed. CloseTrigger `@press` runs together with close.
+Backdrop `variant` is `"opaque" | "blur" | "transparent"`. The root `placement` prop sets `data-placement` on Content and Dialog. Dialog default `role` is `"dialog"`. Header, Heading, Body, Footer, Handle, and CloseTrigger accept `class` and the default slot. Handle renders the default bar when no children are passed. CloseTrigger `@press` runs together with close.
 
 ## Sheet and Drawer
 

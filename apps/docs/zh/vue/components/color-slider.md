@@ -162,15 +162,6 @@ ColorSlider 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `ReactNode \| RenderFunction` | - | 滑块内容或 render 函数 |
 
-### Render Props
-
-使用 render 函数时，提供以下值：
-
-| Prop | 类型 | 描述 |
-|------|------|------|
-| `orientation` | `"horizontal" \| "vertical"` | 滑块方向 |
-| `isDisabled` | `boolean` | 是否禁用 |
-
 ## 无障碍
 
 ColorSlider 组件实现 ARIA slider 模式，提供：
@@ -184,7 +175,7 @@ ColorSlider 组件实现 ARIA slider 模式，提供：
 
 更多信息请参阅 [React Aria ColorSlider 文档](https://react-spectrum.adobe.com/react-aria/ColorSlider.html)。
 
-下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`aria-label`、`style`、`state`、`color`。
+下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`aria-label`、`style`、`state`、`color`。默认插槽不会收到 `state`、`color`、`orientation` 或 `isDisabled`。Track 与 Thumb 会把对象形式的 `style` 与自身定位样式合并，但不接受 style 渲染函数。
 
 ## Vue API 映射
 

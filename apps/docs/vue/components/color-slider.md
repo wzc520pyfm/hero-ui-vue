@@ -158,15 +158,6 @@ Inherits from [React Aria ColorSlider](https://react-spectrum.adobe.com/react-ar
 | `class` | `string` | - | Additional CSS classes |
 | `default slot` | `ReactNode \| RenderFunction` | - | Thumb content or render function |
 
-### Render Props
-
-When using render functions, these values are provided:
-
-| Prop | Type | Description |
-|------|------|-------------|
-| `orientation` | `"horizontal" \| "vertical"` | The orientation of the slider |
-| `isDisabled` | `boolean` | Whether the slider is disabled |
-
 ## Accessibility
 
 The ColorSlider component implements the ARIA slider pattern and provides:
@@ -180,7 +171,7 @@ The ColorSlider component implements the ARIA slider pattern and provides:
 
 For more information, see the [React Aria ColorSlider documentation](https://react-spectrum.adobe.com/react-aria/ColorSlider.html).
 
-These official rows are omitted because the Vue public API does not expose that prop, event, or part: `aria-label`, `style`, `state`, `color`.
+These official rows are omitted because the Vue public API does not expose that prop, event, or part: `aria-label`, `style`, `state`, `color`. The default slot does not receive `state`, `color`, `orientation`, or `isDisabled`. Track and Thumb merge an object `style` attribute with their own positioning styles, and do not accept a style render function.
 
 ## Related Components
 

@@ -101,7 +101,10 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `isDisabled` | `boolean` | `false` | Whether all disclosures in the group are disabled |
 | `class` | `string` | - | Additional CSS classes |
 | `default slot` | `VNode` | - | Disclosure items to render |
+| `as` | `string \| object` | `"div"` | Host element |
 | `@expanded-change` | `(keys: Set) => void` | - | Handler called when expanded items change |
+
+Official DisclosureGroup has no `render` row. `as` replaces the host element and is not an official-`render` mapping.
 
 Emits: `update:expandedKeys`, `expanded-change` (`Set`).
 

@@ -235,12 +235,14 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 |------|------|---------|------|
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉变体。primary 为灰色背景容器，secondary 为扁平透明行 |
 | `class` | `string` | - | 根容器的额外 CSS 类 |
+| `default slot` | `VNode` | - | 表格内容（ScrollContainer、Footer 等）。 |
 
 ### Table.ScrollContainer
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|---------|------|
 | `class` | `string` | - | 额外 CSS 类 |
+| `default slot` | `VNode` | - | `Table.Content` 元素。 |
 
 ### Table.Content
 
@@ -267,6 +269,7 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 |------|------|---------|------|
 | `columns` | `T[]` | - | 动态列数据（作用域插槽） |
 | `class` | `string` | - | 额外 CSS 类 |
+| `default slot` | `VNode` | - | 静态列或渲染函数。 |
 
 默认插槽可以是渲染函数（`#default="column"`）。
 
@@ -280,6 +283,7 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 | `defaultWidth` | `string \| number` | - | 可调整列的默认宽度（数字或 `"1fr"`） |
 | `minWidth` | `number` | - | 最小宽度 |
 | `class` | `string` | - | 额外 CSS 类 |
+| `default slot` | `VNode` | - | 列内容或带排序方向的渲染函数。 |
 
 默认作用域插槽会收到 `{ sortDirection, allowsSorting, isResizing }`。
 
@@ -290,6 +294,7 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 | `items` | `T[]` | - | 动态行数据（作用域插槽） |
 | `renderEmptyState` | `() => any` | - | 无数据时的内容（也支持 `#empty`） |
 | `class` | `string` | - | 额外 CSS 类 |
+| `default slot` | `VNode` | - | 静态行或渲染函数。 |
 
 ### Table.Row
 
@@ -299,6 +304,7 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 | `textValue` | `string` | - | 行的纯文本值 |
 | `isDisabled` | `boolean` | `false` | 是否禁用 |
 | `class` | `string` | - | 额外 CSS 类 |
+| `default slot` | `VNode` | - | 行单元格。 |
 
 嵌套的 `Table.Collection` / `Table.Row` 会在父行展开时展平为兄弟行。
 
@@ -308,6 +314,7 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 |------|------|---------|------|
 | `textValue` | `string` | - | 单元格纯文本值 |
 | `class` | `string` | - | 额外 CSS 类 |
+| `default slot` | `VNode` | - | 单元格内容。 |
 
 默认作用域插槽会收到 `{ hasChildItems, isDisabled, isExpanded, isTreeColumn }`。
 
@@ -320,6 +327,7 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 | `sortDirection` | `"ascending" \| "descending"` | - | 当前排序方向。请从 `Table.Column` 的作用域插槽中透传。 |
 | `showIndicator` | `boolean` | `true` | 当存在排序方向时是否渲染指示器图标。 |
 | `class` | `string` | - | 包裹元素的额外 CSS 类。 |
+| `default slot` | `VNode` | - | 列标签内容。 |
 
 自定义指示器可通过 `#indicator` 插槽提供。
 
@@ -328,14 +336,24 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|---------|------|
 | `class` | `string` | - | 额外 CSS 类 |
+| `default slot` | `VNode` | - | 表底内容（例如分页）。 |
 
 ### Table.ColumnResizer
 
 放在可调整宽度的 `Table.Column` 内的拖动手柄。
 
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `class` | `string` | - | 额外的 CSS 类。 |
+
 ### Table.ResizableContainer
 
 包裹 `Table.Content` 以启用列宽调整。
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `class` | `string` | - | 额外的 CSS 类。 |
+| `default slot` | `VNode` | - | `Table.Content` 元素。 |
 
 ### Table.LoadMore
 
@@ -343,12 +361,18 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 |------|------|---------|------|
 | `isLoading` | `boolean` | `false` | 是否正在加载 |
 | `scrollOffset` | `number` | `0` | IntersectionObserver 的 rootMargin（官方 stories 使用该属性） |
+| `default slot` | `VNode` | - | 加载指示器内容。 |
 
 事件：`@load-more`。
 
 ### Table.LoadMoreContent
 
 `Table.LoadMore` 内加载指示器的样式容器（例如 [Spinner](/zh/vue/components/spinner)）。
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|---------|------|
+| `class` | `string` | - | 额外的 CSS 类。 |
+| `default slot` | `VNode` | - | 加载指示器内容（例如 Spinner）。 |
 
 ### Table.Collection
 
@@ -357,6 +381,7 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|---------|------|
 | `items` | `T[]` | `[]` | 集合项 |
+| `default slot` | `VNode` | - | 每个条目的渲染函数。 |
 
 默认插槽为 `#default="item"`。
 

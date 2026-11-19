@@ -133,6 +133,7 @@ Official Meter / ProgressBar / ProgressCircle expose `value` only (no `onChange`
 | `formatOptions` | `Intl.NumberFormatOptions` | `{style: 'percent'}` | Number format for the value display |
 | `valueLabel` | `string \| number` | - | Custom value label content |
 | `isDisabled` | `boolean` | - | Whether the meter is disabled |
+| `default slot` | `VNode` | - | Content or render prop |
 
 `formatOptions` is `format-options` in templates. The default `{style: 'percent'}` formats the 0–1 ratio.
 

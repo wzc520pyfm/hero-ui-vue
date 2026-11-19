@@ -134,6 +134,7 @@ SVG attributes such as `stroke-width`, `r`, `cx`, `cy`, and `viewBox` can be set
 | `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"accent"` | Color of the progress arc |
 | `formatOptions` | `Intl.NumberFormatOptions` | `{style: 'percent'}` | Number format for the value display |
 | `isDisabled` | `boolean` | - | Whether the progress circle is disabled |
+| `default slot` | `VNode` | - | Content or render prop |
 
 ### Render props (default scoped slot)
 

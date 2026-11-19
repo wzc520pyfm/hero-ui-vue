@@ -87,6 +87,9 @@ The ColorSwatch component uses these CSS classes ([View source styles](https://g
 | `class` | `string` | - | Additional CSS classes |
 | `shape` | `"circle" \| "square"` | `"circle"` | Shape of the swatch |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Size of the swatch |
+| `style` | `StyleValue` | - | Object inline style, applied after `--color-swatch-current` |
+| `renderStyle` | `(state: { color: Color }) => StyleValue` | - | Official function `style`. Receives `{ color }` and is applied after `--color-swatch-current` |
+| `aria-label` | `string` | - | Accessible label for the swatch |
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSwatchRenderProps>` | - | Overrides the default DOM element with a custom render function.|
 
 ### Style Render Props
@@ -107,8 +110,6 @@ The `color` object provides methods like:
 - `color.toString("hex")` - Returns hex color string
 - `color.getChannelValue("alpha")` - Returns alpha channel value
 
-These official rows are omitted because the Vue public API does not expose that prop, event, or part: `style`, `aria-label`.
-
 ## Related Components
 
 <RelatedComponents component="color-swatch" />
@@ -125,12 +126,12 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `shape` | `"circle"` (default) or `"square"` |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` (default `"md"`) |
 | `parseColor` | Re-exported from `@hero-ui-vue/vue` (in-tree Color math; see notes below) |
-| `style` function | `renderStyle` (`(state: { color: Color }) => StyleValue`). Vue normalizes a function `style` |
+| `style` function | `renderStyle` (`(state: { color: Color }) => StyleValue`). Pass the function as `render-style` |
 | `render` | `as` plus fallthrough attributes such as `data-custom` |
 
 ### Style Render Props
 
-When the official `style` prop is a function, Vue maps it to `renderStyle`. Vue normalizes a function `style` before the component sees it. Pass that function as `renderStyle`. It receives `{ color }` and is applied after `--color-swatch-current`.
+When the official `style` prop is a function, pass it as `renderStyle` (`render-style` in templates). It receives `{ color }` and is applied after `--color-swatch-current`. Object `style` is a separate inline style.
 
 ```vue
 <ColorSwatch

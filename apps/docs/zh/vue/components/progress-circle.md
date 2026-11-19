@@ -134,6 +134,7 @@ HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件�
 | `color` | `"default" \| "accent" \| "success" \| "warning" \| "danger"` | `"accent"` | 进度弧颜色 |
 | `formatOptions` | `Intl.NumberFormatOptions` | `{style: 'percent'}` | 数值展示格式 |
 | `isDisabled` | `boolean` | - | 是否禁用 |
+| `default slot` | `VNode` | - | 内容或渲染 prop |
 
 ### 渲染属性（默认作用域插槽）
 

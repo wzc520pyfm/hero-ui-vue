@@ -101,7 +101,10 @@ DisclosureGroup 组件使用以下 CSS 类（[查看源码样式](https://github
 | `isDisabled` | `boolean` | `false` | 是否禁用组内所有 Disclosure |
 | `class` | `string` | - | 附加 CSS 类 |
 | `default slot` | `VNode` | - | 要渲染的 Disclosure 项 |
+| `as` | `string \| object` | `"div"` | 宿主元素 |
 | `@expanded-change` | `(keys: Set) => void` | - | 展开项变化时的回调 |
+
+官方 DisclosureGroup 没有 `render` 行。`as` 只替换宿主元素，不是官方 `render` 的对应。
 
 事件：`update:expandedKeys`、`expanded-change`（`Set`）。
 

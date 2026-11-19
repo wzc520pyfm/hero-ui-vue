@@ -169,7 +169,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `selectionMode` | `"none" \| "single" \| "multiple"` | `"single"` | 选择模式 |
+| `selectionMode` | `"none" \| "single" \| "multiple"` | `"single"` | 选择行为。 |
 | `selectedKeys` / `defaultSelectedKeys` | `"all" \| Set<Key>` | - | 选中项（`v-model:selected-keys`） |
 | `disabledKeys` | `Iterable<Key>` | - | 禁用项的 key。 |
 | `items` | `readonly unknown[]` | - | 集合。默认插槽收到 `{ item, index }` |
@@ -179,7 +179,36 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 `@action` 收到列表项 key。`@selection-change` 收到下一次选择。
 
-`ListBox.Item` 接受 `id`、`textValue`、`isDisabled`、`variant` 和 `as`（默认 `"div"`，对应 React `render`）。`ItemIndicator` 在选中时显示勾选（`data-visible`）；自定义插槽会替换默认图标。`Section` 用 `Header` 作为分组标题。
+### ListBox.Item
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `id` | `Key` | - | 列表项唯一标识。 |
+| `textValue` | `string` | - | 用于无障碍与首字母导航的文本值。 |
+| `isDisabled` | `boolean` | `false` | 是否禁用该项。 |
+| `variant` | `"default" \| "danger"` | 继承 | 视觉变体。 |
+| `class` | `string` | - | 额外的 Tailwind CSS 类。 |
+| `as` | `string \| Component` | `"div"` | 列表项元素。React `render` 的 Vue 对应 |
+
+渲染属性：`isSelected`、`isFocused`、`isDisabled`、`isPressed`。
+
+### ListBox.ItemIndicator
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 Tailwind CSS 类。 |
+| 默认插槽 | 渲染属性 | 勾选图标 | 自定义指示器内容，替换默认图标 |
+
+`ItemIndicator` 在选中时显示勾选（`data-visible`）。插槽收到 `{ isSelected, isFocused, isDisabled, isPressed }`。
+
+### ListBox.Section
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 Tailwind CSS 类。 |
+| 默认插槽 | `VNode` | - | 分组内容，包含 Header 与列表项。 |
+
+`Section` 分组列表项（`role="group"`），通常以 `Header` 作为标题。
 
 ### Virtualizer / ListLayout
 

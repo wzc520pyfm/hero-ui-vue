@@ -156,6 +156,64 @@ describe("Sheet", () => {
     const headings = Array.from(document.querySelectorAll("[data-slot='sheet-heading']"));
     expect(headings.map((el) => el.textContent)).toContain("Nested");
     expect(query("sheet-content")!.hasAttribute("data-has-descendants")).toBe(true);
+    expect(document.body.style.overflow).toBe("hidden");
+    wrapper.unmount();
+  });
+
+  it("unlocks page scroll when closed content is still mounted, and nested sheets do not re-lock", async () => {
+    const parentOpen = ref(true);
+    const nestedOpen = ref(false);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Sheet,
+            {
+              isOpen: parentOpen.value,
+              "onUpdate:isOpen": (value: boolean) => (parentOpen.value = value),
+            },
+            () =>
+              h(Sheet.Backdrop, () =>
+                h(Sheet.Content, () =>
+                  h(Sheet.Dialog, () =>
+                    h(Sheet.Body, () =>
+                      h(
+                        Sheet.NestedRoot,
+                        {
+                          isOpen: nestedOpen.value,
+                          "onUpdate:isOpen": (value: boolean) => (nestedOpen.value = value),
+                        },
+                        () =>
+                          h(Sheet.Backdrop, () =>
+                            h(Sheet.Content, () => h(Sheet.Dialog, () => h(Sheet.Heading, () => "Nested"))),
+                          ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          );
+      },
+    });
+    const wrapper = mount(Host, { attachTo: document.body });
+    await nextTick();
+    expect(document.body.style.overflow).toBe("hidden");
+
+    nestedOpen.value = true;
+    await nextTick();
+    expect(document.querySelectorAll("[data-slot='sheet-overlay']")).toHaveLength(2);
+    expect(document.body.style.overflow).toBe("hidden");
+
+    nestedOpen.value = false;
+    await nextTick();
+    expect(document.body.style.overflow).toBe("hidden");
+
+    parentOpen.value = false;
+    await nextTick();
+    const overlays = document.querySelectorAll("[data-slot='sheet-overlay']");
+    expect(overlays.length).toBeGreaterThan(0);
+    expect(overlays[0].hasAttribute("data-closed")).toBe(true);
+    expect(document.body.style.overflow).toBe("");
     wrapper.unmount();
   });
 });

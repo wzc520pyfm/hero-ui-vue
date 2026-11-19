@@ -202,12 +202,13 @@ Pagination buttons use `@press` instead of `@click`. The press handler normalize
 
 ## Accessibility
 
-- Semantic `nav` element with `aria-label="pagination"` and `role="navigation"`
-- Active page indicated via `aria-current="page"`
-- Keyboard navigation via Tab through all interactive elements
+- Semantic `<nav>` element with `aria-label="pagination"` and `role="navigation"`
+- Active page indicated via `aria-current="page"` on the current link
+- Keyboard navigation via Tab key through all interactive elements
+- Press events are handled across mouse, touch, and keyboard interactions
 - Focus ring on keyboard navigation via `:focus-visible`
-- Ellipsis marked with `aria-hidden="true"`
-- Disabled states exposed with `isDisabled` / `aria-disabled`
+- Ellipsis marked with `aria-hidden="true"` to avoid screen reader confusion
+- Disabled states properly communicated to assistive technology via `isDisabled`
 
 ## Related Components
 

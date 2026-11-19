@@ -102,10 +102,12 @@ Disclosure 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 
 ### 交互状态
 
-- Expanded：指示器（及内容）上 `[data-expanded="true"]` 用于旋转 / 高度
-- Focus：触发器上 `:focus-visible` 或 `[data-focus-visible="true"]`
-- Disabled：触发器上 `:disabled` 或 `[aria-disabled="true"]`
-- Hidden：内容上 `[aria-hidden="false"]` 控制可见性
+组件同时支持 CSS 伪类与 data 属性：
+
+- **Expanded**：指示器上 `[data-expanded="true"]` 用于旋转，内容上同样设置该属性
+- **Focus**：触发器上 `:focus-visible` 或 `[data-focus-visible="true"]`
+- **Disabled**：触发器上 `:disabled` 或 `[aria-disabled="true"]`
+- **Hidden**：内容上 `[aria-hidden="false"]` 控制可见性
 
 ## API 参考
 

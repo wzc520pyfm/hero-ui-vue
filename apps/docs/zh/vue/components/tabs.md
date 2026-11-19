@@ -170,17 +170,33 @@ Tabs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 | Prop | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
 | `variant` | `"primary" \| "secondary"` | `"primary"` | 视觉样式变体。Primary 使用填充指示器，Secondary 使用下划线指示器 |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | 布局方向 |
-| `align` | `"start" \| "center" \| "end"` | `"center"` | 标签内容对齐 |
-| `selectedKey` | `string \| number` | - | 受控选中 key（`v-model:selected-key`） |
-| `defaultSelectedKey` | `string \| number` | 第一个未禁用的标签 | 默认选中 key |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | 标签布局方向 |
+| `align` | `"start" \| "center" \| "end"` | `"center"` | 每个标签内部内容的对齐方式 |
+| `selectedKey` | `string \| number` | - | 受控选中标签的 key（`v-model:selected-key`） |
+| `defaultSelectedKey` | `string \| number` | 第一个未禁用的标签 | 默认选中标签的 key |
 | `class` | `string` | - | 附加 CSS 类 |
 
 事件：`update:selectedKey`、`selection-change`。
 
-### Tabs.List / Tab / Panel / ListContainer
+### Tabs.List
 
-`List` 应提供 `aria-label`。`Tab` 的 `id` 必须与对应 `Panel` 的 `id` 一致，并可设置 `href` 渲染为锚点。`ListContainer` 启用溢出滚动（ScrollShadow + 箭头）；省略时 `Tabs.List` 只是普通标签列表。
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | - | 标签列表的无障碍标签 |
+| `class` | `string` | - | 附加 CSS 类 |
+
+### Tabs.Tab
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `id` | `string \| number` | 必填 | 标签唯一标识，必须与对应面板的 `id` 一致 |
+| `isDisabled` | `boolean` | `false` | 是否禁用该标签 |
+| `href` | `string` | - | 设置后，标签渲染为锚点 |
+| `class` | `string` | - | 附加 CSS 类 |
+
+### Tabs.Separator / Tabs.Indicator / Tabs.Panel / Tabs.ListContainer
+
+`Separator` 与 `Indicator` 接受 `class`。`Panel` 需要与对应标签一致的 `id`。`ListContainer` 启用溢出滚动（ScrollShadow + 箭头）；省略时 `Tabs.List` 只是普通标签列表。
 
 键盘：水平方向用左右箭头，垂直方向用上下箭头，另支持 Home / End；会跳过禁用的标签。
 

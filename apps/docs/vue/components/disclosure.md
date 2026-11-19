@@ -86,10 +86,10 @@ The Disclosure component uses these CSS classes ([View source styles](https://gi
 
 The component supports both CSS pseudo-classes and data attributes for flexibility:
 
-- Expanded: `[data-expanded="true"]` on the indicator (and content) for rotation / height
-- Focus: `:focus-visible` or `[data-focus-visible="true"]` on trigger
-- Disabled: `:disabled` or `[aria-disabled="true"]` on trigger
-- Hidden: `[aria-hidden="false"]` on content for visibility
+- **Expanded**: `[data-expanded="true"]` on the indicator for rotation, and on the content
+- **Focus**: `:focus-visible` or `[data-focus-visible="true"]` on trigger
+- **Disabled**: `:disabled` or `[aria-disabled="true"]` on trigger
+- **Hidden**: `[aria-hidden="false"]` on content for visibility
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/disclosure) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.

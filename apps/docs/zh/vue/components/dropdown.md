@@ -85,7 +85,7 @@ export default () => (
 
 ### 单选自定义指示器
 
-`Dropdown.ItemIndicator` 的作用域插槽提供 `{ isSelected }`。
+`Dropdown.ItemIndicator` 的作用域插槽提供 `{ isSelected, isIndeterminate }`。`isIndeterminate` 始终为 `false`。
 
 <Demo name="dropdown/SingleWithCustomIndicatorZh" />
 
@@ -303,6 +303,13 @@ Dropdown 使用 Menu、MenuItem 与 MenuSection 作为底层组件。以下类�
 
 使用渲染函数时，会传入以下值：
 
+| Prop | 类型 | 描述 |
+|------|------|------|
+| `isSelected` | `boolean` | 该项是否选中。 |
+| `isIndeterminate` | `boolean` | 该项是否处于不确定状态。 |
+
+本移植传入的 `isIndeterminate` 始终为 `false`。
+
 ### Dropdown.SubmenuIndicator
 
 | Prop | 类型 | 默认值 | 描述 |
@@ -342,8 +349,6 @@ Dropdown 组件实现 ARIA 菜单模式，并提供：
 - 子菜单导航
 
 更多信息见 [React Aria Menu 文档](https://react-spectrum.adobe.com/react-aria/Menu.html#menu)。
-
-下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop：`isSelected`、`isIndeterminate`。`isSelected` 由 Item 与 ItemIndicator 的作用域插槽提供。`isIndeterminate` 只出现在 ItemIndicator 插槽中，并且始终为 `false`。
 
 ## Vue API 映射
 

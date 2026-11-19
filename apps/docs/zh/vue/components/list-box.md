@@ -169,12 +169,17 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
+| `aria-label` | `string` | - | ListBox 的无障碍标签。 |
+| `aria-labelledby` | `string` | - | 标注 ListBox 的元素 id。 |
 | `selectionMode` | `"none" \| "single" \| "multiple"` | `"single"` | 选择行为。 |
 | `selectedKeys` / `defaultSelectedKeys` | `"all" \| Set<Key>` | - | 选中项（`v-model:selected-keys`） |
 | `disabledKeys` | `Iterable<Key>` | - | 禁用项的 key。 |
+| `@selection-change` | `(keys: Selection) => void` | - | 选中变化时调用的事件处理函数。 |
+| `@action` | `(key: Key) => void` | - | 激活某项时调用的事件处理函数。 |
 | `items` | `readonly unknown[]` | - | 集合。默认插槽收到 `{ item, index }` |
 | `variant` | `"default" \| "danger"` | `"default"` | 视觉变体 |
 | `class` | `string` | - | 额外的 Tailwind CSS 类。 |
+| `default slot` | `VNode` | - | ListBox 项与分组。 |
 | `as` | `string \| Component` | `"div"` | 根元素。React `render` 的 Vue 对应 |
 
 `@action` 收到列表项 key。`@selection-change` 收到下一次选择。

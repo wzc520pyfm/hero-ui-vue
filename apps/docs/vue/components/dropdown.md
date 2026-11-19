@@ -85,7 +85,7 @@ Icon paths match the official Gravity UI glyphs. Vue keeps an explicit `Dropdown
 
 ### Single With Custom Indicator
 
-`Dropdown.ItemIndicator`'s scoped slot receives `{ isSelected }`.
+`Dropdown.ItemIndicator`'s scoped slot receives `{ isSelected, isIndeterminate }`. `isIndeterminate` is always `false`.
 
 <Demo name="dropdown/SingleWithCustomIndicator" />
 
@@ -327,9 +327,16 @@ All [MenuItem](https://react-spectrum.adobe.com/react-aria/Menu.html#menuitem) p
 |------|------|---------|-------------|
 | `class` | `string` | - | Additional CSS classes |
 | `type` | `"checkmark" \| "dot"` | `"checkmark"` | Type of indicator to display |
-| `default slot` | `ReactNode \| RenderFunction` | - | Custom indicator content or render function. Slot props: `isSelected`. `isIndeterminate` is always `false` |
+| `default slot` | `ReactNode \| RenderFunction` | - | Custom indicator content or render function |
 
 When using a render function, these values are provided:
+
+| Prop | Type | Description |
+|------|------|-------------|
+| `isSelected` | `boolean` | Whether the item is selected |
+| `isIndeterminate` | `boolean` | Whether the item is in an indeterminate state |
+
+This port always passes `isIndeterminate` as `false`.
 
 ### Dropdown.SubmenuIndicator
 

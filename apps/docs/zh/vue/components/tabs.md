@@ -18,7 +18,7 @@ description: 将内容组织为多个区块，并允许用户在其间切换
 | `selectedKey` / `defaultSelectedKey` / `onSelectionChange` | `v-model:selected-key` + `@selection-change` |
 | `variant` / `orientation` / `align` | 同名 |
 | `onPress` | `@press` |
-| `render` + Next.js `Link` | `Tabs.Tab` 上的 `href`（以及可选的 `as`）。Next.js `Link` 的 render 示例已推迟，本移植不依赖 Next.js |
+| `render` | `Tabs`（默认 `"div"`）、`Tabs.Tab`（默认 `"button"`，设置 `href` 时为 `"a"`）和 `Tabs.Panel`（默认 `"div"`）上的 `as`。`Tabs.List` 不声明 `as`。Next.js `Link` 的 render 示例已推迟，本移植不依赖 Next.js |
 | `className` | `class` |
 
 ## 组件结构
@@ -175,6 +175,7 @@ Tabs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 | `selectedKey` | `string \| number` | - | 受控选中标签的 key（`v-model:selected-key`） |
 | `defaultSelectedKey` | `string \| number` | 第一个未禁用的标签 | 默认选中标签的 key |
 | `class` | `string` | - | 附加 CSS 类 |
+| `as` | `string \| object` | `"div"` | 宿主元素。官方 `render` 的 Vue 对应 |
 
 事件：`update:selectedKey`、`selection-change`。
 
@@ -193,10 +194,26 @@ Tabs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 | `isDisabled` | `boolean` | `false` | 是否禁用该标签 |
 | `href` | `string` | - | 设置后，标签渲染为锚点 |
 | `class` | `string` | - | 附加 CSS 类 |
+| `as` | `string \| object` | `"button"` | 宿主元素。设置 `href` 时默认为 `"a"`。官方 `render` 的 Vue 对应 |
 
-### Tabs.Separator / Tabs.Indicator / Tabs.Panel / Tabs.ListContainer
+### Tabs.Separator
 
-`Separator` 与 `Indicator` 接受 `class`。`Panel` 的 `id` 是与对应 Tab id 匹配的面板标识。`ListContainer` 启用溢出滚动（ScrollShadow + 箭头）；省略时 `Tabs.List` 只是普通标签列表。
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 附加 CSS 类 |
+
+### Tabs.Panel
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `id` | `string \| number` | - | 与对应 Tab id 匹配的面板标识 |
+| `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `VNode` | - | 面板内容 |
+| `as` | `string \| object` | `"div"` | 宿主元素。官方 `render` 的 Vue 对应 |
+
+### Tabs.Indicator / Tabs.ListContainer
+
+`Indicator` 接受 `class`。`ListContainer` 启用溢出滚动（ScrollShadow + 箭头）；省略时 `Tabs.List` 只是普通标签列表。官方 `Tabs.List` 的 `render` 仍不写入：`Tabs.List` 不声明 `as`。
 
 键盘：水平方向用左右箭头，垂直方向用上下箭头，另支持 Home / End；会跳过禁用的标签。
 

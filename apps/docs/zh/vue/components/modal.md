@@ -261,9 +261,19 @@ Modal 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/
 | `children` | 插槽 | - | 自定义关闭按钮 |
 | `class` | `string` | - | CSS 类 |
 
-### Modal.Heading / Modal.Icon
+### Modal.Heading
 
-这些部件接受 `class` 与默认插槽。`Icon` 可传入自定义图标子节点。
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 标题内容 |
+| `class` | `string` | - | CSS 类 |
+
+### Modal.Icon
+
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `children` | 插槽 | - | 自定义图标 |
+| `class` | `string` | - | CSS 类 |
 
 ### useOverlayState Hook
 

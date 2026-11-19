@@ -164,6 +164,9 @@ Official Gravity UI icons in the React demos are replaced with docs demo icons. 
 | `variant` | `"default" \| "surface"` | `"default"` | The visual variant of the accordion |
 | `hideSeparator` | `boolean` | `false` | Hide separator lines between accordion items |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | The accordion items. The scoped slot receives `{ expandedKeys, isDisabled }` |
+| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render` |
+| `@expanded-change` | `(keys: Set) => void` | - | Handler called when expanded keys change |
 
 Emits: `update:expandedKeys`, `expanded-change`.
 
@@ -176,6 +179,9 @@ Emits: `update:expandedKeys`, `expanded-change`.
 | `defaultExpanded` | `boolean` | `false` | Whether the item is initially expanded |
 | `isExpanded` | `boolean` | - | Controlled expanded state (`v-model:is-expanded`) |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | The item content. The scoped slot receives `{ isExpanded, isDisabled }` |
+| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render` |
+| `@expanded-change` | `(isExpanded: boolean) => void` | - | Handler for expanded state changes |
 
 ### Accordion.Trigger
 
@@ -184,10 +190,39 @@ Emits: `update:expandedKeys`, `expanded-change`.
 | `class` | `string` | - | Additional CSS classes |
 | `isDisabled` | `boolean` | - | Whether the trigger is disabled |
 | `@press` | `(e: PressEvent) => void` | - | Additional press handler |
+| `default slot` | `VNode` | - | Trigger content or render function. The scoped slot receives `{ isExpanded, isDisabled }` |
+| `as` | `string \| object` | `"button"` | Host element. Vue stand-in for official `render` |
 
-### Accordion.Panel / Accordion.Body / Accordion.Indicator / Accordion.Heading
+### Accordion.Panel
 
-These parts accept `class` and the default slot. `Indicator` can take a custom icon child (it receives `data-expanded` and the official rotation styles).
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Panel content |
+| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render` |
+
+### Accordion.Indicator
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | chevron | Custom indicator icon. It receives `data-expanded` and the official rotation styles |
+
+### Accordion.Body
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Body content |
+| `as` | `string \| object` | `"div"` | Host element |
+
+### Accordion.Heading
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | Heading content |
+| `as` | `string \| object` | `"h3"` | Host element |
 
 ## Related Components
 

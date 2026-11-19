@@ -154,6 +154,7 @@ Disclosure 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | Prop | 类型 | 默认值 | 描述 |
 | --- | --- | --- | --- |
 | `class` | `string` | - | 附加 CSS 类 |
+| `as` | `string \| object` | `"div"` | 宿主元素 |
 
 ### Disclosure.Indicator
 

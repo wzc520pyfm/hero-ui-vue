@@ -171,12 +171,17 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `aria-label` | `string` | - | Accessibility label for the listbox |
+| `aria-labelledby` | `string` | - | ID of element that labels the listbox |
 | `selectionMode` | `"none" \| "single" \| "multiple"` | `"single"` | Selection behavior |
 | `selectedKeys` / `defaultSelectedKeys` | `"all" \| Set<Key>` | - | Selection (`v-model:selected-keys`) |
 | `disabledKeys` | `Iterable<Key>` | - | Keys of disabled items |
+| `@selection-change` | `(keys: Selection) => void` | - | Handler called when selection changes |
+| `@action` | `(key: Key) => void` | - | Handler called when an item is activated |
 | `items` | `readonly unknown[]` | - | Collection. The default slot receives `{ item, index }` |
 | `variant` | `"default" \| "danger"` | `"default"` | Visual variant |
 | `class` | `string` | - | Additional CSS classes |
+| `default slot` | `VNode` | - | ListBox items and sections |
 | `as` | `string \| Component` | `"div"` | Root element. Vue stand-in for React `render` |
 
 `@action` receives the item key. `@selection-change` receives the next selection.

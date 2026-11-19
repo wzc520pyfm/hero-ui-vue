@@ -164,6 +164,9 @@ Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 | `variant` | `"default" \| "surface"` | `"default"` | 视觉变体 |
 | `hideSeparator` | `boolean` | `false` | 是否隐藏 Accordion 项之间的分隔线 |
 | `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `VNode` | - | Accordion 项。作用域插槽收到 `{ expandedKeys, isDisabled }` |
+| `as` | `string \| object` | `"div"` | 宿主元素。官方 `render` 的 Vue 对应 |
+| `@expanded-change` | `(keys: Set) => void` | - | 展开 key 变化时调用的事件处理函数 |
 
 事件：`update:expandedKeys`、`expanded-change`。
 
@@ -176,6 +179,9 @@ Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 | `defaultExpanded` | `boolean` | `false` | 是否默认展开 |
 | `isExpanded` | `boolean` | - | 受控展开状态（`v-model:is-expanded`） |
 | `class` | `string` | - | 附加 CSS 类 |
+| `default slot` | `VNode` | - | 项内容。作用域插槽收到 `{ isExpanded, isDisabled }` |
+| `as` | `string \| object` | `"div"` | 宿主元素。官方 `render` 的 Vue 对应 |
+| `@expanded-change` | `(isExpanded: boolean) => void` | - | 展开状态变化时调用的事件处理函数 |
 
 ### Accordion.Trigger
 
@@ -184,10 +190,39 @@ Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 | `class` | `string` | - | 额外的 CSS 类 |
 | `isDisabled` | `boolean` | - | 是否禁用触发器 |
 | `@press` | `(e: PressEvent) => void` | - | 额外的按下事件处理函数 |
+| `default slot` | `VNode` | - | 触发器内容或渲染函数。作用域插槽收到 `{ isExpanded, isDisabled }` |
+| `as` | `string \| object` | `"button"` | 宿主元素。官方 `render` 的 Vue 对应 |
 
-### Accordion.Panel / Accordion.Body / Accordion.Indicator / Accordion.Heading
+### Accordion.Panel
 
-这些部件接受 `class` 和默认插槽。`Indicator` 可通过默认插槽传入自定义图标（会带上 `data-expanded` 与官方旋转样式）。
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 CSS 类 |
+| `default slot` | `VNode` | - | 面板内容 |
+| `as` | `string \| object` | `"div"` | 宿主元素。官方 `render` 的 Vue 对应 |
+
+### Accordion.Indicator
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 CSS 类 |
+| `default slot` | `VNode` | chevron | 自定义指示图标。会带上 `data-expanded` 与官方旋转样式 |
+
+### Accordion.Body
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 CSS 类 |
+| `default slot` | `VNode` | - | 正文内容 |
+| `as` | `string \| object` | `"div"` | 宿主元素 |
+
+### Accordion.Heading
+
+| Prop | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `class` | `string` | - | 额外的 CSS 类 |
+| `default slot` | `VNode` | - | 标题内容 |
+| `as` | `string \| object` | `"h3"` | 宿主元素 |
 
 ## 相关组件
 

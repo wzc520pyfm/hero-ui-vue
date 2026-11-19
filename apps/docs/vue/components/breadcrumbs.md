@@ -133,6 +133,4 @@ Items compose the already-shipped [Link](/vue/components/link) component. Link i
 
 ## Related Components
 
-- [Link](/vue/components/link)
-- [Separator](/vue/components/separator)
-- [Tabs](/vue/components/tabs)
+<RelatedComponents component="breadcrumbs" />

@@ -253,7 +253,4 @@ import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS_AND_CHARS } f
 
 ## Related Components
 
-
-- [TextField](/vue/components/text-field)
-- [Input](/vue/components/input)
-- [Form](/vue/components/form)
+<RelatedComponents component="input-otp" />

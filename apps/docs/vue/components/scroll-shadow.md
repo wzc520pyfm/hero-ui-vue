@@ -153,3 +153,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `class`          | `string`                                                                      | -            | Additional CSS classes to apply to the root element     |
 | `children`           | `slot content`                                                                   | -            | The scrollable content                                  |
 
+## Related Components
+
+<RelatedComponents component="scroll-shadow" />

@@ -81,8 +81,4 @@ The Description component enhances accessibility by:
 
 ## Related Components
 
-
-- [Label](/vue/components/label)
-- [TextField](/vue/components/text-field)
-- [FieldError](/vue/components/field-error)
-- [ErrorMessage](/vue/components/error-message)
+<RelatedComponents component="description" />

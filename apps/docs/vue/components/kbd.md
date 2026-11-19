@@ -149,3 +149,6 @@ Available key values for the `keyValue` prop:
 |               | `help`       | `home`          |               |
 |               |              | `end`           |               |
 
+## Related Components
+
+<RelatedComponents component="kbd" />

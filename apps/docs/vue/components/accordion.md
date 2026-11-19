@@ -177,5 +177,4 @@ These parts accept `class` and the default slot. `Indicator` can take a custom i
 
 ## Related Components
 
-- [DisclosureGroup](/vue/components/disclosure-group)
-- [Disclosure](/vue/components/disclosure)
+<RelatedComponents component="accordion" />

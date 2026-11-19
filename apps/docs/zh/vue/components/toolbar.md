@@ -25,7 +25,7 @@ description: 用于承载可交互控件的容器，并支持方向键导航。
 
 ### Tailwind CSS
 
-<Demo name="toolbar/CustomStyles" />
+<Demo name="toolbar/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -82,4 +82,6 @@ HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件�
 
 默认插槽可接收 `{ orientation }`。
 
-相关组件：[Button](/zh/vue/components/button)、[ButtonGroup](/zh/vue/components/button-group)、[ToggleButton](/zh/vue/components/toggle-button)、[ToggleButtonGroup](/zh/vue/components/toggle-button-group)、[Separator](/zh/vue/components/separator)。
+## 相关组件
+
+<RelatedComponents component="toolbar" />

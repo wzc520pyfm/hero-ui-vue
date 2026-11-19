@@ -45,7 +45,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="alert/CustomStyles" />
+<Demo name="alert/CustomStylesZh" />
 
 
 ### 全局 CSS
@@ -135,3 +135,4 @@ Alert 主要用于信息展示，基础组件本身通常没有交互状态；�
 
 ## 相关组件
 
+<RelatedComponents component="alert" />

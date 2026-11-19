@@ -188,3 +188,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `animationType` | `"shimmer" \| "pulse" \| "none"` | `"shimmer"` or CSS variable | The animation type for the skeleton. Can be globally configured via `--skeleton-animation` CSS variable |
 | `class` | `string` | - | Additional CSS classes |
 
+## Related Components
+
+<RelatedComponents component="skeleton" />

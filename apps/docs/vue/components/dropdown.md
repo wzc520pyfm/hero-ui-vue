@@ -184,6 +184,4 @@ Official `Dropdown.Popover` `placement` defaults to `"bottom"` (Vue previously d
 
 ## Related Components
 
-- [Button](/vue/components/button)
-- [Popover](/vue/components/popover)
-- [ListBox](/vue/components/list-box)
+<RelatedComponents component="dropdown" />

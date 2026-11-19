@@ -83,7 +83,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="accordion/CustomStyles" />
+<Demo name="accordion/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -169,5 +169,4 @@ Accordion 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 
 ## 相关组件
 
-- [DisclosureGroup](/zh/vue/components/disclosure-group)
-- [Disclosure](/zh/vue/components/disclosure)
+<RelatedComponents component="accordion" />

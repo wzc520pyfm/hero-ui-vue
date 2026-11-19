@@ -57,7 +57,7 @@ export function Basic() {
 
 ### Tailwind CSS
 
-<Demo name="field-error/CustomStyles" />
+<Demo name="field-error/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -119,8 +119,4 @@ FieldError 组件通过以下方式确保无障碍性：
 
 ## 相关组件
 
-
-- [ErrorMessage](/zh/vue/components/error-message)
-- [TextField](/zh/vue/components/text-field)
-- [Form](/zh/vue/components/form)
-- [Label](/zh/vue/components/label)
+<RelatedComponents component="field-error" />

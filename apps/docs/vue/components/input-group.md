@@ -372,12 +372,6 @@ InputGroup.TextArea inherits all props from React Aria's [TextArea](https://reac
 | `default slot` | `slot content` | - | Content to display in the suffix (icons, buttons, badges, etc.). |
 | `class` | `string` | - | CSS classes for styling. |
 
-## Related Showcases
-
 ## Related Components
 
-
-- [TextField](/vue/components/text-field)
-- [Input](/vue/components/input)
-- [TextArea](/vue/components/text-area)
-- [SearchField](/vue/components/search-field)
+<RelatedComponents component="input-group" />

@@ -31,7 +31,9 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-
 - `.color-swatch--xs`, `.color-swatch--sm`, `.color-swatch--md`, `.color-swatch--lg`, `.color-swatch--xl`
 - `--color-swatch-current`
 
-Related: [ColorSwatchPicker](/vue/components/color-swatch-picker), [ColorField](/vue/components/color-field), [ColorPicker](/vue/components/color-picker).
+## Related Components
+
+<RelatedComponents component="color-swatch" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-swatch) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-swatch).
 :::

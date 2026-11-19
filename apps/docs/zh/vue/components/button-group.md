@@ -92,7 +92,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="button-group/CustomStyles" />
+<Demo name="button-group/CustomStylesZh" />
 
 
 ### 全局 CSS
@@ -164,3 +164,4 @@ ButtonGroup 组件自动为按钮应用圆角：
 
 ## 相关组件
 
+<RelatedComponents component="button-group" />

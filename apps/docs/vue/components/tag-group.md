@@ -83,5 +83,4 @@ Providing `onRemove` / `@remove` auto-renders `Tag.RemoveButton` when a custom o
 
 ## Related Components
 
-- [ListBox](/vue/components/list-box)
-- [Chip](/vue/components/chip)
+<RelatedComponents component="tag-group" />

@@ -340,11 +340,6 @@ When using scoped slots with `className`, `style`, or `children`, these values a
 | `value` | `string` | Current value. |
 | `isEmpty` | `boolean` | Whether the field is empty. |
 
-## Related Showcases
-
 ## Related Components
 
-
-- [TextField](/vue/components/text-field)
-- [InputGroup](/vue/components/input-group)
-- [Input](/vue/components/input)
+<RelatedComponents component="search-field" />

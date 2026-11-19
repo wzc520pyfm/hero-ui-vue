@@ -58,7 +58,9 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([date-r
 
 - `.date-range-picker`, `.date-range-picker__trigger`, `.date-range-picker__range-separator`, `.date-range-picker__popover`
 
-Related: [RangeCalendar](/vue/components/range-calendar), [DatePicker](/vue/components/date-picker), [DateField](/vue/components/date-field).
+## Related Components
+
+<RelatedComponents component="date-range-picker" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/date-range-picker) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
 :::

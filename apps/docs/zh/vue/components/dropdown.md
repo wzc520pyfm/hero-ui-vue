@@ -123,7 +123,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="dropdown/CustomStyles" />
+<Demo name="dropdown/CustomStylesZh" />
 
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/dropdown)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
@@ -157,6 +157,4 @@ export default () => (
 
 ## 相关组件
 
-- [Button](/zh/vue/components/button)
-- [Popover](/zh/vue/components/popover)
-- [ListBox](/zh/vue/components/list-box)
+<RelatedComponents component="dropdown" />

@@ -71,7 +71,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="avatar-group/CustomStyles" />
+<Demo name="avatar-group/CustomStylesZh" />
 
 
 ### 全局 CSS
@@ -147,3 +147,4 @@ AvatarGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 
 ## 相关组件
 
+<RelatedComponents component="avatar-group" />

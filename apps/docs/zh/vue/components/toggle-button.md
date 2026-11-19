@@ -144,3 +144,4 @@ ToggleButton 组件使用以下 CSS 类（[查看源码样式](https://github.co
 
 ## 相关组件
 
+<RelatedComponents component="toggle-button" />

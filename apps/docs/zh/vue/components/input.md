@@ -44,7 +44,7 @@ Input 组件支持两种视觉变体：
 
 ### Tailwind CSS
 
-<Demo name="input/CustomStyles" />
+<Demo name="input/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -144,7 +144,4 @@ Input 接受所有标准 HTML `<input>` 属性，以及以下 props：
 
 ## 相关组件
 
-
-- [TextField](/zh/vue/components/text-field)
-- [TextArea](/zh/vue/components/text-area)
-- [InputGroup](/zh/vue/components/input-group)
+<RelatedComponents component="input" />

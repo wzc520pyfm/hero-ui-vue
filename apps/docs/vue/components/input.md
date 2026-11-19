@@ -144,7 +144,4 @@ Input accepts all standard HTML `<input>` attributes plus the following:
 
 ## Related Components
 
-
-- [TextField](/vue/components/text-field)
-- [TextArea](/vue/components/text-area)
-- [InputGroup](/vue/components/input-group)
+<RelatedComponents component="input" />

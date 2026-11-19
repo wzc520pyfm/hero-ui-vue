@@ -110,7 +110,7 @@ export default {
 
 ### Tailwind CSS
 
-<Demo name="toast/CustomStyles" />
+<Demo name="toast/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -235,4 +235,4 @@ toast.promise(upload(), {
 
 ## 相关组件
 
-- [Alert](/zh/vue/components/alert)
+<RelatedComponents component="toast" />

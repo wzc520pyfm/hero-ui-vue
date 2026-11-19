@@ -186,3 +186,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 </a>
 ```
 
+## Related Components
+
+<RelatedComponents component="card" />

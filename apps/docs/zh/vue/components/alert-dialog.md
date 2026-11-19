@@ -106,7 +106,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="alert-dialog/CustomStyles" />
+<Demo name="alert-dialog/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -201,4 +201,4 @@ Header、Heading、Body、Footer、Trigger 与 CloseTrigger 接受 `class` 和�
 
 ## 相关组件
 
-- [Modal](/zh/vue/components/modal)
+<RelatedComponents component="alert-dialog" />

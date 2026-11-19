@@ -201,4 +201,4 @@ Implements the [WAI-ARIA AlertDialog pattern](https://www.w3.org/WAI/ARIA/apg/pa
 
 ## Related Components
 
-- [Modal](/vue/components/modal)
+<RelatedComponents component="alert-dialog" />

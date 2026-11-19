@@ -235,4 +235,4 @@ Each toast implements the [WAI-ARIA alertdialog pattern](https://www.w3.org/WAI/
 
 ## Related Components
 
-- [Alert](/vue/components/alert)
+<RelatedComponents component="toast" />

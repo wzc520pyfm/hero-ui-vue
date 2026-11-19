@@ -39,7 +39,7 @@ description: 通过阴影提示可滚动溢出内容，并根据滚动位置自�
 
 ### Tailwind CSS
 
-<Demo name="scroll-shadow/CustomStyles" />
+<Demo name="scroll-shadow/CustomStylesZh" />
 
 
 ### 全局 CSS
@@ -151,3 +151,4 @@ ScrollShadow 组件使用 CSS 变量设置渐变遮罩尺寸，并为可见的�
 
 ## 相关组件
 
+<RelatedComponents component="scroll-shadow" />

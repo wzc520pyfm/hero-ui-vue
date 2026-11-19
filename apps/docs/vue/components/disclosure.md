@@ -168,6 +168,4 @@ Emits: `update:isExpanded`, `expanded-change`.
 
 ## Related Components
 
-- [Accordion](/vue/components/accordion)
-- [DisclosureGroup](/vue/components/disclosure-group)
-- [Button](/vue/components/button)
+<RelatedComponents component="disclosure" />

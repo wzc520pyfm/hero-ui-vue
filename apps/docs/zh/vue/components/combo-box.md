@@ -76,7 +76,4 @@ RAC `items` 集合渲染层未单独移植，请组合 `ListBox` 子项。完整
 
 ## 相关组件
 
-- [Select](/zh/vue/components/select)
-- [Autocomplete](/zh/vue/components/autocomplete)
-- [Input](/zh/vue/components/input)
-- [ListBox](/zh/vue/components/list-box)
+<RelatedComponents component="combo-box" />

@@ -55,3 +55,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[date-field.cs
 | `hourCycle` | `12 \| 24`，否则由 locale 决定 |
 
 可与已提供的 [Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error) 组合。方向键增减当前分段，数字键输入，左右键在分段之间移动。`hideTimeZone` 默认值为 `false`，与官方 DateField / TimeField 文档一致。支持 `minValue`、`maxValue` 与 `validate`。未传入 `locale` 时会继承 `I18nProvider`。
+
+## 相关组件
+
+<RelatedComponents component="date-field" />

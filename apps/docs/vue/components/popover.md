@@ -129,5 +129,4 @@ These parts accept `class` and the default slot. Arrow renders the official path
 
 ## Related Components
 
-- [Tooltip](/vue/components/tooltip)
-- [Modal](/vue/components/modal)
+<RelatedComponents component="popover" />

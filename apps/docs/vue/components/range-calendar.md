@@ -43,7 +43,9 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([range-
 
 - `.range-calendar`, `.range-calendar--week-view`, `.range-calendar--day-view`, `.range-calendar__cell`, `.range-calendar__cell-button`
 
-Related: [Calendar](/vue/components/calendar), [DateRangePicker](/vue/components/date-range-picker).
+## Related Components
+
+<RelatedComponents component="range-calendar" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/range-calendar) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
 :::

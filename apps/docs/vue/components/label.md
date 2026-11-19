@@ -105,8 +105,4 @@ The Label component is built on the native HTML `<label>` element ([MDN Referenc
 
 ## Related Components
 
-
-- [Description](/vue/components/description)
-- [TextField](/vue/components/text-field)
-- [Input](/vue/components/input)
-- [FieldError](/vue/components/field-error)
+<RelatedComponents component="label" />

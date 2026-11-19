@@ -65,7 +65,9 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-
 - `.color-swatch-picker--xs` … `.color-swatch-picker--xl`
 - `.color-swatch-picker__item`, `.color-swatch-picker__swatch`, `.color-swatch-picker__indicator`
 
-Related: [ColorSwatch](/vue/components/color-swatch), [ColorPicker](/vue/components/color-picker).
+## Related Components
+
+<RelatedComponents component="color-swatch-picker" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-swatch-picker) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-swatch-picker).
 :::

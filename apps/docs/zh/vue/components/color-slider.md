@@ -75,3 +75,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-slider.
 | `name` | `name` — 渲染隐藏表单字段，值为当前通道数值，对应官方的表单集成 |
 
 可与已提供的 [Label](/zh/vue/components/label) 组合。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。官方渲染函数示例略过。
+
+## 相关组件
+
+<RelatedComponents component="color-slider" />

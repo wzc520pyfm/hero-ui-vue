@@ -80,3 +80,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[date-picker.c
 | `DatePicker.TriggerIndicator` | 无子节点时渲染官方日历图标 |
 
 `DatePicker` 负责字段与弹出层状态。请组合 `DateField.Group` / `DateField.Input` / `DateField.Suffix`，并在 `DatePicker.Popover` 中放入 `Calendar` —— 日历会自动绑定选择器的值，并在选定日期后关闭弹出层。`DatePicker.Popover` 复用已有 overlay 定位（默认 `placement="bottom"`）。`hideTimeZone` 默认值为 `false`。可传入 `locale`，或用 `I18nProvider` 包裹。DateField.Input 使用官方 `{ segment }` 作用域插槽（旧的 `v-slot="segment"` 仍然兼容）。
+
+## 相关组件
+
+<RelatedComponents component="date-picker" />

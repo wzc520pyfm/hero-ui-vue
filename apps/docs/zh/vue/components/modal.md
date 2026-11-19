@@ -108,7 +108,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="modal/CustomStyles" />
+<Demo name="modal/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -251,6 +251,4 @@ state.setOpen(true);
 
 ## 相关组件
 
-- [AlertDialog](/zh/vue/components/alert-dialog)
-- [Drawer](/zh/vue/components/drawer)
-- [Sheet](/zh/vue/components/sheet)
+<RelatedComponents component="modal" />

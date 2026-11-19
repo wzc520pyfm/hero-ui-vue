@@ -119,3 +119,6 @@ When using the render prop pattern, these values are provided:
 | `isFocused`   | `boolean` | Whether the button is focused |
 | `isDisabled`  | `boolean` | Whether the button is disabled |
 
+## Related Components
+
+<RelatedComponents component="close-button" />

@@ -131,11 +131,6 @@ TextArea accepts all standard HTML `<textarea>` attributes plus the following:
 
 > For validation props like `isInvalid`, `isRequired`, and error handling, use **[TextField](/vue/components/text-field)** with TextArea as a child component.
 
-## Related Showcases
-
 ## Related Components
 
-
-- [TextField](/vue/components/text-field)
-- [Input](/vue/components/input)
-- [InputGroup](/vue/components/input-group)
+<RelatedComponents component="text-area" />

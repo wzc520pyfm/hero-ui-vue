@@ -39,7 +39,7 @@ import {TextField, Label, Input, Description} from "@hero-ui-vue/vue";
 
 ### Tailwind CSS
 
-<Demo name="description/CustomStyles" />
+<Demo name="description/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -97,8 +97,4 @@ Description 组件通过以下方式增强无障碍性：
 
 ## 相关组件
 
-
-- [Label](/zh/vue/components/label)
-- [TextField](/zh/vue/components/text-field)
-- [FieldError](/zh/vue/components/field-error)
-- [ErrorMessage](/zh/vue/components/error-message)
+<RelatedComponents component="description" />

@@ -225,7 +225,7 @@ function TextAreaExample() {
 
 ### Tailwind CSS
 
-<Demo name="input-group/CustomStyles" />
+<Demo name="input-group/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -372,12 +372,6 @@ InputGroup.TextArea 继承 React Aria [TextArea](https://react-spectrum.adobe.co
 | `default slot` | `slot content` | - | 后缀内容（图标、按钮、徽章等） |
 | `class` | `string` | - | CSS 类 |
 
-## 相关案例
-
 ## 相关组件
 
-
-- [TextField](/zh/vue/components/text-field)
-- [Input](/zh/vue/components/input)
-- [TextArea](/zh/vue/components/text-area)
-- [SearchField](/zh/vue/components/search-field)
+<RelatedComponents component="input-group" />

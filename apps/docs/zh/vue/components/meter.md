@@ -69,7 +69,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="meter/CustomStyles" />
+<Demo name="meter/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -143,4 +143,6 @@ HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件�
 | `percentage` | `number` | Meter 百分比（0–100） |
 | `valueText` | `string` | 格式化后的数值文本 |
 
-相关组件：[ProgressBar](/zh/vue/components/progress-bar)、[ProgressCircle](/zh/vue/components/progress-circle)、[Label](/zh/vue/components/label)、[Slider](/zh/vue/components/slider)。
+## 相关组件
+
+<RelatedComponents component="meter" />

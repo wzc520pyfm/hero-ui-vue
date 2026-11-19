@@ -74,7 +74,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="progress-bar/CustomStyles" />
+<Demo name="progress-bar/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -148,4 +148,6 @@ HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件�
 | `valueText` | `string` | 格式化后的数值文本 |
 | `isIndeterminate` | `boolean` | 是否为不确定进度 |
 
-相关组件：[Meter](/zh/vue/components/meter)、[ProgressCircle](/zh/vue/components/progress-circle)、[Label](/zh/vue/components/label)、[Spinner](/zh/vue/components/spinner)。
+## 相关组件
+
+<RelatedComponents component="progress-bar" />

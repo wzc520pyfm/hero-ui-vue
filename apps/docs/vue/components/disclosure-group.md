@@ -119,7 +119,4 @@ Emits: `update:expandedKeys`, `expanded-change` (`Set`).
 
 ## Related Components
 
-- [Accordion](/vue/components/accordion)
-- [Disclosure](/vue/components/disclosure)
-- [Button](/vue/components/button)
-- [Separator](/vue/components/separator)
+<RelatedComponents component="disclosure-group" />

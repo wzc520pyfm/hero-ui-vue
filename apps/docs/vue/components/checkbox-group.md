@@ -144,6 +144,4 @@ When using the scoped slot pattern, these values are provided:
 
 ## Related Components
 
-
-- [Checkbox](/vue/components/checkbox)
-- [RadioGroup](/vue/components/radio-group)
+<RelatedComponents component="checkbox-group" />

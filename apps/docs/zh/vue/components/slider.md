@@ -148,7 +148,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="slider/CustomStyles" />
+<Demo name="slider/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -342,5 +342,4 @@ Slider 组件实现 ARIA slider 模式，并提供：
 
 ## 相关组件
 
-
-- [NumberField](/zh/vue/components/number-field)
+<RelatedComponents component="slider" />

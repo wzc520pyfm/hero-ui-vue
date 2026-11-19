@@ -148,7 +148,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="table/CustomStyles" />
+<Demo name="table/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -377,4 +377,6 @@ const { dragAndDropHooks } = useDragAndDrop({
 | `gap` | `number` | 0 | 项目间距 |
 | `padding` | `number` | 0 | 列表内边距 |
 
-相关组件：[Checkbox](/zh/vue/components/checkbox)、[Button](/zh/vue/components/button)、[Pagination](/zh/vue/components/pagination)、[Avatar](/zh/vue/components/avatar)、[Chip](/zh/vue/components/chip)、[Spinner](/zh/vue/components/spinner)。
+## 相关组件
+
+<RelatedComponents component="table" />

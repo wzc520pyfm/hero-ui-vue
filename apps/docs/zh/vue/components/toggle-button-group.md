@@ -99,7 +99,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="toggle-button-group/CustomStyles" />
+<Demo name="toggle-button-group/CustomStylesZh" />
 
 
 ### 全局 CSS
@@ -179,3 +179,4 @@ ToggleButtonGroup 组件使用以下 CSS 类（[查看源码样式](https://gith
 
 ## 相关组件
 
+<RelatedComponents component="toggle-button-group" />

@@ -234,11 +234,6 @@ When using a scoped slot on the root `Radio`, these field-level values are provi
 
 `Radio.Control` and `Radio.Indicator` use button-level scoped slots (`isHovered`, `isPressed`, `isFocusVisible`, etc.). Pass a function as `Radio.Control` children or to `Radio.Indicator` to access them.
 
-## Related Showcases
-
 ## Related Components
 
-
-- [CheckboxGroup](/vue/components/checkbox-group)
-- [Switch](/vue/components/switch)
-- [Checkbox](/vue/components/checkbox)
+<RelatedComponents component="radio-group" />

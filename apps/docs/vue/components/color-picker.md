@@ -58,7 +58,9 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-
 
 - `.color-picker`, `.color-picker__trigger`, `.color-picker__popover`
 
-Related: [ColorArea](/vue/components/color-area), [ColorSlider](/vue/components/color-slider), [ColorField](/vue/components/color-field), [ColorSwatch](/vue/components/color-swatch), [ColorSwatchPicker](/vue/components/color-swatch-picker).
+## Related Components
+
+<RelatedComponents component="color-picker" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-picker) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-picker).
 :::

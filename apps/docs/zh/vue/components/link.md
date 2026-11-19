@@ -204,3 +204,4 @@ import { RouterLink } from "vue-router";
 
 ## 相关组件
 
+<RelatedComponents component="link" />

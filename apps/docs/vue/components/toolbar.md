@@ -82,4 +82,6 @@ Official Iconify icons in toolbar demos are replaced with short text labels (`B`
 
 The default slot may receive `{ orientation }`.
 
-Related: [Button](/vue/components/button), [ButtonGroup](/vue/components/button-group), [ToggleButton](/vue/components/toggle-button), [ToggleButtonGroup](/vue/components/toggle-button-group), [Separator](/vue/components/separator).
+## Related Components
+
+<RelatedComponents component="toolbar" />

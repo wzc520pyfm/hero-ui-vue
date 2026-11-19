@@ -108,7 +108,7 @@ InputOTP 组件支持两种视觉变体：
 
 ### Tailwind CSS
 
-<Demo name="input-otp/CustomStyles" />
+<Demo name="input-otp/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -253,7 +253,4 @@ import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS_AND_CHARS } f
 
 ## 相关组件
 
-
-- [TextField](/zh/vue/components/text-field)
-- [Input](/zh/vue/components/input)
-- [Form](/zh/vue/components/form)
+<RelatedComponents component="input-otp" />

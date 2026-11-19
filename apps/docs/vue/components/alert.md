@@ -133,3 +133,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `class` | `string` | - | Additional CSS classes |
 | `children` | `slot content` | - | The alert description text |
 
+## Related Components
+
+<RelatedComponents component="alert" />

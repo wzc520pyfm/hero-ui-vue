@@ -116,7 +116,4 @@ The ErrorMessage component enhances accessibility by:
 
 ## Related Components
 
-
-- [FieldError](/vue/components/field-error)
-- [Description](/vue/components/description)
-- [TextField](/vue/components/text-field)
+<RelatedComponents component="error-message" />

@@ -146,3 +146,6 @@ Composes `Avatar` + `Avatar.Fallback` for the overflow indicator. Not truncated 
 - `overlap` defaults to `"clip"` (transparent seam); use `"ring"` for the solid outline; no effect with `isGrid`
 - No default `role="group"` — when the stack is meaningful (assignees, viewers), pass `role="group"` with `aria-label` or `aria-labelledby`
 
+## Related Components
+
+<RelatedComponents component="avatar-group" />

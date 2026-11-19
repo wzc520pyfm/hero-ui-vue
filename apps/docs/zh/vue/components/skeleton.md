@@ -217,3 +217,4 @@ Skeleton 支持三种动画类型，视觉效果各不相同：
 
 ## 相关组件
 
+<RelatedComponents component="skeleton" />

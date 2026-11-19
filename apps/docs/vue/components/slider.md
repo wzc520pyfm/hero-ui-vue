@@ -348,5 +348,4 @@ For more information, see the [React Aria Slider documentation](https://react-sp
 
 ## Related Components
 
-
-- [NumberField](/vue/components/number-field)
+<RelatedComponents component="slider" />

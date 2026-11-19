@@ -50,7 +50,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="fieldset/CustomStyles" />
+<Demo name="fieldset/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -125,12 +125,6 @@ Fieldset 复合组件暴露以下 CSS 选择器：
 | `default slot` | `slot content` | - | 操作按钮或辅助文本 |
 | `nativeProps` | `Record<string, unknown>` | - | 原生 div 属性 |
 
-## 相关案例
-
 ## 相关组件
 
-
-- [Form](/zh/vue/components/form)
-- [Label](/zh/vue/components/label)
-- [Description](/zh/vue/components/description)
-- [TextField](/zh/vue/components/text-field)
+<RelatedComponents component="fieldset" />

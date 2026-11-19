@@ -54,3 +54,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[time-field.cs
 | `hourCycle` | `12 \| 24`，否则由 locale 决定 |
 
 `Time`、`CalendarDateTime` 与 `ZonedDateTime` 都是有效的 `TimeValue`，并从 `@hero-ui-vue/vue` 再导出。支持官方的 `minValue`、`maxValue` 与 `validate`。`hideTimeZone` 默认值为 `false`。未传入 `locale` 时会继承 `I18nProvider`。
+
+## 相关组件
+
+<RelatedComponents component="time-field" />

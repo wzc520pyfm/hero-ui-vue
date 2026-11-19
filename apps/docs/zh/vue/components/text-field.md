@@ -82,7 +82,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="textfield/CustomStyles" />
+<Demo name="textfield/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -245,14 +245,6 @@ TextField 与以下独立组件配合使用，请直接按需引入并组合：
 
 当前 TextField 文档没有 `I18nProvider` 示例，因此本移植不加该示例。
 
-## 相关案例
-
 ## 相关组件
 
-
-- [Input](/zh/vue/components/input)
-- [TextArea](/zh/vue/components/text-area)
-- [InputGroup](/zh/vue/components/input-group)
-- [Label](/zh/vue/components/label)
-- [Description](/zh/vue/components/description)
-- [FieldError](/zh/vue/components/field-error)
+<RelatedComponents component="text-field" />

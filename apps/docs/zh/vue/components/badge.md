@@ -79,7 +79,7 @@ Badge 支持文本、数字与图标。无子节点时渲染为点状指示器�
 
 ### Tailwind CSS
 
-<Demo name="badge/CustomStyles" />
+<Demo name="badge/CustomStylesZh" />
 
 
 ### 全局 CSS
@@ -186,3 +186,4 @@ Badge 支持组合变体与颜色类（如 `.badge--primary.badge--accent`）。
 
 ## 相关组件
 
+<RelatedComponents component="badge" />

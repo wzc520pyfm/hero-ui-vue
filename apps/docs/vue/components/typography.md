@@ -129,3 +129,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `render`   | `as` prop                                                                            | -           | Custom rendered element via the `as` prop.        |
 | `children` | `slot content`                                                                                    | -           | Text content.                                  |
 
+## Related Components
+
+<RelatedComponents component="typography" />

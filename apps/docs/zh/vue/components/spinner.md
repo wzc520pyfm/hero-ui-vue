@@ -101,3 +101,4 @@ Spinner 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-in
 
 ## 相关组件
 
+<RelatedComponents component="spinner" />

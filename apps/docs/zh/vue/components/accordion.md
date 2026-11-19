@@ -5,7 +5,7 @@ description: 在紧凑空间中组织信息的可折叠内容面板
 
 ## 用法
 
-<Demo name="accordion/Basic" />
+<Demo name="accordion/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/accordion) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -51,33 +51,33 @@ export default () => (
 
 ### Surface
 
-<Demo name="accordion/Surface" />
+<Demo name="accordion/SurfaceZh" />
 
 ### 无分隔线
 
-<Demo name="accordion/WithoutSeparator" />
+<Demo name="accordion/WithoutSeparatorZh" />
 
 ### 多项展开
 
-<Demo name="accordion/Multiple" />
+<Demo name="accordion/MultipleZh" />
 
 ### 禁用状态
 
-<Demo name="accordion/Disabled" />
+<Demo name="accordion/DisabledZh" />
 
 ### 受控
 
 官方受控示例同样使用 `useDisclosureGroupNavigation` 做上一项 / 下一项控制。
 
-<Demo name="accordion/Controlled" />
+<Demo name="accordion/ControlledZh" />
 
 ### 自定义指示器
 
-<Demo name="accordion/CustomIndicator" />
+<Demo name="accordion/CustomIndicatorZh" />
 
 ### FAQ 布局
 
-<Demo name="accordion/FAQ" />
+<Demo name="accordion/FAQZh" />
 
 ## 自定义样式
 

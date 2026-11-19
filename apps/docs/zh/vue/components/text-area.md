@@ -5,7 +5,7 @@ description: 原语级多行文本输入组件，可接受标准 HTML 属性。
 
 ## 用法
 
-<Demo name="textarea/Basic" />
+<Demo name="textarea/BasicZh" />
 
 <Callout>
   <p>校验、标签与错误消息请参阅 <a href="./text-field"><strong>TextField</strong></a>。</p>
@@ -20,25 +20,25 @@ TextArea 组件支持两种视觉变体：
 - **`primary`**（默认）— 带阴影的标准样式，适用于大多数场景
 - **`secondary`** — 低强调、无阴影，适合在 Surface 等表面背景上使用
 
-<Demo name="textarea/Variants" />
+<Demo name="textarea/VariantsZh" />
 
 ### 表面样式
 
 在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"`，以应用适合表面背景的低强调变体。
 
-<Demo name="textarea/OnSurface" />
+<Demo name="textarea/OnSurfaceZh" />
 
 ### 宽度充满
 
-<Demo name="textarea/FullWidth" />
+<Demo name="textarea/FullWidthZh" />
 
 ### 受控组件
 
-<Demo name="textarea/Controlled" />
+<Demo name="textarea/ControlledZh" />
 
 ### 行数与尺寸调整
 
-<Demo name="textarea/Rows" />
+<Demo name="textarea/RowsZh" />
 
 ## 自定义样式
 

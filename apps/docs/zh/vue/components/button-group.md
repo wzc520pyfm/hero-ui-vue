@@ -68,7 +68,7 @@ export default () => (
 
 ### 带图标
 
-<Demo name="button-group/WithIcons" />
+<Demo name="button-group/WithIconsZh" />
 
 
 ### 宽度充满

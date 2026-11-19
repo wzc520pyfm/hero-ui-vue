@@ -5,7 +5,7 @@ description: 渲染与表单控件关联的无障碍标签。
 
 ## 用法
 
-<Demo name="label/Basic" />
+<Demo name="label/BasicZh" />
 
 ## 示例
 

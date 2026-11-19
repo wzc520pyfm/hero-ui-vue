@@ -5,7 +5,7 @@ description: 将相关表单控件与图例、描述和操作组合在一起
 
 ## 用法
 
-<Demo name="fieldset/Basic" />
+<Demo name="fieldset/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/fieldset) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -44,7 +44,7 @@ export default () => (
 
 在 [Surface](/zh/vue/components/surface) 内使用时，请在表单控件（Input、TextArea 等）上使用 `variant="secondary"`，以应用适合 Surface 背景的低强调变体。
 
-<Demo name="fieldset/OnSurface" />
+<Demo name="fieldset/OnSurfaceZh" />
 
 ## 自定义样式
 

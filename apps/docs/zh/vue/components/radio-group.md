@@ -5,7 +5,7 @@ description: 用于从列表中选择单个选项的单选组。
 
 ## 用法
 
-<Demo name="radio-group/Basic" />
+<Demo name="radio-group/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/radio-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -54,7 +54,7 @@ export default () => (
 
 ### 水平排列
 
-<Demo name="radio-group/Horizontal" />
+<Demo name="radio-group/HorizontalZh" />
 
 ### 变体
 
@@ -63,43 +63,43 @@ RadioGroup 组件支持两种视觉变体：
 - **`primary`**（默认）— 带默认背景的标准样式，适用于大多数场景
 - **`secondary`** — 低强调变体，适合在 Surface 等表面背景上使用
 
-<Demo name="radio-group/Variants" />
+<Demo name="radio-group/VariantsZh" />
 
 ### 表面样式
 
 在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"`，以应用适合表面背景的低强调变体。
 
-<Demo name="radio-group/OnSurface" />
+<Demo name="radio-group/OnSurfaceZh" />
 
 ### 禁用
 
-<Demo name="radio-group/Disabled" />
+<Demo name="radio-group/DisabledZh" />
 
 ### 受控组件
 
-<Demo name="radio-group/Controlled" />
+<Demo name="radio-group/ControlledZh" />
 
 ### 非受控
 
 仅需响应更新时，将 `defaultValue` 与 `onChange` 配合使用。
 
-<Demo name="radio-group/Uncontrolled" />
+<Demo name="radio-group/UncontrolledZh" />
 
 ### 表单校验
 
-<Demo name="radio-group/Validation" />
+<Demo name="radio-group/ValidationZh" />
 
 ### 配送与支付
 
-<Demo name="radio-group/DeliveryAndPayment" />
+<Demo name="radio-group/DeliveryAndPaymentZh" />
 
 ### 自定义指示器
 
-<Demo name="radio-group/CustomIndicator" />
+<Demo name="radio-group/CustomIndicatorZh" />
 
 ### 渲染函数
 
-<Demo name="radio-group/RenderFunction" />
+<Demo name="radio-group/RenderFunctionZh" />
 
 ## 自定义样式
 

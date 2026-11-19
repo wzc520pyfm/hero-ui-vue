@@ -5,7 +5,7 @@ description: 颜色值的视觉预览，并提供无障碍支持
 
 ## 用法
 
-<Demo name="color-swatch/Basic" />
+<Demo name="color-swatch/BasicZh" />
 
 ## 示例
 
@@ -21,7 +21,7 @@ description: 颜色值的视觉预览，并提供无障碍支持
 
 色块在 `--color-swatch-current` 下层使用棋盘格背景，半透明颜色可见。
 
-<Demo name="color-swatch/Transparency" />
+<Demo name="color-swatch/TransparencyZh" />
 
 ### 渲染函数
 

@@ -5,7 +5,7 @@ description: 可组合的页码链接、上一页 / 下一页按钮与省略号�
 
 ## 用法
 
-<Demo name="pagination/Basic" />
+<Demo name="pagination/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/pagination) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -64,33 +64,33 @@ export default () => (
 
 ### 尺寸
 
-<Demo name="pagination/Sizes" />
+<Demo name="pagination/SizesZh" />
 
 ### 禁用
 
-<Demo name="pagination/Disabled" />
+<Demo name="pagination/DisabledZh" />
 
 ### 简易（上一页 / 下一页）
 
-<Demo name="pagination/SimplePrevNext" />
+<Demo name="pagination/SimplePrevNextZh" />
 
 ### 受控
 
-<Demo name="pagination/Controlled" />
+<Demo name="pagination/ControlledZh" />
 
 ### 带省略号
 
-<Demo name="pagination/WithEllipsis" />
+<Demo name="pagination/WithEllipsisZh" />
 
 ### 带摘要
 
-<Demo name="pagination/WithSummary" />
+<Demo name="pagination/WithSummaryZh" />
 
 ### 自定义图标
 
 可通过向 `PreviousIcon` 与 `NextIcon` 传入自定义子节点来替换默认箭头。
 
-<Demo name="pagination/CustomIcons" />
+<Demo name="pagination/CustomIconsZh" />
 
 ## 自定义样式
 

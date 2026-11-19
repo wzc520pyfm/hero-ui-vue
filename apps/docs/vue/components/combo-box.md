@@ -35,17 +35,69 @@ export default () => (
 
 ## Examples
 
-### Menu Trigger
+### Full Width
 
-Use the `menu-trigger` prop to control when the popover opens. `focus` (the default) opens it when the input is focused, `input` opens it while typing, and `manual` opens it from the trigger button or arrow keys.
+<Demo name="combo-box/FullWidth" />
 
-<Demo name="combo-box/MenuTrigger" />
+### With Description
 
-### In Surface
+<Demo name="combo-box/WithDescription" />
 
-When used inside a [Surface](/vue/components/surface), use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
+### Required
 
-<Demo name="combo-box/InSurface" />
+`isRequired` sets the native `required` attribute on the input. `FieldError` stays empty: ComboBox does not register a field with `Form`.
+
+<Demo name="combo-box/Required" />
+
+### Disabled
+
+<Demo name="combo-box/Disabled" />
+
+### With Disabled Options
+
+<Demo name="combo-box/WithDisabledOptions" />
+
+### With Sections
+
+<Demo name="combo-box/WithSections" />
+
+### Controlled
+
+<Demo name="combo-box/Controlled" />
+
+### Controlled Input Value
+
+<Demo name="combo-box/ControlledInputValue" />
+
+### Asynchronous Loading
+
+`useAsyncList` is the Vue stand-in for React Stately `useAsyncList`. `ListBox.Collection` is the Vue stand-in for the RAC `items` render (`#default` receives `{ item, index }`). `ListBox` `#empty` renders `EmptyState`, and `ListBox.LoadMoreItem` listens with `@load-more`.
+
+<Demo name="combo-box/AsynchronousLoading" />
+
+### Default Selected Key
+
+A closed popover unmounts its options, so the input cannot read the selected label until the menu mounts. This example also sets `default-input-value` to that label. After the options mount, an unedited single-select input is filled from the selected item.
+
+<Demo name="combo-box/DefaultSelectedKey" />
+
+### Allows Custom Value
+
+<Demo name="combo-box/AllowsCustomValue" />
+
+### Custom Indicator
+
+The trigger icon is Gravity UI `chevrons-expand-vertical` (MIT), inlined in the docs. It is the same path the Select custom-indicator demo uses.
+
+<Demo name="combo-box/CustomIndicator" />
+
+### Custom Value
+
+<Demo name="combo-box/CustomValue" />
+
+### Custom Filtering
+
+<Demo name="combo-box/CustomFiltering" />
 
 ### Render Function
 
@@ -53,9 +105,37 @@ React `render={(props) => <div {...props} data-custom="foo" />}` on `ComboBox` m
 
 <Demo name="combo-box/RenderFunction" />
 
-### Deferred official examples
+### Menu Trigger
 
-Asynchronous loading, the RAC `items` collection render, and Gravity UI icons are omitted or rewritten with already-exported components. The render-function example above is the official DOM `render` prop, mapped to `as`.
+Use the `menu-trigger` prop to control when the popover opens. `focus` (the default) opens it when the input is focused, `input` opens it while typing, and `manual` opens it from the trigger button or arrow keys.
+
+<Demo name="combo-box/MenuTrigger" />
+
+### Form Value
+
+`form-value` chooses whether the hidden input submits the selected key (`"key"`, the default) or the input text (`"text"`). When `allows-custom-value` is set, the text is submitted.
+
+<Demo name="combo-box/FormValue" />
+
+### Read Only
+
+<Demo name="combo-box/ReadOnly" />
+
+### Multiple Selection
+
+`selection-mode="multiple"` keeps the popover open as options are chosen. `ComboBox.Value` lists the selected labels. The same mode is passed to `ListBox`. The value is `Key[]` through `v-model`.
+
+<Demo name="combo-box/MultipleSelection" />
+
+### In Surface
+
+When used inside a [Surface](/vue/components/surface), use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
+
+<Demo name="combo-box/InSurface" />
+
+### Omitted
+
+`validationBehavior` and `validate` are not public ComboBox props, and ComboBox does not register with `Form`, so the official Validation Behavior and Custom Validation examples are omitted. `isRequired`, `isInvalid`, and `name` remain.
 
 ## Customization
 
@@ -117,7 +197,7 @@ Official ComboBox documents both `value` / `onChange` and the single-select alia
 | `fullWidth` | `full-width` (default `false`) |
 | `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
 
-The RAC `items` collection render API is not ported as a separate layer — compose `ListBox` children. Full native `validate` / `validationBehavior` is not fully ported; `isRequired` / `isInvalid` / `name` are supported.
+The RAC `items` render is `ListBox.Collection`, not a separate collection layer. `validate` and `validationBehavior` are not public props, and ComboBox does not register with `Form` / `FieldError`. `isRequired` / `isInvalid` / `name` are supported. A closed popover unmounts its options; `default-input-value` shows a selected label before that menu mounts.
 
 ## API Reference
 

@@ -5,7 +5,7 @@ description: 组合 DateField、RangeCalendar 与弹出层的日期范围选择�
 
 ## 用法
 
-<Demo name="date-range-picker/Basic" />
+<Demo name="date-range-picker/BasicZh" />
 
 ## 解剖结构
 

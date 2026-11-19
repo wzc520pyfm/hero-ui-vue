@@ -32,7 +32,7 @@ description: 通过阴影提示可滚动溢出内容，并根据滚动位置自�
 
 ### 可见性变化
 
-<Demo name="scroll-shadow/VisibilityChange" />
+<Demo name="scroll-shadow/VisibilityChangeZh" />
 
 
 ## 自定义样式

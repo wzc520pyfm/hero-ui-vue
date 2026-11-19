@@ -181,6 +181,24 @@ export const ComboBoxRoot = defineComponent({
         emit("inputChange", value);
       },
     });
+    const inputEdited = ref(false);
+    function syncSelectedInput() {
+      if (props.selectionMode !== "single" || props.inputValue !== undefined || inputEdited.value) return;
+      if (
+        props.defaultInputValue !== undefined &&
+        props.defaultInputValue !== "" &&
+        input.current.value === props.defaultInputValue
+      ) {
+        return;
+      }
+      const value = current.value;
+      const key = value == null || Array.isArray(value) ? null : value;
+      if (key == null) return;
+      const text = itemText.get(key);
+      if (!text || input.current.value === text) return;
+      input.set(text);
+    }
+    watch(itemCount, () => syncSelectedInput(), { flush: "post" });
     const controller = createOverlayController({
       isOpen: () => props.isOpen,
       defaultOpen: () => props.defaultOpen,
@@ -281,6 +299,7 @@ export const ComboBoxRoot = defineComponent({
     provide(collectionInputContextKey, {
       inputValue: input.current,
       setInputValue: (value: string) => {
+        inputEdited.value = true;
         input.set(value);
         // Official: input value changes clear showAllItems and open with trigger "input".
         showAllItems.value = false;

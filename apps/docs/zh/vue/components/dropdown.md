@@ -5,7 +5,7 @@ description: 下拉菜单展示一组用户可选择的操作或选项
 
 ## 用法
 
-<Demo name="dropdown/Basic" />
+<Demo name="dropdown/BasicZh" />
 
 ## 解剖结构
 
@@ -53,19 +53,19 @@ export default () => (
 
 图标路径与官方 Gravity UI 字形一致。Vue 保留显式的 `Dropdown.Trigger`。官方的 `slot="keyboard"` 在这里不是 Vue 具名插槽，`Kbd` 作为菜单项的普通子节点渲染。
 
-<Demo name="dropdown/WithIcons" />
+<Demo name="dropdown/WithIconsZh" />
 
 ### 带描述
 
-<Demo name="dropdown/WithDescriptions" />
+<Demo name="dropdown/WithDescriptionsZh" />
 
 ### 禁用项
 
-<Demo name="dropdown/WithDisabledItems" />
+<Demo name="dropdown/WithDisabledItemsZh" />
 
 ### 分组
 
-<Demo name="dropdown/WithSections" />
+<Demo name="dropdown/WithSectionsZh" />
 
 ### 多选
 
@@ -73,7 +73,7 @@ export default () => (
 
 ### 受控
 
-<Demo name="dropdown/Controlled" />
+<Demo name="dropdown/ControlledZh" />
 
 ### 受控打开
 
@@ -95,29 +95,29 @@ export default () => (
 
 `Dropdown.ItemIndicator` 的作用域插槽提供 `{ isSelected }`。
 
-<Demo name="dropdown/SingleWithCustomIndicator" />
+<Demo name="dropdown/SingleWithCustomIndicatorZh" />
 
 ### 分组级选择
 
 `Dropdown.Section` 的 `selection-mode` 与 `v-model:selected-keys` 独立于 `Dropdown.Menu`。一个分组里的选择不会改另一个分组，菜单保持打开。
 
-<Demo name="dropdown/WithSectionLevelSelection" />
+<Demo name="dropdown/WithSectionLevelSelectionZh" />
 
 ### 带快捷键
 
 官方的 `slot="keyboard"` 是 React Aria 的集合槽，不是 Vue 插槽。把 `Kbd` 作为菜单项的普通子节点渲染。`class="ms-auto"` 把它放到行尾。
 
-<Demo name="dropdown/WithKeyboardShortcuts" />
+<Demo name="dropdown/WithKeyboardShortcutsZh" />
 
 ### 自定义子菜单指示器
 
-<Demo name="dropdown/WithCustomSubmenuIndicator" />
+<Demo name="dropdown/WithCustomSubmenuIndicatorZh" />
 
 ### 自定义触发器
 
 当触发器里不是单个 `Button` 时，触发器本身是可聚焦的盒子（`role="button"`、`tabindex="0"`），这样头像也能打开菜单。图标路径是内联的 Gravity UI 字形。
 
-<Demo name="dropdown/CustomTrigger" />
+<Demo name="dropdown/CustomTriggerZh" />
 
 ## 自定义样式
 

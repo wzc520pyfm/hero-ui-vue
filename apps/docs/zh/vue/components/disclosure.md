@@ -5,7 +5,7 @@ description: 可折叠区块，包含标题、触发按钮与内容面板
 
 ## 用法
 
-<Demo name="disclosure/Basic" />
+<Demo name="disclosure/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/disclosure) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -50,7 +50,7 @@ export default () => (
 
 官方 `render` 回调未移植。可通过额外属性或 `as` 更换宿主元素。
 
-<Demo name="disclosure/RenderFunction" />
+<Demo name="disclosure/RenderFunctionZh" />
 
 ## 自定义样式
 

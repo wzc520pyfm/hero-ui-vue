@@ -5,7 +5,7 @@ description: 用于导航的样式化锚点组件，内置图标支持。
 
 ## 用法
 
-<Demo name="link/Basic" />
+<Demo name="link/BasicZh" />
 
 
 ## 组件结构
@@ -25,14 +25,14 @@ description: 用于导航的样式化锚点组件，内置图标支持。
 
 ### 图标位置
 
-<Demo name="link/IconPlacement" />
+<Demo name="link/IconPlacementZh" />
 
 
 ### 配合 Tailwind CSS 的文本装饰
 
 Link 默认在悬浮时显示下划线。可使用 Tailwind CSS 的 text-decoration 工具类让下划线始终可见、完全移除，或自定义其颜色、样式、粗细与偏移。
 
-<Demo name="link/UnderlineAndOffset" />
+<Demo name="link/UnderlineAndOffsetZh" />
 
 
 **文本装饰线：**
@@ -70,12 +70,12 @@ Link 默认在悬浮时显示下划线。可使用 Tailwind CSS 的 text-decorat
 
 ### 自定义图标
 
-<Demo name="link/CustomIcon" />
+<Demo name="link/CustomIconZh" />
 
 
 ### 渲染函数
 
-<Demo name="link/RenderFunction" />
+<Demo name="link/RenderFunctionZh" />
 
 
 ## 自定义样式

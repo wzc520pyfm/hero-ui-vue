@@ -58,7 +58,7 @@ export default () => (
 
 ### 受控
 
-<Demo name="date-picker/Controlled" />
+<Demo name="date-picker/ControlledZh" />
 
 ## 自定义样式
 

@@ -5,7 +5,7 @@ description: 用于关键确认操作的模态对话框，需要用户关注并�
 
 ## 用法
 
-<Demo name="alert-dialog/Default" />
+<Demo name="alert-dialog/DefaultZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/alert-dialog) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -56,31 +56,31 @@ export default () => (
 
 ### 状态类型
 
-<Demo name="alert-dialog/Statuses" />
+<Demo name="alert-dialog/StatusesZh" />
 
 ### 弹出位置
 
-<Demo name="alert-dialog/Placements" />
+<Demo name="alert-dialog/PlacementsZh" />
 
 ### 尺寸
 
-<Demo name="alert-dialog/Sizes" />
+<Demo name="alert-dialog/SizesZh" />
 
 ### 受控模式
 
-<Demo name="alert-dialog/Controlled" />
+<Demo name="alert-dialog/ControlledZh" />
 
 ### 自定义图标
 
-<Demo name="alert-dialog/CustomIcon" />
+<Demo name="alert-dialog/CustomIconZh" />
 
 ### 自定义触发器
 
-<Demo name="alert-dialog/CustomTrigger" />
+<Demo name="alert-dialog/CustomTriggerZh" />
 
 ### 遮罩变体
 
-<Demo name="alert-dialog/BackdropVariants" />
+<Demo name="alert-dialog/BackdropVariantsZh" />
 
 ### 自定义遮罩
 
@@ -88,11 +88,11 @@ export default () => (
 
 ### 关闭行为
 
-<Demo name="alert-dialog/DismissBehavior" />
+<Demo name="alert-dialog/DismissBehaviorZh" />
 
 ### 关闭方式
 
-<Demo name="alert-dialog/CloseMethods" />
+<Demo name="alert-dialog/CloseMethodsZh" />
 
 ### 自定义动画
 

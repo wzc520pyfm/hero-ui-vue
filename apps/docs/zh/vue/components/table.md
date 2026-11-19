@@ -5,7 +5,7 @@ description: 表格以行和列展示结构化数据，支持排序、选择、�
 
 ## 用法
 
-<Demo name="table/Basic" />
+<Demo name="table/BasicZh" />
 
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/table)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/table)。
@@ -62,43 +62,43 @@ export default () => (
 
 ### 次要变体
 
-<Demo name="table/SecondaryVariant" />
+<Demo name="table/SecondaryVariantZh" />
 
 ### 异步加载
 
 使用 `Table.LoadMore` 实现无限滚动。它会渲染一个哨兵行，在滚入视图时触发 `@load-more`。
 
-<Demo name="table/AsyncLoading" />
+<Demo name="table/AsyncLoadingZh" />
 
 ### 排序
 
 在 `Table.Column` 上设置 `allows-sorting` 即可排序。在 `Table.Content` 上使用 `v-model:sort-descriptor`（或 `sort-descriptor` + `@sort-change`）管理排序状态。把标签包在 `Table.SortableColumnHeader` 中，并把列作用域插槽里的 `sortDirection` 传下去，即可显示默认的升序/降序指示器。
 
-<Demo name="table/Sorting" />
+<Demo name="table/SortingZh" />
 
 ### 选择
 
 在 `Table.Content` 上设置 `selection-mode` 以启用行选择。使用带 `slot="selection"` 的 `Checkbox` 作为表头全选和行内选择框。
 
-<Demo name="table/Selection" />
+<Demo name="table/SelectionZh" />
 
 ### 可展开行
 
 可以通过嵌套行展示层级数据。用 `tree-column` 指定树列，并在该列单元格中渲染 `slot="chevron"` 的 `Button` 以展开/折叠。用 `v-model:expanded-keys` 控制展开的行。官方 Iconify chevron 已替换为简短的 `›` 文本。
 
-<Demo name="table/ExpandableRows" />
+<Demo name="table/ExpandableRowsZh" />
 
 ### 分页
 
 使用 `Table.Footer` 在表格下方放置 [Pagination](/zh/vue/components/pagination) 组件。
 
-<Demo name="table/Pagination" />
+<Demo name="table/PaginationZh" />
 
 ### 列宽调整
 
 用 `Table.ResizableContainer` 包裹表格，并在需要调整宽度的列中放入 `Table.ColumnResizer`。
 
-<Demo name="table/ColumnResizing" />
+<Demo name="table/ColumnResizingZh" />
 
 ### 拖放
 
@@ -126,13 +126,13 @@ export default () => (
 
 在 `Table.Body` 上使用 `render-empty-state` 在没有数据时显示自定义内容。也支持 `#empty` 插槽。
 
-<Demo name="table/EmptyState" />
+<Demo name="table/EmptyStateZh" />
 
 ### 虚拟滚动
 
 表格可通过从 `@hero-ui-vue/vue` 导出的 Vue `Virtualizer` 与 `TableLayout` 进行虚拟滚动。包裹表格并传入 `layout-options`（`rowHeight` 与 `headingHeight` 默认 48），即可只渲染视口内的行。这不是 React Aria 的 `Virtualizer`。
 
-<Demo name="table/Virtualization" />
+<Demo name="table/VirtualizationZh" />
 
 ### TanStack Table
 
@@ -142,7 +142,7 @@ export default () => (
 
 该示例中的官方 Iconify 图标已替换为 [Avatar](/zh/vue/components/avatar)、[Chip](/zh/vue/components/chip) 和 [Button](/zh/vue/components/button)。
 
-<Demo name="table/CustomCells" />
+<Demo name="table/CustomCellsZh" />
 
 ## 自定义样式
 

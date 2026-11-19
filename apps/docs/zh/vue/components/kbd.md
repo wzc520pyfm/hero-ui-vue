@@ -52,17 +52,17 @@ export default () => (
 
 ### 行内用法
 
-<Demo name="kbd/Inline" />
+<Demo name="kbd/InlineZh" />
 
 
 ### 说明文字
 
-<Demo name="kbd/Instructional" />
+<Demo name="kbd/InstructionalZh" />
 
 
 ### 特殊按键
 
-<Demo name="kbd/Special" />
+<Demo name="kbd/SpecialZh" />
 
 
 ## 自定义样式

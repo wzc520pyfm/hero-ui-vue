@@ -5,7 +5,7 @@ description: 将内容组织为多个区块，并允许用户在其间切换
 
 ## 用法
 
-<Demo name="tabs/Basic" />
+<Demo name="tabs/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/tabs) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -53,7 +53,7 @@ export default () => (
 
 当标签列表超出可用空间时，`Tabs.ListContainer` 会自动渲染滚动箭头与渐隐边缘，水平和垂直方向都适用。
 
-<Demo name="tabs/Overflow" />
+<Demo name="tabs/OverflowZh" />
 
 ### 禁用标签
 
@@ -63,11 +63,11 @@ export default () => (
 
 在每个 `<Tabs.Tab>`（第一项除外）内添加 `<Tabs.Separator />` 以显示分隔线。
 
-<Demo name="tabs/WithSeparator" />
+<Demo name="tabs/WithSeparatorZh" />
 
 ### Secondary 变体
 
-<Demo name="tabs/Secondary" />
+<Demo name="tabs/SecondaryZh" />
 
 ### Secondary 垂直变体
 
@@ -77,13 +77,13 @@ export default () => (
 
 标签内容默认居中。使用 `align` 可改为 `start` 或 `end`，这在垂直侧栏式导航中尤其有用。单个标签仍可通过 `Tabs.Tab` 的 `class` 覆盖。
 
-<Demo name="tabs/VerticalAlignment" />
+<Demo name="tabs/VerticalAlignmentZh" />
 
 ### 渲染函数
 
 官方示例通过 `render` 回调使用 Next.js `Link`。该集成已推迟。Vue 演示保留同样的组合结构，改用 `Tabs.Tab` 的 `href`。根节点可直接设置额外 DOM 属性（例如 `data-custom`）。
 
-<Demo name="tabs/RenderFunction" />
+<Demo name="tabs/RenderFunctionZh" />
 
 ## 自定义样式
 

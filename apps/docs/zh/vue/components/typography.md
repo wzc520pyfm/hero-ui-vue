@@ -5,7 +5,7 @@ description: 面向标题、正文与行内代码的语义化排版原语，基�
 
 ## 用法
 
-<Demo name="typography/Default" />
+<Demo name="typography/DefaultZh" />
 
 
 ::: info
@@ -41,12 +41,12 @@ export default () => (
 
 ### 层级
 
-<Demo name="typography/TypographyScale" />
+<Demo name="typography/TypographyScaleZh" />
 
 
 ### 原语
 
-<Demo name="typography/Primitives" />
+<Demo name="typography/PrimitivesZh" />
 
 
 - `Typography.Heading` 将 `level={1..6}` 映射为 `type="h1"` 至 `type="h6"`。
@@ -56,12 +56,12 @@ export default () => (
 
 ### 富文本排版
 
-<Demo name="typography/Prose" />
+<Demo name="typography/ProseZh" />
 
 
 ### 渲染属性
 
-<Demo name="typography/RenderProps" />
+<Demo name="typography/RenderPropsZh" />
 
 
 需要自定义实际渲染的元素时，可使用 `as` prop。

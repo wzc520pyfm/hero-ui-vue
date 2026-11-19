@@ -1,0 +1,46 @@
+<script setup lang="ts">
+import { Button, Description, FieldError, Form, Input, Label, TextField } from "@hero-ui-vue/vue";
+import { Check } from "../../icons";
+
+const validate1 = value => { if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) { return "请输入有效的邮箱地址"; } return null; };
+const validate2 = value => { if (value.length < 8) { return "密码至少需要 8 个字符"; } if (!/[A-Z]/.test(value)) { return "密码至少需要包含一个大写字母"; } if (!/[0-9]/.test(value)) { return "密码至少需要包含一个数字"; } return null; };
+const onSubmit = (e: Event) => {
+  e.preventDefault();
+  const formData = new FormData(e.currentTarget);
+  const data: Record<string, string> = {};
+  formData.forEach((value, key) => {
+    data[key] = value.toString();
+  });
+  alert(`表单提交数据：${JSON.stringify(data, null, 2)}`);
+};
+</script>
+<template>
+    <Form class="flex w-96 flex-col gap-4" @submit="onSubmit">
+      <TextField is-required name="email" :validate="validate1">
+        <Label>
+          邮箱
+        </Label>
+        <Input type="email" placeholder="john@example.com" />
+        <FieldError />
+      </TextField>
+      <TextField is-required name="password" :validate="validate2">
+        <Label>
+          密码
+        </Label>
+        <Input type="password" :min-length="8" placeholder="输入密码" />
+        <Description>
+          至少 8 个字符，且包含 1 个大写字母和 1 个数字
+        </Description>
+        <FieldError />
+      </TextField>
+      <div class="flex gap-2">
+        <Button type="submit">
+          <Check />
+          提交
+        </Button>
+        <Button type="reset" variant="secondary">
+          重置
+        </Button>
+      </div>
+    </Form>
+</template>

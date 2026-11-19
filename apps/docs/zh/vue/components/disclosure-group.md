@@ -5,7 +5,7 @@ description: 统一管理多个 Disclosure 展开状态的容器
 
 ## 用法
 
-<Demo name="disclosure-group/Basic" />
+<Demo name="disclosure-group/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/disclosure-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -46,7 +46,7 @@ export default () => (
 
 可使用 `v-model:expanded-keys` 与 `useDisclosureGroupNavigation`，用外部导航控制当前展开项。
 
-<Demo name="disclosure-group/Controlled" />
+<Demo name="disclosure-group/ControlledZh" />
 
 ## 自定义样式
 

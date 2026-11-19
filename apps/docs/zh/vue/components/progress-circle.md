@@ -5,7 +5,7 @@ description: 环形进度指示器，用于展示确定或不确定的进度。
 
 ## 用法
 
-<Demo name="progress-circle/Basic" />
+<Demo name="progress-circle/BasicZh" />
 
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/progress-circle)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/progress-circle)。
@@ -54,11 +54,11 @@ export default () => (
 
 ### 不确定进度
 
-<Demo name="progress-circle/Indeterminate" />
+<Demo name="progress-circle/IndeterminateZh" />
 
 ### 带标签
 
-<Demo name="progress-circle/WithLabel" />
+<Demo name="progress-circle/WithLabelZh" />
 
 ### 自定义 SVG 属性
 

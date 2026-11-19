@@ -297,4 +297,36 @@ describe("ComboBox", () => {
     }
     expect(popoverOpen()).toBe(false);
   });
+
+  it("fills the input from the default selected item once its option is mounted", async () => {
+    const wrapper = mountCombo({ defaultOpen: true, defaultSelectedKey: "cat" });
+    await nextTick();
+    await flushPromises();
+    expect((wrapper.get("input").element as HTMLInputElement).value).toBe("Cat");
+    wrapper.unmount();
+  });
+
+  it("writes the selected key or the input text into the named hidden input", async () => {
+    const keyWrapper = mountCombo({ defaultOpen: true, name: "animal", formValue: "key" });
+    await nextTick();
+    await flushPromises();
+    pointerClick(document.querySelectorAll("[data-slot='list-box-item']")[0]!);
+    await nextTick();
+    await flushPromises();
+    const keyInput = keyWrapper.get("input[type='hidden']").element as HTMLInputElement;
+    expect(keyInput.name).toBe("animal");
+    expect(keyInput.value).toBe("cat");
+    keyWrapper.unmount();
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+
+    const textWrapper = mountCombo({ defaultOpen: true, name: "animal-text", formValue: "text" });
+    await nextTick();
+    await flushPromises();
+    pointerClick(document.querySelectorAll("[data-slot='list-box-item']")[0]!);
+    await nextTick();
+    await flushPromises();
+    const textInput = textWrapper.get("input[type='hidden']").element as HTMLInputElement;
+    expect(textInput.value).toBe("Cat");
+    textWrapper.unmount();
+  });
 });

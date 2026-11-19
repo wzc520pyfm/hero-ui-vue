@@ -5,7 +5,7 @@ description: 用于聚焦用户交互与重要内容的对话框遮罩层。
 
 ## 用法
 
-<Demo name="modal/Default" />
+<Demo name="modal/DefaultZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/modal) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -58,7 +58,7 @@ export default () => (
 
 ### 尺寸
 
-<Demo name="modal/Sizes" />
+<Demo name="modal/SizesZh" />
 
 ### 位置
 
@@ -70,39 +70,39 @@ export default () => (
 
 ### 受控状态
 
-<Demo name="modal/Controlled" />
+<Demo name="modal/ControlledZh" />
 
 ### 搭配表单
 
-<Demo name="modal/WithForm" />
+<Demo name="modal/WithFormZh" />
 
 ### 自定义触发器
 
-<Demo name="modal/CustomTrigger" />
+<Demo name="modal/CustomTriggerZh" />
 
 ### 遮罩变体
 
-<Demo name="modal/BackdropVariants" />
+<Demo name="modal/BackdropVariantsZh" />
 
 ### 自定义遮罩
 
-<Demo name="modal/CustomBackdrop" />
+<Demo name="modal/CustomBackdropZh" />
 
 ### 关闭行为
 
-<Demo name="modal/DismissBehavior" />
+<Demo name="modal/DismissBehaviorZh" />
 
 ### 关闭方式
 
-<Demo name="modal/CloseMethods" />
+<Demo name="modal/CloseMethodsZh" />
 
 ### 自定义动画
 
-<Demo name="modal/CustomAnimations" />
+<Demo name="modal/CustomAnimationsZh" />
 
 ### 自定义 Portal
 
-<Demo name="modal/CustomPortal" />
+<Demo name="modal/CustomPortalZh" />
 
 ## 自定义样式
 

@@ -5,7 +5,7 @@ description: 用于表单校验与提交处理的包裹组件
 
 ## 用法
 
-<Demo name="form/Basic" />
+<Demo name="form/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/form) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -40,7 +40,7 @@ export default () => (
 
 ### 渲染函数
 
-<Demo name="form/RenderFunction" />
+<Demo name="form/RenderFunctionZh" />
 
 ## 自定义样式
 

@@ -12,7 +12,7 @@ description: 用于在开启/关闭或已选中/未选中状态之间切换的�
 
 ### 变体
 
-<Demo name="toggle-button/Variants" />
+<Demo name="toggle-button/VariantsZh" />
 
 
 ### 仅图标
@@ -22,7 +22,7 @@ description: 用于在开启/关闭或已选中/未选中状态之间切换的�
 
 ### 尺寸
 
-<Demo name="toggle-button/Sizes" />
+<Demo name="toggle-button/SizesZh" />
 
 
 ### 禁用
@@ -32,7 +32,7 @@ description: 用于在开启/关闭或已选中/未选中状态之间切换的�
 
 ### 受控组件
 
-<Demo name="toggle-button/Controlled" />
+<Demo name="toggle-button/ControlledZh" />
 
 
 ## 自定义样式

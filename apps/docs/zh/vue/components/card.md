@@ -5,7 +5,7 @@ description: 灵活容器组件，用于分组相关内容与操作
 
 ## 用法
 
-<Demo name="card/Default" />
+<Demo name="card/DefaultZh" />
 
 
 ::: info
@@ -48,7 +48,7 @@ export default () => (
 
 Card 提供语义变体，描述 prominence 级别而非具体视觉样式，允许主题以不同方式解读：
 
-<Demo name="card/Variants" />
+<Demo name="card/VariantsZh" />
 
 
 - **`transparent`** - 最低 prominence，透明背景（适合嵌套卡片）
@@ -58,12 +58,12 @@ Card 提供语义变体，描述 prominence 级别而非具体视觉样式，允
 
 ### 水平布局
 
-<Demo name="card/Horizontal" />
+<Demo name="card/HorizontalZh" />
 
 
 ### 带头像
 
-<Demo name="card/WithAvatar" />
+<Demo name="card/WithAvatarZh" />
 
 
 ### 带图片
@@ -73,7 +73,7 @@ Card 提供语义变体，描述 prominence 级别而非具体视觉样式，允
 
 ### 搭配表单
 
-<Demo name="card/WithForm" />
+<Demo name="card/WithFormZh" />
 
 
 ## 自定义样式

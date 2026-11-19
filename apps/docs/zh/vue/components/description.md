@@ -5,7 +5,7 @@ description: 为表单字段及其他组件提供补充说明文本
 
 ## 用法
 
-<Demo name="description/Basic" />
+<Demo name="description/BasicZh" />
 
 ## 示例
 

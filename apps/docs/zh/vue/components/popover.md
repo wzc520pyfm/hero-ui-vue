@@ -5,7 +5,7 @@ description: 在由按钮或任意自定义元素触发后，于 portal 中展�
 
 ## 用法
 
-<Demo name="popover/Basic" />
+<Demo name="popover/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/popover) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -46,7 +46,7 @@ export default () => (
 
 ### 带箭头
 
-<Demo name="popover/WithArrow" />
+<Demo name="popover/WithArrowZh" />
 
 ### 可交互内容
 
@@ -60,7 +60,7 @@ export default () => (
 
 官方 `render` 回调未移植。示例改用 `class` 与额外 DOM 属性。
 
-<Demo name="popover/RenderFunction" />
+<Demo name="popover/RenderFunctionZh" />
 
 ## 自定义样式
 

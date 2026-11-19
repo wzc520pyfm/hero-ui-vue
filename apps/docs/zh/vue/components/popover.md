@@ -66,7 +66,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="popover/CustomStyles" />
+<Demo name="popover/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -129,5 +129,4 @@ Popover 使用这些 CSS 类（[查看源样式](https://github.com/heroui-inc/h
 
 ## 相关组件
 
-- [Tooltip](/zh/vue/components/tooltip)
-- [Modal](/zh/vue/components/modal)
+<RelatedComponents component="popover" />

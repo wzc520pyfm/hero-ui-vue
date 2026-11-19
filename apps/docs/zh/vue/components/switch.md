@@ -123,7 +123,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="switch/CustomStyles" />
+<Demo name="switch/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -248,5 +248,4 @@ SwitchGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com
 
 ## 相关组件
 
-
-- [Checkbox](/zh/vue/components/checkbox)
+<RelatedComponents component="switch" />

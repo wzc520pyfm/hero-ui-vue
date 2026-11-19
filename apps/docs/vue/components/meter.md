@@ -143,4 +143,6 @@ Official Meter / ProgressBar / ProgressCircle expose `value` only (no `onChange`
 | `percentage` | `number` | The percentage of the meter (0-100) |
 | `valueText` | `string` | The formatted value text |
 
-Related: [ProgressBar](/vue/components/progress-bar), [ProgressCircle](/vue/components/progress-circle), [Label](/vue/components/label), [Slider](/vue/components/slider).
+## Related Components
+
+<RelatedComponents component="meter" />

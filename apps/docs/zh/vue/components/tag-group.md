@@ -65,5 +65,4 @@ export default () => (
 
 ## 相关组件
 
-- [ListBox](/zh/vue/components/list-box)
-- [Chip](/zh/vue/components/chip)
+<RelatedComponents component="tag-group" />

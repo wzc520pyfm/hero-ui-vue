@@ -247,14 +247,6 @@ When using scoped slots with `className`, `style`, or `children`, these values a
 
 The live TextField page does not include an `I18nProvider` example, so this port does not add one.
 
-## Related Showcases
-
 ## Related Components
 
-
-- [Input](/vue/components/input)
-- [TextArea](/vue/components/text-area)
-- [InputGroup](/vue/components/input-group)
-- [Label](/vue/components/label)
-- [Description](/vue/components/description)
-- [FieldError](/vue/components/field-error)
+<RelatedComponents component="text-field" />

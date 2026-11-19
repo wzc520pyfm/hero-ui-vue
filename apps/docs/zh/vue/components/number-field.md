@@ -136,7 +136,7 @@ NumberField 组件支持两种视觉变体：
 
 ### Tailwind CSS
 
-<Demo name="number-field/CustomStyles" />
+<Demo name="number-field/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -358,11 +358,6 @@ NumberField.DecrementButton 继承 React Aria [Button](https://react-spectrum.ad
 | `maxValue` | `number \| undefined` | 允许的最大值。 |
 | `step` | `number` | 增减步进值。 |
 
-## 相关案例
-
 ## 相关组件
 
-
-- [TextField](/zh/vue/components/text-field)
-- [InputGroup](/zh/vue/components/input-group)
-- [Slider](/zh/vue/components/slider)
+<RelatedComponents component="number-field" />

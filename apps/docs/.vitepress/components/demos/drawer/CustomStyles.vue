@@ -3,20 +3,21 @@ import { Button, Drawer } from "@hero-ui-vue/vue";
 </script>
 <template>
   <Drawer>
-    <Button variant="secondary">Custom styles</Button>
-    <Drawer.Backdrop class="bg-black/60">
-      <Drawer.Content>
-        <Drawer.Dialog class="rounded-t-3xl border-t border-accent/30">
-          <Drawer.Handle />
-          <Drawer.CloseTrigger />
+    <Drawer.Trigger>
+      <Button variant="secondary">Open filters</Button>
+    </Drawer.Trigger>
+    <Drawer.Backdrop variant="blur">
+      <Drawer.Content placement="right">
+        <Drawer.Dialog class="border-l border-border/80 bg-surface">
           <Drawer.Header>
-            <Drawer.Heading class="text-xl">Custom styles</Drawer.Heading>
+            <Drawer.Heading class="text-foreground">Filters</Drawer.Heading>
           </Drawer.Header>
           <Drawer.Body>
-            <p>Pass Tailwind classes to any part with <code>class</code>.</p>
+            <p class="text-sm text-muted">Narrow results by status, owner, or date.</p>
           </Drawer.Body>
           <Drawer.Footer>
-            <Button class="w-full" slot="close">Close</Button>
+            <Button slot="close" variant="secondary">Cancel</Button>
+            <Button slot="close">Apply</Button>
           </Drawer.Footer>
         </Drawer.Dialog>
       </Drawer.Content>

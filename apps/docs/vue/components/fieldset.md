@@ -125,12 +125,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `default slot` | `slot content` | - | Action buttons or helper text. |
 | `nativeProps` | `Record<string, unknown>` | - | Native div attributes. |
 
-## Related Showcases
-
 ## Related Components
 
-
-- [Form](/vue/components/form)
-- [Label](/vue/components/label)
-- [Description](/vue/components/description)
-- [TextField](/vue/components/text-field)
+<RelatedComponents component="fieldset" />

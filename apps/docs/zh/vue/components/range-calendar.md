@@ -59,3 +59,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[range-calenda
 | `allowsNonContiguousRanges` | `allows-non-contiguous-ranges` |
 
 范围单元格使用官方内部的 `range-calendar__cell-button`。`data-selection-start` / `data-selection-end` 位于单元格上；内部按钮仅在起止日期设置 `data-selected`。周视图与日视图会加上官方 `.range-calendar--week-view` / `.range-calendar--day-view` 类。可通过 `locale` 或继承自 `I18nProvider` 设置区域。`YearPickerGrid` 的 `visibleYears` 默认规则与 Calendar 官方行为一致。
+
+## 相关组件
+
+<RelatedComponents component="range-calendar" />

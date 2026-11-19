@@ -117,3 +117,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `class` | `string` | - | Additional CSS classes |
 | `render` | `as` prop (element or component) | - | Overrides the default rendered element via the `as` prop.|
 
+## Related Components
+
+<RelatedComponents component="separator" />

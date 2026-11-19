@@ -164,5 +164,4 @@ Implements the [WAI-ARIA Dialog pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 
 ## Related Components
 
-- [Sheet](/vue/components/sheet)
-- [Modal](/vue/components/modal)
+<RelatedComponents component="drawer" />

@@ -98,16 +98,30 @@ Official `ListBox` / `Virtualizer` / `EmptyState` / `TagGroup` usage is deferred
 
 ## Customization
 
+Use `class` on compound parts or override the `sheet__*` BEM classes in `@layer components`. Preserve scroll positioning rather than adding a separate translate-based entrance animation.
+
 ### Tailwind CSS
+
+Apply Tailwind CSS utilities to individual parts with `class`.
 
 <Demo name="sheet/CustomStyles" />
 
 ### Global CSS
 
+Use `@layer components` to customize the Sheet BEM classes.
+
 ```css
 @layer components {
   .sheet__dialog {
-    @apply rounded-t-3xl;
+    @apply border border-border;
+  }
+
+  .sheet__header {
+    @apply text-center;
+  }
+
+  .sheet__body {
+    @apply px-6 pb-6;
   }
 }
 ```
@@ -201,5 +215,4 @@ Sheet is designed for swipeable, snapping, and nested stacks. Drawer remains ava
 
 ## Related Components
 
-- [Drawer](/vue/components/drawer)
-- [Modal](/vue/components/modal)
+<RelatedComponents component="sheet" />

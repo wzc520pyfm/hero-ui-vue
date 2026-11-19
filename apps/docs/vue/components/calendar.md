@@ -60,7 +60,9 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([calend
 - `.calendar`, `.calendar--week-view`, `.calendar--day-view`, `.calendar__header`, `.calendar__heading`, `.calendar__nav-button`, `.calendar__grid`, `.calendar__cell`, `.calendar__cell-indicator`
 - Year picker: `.calendar-year-picker__trigger`, `.calendar-year-picker__year-grid`, `.calendar-year-picker__year-cell`
 
-Related: [RangeCalendar](/vue/components/range-calendar), [DatePicker](/vue/components/date-picker), [DateField](/vue/components/date-field).
+## Related Components
+
+<RelatedComponents component="calendar" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/calendar) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
 :::

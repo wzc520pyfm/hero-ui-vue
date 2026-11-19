@@ -201,3 +201,6 @@ import { RouterLink } from "vue-router";
 </template>
 ```
 
+## Related Components
+
+<RelatedComponents component="link" />

@@ -208,7 +208,4 @@ Root props match Select's value / open / field-state model (`v-model`, `v-model:
 
 ## Related Components
 
-- [Select](/vue/components/select)
-- [ComboBox](/vue/components/combo-box)
-- [SearchField](/vue/components/search-field)
-- [ListBox](/vue/components/list-box)
+<RelatedComponents component="autocomplete" />

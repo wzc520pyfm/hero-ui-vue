@@ -213,6 +213,4 @@ Asynchronous loading, custom indicator, custom value, render function (`as`), in
 
 ## Related Components
 
-- [ListBox](/vue/components/list-box)
-- [ComboBox](/vue/components/combo-box)
-- [Autocomplete](/vue/components/autocomplete)
+<RelatedComponents component="select" />

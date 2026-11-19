@@ -1,9 +1,32 @@
 <script setup lang="ts">
 import { ScrollShadow } from "@hero-ui-vue/vue";
-const paragraphs = Array.from({ length: 8 });
+
+const entries = [
+  "Reviewed quarterly goals with the design team.",
+  "Shipped dark mode tokens to production.",
+  "Merged accessibility fixes for form fields.",
+  "Published updated component documentation.",
+  "Scheduled performance audit for next sprint.",
+  "Added scroll shadow demos to the docs site.",
+];
 </script>
 <template>
-  <ScrollShadow class="max-h-[200px] max-w-sm rounded-2xl border p-4">
-    <div class="space-y-4"><p v-for="(_, idx) in paragraphs" :key="idx">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Morbi accumsan cursus enim, sed ultricies sapien.</p></div>
-  </ScrollShadow>
+  <div class="w-full sm:max-w-sm">
+    <ScrollShadow
+      hide-scroll-bar
+      class="max-h-48 rounded-xl border border-border/80 bg-linear-to-b from-neutral-50/90 to-white p-4 ring-1 ring-black/5 dark:from-neutral-900/80 dark:to-neutral-900 dark:ring-white/10"
+      :size="48"
+      variant="fade"
+    >
+      <div class="space-y-3">
+        <p
+          v-for="entry in entries"
+          :key="entry"
+          class="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400"
+        >
+          {{ entry }}
+        </p>
+      </div>
+    </ScrollShadow>
+  </div>
 </template>

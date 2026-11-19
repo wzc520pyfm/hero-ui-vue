@@ -102,3 +102,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `color` | `"current" \| "accent" \| "success" \| "warning" \| "danger"` | `"accent"` | Color variant of the spinner |
 | `class` | `string` | - | Additional CSS classes |
 
+## Related Components
+
+<RelatedComponents component="spinner" />

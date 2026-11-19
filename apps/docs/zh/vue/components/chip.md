@@ -154,3 +154,4 @@ Chip 支持组合变体与颜色类（如 `.chip--secondary.chip--accent`）。�
 
 ## 相关组件
 
+<RelatedComponents component="chip" />

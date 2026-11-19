@@ -62,3 +62,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-area.cs
 | `showDots` | `show-dots`（默认 `false`） |
 
 在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时，会读写共享颜色。官方渲染函数示例略过。
+
+## 相关组件
+
+<RelatedComponents component="color-area" />

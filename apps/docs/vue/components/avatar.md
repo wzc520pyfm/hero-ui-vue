@@ -153,3 +153,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `color` | `'default' \| 'accent' \| 'success' \| 'warning' \| 'danger'` | - | Override color from parent |
 | `class` | `string` | - | Additional CSS classes |
 
+## Related Components
+
+<RelatedComponents component="avatar" />

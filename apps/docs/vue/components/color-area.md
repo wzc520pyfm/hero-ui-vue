@@ -44,7 +44,9 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-
 - `.color-area`, `.color-area--show-dots`, `.color-area__thumb`
 - `--color-area-background`, `--color-area-thumb-color`
 
-Related: [ColorSlider](/vue/components/color-slider), [ColorPicker](/vue/components/color-picker), [ColorSwatch](/vue/components/color-swatch).
+## Related Components
+
+<RelatedComponents component="color-area" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-area) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-area).
 :::

@@ -145,4 +145,4 @@ These parts accept `class` and the default slot.
 
 ## Related Components
 
-- [Popover](/vue/components/popover)
+<RelatedComponents component="tooltip" />

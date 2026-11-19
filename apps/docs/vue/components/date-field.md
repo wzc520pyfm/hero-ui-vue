@@ -39,7 +39,9 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([date-f
 - `.date-field`, `.date-field--full-width`
 - `.date-input-group`, `.date-input-group__input`, `.date-input-group__segment`, `.date-input-group--primary`, `.date-input-group--secondary`
 
-Related: [TimeField](/vue/components/time-field), [DatePicker](/vue/components/date-picker), [Calendar](/vue/components/calendar).
+## Related Components
+
+<RelatedComponents component="date-field" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/date-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
 :::

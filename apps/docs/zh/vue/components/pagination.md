@@ -186,5 +186,4 @@ Pagination 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 
 ## 相关组件
 
-- [Button](/zh/vue/components/button)
-- [Link](/zh/vue/components/link)
+<RelatedComponents component="pagination" />

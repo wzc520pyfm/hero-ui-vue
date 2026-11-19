@@ -103,7 +103,7 @@ Checkbox 组件支持两种视觉变体：
 
 ### Tailwind CSS
 
-<Demo name="checkbox/CustomStyles" />
+<Demo name="checkbox/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -224,7 +224,4 @@ Checkbox 组件使用以下 CSS 类（[查看源码样式](https://github.com/he
 
 ## 相关组件
 
-
-- [CheckboxGroup](/zh/vue/components/checkbox-group)
-- [Switch](/zh/vue/components/switch)
-- [RadioGroup](/zh/vue/components/radio-group)
+<RelatedComponents component="checkbox" />

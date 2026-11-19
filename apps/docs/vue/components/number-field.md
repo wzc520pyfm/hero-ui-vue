@@ -359,11 +359,6 @@ When using scoped slots with `className`, `style`, or `children`, these values a
 | `maxValue` | `number \| undefined` | Maximum allowed value. |
 | `step` | `number` | Step value for increment/decrement. |
 
-## Related Showcases
-
 ## Related Components
 
-
-- [TextField](/vue/components/text-field)
-- [InputGroup](/vue/components/input-group)
-- [Slider](/vue/components/slider)
+<RelatedComponents component="number-field" />

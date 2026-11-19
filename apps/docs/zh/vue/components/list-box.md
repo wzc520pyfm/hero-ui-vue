@@ -73,7 +73,7 @@ React 的 `render={(props) => <div {...props} data-custom="true" />}`（ListBox�
 
 ### Tailwind CSS
 
-<Demo name="list-box/CustomStyles" />
+<Demo name="list-box/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -204,7 +204,4 @@ ListBox 组件实现 ARIA listbox 模式，并提供：
 
 ## 相关组件
 
-- [Select](/zh/vue/components/select)
-- [ComboBox](/zh/vue/components/combo-box)
-- [Autocomplete](/zh/vue/components/autocomplete)
-- [Avatar](/zh/vue/components/avatar)
+<RelatedComponents component="list-box" />

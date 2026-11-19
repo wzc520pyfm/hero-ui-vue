@@ -30,7 +30,7 @@ description: 渲染与表单控件关联的无障碍标签。
 
 ### Tailwind CSS
 
-<Demo name="label/CustomStyles" />
+<Demo name="label/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -107,8 +107,4 @@ Label 基于原生 HTML `<label>`（[MDN 参考](https://developer.mozilla.org/e
 
 ## 相关组件
 
-
-- [Description](/zh/vue/components/description)
-- [TextField](/zh/vue/components/text-field)
-- [Input](/zh/vue/components/input)
-- [FieldError](/zh/vue/components/field-error)
+<RelatedComponents component="label" />

@@ -1,13 +1,54 @@
 <script setup lang="ts">
 import { Avatar, AvatarGroup } from "@hero-ui-vue/vue";
-import { initials, users } from "../../data/avatars";
-</script>
+import { Person } from "../../icons";
 
+const assignees = [
+  {
+    id: 1,
+    image: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg",
+    name: "John Doe",
+  },
+  {
+    id: 2,
+    image: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg",
+    name: "Kate Wilson",
+  },
+  {
+    id: 3,
+    image: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg",
+    name: "Emily Chen",
+  },
+] as const;
+
+function initials(name: string) {
+  return name
+    .split(" ")
+    .map((part) => part[0])
+    .join("");
+}
+</script>
 <template>
-  <AvatarGroup class="p-2">
-    <Avatar v-for="user in users.slice(0, 3)" :key="user.id">
-      <Avatar.Image :alt="user.name" :src="user.image" />
-      <Avatar.Fallback>{{ initials(user.name) }}</Avatar.Fallback>
-    </Avatar>
-  </AvatarGroup>
+  <div
+    class="inline-flex items-center gap-2.5 rounded-full border border-border/70 bg-surface/95 py-1 pr-3 pl-1 shadow-sm ring-1 ring-black/[0.04] dark:border-border/80 dark:bg-surface/90 dark:ring-white/10"
+  >
+    <AvatarGroup
+      aria-label="Assignees"
+      class="[--avatar-group-overlap:0.7rem] [--avatar-group-seam:2px]"
+      overlap="clip"
+      role="group"
+      size="sm"
+    >
+      <Avatar v-for="user in assignees" :key="user.id">
+        <Avatar.Image :alt="user.name" :src="user.image" />
+        <Avatar.Fallback>{{ initials(user.name) }}</Avatar.Fallback>
+      </Avatar>
+      <Avatar>
+        <Avatar.Fallback>
+          <Person class="size-4 shrink-0" />
+        </Avatar.Fallback>
+      </Avatar>
+      <AvatarGroup.Count>+3</AvatarGroup.Count>
+    </AvatarGroup>
+    <span class="text-sm font-medium text-foreground">Assignees</span>
+  </div>
 </template>

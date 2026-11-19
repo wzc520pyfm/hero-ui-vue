@@ -56,7 +56,9 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-
 - `.color-slider`, `.color-slider__output`, `.color-slider__track`, `.color-slider__thumb`
 - `--track-start-color`, `--track-end-color`
 
-Related: [ColorArea](/vue/components/color-area), [ColorPicker](/vue/components/color-picker), [Label](/vue/components/label).
+## Related Components
+
+<RelatedComponents component="color-slider" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-slider) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-slider).
 :::

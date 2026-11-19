@@ -83,7 +83,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="drawer/CustomStyles" />
+<Demo name="drawer/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -164,5 +164,4 @@ Trigger、Dialog（`role="dialog"`）、Header、Heading、Body、Footer、Handl
 
 ## 相关组件
 
-- [Sheet](/zh/vue/components/sheet)
-- [Modal](/zh/vue/components/modal)
+<RelatedComponents component="drawer" />

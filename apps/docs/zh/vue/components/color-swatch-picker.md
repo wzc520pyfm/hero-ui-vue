@@ -84,3 +84,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-swatch-
 | `parseColor` | 从 `@hero-ui-vue/vue` 重新导出 |
 
 在 [ColorPicker](/zh/vue/components/color-picker) 内，未传入本地值的选择器会继承共享颜色。官方自定义指示器 / 渲染函数示例略过（使用默认对勾，或向 Indicator 传入子节点）。
+
+## 相关组件
+
+<RelatedComponents component="color-swatch-picker" />

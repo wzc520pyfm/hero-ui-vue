@@ -111,8 +111,4 @@ The FieldError component ensures accessibility by:
 
 ## Related Components
 
-
-- [ErrorMessage](/vue/components/error-message)
-- [TextField](/vue/components/text-field)
-- [Form](/vue/components/form)
-- [Label](/vue/components/label)
+<RelatedComponents component="field-error" />

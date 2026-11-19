@@ -121,3 +121,4 @@ CloseButton 继承所有 React Aria Button 属性。常用属性包括：
 
 ## 相关组件
 
+<RelatedComponents component="close-button" />

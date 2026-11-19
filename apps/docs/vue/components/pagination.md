@@ -207,5 +207,4 @@ Pagination buttons use `@press` instead of `@click`. The press handler normalize
 
 ## Related Components
 
-- [Button](/vue/components/button)
-- [Link](/vue/components/link)
+<RelatedComponents component="pagination" />

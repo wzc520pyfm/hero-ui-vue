@@ -120,7 +120,7 @@ SearchField 组件支持两种视觉变体：
 
 ### Tailwind CSS
 
-<Demo name="search-field/CustomStyles" />
+<Demo name="search-field/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -339,11 +339,6 @@ SearchField.ClearButton 继承 React Aria [Button](https://react-spectrum.adobe.
 | `value` | `string` | 当前值。 |
 | `isEmpty` | `boolean` | 字段是否为空。 |
 
-## 相关案例
-
 ## 相关组件
 
-
-- [TextField](/zh/vue/components/text-field)
-- [InputGroup](/zh/vue/components/input-group)
-- [Input](/zh/vue/components/input)
+<RelatedComponents component="search-field" />

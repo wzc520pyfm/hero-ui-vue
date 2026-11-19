@@ -379,4 +379,6 @@ Vue ports of the official virtualization composition. Import `Virtualizer` and `
 | `gap` | `number` | 0 | Gap between items |
 | `padding` | `number` | 0 | Padding around the list |
 
-Related: [Checkbox](/vue/components/checkbox), [Button](/vue/components/button), [Pagination](/vue/components/pagination), [Avatar](/vue/components/avatar), [Chip](/vue/components/chip), [Spinner](/vue/components/spinner).
+## Related Components
+
+<RelatedComponents component="table" />

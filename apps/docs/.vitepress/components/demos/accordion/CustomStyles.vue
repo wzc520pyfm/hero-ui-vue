@@ -18,7 +18,7 @@ const items = [
   {
     title: "Mint Collectible",
     subtitle: "Create your first collectible",
-    content: "Begin your journey into the world of digital collectibles by creating your first NFT.",
+    content: "Begin your journey into the world of digital collectibles by creating your first NFT. ",
     iconUrl: "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/docs/3dicons/mint-collective-small.png",
   },
 ];

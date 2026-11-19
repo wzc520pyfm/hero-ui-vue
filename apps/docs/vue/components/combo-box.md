@@ -87,7 +87,4 @@ See the mapping table above for the root. `ComboBox.InputGroup`, `ComboBox.Trigg
 
 ## Related Components
 
-- [Select](/vue/components/select)
-- [Autocomplete](/vue/components/autocomplete)
-- [Input](/vue/components/input)
-- [ListBox](/vue/components/list-box)
+<RelatedComponents component="combo-box" />

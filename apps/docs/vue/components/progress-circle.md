@@ -143,4 +143,6 @@ SVG attributes such as `stroke-width`, `r`, `cx`, `cy`, and `viewBox` can be set
 | `valueText` | `string` | The formatted value text |
 | `isIndeterminate` | `boolean` | Whether progress is indeterminate |
 
-Related: [ProgressBar](/vue/components/progress-bar), [Meter](/vue/components/meter), [Spinner](/vue/components/spinner), [Label](/vue/components/label).
+## Related Components
+
+<RelatedComponents component="progress-circle" />

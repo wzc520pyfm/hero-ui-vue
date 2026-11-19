@@ -171,13 +171,6 @@ Forms are accessible by default when using React Aria components. Key features i
 - Automatic focus management on validation errors
 - ARIA validation attributes when using `validationBehavior="aria"`
 
-## Related Showcases
-
 ## Related Components
 
-
-- [Fieldset](/vue/components/fieldset)
-- [TextField](/vue/components/text-field)
-- [Input](/vue/components/input)
-- [Label](/vue/components/label)
-- [FieldError](/vue/components/field-error)
+<RelatedComponents component="form" />

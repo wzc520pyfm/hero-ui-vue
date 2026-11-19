@@ -183,7 +183,6 @@ Button 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 | `isFocusVisible` | `boolean` | 是否显示焦点指示器 |
 | `isDisabled` | `boolean` | 是否禁用 |
 
-## 相关案例
-
 ## 相关组件
 
+<RelatedComponents component="button" />

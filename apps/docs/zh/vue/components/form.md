@@ -46,7 +46,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="form/CustomStyles" />
+<Demo name="form/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -171,13 +171,6 @@ Form 组件与 HeroUI 表单字段组件无缝协作：
 - 校验错误时自动焦点管理
 - 使用 `validationBehavior="aria"` 时的 ARIA 校验属性
 
-## 相关案例
-
 ## 相关组件
 
-
-- [Fieldset](/zh/vue/components/fieldset)
-- [TextField](/zh/vue/components/text-field)
-- [Input](/zh/vue/components/input)
-- [Label](/zh/vue/components/label)
-- [FieldError](/zh/vue/components/field-error)
+<RelatedComponents component="form" />

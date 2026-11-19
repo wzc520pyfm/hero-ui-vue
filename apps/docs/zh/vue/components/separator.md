@@ -117,3 +117,4 @@ Separator 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-
 
 ## 相关组件
 
+<RelatedComponents component="separator" />

@@ -84,7 +84,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="checkbox-group/CustomStyles" />
+<Demo name="checkbox-group/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -144,6 +144,4 @@ CheckboxGroup 组件使用以下 CSS 类（[查看源码样式](https://github.c
 
 ## 相关组件
 
-
-- [Checkbox](/zh/vue/components/checkbox)
-- [RadioGroup](/zh/vue/components/radio-group)
+<RelatedComponents component="checkbox-group" />

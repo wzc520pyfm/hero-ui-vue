@@ -80,7 +80,7 @@ Card 提供语义变体，描述 prominence 级别而非具体视觉样式，允
 
 ### Tailwind CSS
 
-<Demo name="card/CustomStyles" />
+<Demo name="card/CustomStylesZh" />
 
 
 ### 全局 CSS
@@ -188,3 +188,4 @@ Card 使用 [BEM](https://bem.info/en/methodology/) 命名以实现可预测的�
 
 ## 相关组件
 
+<RelatedComponents component="card" />

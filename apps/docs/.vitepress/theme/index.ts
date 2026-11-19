@@ -4,6 +4,7 @@ import { h, watch } from "vue";
 import Layout from "./Layout.vue";
 import Demo from "./Demo.vue";
 import Callout from "./components/Callout.vue";
+import RelatedComponents from "./components/RelatedComponents.vue";
 import { applyStoredAppearance } from "./chrome/appearance";
 import "./style.css";
 
@@ -20,6 +21,7 @@ export default {
   enhanceApp({ app, router }) {
     app.component("Demo", Demo);
     app.component("Callout", Callout);
+    app.component("RelatedComponents", RelatedComponents);
     if (typeof window !== "undefined") {
       applyStoredAppearance();
       syncHeroTheme();

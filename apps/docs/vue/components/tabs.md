@@ -184,6 +184,4 @@ Keyboard: Left/Right (or Up/Down when vertical), Home, and End move selection an
 
 ## Related Components
 
-- [Breadcrumbs](/vue/components/breadcrumbs)
-- [ScrollShadow](/vue/components/scroll-shadow)
-- [Link](/vue/components/link)
+<RelatedComponents component="tabs" />

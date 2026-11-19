@@ -148,4 +148,6 @@ Official Meter / ProgressBar / ProgressCircle expose `value` only (no `onChange`
 | `valueText` | `string` | The formatted value text |
 | `isIndeterminate` | `boolean` | Whether progress is indeterminate |
 
-Related: [Meter](/vue/components/meter), [ProgressCircle](/vue/components/progress-circle), [Label](/vue/components/label), [Spinner](/vue/components/spinner).
+## Related Components
+
+<RelatedComponents component="progress-bar" />

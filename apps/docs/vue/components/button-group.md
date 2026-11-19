@@ -162,3 +162,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 - Add `<ButtonGroup.Separator />` inside each Button (except the first) to show dividers between buttons
 - Buttons in a group have their active/pressed scale transform removed for a more cohesive appearance
 
+## Related Components
+
+<RelatedComponents component="button-group" />

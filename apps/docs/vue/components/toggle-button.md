@@ -141,3 +141,6 @@ When using the scoped slot pattern, these values are provided:
 | `isFocusVisible` | `boolean` | Whether the button should show focus indicator |
 | `isDisabled` | `boolean` | Whether the button is disabled |
 
+## Related Components
+
+<RelatedComponents component="toggle-button" />

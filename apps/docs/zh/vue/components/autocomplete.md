@@ -154,7 +154,7 @@ Autocomplete 通过 `Virtualizer` 支持虚拟化，只渲染视口内的行。�
 
 ### Tailwind CSS
 
-<Demo name="autocomplete/CustomStyles" />
+<Demo name="autocomplete/CustomStylesZh" />
 
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/autocomplete)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。
@@ -183,7 +183,4 @@ Autocomplete 的触发器更接近 Select（`Trigger` / `Value` / `ClearButton` 
 
 ## 相关组件
 
-- [Select](/zh/vue/components/select)
-- [ComboBox](/zh/vue/components/combo-box)
-- [SearchField](/zh/vue/components/search-field)
-- [ListBox](/zh/vue/components/list-box)
+<RelatedComponents component="autocomplete" />

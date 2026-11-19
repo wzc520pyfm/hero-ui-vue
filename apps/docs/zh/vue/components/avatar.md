@@ -71,7 +71,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="avatar/CustomStyles" />
+<Demo name="avatar/CustomStylesZh" />
 
 
 ### 全局 CSS
@@ -155,3 +155,4 @@ Avatar 组件使用以下 CSS 类（[查看源码样式](https://github.com/hero
 
 ## 相关组件
 
+<RelatedComponents component="avatar" />

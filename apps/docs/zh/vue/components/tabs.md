@@ -89,7 +89,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="tabs/CustomStyles" />
+<Demo name="tabs/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -168,6 +168,4 @@ Tabs 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 
 ## 相关组件
 
-- [Breadcrumbs](/zh/vue/components/breadcrumbs)
-- [ScrollShadow](/zh/vue/components/scroll-shadow)
-- [Link](/zh/vue/components/link)
+<RelatedComponents component="tabs" />

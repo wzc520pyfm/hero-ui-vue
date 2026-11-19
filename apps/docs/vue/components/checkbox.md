@@ -224,7 +224,4 @@ When using a scoped slot on the root `Checkbox`, these field-level values are pr
 
 ## Related Components
 
-
-- [CheckboxGroup](/vue/components/checkbox-group)
-- [Switch](/vue/components/switch)
-- [RadioGroup](/vue/components/radio-group)
+<RelatedComponents component="checkbox" />

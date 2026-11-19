@@ -251,6 +251,4 @@ Implements the [WAI-ARIA Dialog pattern](https://www.w3.org/WAI/ARIA/apg/pattern
 
 ## Related Components
 
-- [AlertDialog](/vue/components/alert-dialog)
-- [Drawer](/vue/components/drawer)
-- [Sheet](/vue/components/sheet)
+<RelatedComponents component="modal" />

@@ -120,16 +120,30 @@ export default () => (
 
 ## 自定义样式
 
+通过各部分的 `class` 或 `@layer components` 中的 `sheet__*` BEM 类自定义样式。保留滚动定位，不要叠加独立的位移动画。
+
 ### Tailwind CSS
 
-<Demo name="sheet/CustomStyles" />
+通过 `class` 为各部分添加 Tailwind CSS 工具类。
+
+<Demo name="sheet/CustomStylesZh" />
 
 ### 全局 CSS
+
+使用 `@layer components` 自定义 Sheet 的 BEM 类。
 
 ```css
 @layer components {
   .sheet__dialog {
-    @apply rounded-t-3xl;
+    @apply border border-border;
+  }
+
+  .sheet__header {
+    @apply text-center;
+  }
+
+  .sheet__body {
+    @apply px-6 pb-6;
   }
 }
 ```
@@ -201,5 +215,4 @@ Sheet 面向可滑动、可吸附和嵌套堆叠。Drawer 保留原有 API 和�
 
 ## 相关组件
 
-- [Drawer](/zh/vue/components/drawer)
-- [Modal](/zh/vue/components/modal)
+<RelatedComponents component="sheet" />

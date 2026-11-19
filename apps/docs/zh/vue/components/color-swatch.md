@@ -49,3 +49,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-swatch.
 `parseColor` / `Color` 由 `@hero-ui-vue/vue` 提供。`@internationalized/color` 未在 npm 上发布，本移植也不依赖 RAC / `@react-stately/color`。相同的解析 / 通道 / 转换接口在仓库内实现，并包含官方风格的 `getColorName(locale)`、`getChannelName(channel, locale)` 与 `getHueName(locale)`（OKLCH 分类 + 英文词库，无 React 运行时）。`toString("hex")` / `toString("hexa")` 使用小写，与官方示例 `"#3b82f6"` 一致。调用方传入的 `aria-label` 不会被覆盖；否则依次使用 `color-name` 和 `getColorName()`。
 
 官方渲染函数 / Tailwind 自定义示例因 React render props 而略过。
+
+## 相关组件
+
+<RelatedComponents component="color-swatch" />

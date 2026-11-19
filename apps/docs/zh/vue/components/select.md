@@ -132,7 +132,7 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 
 ### Tailwind CSS
 
-<Demo name="select/CustomStyles" />
+<Demo name="select/CustomStylesZh" />
 
 ## 样式参考
 
@@ -174,6 +174,4 @@ React 的 `render` 对应 `as`（默认 `"div"`）加上透传属性。`Select.V
 
 ## 相关组件
 
-- [ListBox](/zh/vue/components/list-box)
-- [ComboBox](/zh/vue/components/combo-box)
-- [Autocomplete](/zh/vue/components/autocomplete)
+<RelatedComponents component="select" />

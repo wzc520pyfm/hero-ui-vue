@@ -56,7 +56,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="breadcrumbs/CustomStyles" />
+<Demo name="breadcrumbs/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -133,6 +133,4 @@ Breadcrumbs 组件使用以下 CSS 类（[查看源码样式](https://github.com
 
 ## 相关组件
 
-- [Link](/zh/vue/components/link)
-- [Separator](/zh/vue/components/separator)
-- [Tabs](/zh/vue/components/tabs)
+<RelatedComponents component="breadcrumbs" />

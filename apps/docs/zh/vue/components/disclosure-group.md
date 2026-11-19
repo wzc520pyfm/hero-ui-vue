@@ -52,7 +52,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="disclosure-group/CustomStyles" />
+<Demo name="disclosure-group/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -116,7 +116,4 @@ DisclosureGroup 组件使用以下 CSS 类（[查看源码样式](https://github
 
 ## 相关组件
 
-- [Accordion](/zh/vue/components/accordion)
-- [Disclosure](/zh/vue/components/disclosure)
-- [Button](/zh/vue/components/button)
-- [Separator](/zh/vue/components/separator)
+<RelatedComponents component="disclosure-group" />

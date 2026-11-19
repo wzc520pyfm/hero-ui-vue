@@ -73,7 +73,9 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-
 - `.color-input-group`, `.color-input-group__input`, `.color-input-group__prefix`, `.color-input-group__suffix`
 - `.color-input-group--primary`, `.color-input-group--secondary`, `.color-input-group--full-width`
 
-Related: [ColorSwatch](/vue/components/color-swatch), [ColorPicker](/vue/components/color-picker), [Label](/vue/components/label).
+## Related Components
+
+<RelatedComponents component="color-field" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-field) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-field).
 :::

@@ -174,3 +174,6 @@ Inherits from [React Aria ToggleButtonGroup](https://react-aria.adobe.com/Toggle
 - Add `<ToggleButtonGroup.Separator />` inside each ToggleButton (except the first) to show dividers between buttons
 - Use `disallowEmptySelection` with `selectionMode="single"` to ensure one option is always selected
 
+## Related Components
+
+<RelatedComponents component="toggle-button-group" />

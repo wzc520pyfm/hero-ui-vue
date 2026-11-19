@@ -62,7 +62,7 @@ import { TextField, Label, Input, Description, ErrorMessage } from "@hero-ui-vue
 
 ### Tailwind CSS
 
-<Demo name="error-message/CustomStyles" />
+<Demo name="error-message/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -116,7 +116,4 @@ ErrorMessage 组件通过以下方式增强无障碍性：
 
 ## 相关组件
 
-
-- [FieldError](/zh/vue/components/field-error)
-- [Description](/zh/vue/components/description)
-- [TextField](/zh/vue/components/text-field)
+<RelatedComponents component="error-message" />

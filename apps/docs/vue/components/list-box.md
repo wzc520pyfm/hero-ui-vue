@@ -221,7 +221,4 @@ For more information, see the [React Aria ListBox documentation](https://react-s
 
 ## Related Components
 
-- [Select](/vue/components/select)
-- [ComboBox](/vue/components/combo-box)
-- [Autocomplete](/vue/components/autocomplete)
-- [Avatar](/vue/components/avatar)
+<RelatedComponents component="list-box" />

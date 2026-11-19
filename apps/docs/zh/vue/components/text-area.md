@@ -130,11 +130,6 @@ TextArea 接受所有标准 HTML `<textarea>` 属性，以及以下属性：
 
 > 对于 `isInvalid`、`isRequired` 等校验 prop 以及错误处理，请将 TextArea 作为子组件与 **[TextField](/zh/vue/components/text-field)** 一起使用。
 
-## 相关案例
-
 ## 相关组件
 
-
-- [TextField](/zh/vue/components/text-field)
-- [Input](/zh/vue/components/input)
-- [InputGroup](/zh/vue/components/input-group)
+<RelatedComponents component="text-area" />

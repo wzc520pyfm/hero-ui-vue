@@ -2,7 +2,8 @@
 import { Avatar } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <Avatar class="ring-2 ring-purple-400">
-    <Avatar.Fallback>CS</Avatar.Fallback>
+  <Avatar class="rounded-lg">
+    <Avatar.Image alt="John Doe" src="https://img.heroui.chat/image/avatar?w=400&h=400&u=3" />
+    <Avatar.Fallback class="rounded-lg">JD</Avatar.Fallback>
   </Avatar>
 </template>

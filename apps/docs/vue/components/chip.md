@@ -152,3 +152,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `default slot` | `slot content` | - | Label text content |
 | `class` | `string` | - | Additional CSS classes for the label slot |
 
+## Related Components
+
+<RelatedComponents component="chip" />

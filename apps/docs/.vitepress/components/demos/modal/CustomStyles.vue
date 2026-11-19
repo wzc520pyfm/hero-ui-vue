@@ -1,21 +1,37 @@
 <script setup lang="ts">
 import { Button, Modal } from "@hero-ui-vue/vue";
+import { CircleCheck } from "../../icons";
 </script>
 <template>
   <Modal>
-    <Button variant="secondary">Custom styles</Button>
-    <Modal.Backdrop class="bg-black/60">
+    <Modal.Trigger>
+      <Button variant="secondary">Open</Button>
+    </Modal.Trigger>
+    <Modal.Backdrop class="bg-overlay/50 dark:bg-overlay/65" variant="blur">
       <Modal.Container>
-        <Modal.Dialog class="sm:max-w-[360px] rounded-3xl border border-accent/30 shadow-xl">
+        <Modal.Dialog
+          class="relative overflow-hidden border border-border/80 bg-surface/90 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl sm:max-w-[340px] dark:border-border/90 dark:bg-surface/85 dark:ring-white/10"
+        >
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-linear-to-b from-neutral-500/8 to-transparent dark:from-neutral-400/10"
+          />
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-neutral-400/40 to-transparent dark:via-neutral-500/35"
+          />
           <Modal.CloseTrigger />
-          <Modal.Header class="px-6 pt-6">
-            <Modal.Heading class="text-xl">Custom styles</Modal.Heading>
+          <Modal.Header class="relative">
+            <Modal.Icon class="bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
+              <CircleCheck class="size-5" />
+            </Modal.Icon>
+            <Modal.Heading>Changes saved</Modal.Heading>
           </Modal.Header>
-          <Modal.Body class="px-6">
-            <p>Pass Tailwind classes to any part. Prefer <code>class</code> over official <code>className</code>.</p>
+          <Modal.Body class="relative">
+            <p class="text-sm text-muted">Your draft is synced across devices.</p>
           </Modal.Body>
-          <Modal.Footer class="px-6 pb-6">
-            <Button class="w-full" slot="close">Close</Button>
+          <Modal.Footer>
+            <Button class="w-full" slot="close">Done</Button>
           </Modal.Footer>
         </Modal.Dialog>
       </Modal.Container>

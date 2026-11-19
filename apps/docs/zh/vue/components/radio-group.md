@@ -105,7 +105,7 @@ RadioGroup 组件支持两种视觉变体：
 
 ### Tailwind CSS
 
-<Demo name="radio-group/CustomStyles" />
+<Demo name="radio-group/CustomStylesZh" />
 
 ### 全局 CSS
 
@@ -229,11 +229,6 @@ RadioGroup 使用以下 CSS 类（[查看源码样式](https://github.com/heroui
 
 `Radio.Control` 和 `Radio.Indicator` 使用按钮级渲染 prop（`isHovered`、`isPressed`、`isFocusVisible` 等）。将函数作为 `Radio.Control` 子节点或传给 `Radio.Indicator` 即可访问它们。
 
-## 相关案例
-
 ## 相关组件
 
-
-- [CheckboxGroup](/zh/vue/components/checkbox-group)
-- [Switch](/zh/vue/components/switch)
-- [Checkbox](/zh/vue/components/checkbox)
+<RelatedComponents component="radio-group" />

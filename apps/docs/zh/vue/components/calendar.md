@@ -73,13 +73,13 @@ export default () => (
 
 ### 周视图
 
-设置 `visibleDuration={{ weeks: n }}` 可一次显示一周或多周。导航按可见周范围前进。显示多周时使用 `pageBehavior="single"` 可每次移动一周。
+设置 <code v-pre>visibleDuration={{ weeks: n }}</code> 可一次显示一周或多周。导航按可见周范围前进。显示多周时使用 `pageBehavior="single"` 可每次移动一周。
 
 <Demo name="calendar/WeekViewZh" />
 
 ### 日视图
 
-设置 `visibleDuration={{ days: n }}` 可显示连续日期的滚动窗口。导航按可见日范围前进。显示多天时使用 `pageBehavior="single"` 可每次移动一天。
+设置 <code v-pre>visibleDuration={{ days: n }}</code> 可显示连续日期的滚动窗口。导航按可见日范围前进。显示多天时使用 `pageBehavior="single"` 可每次移动一天。
 
 <Demo name="calendar/DayViewZh" />
 

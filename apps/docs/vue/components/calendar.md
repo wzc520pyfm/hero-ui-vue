@@ -73,13 +73,13 @@ Set `weeksInMonth` to a fixed value (for example, `6`) to keep the grid height s
 
 ### Week View
 
-Set `visibleDuration={{ weeks: n }}` to show one or more weeks at a time. Navigation advances by the visible week range. Use `pageBehavior="single"` to move one week at a time when showing multiple weeks.
+Set <code v-pre>visibleDuration={{ weeks: n }}</code> to show one or more weeks at a time. Navigation advances by the visible week range. Use `pageBehavior="single"` to move one week at a time when showing multiple weeks.
 
 <Demo name="calendar/WeekView" />
 
 ### Day View
 
-Set `visibleDuration={{ days: n }}` to show a rolling window of consecutive days. Navigation advances by the visible day range. Use `pageBehavior="single"` to move one day at a time when showing multiple days.
+Set <code v-pre>visibleDuration={{ days: n }}</code> to show a rolling window of consecutive days. Navigation advances by the visible day range. Use `pageBehavior="single"` to move one day at a time when showing multiple days.
 
 <Demo name="calendar/DayView" />
 

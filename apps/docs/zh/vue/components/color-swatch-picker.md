@@ -56,6 +56,33 @@ export default () => (
 
 <Demo name="color-swatch-picker/Controlled" />
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="color-swatch-picker/CustomStyles" />
+
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 ColorSwatchPicker 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .color-swatch-picker {
+    @apply gap-4;
+  }
+
+  .color-swatch-picker__item {
+    @apply shadow-md;
+  }
+
+  .color-swatch-picker__swatch {
+    @apply border-2 border-white;
+  }
+}
+```
+
 ## 样式参考
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-swatch-picker.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch-picker.css)）

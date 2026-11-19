@@ -38,6 +38,23 @@ describe("ColorSwatch", () => {
     expect(wrapper.get('[data-slot="color-swatch"]').attributes("aria-label")).toBe("Green from caller");
   });
 
+  it("lets renderStyle override the swatch after the current-color variable", () => {
+    const wrapper = mount(ColorSwatch, {
+      props: {
+        color: "#0485F7",
+        renderStyle: ({ color }) => ({
+          background: `linear-gradient(135deg, ${color.toString("css")}, white)`,
+          boxShadow: `0 0 20px 2px ${color.toString("css")}`,
+        }),
+      },
+    });
+    const style = wrapper.get('[data-slot="color-swatch"]').attributes("style") ?? "";
+    expect(style).toContain("--color-swatch-current");
+    expect(style).toContain("box-shadow");
+    expect(style).toContain("rgba(4, 133, 247");
+    expect(style.indexOf("--color-swatch-current")).toBeLessThan(style.indexOf("box-shadow"));
+  });
+
   it("uses colorName when provided", () => {
     const wrapper = mount(ColorSwatch, {
       props: { color: "#000000", colorName: "Pitch black" },

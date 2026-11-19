@@ -51,6 +51,37 @@ When used inside a [Surface](/vue/components/surface), use `variant="secondary"`
 
 Asynchronous loading, custom collection `items` render, and Gravity UI icons are omitted or rewritten with already-exported components.
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="combo-box/CustomStyles" />
+
+### Global CSS
+
+To customize the ComboBox component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
+```css
+@layer components {
+  .combo-box {
+    @apply flex flex-col gap-1;
+  }
+
+  .combo-box__input-group {
+    @apply relative inline-flex items-center;
+  }
+
+  .combo-box__trigger {
+    @apply absolute right-0 text-muted;
+  }
+
+  .combo-box__popover {
+    @apply rounded-lg border border-border bg-surface p-2;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([combo-box.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/combo-box.css))

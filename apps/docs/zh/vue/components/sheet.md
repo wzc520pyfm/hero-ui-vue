@@ -27,7 +27,7 @@ description: 支持原生滚动吸附、分段展开和嵌套的滑动面板
 
 数字吸附点按 px 处理；末尾的 `1` / `"1"` / `"100%"` 哨兵会被丢弃。本移植以第一个吸附点作为初始 CSS 高度，手柄拖动关闭为简化实现，并非完整的 React Aria Sheet 物理效果。官方 Gravity UI / Iconify 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
 
-官方「职业选择器」示例使用 `ListBox`、`Virtualizer`、`EmptyState` 以及（部分版本中的）`TagGroup`。这些组件尚未导出（后续批次），因此实时示例改写为 `SearchField` 与简单列表。
+职业选择器示例使用已导出的 `SearchField`、`ListBox`、`Virtualizer`、`ListLayout` 与 `EmptyState`。空状态放大镜是内联在文档图标里的 Gravity UI MIT 路径，不是 Iconify 依赖。Sheet 拖动物理效果仍是上文所述的简化手柄关闭；示例仍以官方的 `355px` 吸附点打开。
 
 ## 组件结构
 
@@ -114,9 +114,9 @@ export default () => (
 
 ### 职业选择器
 
-官方的 `ListBox` / `Virtualizer` / `EmptyState` / `TagGroup` 用法已延期。下面的示例只使用已导出组件。
+在初始吸附点为 355px 的面板中组合搜索框和虚拟列表。选择职业后更新所选值并关闭面板。
 
-<Demo name="sheet/ProfessionsPicker" />
+<Demo name="sheet/ProfessionsPickerZh" />
 
 ## 自定义样式
 

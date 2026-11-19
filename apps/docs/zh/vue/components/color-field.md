@@ -65,6 +65,39 @@ export default () => (
 
 <Demo name="color-field/Controlled" />
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="color-field/CustomStylesZh" />
+
+### 全局 CSS
+
+ColorField 默认样式较少。覆盖 `.color-field` 类以自定义容器样式。
+
+```css
+@layer components {
+  .color-field {
+    @apply flex flex-col gap-1;
+
+    &[data-invalid="true"],
+    &[aria-invalid="true"] {
+      [data-slot="description"] {
+        @apply hidden;
+      }
+    }
+
+    [data-slot="label"] {
+      @apply w-fit;
+    }
+
+    [data-slot="description"] {
+      @apply px-1;
+    }
+  }
+}
+```
+
 ## 样式参考
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-field.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-field.css)、[color-input-group.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-input-group.css)）

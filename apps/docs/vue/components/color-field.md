@@ -65,6 +65,39 @@ export default () => (
 
 <Demo name="color-field/Controlled" />
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="color-field/CustomStyles" />
+
+### Global CSS
+
+ColorField has minimal default styling. Override the `.color-field` class to customize the container styling.
+
+```css
+@layer components {
+  .color-field {
+    @apply flex flex-col gap-1;
+
+    &[data-invalid="true"],
+    &[aria-invalid="true"] {
+      [data-slot="description"] {
+        @apply hidden;
+      }
+    }
+
+    [data-slot="label"] {
+      @apply w-fit;
+    }
+
+    [data-slot="description"] {
+      @apply px-1;
+    }
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([color-field.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-field.css), [color-input-group.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-input-group.css))

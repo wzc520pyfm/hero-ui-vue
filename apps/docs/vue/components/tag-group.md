@@ -35,6 +35,37 @@ export default () => (
 
 <Demo name="tag-group/Removable" />
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="tag-group/CustomStyles" />
+
+### Global CSS
+
+To customize the TagGroup component classes, you can use the `@layer components` directive.
+[Learn more](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes).
+
+```css
+@layer components {
+  .tag-group {
+    @apply flex flex-col gap-2;
+  }
+
+  .tag-group__list {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .tag {
+    @apply rounded-full px-3 py-1;
+  }
+
+  .tag__remove-button {
+    @apply ml-1;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology.

@@ -49,6 +49,37 @@ export default () => (
 
 <Demo name="color-slider/RgbChannels" />
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="color-slider/CustomStylesZh" />
+
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 ColorSlider 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .color-slider {
+    @apply flex flex-col gap-2;
+  }
+
+  .color-slider__output {
+    @apply text-muted text-sm;
+  }
+
+  .color-slider__track {
+    @apply relative h-5 w-full rounded-full;
+  }
+
+  .color-slider__thumb {
+    @apply size-4 rounded-full border-3 border-white shadow-overlay;
+  }
+}
+```
+
 ## 样式参考
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-slider.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-slider.css)）

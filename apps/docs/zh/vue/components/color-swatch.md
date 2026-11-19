@@ -23,6 +23,37 @@ description: 颜色值的视觉预览，并提供无障碍支持
 
 <Demo name="color-swatch/Transparency" />
 
+### 渲染函数
+
+可使用 `style` render prop 读取颜色值并创建自定义视觉效果。
+
+<Demo name="color-swatch/RenderFunctionZh" />
+
+### 无障碍
+
+使用 `colorName` 为颜色提供自定义可访问名称，并使用 `aria-label` 补充颜色用途的上下文。
+
+<Demo name="color-swatch/AccessibilityZh" />
+
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="color-swatch/CustomStylesZh" />
+
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 ColorSwatch 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .color-swatch {
+    @apply border-2 border-white;
+  }
+}
+```
+
 ## 样式参考
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-swatch.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-swatch.css)）
@@ -45,10 +76,12 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-swatch.
 | `shape` | `"circle"`（默认）或 `"square"` |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`（默认 `"md"`） |
 | `parseColor` | 从 `@hero-ui-vue/vue` 重新导出 |
+| `style` 函数 | `renderStyle`（`(state: { color: Color }) => StyleValue`）。Vue 会规范化函数形式的 `style` |
+| `render` | `as` 加上透传属性，例如 `data-custom` |
 
 `parseColor` / `Color` 由 `@hero-ui-vue/vue` 提供。`@internationalized/color` 未在 npm 上发布，本移植也不依赖 RAC / `@react-stately/color`。相同的解析 / 通道 / 转换接口在仓库内实现，并包含官方风格的 `getColorName(locale)`、`getChannelName(channel, locale)` 与 `getHueName(locale)`（OKLCH 分类 + 英文词库，无 React 运行时）。`toString("hex")` / `toString("hexa")` 使用小写，与官方示例 `"#3b82f6"` 一致。调用方传入的 `aria-label` 不会被覆盖；否则依次使用 `color-name` 和 `getColorName()`。
 
-官方渲染函数 / Tailwind 自定义示例因 React render props 而略过。
+渲染函数示例把官方 `render` 映射为 `as` 加上透传属性。Tailwind 自定义使用 `class`。发光与渐变示例把官方 `style` 渲染函数写成 `renderStyle`，参数为 `{ color }`，并应用在 `--color-swatch-current` 之后。
 
 ## 相关组件
 

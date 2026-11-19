@@ -32,6 +32,39 @@ export default () => (
 
 <Demo name="date-field/Controlled" />
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="date-field/CustomStylesZh" />
+
+### 全局 CSS
+
+DateField 默认样式较轻量。覆盖 `.date-field` 类可自定义容器样式。
+
+```css
+@layer components {
+  .date-field {
+    @apply flex flex-col gap-1;
+
+    &[data-invalid="true"],
+    &[aria-invalid="true"] {
+      [data-slot="description"] {
+        @apply hidden;
+      }
+    }
+
+    [data-slot="label"] {
+      @apply w-fit;
+    }
+
+    [data-slot="description"] {
+      @apply px-1;
+    }
+  }
+}
+```
+
 ## 样式参考
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[date-field.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-field.css)、[date-input-group.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/date-input-group.css)）

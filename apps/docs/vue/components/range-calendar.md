@@ -37,6 +37,30 @@ export default () => (
 
 <Demo name="range-calendar/Controlled" />
 
+## Customization
+
+### Tailwind CSS
+
+<Demo name="range-calendar/CustomStyles" />
+
+### Global CSS
+
+```css
+@layer components {
+  .range-calendar {
+    @apply w-80 rounded-2xl border border-border bg-surface p-3 shadow-sm;
+  }
+
+  .range-calendar__heading {
+    @apply text-sm font-semibold text-default;
+  }
+
+  .range-calendar__cell[data-selected="true"] .range-calendar__cell-button {
+    @apply bg-accent text-accent-foreground;
+  }
+}
+```
+
 ## Styling Reference
 
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology. ([range-calendar.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/range-calendar.css))

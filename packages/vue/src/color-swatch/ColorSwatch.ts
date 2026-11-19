@@ -1,4 +1,4 @@
-import { computed, defineComponent, h, useAttrs, type PropType, type CSSProperties } from "vue";
+import { computed, defineComponent, h, useAttrs, type PropType, type StyleValue } from "vue";
 import { BehaviorElement } from "@hero-ui-vue/behavior";
 import { colorSwatchVariants, type ColorSwatchVariants } from "@heroui/styles";
 import { toColor, useOptionalColorValue, type Color, type ColorValue } from "../color";
@@ -7,6 +7,11 @@ import { normalizeClass, omitClass } from "../utils/class-name";
 
 export type ColorSwatchShape = NonNullable<ColorSwatchVariants["shape"]>;
 export type ColorSwatchSize = NonNullable<ColorSwatchVariants["size"]>;
+
+/** Official ColorSwatch `style` render props. Vue maps the function to `renderStyle`. */
+export type ColorSwatchRenderProps = {
+  color: Color;
+};
 
 export const ColorSwatch = defineComponent({
   name: "HeroColorSwatch",
@@ -17,6 +22,15 @@ export const ColorSwatch = defineComponent({
     shape: { type: String as PropType<ColorSwatchShape>, default: "circle" },
     size: { type: String as PropType<ColorSwatchSize>, default: "md" },
     as: { type: [String, Object] as PropType<string | object>, default: "div" },
+    /**
+     * Official function `style`. Object `style` still uses Vue's `style` attribute.
+     * Vue normalizes a function `style` before the component sees it.
+     * The returned style is applied after `--color-swatch-current`, matching Hero UI.
+     */
+    renderStyle: {
+      type: Function as PropType<(state: ColorSwatchRenderProps) => StyleValue>,
+      default: undefined,
+    },
   },
   setup(props, { slots }) {
     const attrs = useAttrs();
@@ -42,11 +56,16 @@ export const ColorSwatch = defineComponent({
 
     return () => {
       const color = resolved.value;
-      const style: CSSProperties = {
-        ...(attrs.style as CSSProperties | undefined),
-        ["--color-swatch-current" as string]: color?.toString("css") ?? "transparent",
-      };
+      const style: StyleValue[] = [
+        { ["--color-swatch-current" as string]: color?.toString("css") ?? "transparent" },
+      ];
+      if (attrs.style != null) style.push(attrs.style as StyleValue);
+      if (color && props.renderStyle) {
+        const extra = props.renderStyle({ color });
+        if (extra != null) style.push(extra);
+      }
       const rest = omitClass(attrs as Record<string, unknown>);
+      delete rest.style;
       return h(
         BehaviorElement,
         {

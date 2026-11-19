@@ -37,6 +37,29 @@ export default () => (
 
 <Demo name="color-area/Controlled" />
 
+## 自定义样式
+
+### Tailwind CSS
+
+<Demo name="color-area/CustomStyles" />
+
+### 全局 CSS
+
+可使用 `@layer components` 指令自定义 ColorArea 组件类。
+[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+
+```css
+@layer components {
+  .color-area {
+    @apply rounded-3xl;
+  }
+
+  .color-area__thumb {
+    @apply size-5 border-4;
+  }
+}
+```
+
 ## 样式参考
 
 HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法。（[color-area.css](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/color-area.css)）

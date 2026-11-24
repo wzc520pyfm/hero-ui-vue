@@ -242,6 +242,26 @@ function contentEl() {
   return query("sheet-content") as HTMLElement;
 }
 
+function dialogEl() {
+  return query("sheet-dialog") as HTMLElement;
+}
+
+/** Visible sheet surface. Uses the layout box when the engine has one, otherwise the CSS height that paints it. */
+function usedBox(el: HTMLElement, axis: "height" | "width" = "height"): number {
+  const client = axis === "height" ? el.clientHeight : el.clientWidth;
+  if (client > 0) return client;
+  const specified = el.style[axis];
+  if (specified.endsWith("px")) return Number.parseFloat(specified);
+  if (specified === "100%" && el.parentElement) return usedBox(el.parentElement, axis);
+  const grows =
+    el.style.flexGrow === "1" || el.style.flex === "1" || el.style.flex.startsWith("1 ");
+  const parent = el.parentElement as HTMLElement | null;
+  if (grows && parent && (parent.style.display === "flex" || parent.style.display === "inline-flex")) {
+    return usedBox(parent, axis);
+  }
+  return 0;
+}
+
 function backdropEl() {
   return query("sheet-backdrop") as HTMLElement;
 }
@@ -344,6 +364,8 @@ describe("Sheet snap drag", () => {
     await release(to);
     expect(isOpen.value).toBe(true);
     expect(contentEl().style.height).toBe("355px");
+    expect(usedBox(dialogEl())).toBe(355);
+    expect(usedBox(dialogEl())).toBeGreaterThanOrEqual(usedBox(contentEl()));
     expect(handleEl().hasAttribute("data-dragging")).toBe(false);
     expect(contentEl().hasAttribute("data-expanded")).toBe(false);
     expect(backdropEl().style.opacity).toBe("0");
@@ -368,6 +390,8 @@ describe("Sheet snap drag", () => {
     await release(mid);
     expect(isOpen.value).toBe(true);
     expect(contentEl().style.height).toBe("800px");
+    expect(usedBox(dialogEl())).toBe(800);
+    expect(usedBox(dialogEl())).toBeGreaterThanOrEqual(usedBox(contentEl()));
     expect(contentEl().hasAttribute("data-expanded")).toBe(true);
     expect(Number(backdropEl().style.opacity)).toBe(1);
     wrapper.unmount();

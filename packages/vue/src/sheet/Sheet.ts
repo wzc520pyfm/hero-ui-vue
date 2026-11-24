@@ -363,6 +363,10 @@ export const SheetContent = defineComponent({
         const property = geometry.axis === "x" ? "width" : "height";
         style[property] = snapSizeToCss(size);
         style.flexShrink = "0";
+        style.display = "flex";
+        style.flexDirection = geometry.axis === "x" ? "row" : "column";
+        style.minHeight = "0";
+        style.minWidth = "0";
         if (geometry.axis === "x") style.height = "100%";
         if (!ctx?.snapDragging.value && !prefersReducedSheetMotion()) {
           style.transition = `${property} 500ms cubic-bezier(0.32, 0.72, 0, 1)`;
@@ -400,13 +404,21 @@ export const SheetDialog = defineComponent({
     const dialogRef = useOverlayDialogRef();
     const surface = computed<SurfaceContext>(() => ({ variant: "default" }));
     provide(surfaceContextKey, surface);
-    return () =>
-      h(
+    return () => {
+      const placement = ctx?.placement.value ?? "bottom";
+      const geometry = sheetSnapGeometry(placement, !!ctx?.isDetached.value, ctx?.snapPoints.value);
+      // The opaque surface is the dialog. The content box only reserves the snap size.
+      const fill: Record<string, string> =
+        geometry.detents.length > 0
+          ? { height: "100%", width: "100%", flex: "1 1 auto", minHeight: "0", minWidth: "0" }
+          : {};
+      return h(
         "div",
         {
           ...omitClass(attrs as Record<string, unknown>),
           ref: dialogRef,
           class: ctx?.slots.value.dialog({ class: normalizeClass(attrs.class) }),
+          style: { ...fill, ...(attrs.style as object | undefined) },
           "data-slot": "sheet-dialog",
           "data-placement": ctx?.placement.value,
           "data-detached": ctx?.isDetached.value ? "" : undefined,
@@ -419,6 +431,7 @@ export const SheetDialog = defineComponent({
         },
         slots.default?.({ close: () => close?.() }) ?? slots.default?.(),
       );
+    };
   },
 });
 

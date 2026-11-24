@@ -3,6 +3,12 @@ import type { SheetPlacement, SheetSnapPoint } from "./context";
 /** Matches HeroUI handle dragging: a flick past this speed advances one detent. */
 export const SHEET_SNAP_VELOCITY = 0.4;
 
+/**
+ * Movement before a panel swipe takes the pointer. A click stays a click.
+ * Official body swipes are native scroll, which also ignores a stationary press.
+ */
+export const SHEET_PANEL_DRAG_SLOP = 8;
+
 export interface SheetSnapMetrics {
   width: number;
   height: number;
@@ -167,6 +173,27 @@ export function settleSheetSnap(input: SheetSnapSettleInput): SheetSnapSettleRes
     expanded,
     fade: sheetBackdropFade(size, input.detents, input.viewport),
   };
+}
+
+/**
+ * React Aria keeps the body from scrolling until the sheet is fully expanded.
+ * After that, `overscroll-behavior: auto` chains a swipe to the sheet only when
+ * the body is already at that scroll edge. Horizontal sheets scroll on Y, so a
+ * horizontal swipe is never consumed by the body.
+ */
+export function sheetBodyConsumesSwipe(input: {
+  axis: "x" | "y";
+  expanded: boolean;
+  /** True when the pointer is revealing more of the sheet. */
+  grows: boolean;
+  scrollTop: number;
+  scrollHeight: number;
+  clientSize: number;
+}): boolean {
+  if (input.axis !== "y" || !input.expanded) return false;
+  if (input.scrollHeight - input.clientSize <= 1) return false;
+  if (input.grows) return input.scrollTop + input.clientSize < input.scrollHeight - 1;
+  return input.scrollTop > 1;
 }
 
 export function prefersReducedSheetMotion(): boolean {

@@ -43,7 +43,9 @@ import {
   clampSheetSize,
   prefersReducedSheetMotion,
   settleSheetSnap,
+  SHEET_PANEL_DRAG_SLOP,
   sheetBackdropFade,
+  sheetBodyConsumesSwipe,
   sheetGrowSign,
   sheetSnapGeometry,
   snapSizeToCss,
@@ -433,16 +435,274 @@ export const SheetDialog = defineComponent({
     const dialogRef = useOverlayDialogRef();
     const surface = computed<SurfaceContext>(() => ({ variant: "default" }));
     provide(surfaceContextKey, surface);
+
+    // Official body swipes scroll React Aria's snap scrollport. This port has no
+    // scrollport, so a panel drag follows the same detent settle as the handle.
+    let panel: {
+      pointerId: number;
+      originPoint: number;
+      originSize: number;
+      lastPoint: number;
+      lastTime: number;
+      growVelocity: number;
+      placement: SheetPlacement;
+      active: boolean;
+      source: EventTarget | null;
+    } | null = null;
+
+    function geometry() {
+      const placement = ctx?.placement.value ?? "bottom";
+      return sheetSnapGeometry(placement, !!ctx?.isDetached.value, ctx?.snapPoints.value);
+    }
+
+    function detachPanelListeners() {
+      if (typeof window === "undefined") return;
+      window.removeEventListener("pointermove", onPanelMove);
+      window.removeEventListener("pointerup", onPanelUp);
+      window.removeEventListener("pointercancel", onPanelCancel);
+    }
+
+    function endPanel(event: PointerEvent, cancelled: boolean) {
+      if (!panel || event.pointerId !== panel.pointerId) return;
+      const state = panel;
+      panel = null;
+      detachPanelListeners();
+      if (!state.active || !ctx) {
+        if (ctx) ctx.snapDragging.value = false;
+        return;
+      }
+      const current = geometry();
+      ctx.snapDragging.value = false;
+      if (cancelled) {
+        ctx.snapSize.value = state.originSize;
+        ctx.snapExpanded.value = current.viewport > 0 && state.originSize >= current.viewport - 0.5;
+        ctx.snapFade.value = sheetBackdropFade(state.originSize, current.detents, current.viewport);
+        return;
+      }
+      const settled = settleSheetSnap({
+        detents: current.detents,
+        current: ctx.snapSize.value ?? state.originSize,
+        growVelocity: state.growVelocity,
+        viewport: current.viewport,
+        isDismissable: ctx.isDismissable.value !== false,
+      });
+      if (settled.dismiss) {
+        close?.();
+        return;
+      }
+      ctx.snapSize.value = settled.size;
+      ctx.snapExpanded.value = settled.expanded;
+      ctx.snapFade.value = settled.fade;
+    }
+
+    function onPanelMove(event: PointerEvent) {
+      if (!panel || event.pointerId !== panel.pointerId || !ctx) return;
+      const current = geometry();
+      const point = current.axis === "x" ? event.clientX : event.clientY;
+      const delta = point - panel.originPoint;
+      if (!panel.active) {
+        if (Math.abs(delta) < SHEET_PANEL_DRAG_SLOP) return;
+        const grows = sheetGrowSign(panel.placement) * delta > 0;
+        const dialog = (event.target as Element | null)?.closest?.("[data-slot='sheet-dialog']");
+        const body = dialog?.querySelector("[data-slot='sheet-body']") as HTMLElement | null;
+        if (
+          body &&
+          sheetBodyConsumesSwipe({
+            axis: current.axis,
+            expanded: ctx.snapExpanded.value === true,
+            grows,
+            scrollTop: body.scrollTop,
+            scrollHeight: body.scrollHeight,
+            clientSize: current.axis === "x" ? body.clientWidth : body.clientHeight,
+          })
+        ) {
+          panel = null;
+          detachPanelListeners();
+          return;
+        }
+        panel.active = true;
+        ctx.snapDragging.value = true;
+        // A drag that began on a button must not also fire its press.
+        // The event target may be a text node inside that control.
+        const source =
+          panel.source instanceof HTMLElement
+            ? panel.source
+            : panel.source instanceof Node
+              ? panel.source.parentElement
+              : null;
+        if (source instanceof HTMLElement) {
+          if (source.hasPointerCapture?.(panel.pointerId)) {
+            try {
+              source.releasePointerCapture(panel.pointerId);
+            } catch {
+              // Capture may already be gone.
+            }
+          }
+          source.dispatchEvent(
+            new PointerEvent("pointercancel", {
+              bubbles: false,
+              cancelable: true,
+              pointerId: panel.pointerId,
+            }),
+          );
+        }
+      }
+      if (event.cancelable) event.preventDefault();
+      const elapsed = event.timeStamp - panel.lastTime;
+      const sign = sheetGrowSign(panel.placement);
+      if (elapsed > 0) panel.growVelocity = (sign * (point - panel.lastPoint)) / elapsed;
+      panel.lastPoint = point;
+      panel.lastTime = event.timeStamp;
+      const size = clampSheetSize(panel.originSize + sign * (point - panel.originPoint), current.viewport);
+      ctx.snapSize.value = size;
+      ctx.snapExpanded.value = current.viewport > 0 && size >= current.viewport - 0.5;
+      ctx.snapFade.value = sheetBackdropFade(size, current.detents, current.viewport);
+    }
+
+    function onPanelUp(event: PointerEvent) {
+      endPanel(event, false);
+    }
+
+    function onPanelCancel(event: PointerEvent) {
+      endPanel(event, true);
+    }
+
+    function onPanelDown(event: PointerEvent) {
+      // Official body movement is the scrollport's touch gesture. A mouse drag
+      // on the body selects text; only the handle drags with a mouse.
+      if (event.pointerType === "mouse") return;
+      if (event.button !== 0 || panel || typeof window === "undefined") return;
+      const target = event.target as Element | null;
+      if (!target || typeof target.closest !== "function") return;
+      const dialog = event.currentTarget as HTMLElement;
+      if (target.closest("[data-slot='sheet-dialog']") !== dialog) return;
+      if (target.closest("[data-sheet-handle]")) return;
+      const current = geometry();
+      if (current.detents.length === 0) return;
+      const point = current.axis === "x" ? event.clientX : event.clientY;
+      panel = {
+        pointerId: event.pointerId,
+        originPoint: point,
+        originSize: ctx?.snapSize.value ?? current.detents[0] ?? 0,
+        lastPoint: point,
+        lastTime: event.timeStamp,
+        growVelocity: 0,
+        placement: current.placement,
+        active: false,
+        source: event.target,
+      };
+      window.addEventListener("pointermove", onPanelMove);
+      window.addEventListener("pointerup", onPanelUp);
+      window.addEventListener("pointercancel", onPanelCancel);
+    }
+
+    let wheelTimer: ReturnType<typeof setTimeout> | null = null;
+
+    function wheelPixels(event: WheelEvent, viewport: number) {
+      if (event.deltaMode === 1) return event.deltaY * 16;
+      if (event.deltaMode === 2) return event.deltaY * viewport;
+      return event.deltaY;
+    }
+
+    function finishWheel() {
+      wheelTimer = null;
+      if (!ctx) return;
+      const current = geometry();
+      ctx.snapDragging.value = false;
+      if (current.detents.length === 0) return;
+      const settled = settleSheetSnap({
+        detents: current.detents,
+        current: ctx.snapSize.value ?? current.detents[0],
+        growVelocity: 0,
+        viewport: current.viewport,
+        isDismissable: ctx.isDismissable.value !== false,
+      });
+      if (settled.dismiss) {
+        close?.();
+        return;
+      }
+      ctx.snapSize.value = settled.size;
+      ctx.snapExpanded.value = settled.expanded;
+      ctx.snapFade.value = settled.fade;
+    }
+
+    function onPanelWheel(event: WheelEvent) {
+      if (panel?.active || !ctx) return;
+      const current = geometry();
+      if (current.axis !== "y" || current.detents.length === 0) return;
+      const dialog = dialogRef.value;
+      const target = event.target as Element | null;
+      if (!dialog || !target || typeof target.closest !== "function") return;
+      if (target.closest("[data-slot='sheet-dialog']") !== dialog) return;
+      const pixels = wheelPixels(event, current.viewport);
+      if (!pixels) return;
+      const grows = (current.placement === "bottom" ? pixels : -pixels) > 0;
+      const body = dialog.querySelector("[data-slot='sheet-body']") as HTMLElement | null;
+      if (
+        body &&
+        sheetBodyConsumesSwipe({
+          axis: "y",
+          expanded: ctx.snapExpanded.value === true,
+          grows,
+          scrollTop: body.scrollTop,
+          scrollHeight: body.scrollHeight,
+          clientSize: body.clientHeight,
+        })
+      ) {
+        return;
+      }
+      if (event.cancelable) event.preventDefault();
+      const signed = current.placement === "bottom" ? pixels : -pixels;
+      const origin = ctx.snapSize.value ?? current.detents[0];
+      const size = clampSheetSize(origin + signed, current.viewport);
+      ctx.snapDragging.value = true;
+      ctx.snapSize.value = size;
+      ctx.snapExpanded.value = current.viewport > 0 && size >= current.viewport - 0.5;
+      ctx.snapFade.value = sheetBackdropFade(size, current.detents, current.viewport);
+      if (wheelTimer) clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(finishWheel, 120);
+    }
+
+    watch(
+      dialogRef,
+      (el, prev) => {
+        prev?.removeEventListener("wheel", onPanelWheel);
+        el?.addEventListener("wheel", onPanelWheel, { passive: false });
+      },
+      { immediate: true },
+    );
+
+    onBeforeUnmount(() => {
+      const active = panel?.active === true;
+      panel = null;
+      detachPanelListeners();
+      if (wheelTimer) clearTimeout(wheelTimer);
+      wheelTimer = null;
+      dialogRef.value?.removeEventListener("wheel", onPanelWheel);
+      if (active && ctx) ctx.snapDragging.value = false;
+    });
+
     return () => {
       const placement = ctx?.placement.value ?? "bottom";
       const geometry = sheetSnapGeometry(placement, !!ctx?.isDetached.value, ctx?.snapPoints.value);
       // React Aria's sheet dialog is always height/width 100% of the content box.
       // Overscroll padding sits outside that box. Snap sheets also flex-fill the
       // detent so the opaque surface has no gap under the snap height.
+      const revealed = geometry.detents.length > 0 && ctx?.snapExpanded.value === true;
       const fill: Record<string, string> =
         geometry.detents.length > 0
-          ? { height: "100%", width: "100%", flex: "1 1 auto", minHeight: "0", minWidth: "0" }
+          ? {
+              height: "100%",
+              width: "100%",
+              flex: "1 1 auto",
+              minHeight: "0",
+              minWidth: "0",
+              // While a snap sheet is only partly revealed, the browser must not
+              // treat the touch as a pan. The swipe belongs to the detent settle.
+              ...(revealed ? {} : { touchAction: "none" }),
+            }
           : { height: "100%", width: "100%", maxHeight: "100%", flex: "1 1 auto", minHeight: "0", minWidth: "0" };
+      const userPointerDown = attrs.onPointerdown as ((event: PointerEvent) => void) | undefined;
       return h(
         "div",
         {
@@ -459,6 +719,10 @@ export const SheetDialog = defineComponent({
           "aria-labelledby": (attrs["aria-labelledby"] as string | undefined) ?? ctx?.headingId,
           "aria-label": attrs["aria-label"],
           "aria-describedby": attrs["aria-describedby"],
+          onPointerdown: (event: PointerEvent) => {
+            if (typeof userPointerDown === "function") userPointerDown(event);
+            if (!event.defaultPrevented) onPanelDown(event);
+          },
         },
         slots.default?.({ close: () => close?.() }) ?? slots.default?.(),
       );
@@ -512,6 +776,7 @@ export const SheetHandle = defineComponent({
     const attrs = useAttrs();
     const ctx = useSheetContext();
     const close = useOverlayClose();
+    const handleDragging = ref(false);
     let drag: {
       pointerId: number;
       startY: number;
@@ -533,6 +798,7 @@ export const SheetHandle = defineComponent({
       const handle = event.currentTarget as HTMLElement | null;
       if (handle?.hasPointerCapture?.(event.pointerId)) handle.releasePointerCapture(event.pointerId);
       drag = null;
+      handleDragging.value = false;
       if (ctx) ctx.snapDragging.value = false;
     }
 
@@ -553,6 +819,7 @@ export const SheetHandle = defineComponent({
         hasSnaps,
         placement: current.placement,
       };
+      handleDragging.value = true;
       if (ctx) ctx.snapDragging.value = true;
       (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
       if (hasSnaps) event.preventDefault();
@@ -611,6 +878,7 @@ export const SheetHandle = defineComponent({
 
     onBeforeUnmount(() => {
       drag = null;
+      handleDragging.value = false;
       if (ctx) ctx.snapDragging.value = false;
     });
 
@@ -622,7 +890,7 @@ export const SheetHandle = defineComponent({
           class: ctx?.slots.value.handle({ class: normalizeClass(attrs.class) }),
           "data-slot": "sheet-handle",
           "data-sheet-handle": "",
-          "data-dragging": ctx?.snapDragging.value ? "" : undefined,
+          "data-dragging": handleDragging.value ? "" : undefined,
           "aria-hidden": "true",
           onPointerdown: onPointerDown,
           onPointermove: onPointerMove,

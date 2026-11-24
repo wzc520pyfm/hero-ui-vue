@@ -392,7 +392,7 @@ describe("Sheet snap drag", () => {
     expect(contentEl().style.height).toBe("800px");
     expect(usedBox(dialogEl())).toBe(800);
     expect(usedBox(dialogEl())).toBeGreaterThanOrEqual(usedBox(contentEl()));
-    expect(contentEl().hasAttribute("data-expanded")).toBe(true);
+    expect(contentEl().getAttribute("data-expanded")).toBe("true");
     expect(Number(backdropEl().style.opacity)).toBe(1);
     wrapper.unmount();
   });
@@ -546,5 +546,133 @@ describe("Sheet snap drag", () => {
     await nextTick();
     dispatchPointer(handleEl(), "pointerdown", 80, 400, 0);
     expect(() => wrapper.unmount()).not.toThrow();
+  });
+});
+
+const SCROLLABLE_PARAGRAPH =
+  "Paragraph 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Donec nec vestibulum libero.";
+
+/** Official rule: the body scrolls only after the sheet is fully revealed. */
+function installSheetScrollCss() {
+  const style = document.createElement("style");
+  style.setAttribute("data-sheet-scroll-test", "");
+  style.textContent = `
+    .sheet__body { min-height: 0; flex: auto; overflow-x: hidden; overflow-y: hidden; }
+    .sheet__content[data-expanded] .sheet__body { overflow-y: auto; }
+    .sheet__dialog { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .sheet__content { overflow: clip; box-sizing: content-box; }
+  `;
+  document.head.appendChild(style);
+  return () => style.remove();
+}
+
+describe("Sheet scrollable body", () => {
+  let removeCss: (() => void) | undefined;
+
+  beforeEach(() => {
+    removeCss = installSheetScrollCss();
+  });
+
+  afterEach(() => {
+    removeCss?.();
+    document.body.innerHTML = "";
+  });
+
+  function mountScrollable(options?: { snapPoints?: Array<number | string> }) {
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Sheet,
+            {
+              isOpen: true,
+              snapPoints: options?.snapPoints,
+            },
+            () => [
+              h(Sheet.Backdrop, () =>
+                h(Sheet.Content, { class: "mx-auto max-h-[95vh] max-w-[420px]" }, () =>
+                  h(Sheet.Dialog, () => [
+                    h(Sheet.Handle),
+                    h(Sheet.CloseTrigger),
+                    h(Sheet.Header, () => h(Sheet.Heading, () => "Terms & Conditions")),
+                    h(Sheet.Body, () =>
+                      Array.from({ length: 20 }, (_, index) =>
+                        h(
+                          "p",
+                          { key: index, class: "mb-3 text-sm text-muted" },
+                          index === 0
+                            ? SCROLLABLE_PARAGRAPH
+                            : SCROLLABLE_PARAGRAPH.replace("Paragraph 1", `Paragraph ${index + 1}`),
+                        ),
+                      ),
+                    ),
+                    h(Sheet.Footer, () => [
+                      h(Sheet.Close, () => h(Button, { variant: "secondary" }, () => "Decline")),
+                      h(Sheet.Close, () => h(Button, { variant: "secondary" }, () => "Accept")),
+                    ]),
+                  ]),
+                ),
+              ),
+            ],
+          );
+      },
+    });
+    return mount(Host, { attachTo: document.body });
+  }
+
+  it("reveals a sheet without snap points so the body can scroll", async () => {
+    const wrapper = mountScrollable();
+    await nextTick();
+    const content = contentEl();
+    const body = query("sheet-body") as HTMLElement;
+    const dialog = dialogEl();
+    const overlay = query("sheet-overlay") as HTMLElement;
+
+    expect(content.hasAttribute("data-snap-points")).toBe(false);
+    expect(content.getAttribute("data-expanded")).toBe("true");
+    expect(content.className).toContain("max-h-[95vh]");
+    expect(content.className).toContain("max-w-[420px]");
+    expect(content.style.height).toBe("");
+    expect(content.style.display).toBe("flex");
+    expect(content.style.flexDirection).toBe("column");
+    expect(content.style.minHeight).toBe("0");
+    expect(dialog.style.height).toBe("100%");
+    expect(dialog.style.width).toBe("100%");
+    expect(dialog.style.maxHeight).toBe("100%");
+    expect(dialog.style.flex).toBe("1 1 auto");
+    expect(dialog.style.minHeight).toBe("0");
+    expect(overlay.style.position).toBe("fixed");
+    expect(overlay.style.top).toBe("0px");
+    expect(overlay.style.right).toBe("0px");
+    expect(overlay.style.bottom).toBe("0px");
+    expect(overlay.style.left).toBe("0px");
+    expect(overlay.style.display).toBe("flex");
+    expect(overlay.style.alignItems).toBe("center");
+    expect(overlay.style.justifyContent).toBe("flex-end");
+    expect(document.querySelectorAll("[data-slot='sheet-body'] p")).toHaveLength(20);
+
+    // Official CSS keeps the body overflow:hidden until data-expanded.
+    // happy-dom does not lay out scrollports, so the expanded selector and
+    // computed overflow are what fail when the body cannot scroll.
+    const scrollport = document.querySelector(
+      ".sheet__content[data-expanded] .sheet__body",
+    ) as HTMLElement | null;
+    expect(scrollport).toBe(body);
+    expect(getComputedStyle(body).overflowY).toBe("auto");
+    wrapper.unmount();
+  });
+
+  it("keeps the body from scrolling at a partial snap", async () => {
+    const wrapper = mountScrollable({ snapPoints: ["148px", "355px"] });
+    await nextTick();
+    const content = contentEl();
+    const body = query("sheet-body") as HTMLElement;
+    expect(content.style.height).toBe("148px");
+    expect(content.hasAttribute("data-expanded")).toBe(false);
+    expect(document.querySelector(".sheet__content[data-expanded] .sheet__body")).toBeNull();
+    expect(getComputedStyle(body).overflowY).toBe("hidden");
+    expect(dialogEl().style.height).toBe("100%");
+    expect(dialogEl().style.flex).toBe("1 1 auto");
+    wrapper.unmount();
   });
 });

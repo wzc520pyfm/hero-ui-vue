@@ -15,8 +15,8 @@ import { Button, Sheet } from "@hero-ui-vue/vue";
           </Sheet.Header>
           <Sheet.Body>
             <p class="text-sm text-muted">
-              Official React Aria fade-from-a-detent physics is simplified in this port; the public
-              <code>snapPoints</code> API and backdrop variants remain.
+              The backdrop stays clear through 120px and 50%, then fades in as the sheet expands
+              to full height. A trailing <code>1</code> is the implicit full sheet and is dropped.
             </p>
           </Sheet.Body>
         </Sheet.Dialog>

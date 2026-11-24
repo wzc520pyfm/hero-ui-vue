@@ -33,13 +33,21 @@ import {
   normalizeSnapPoints,
   requireSheetContext,
   sheetContextKey,
-  snapToCss,
   useSheetContext,
   type SheetBackdropVariant,
   type SheetPlacement,
   type SheetSnapPoint,
   type SheetStyleContext,
 } from "./context";
+import {
+  clampSheetSize,
+  prefersReducedSheetMotion,
+  settleSheetSnap,
+  sheetBackdropFade,
+  sheetGrowSign,
+  sheetSnapGeometry,
+  snapSizeToCss,
+} from "./sheet-snap";
 
 let uid = 0;
 function nextId(prefix: string) {
@@ -93,6 +101,10 @@ function createSheetContext(options: {
     isNested,
     hasDescendants,
     snapPoints,
+    snapSize: ref<number | null>(null),
+    snapExpanded: ref(false),
+    snapDragging: ref(false),
+    snapFade: ref(0),
     headingId: nextId("hero-sheet-title"),
     registerDescendant: (open) => {
       openCount += open ? 1 : -1;
@@ -135,6 +147,16 @@ export const SheetRoot = defineComponent({
       onChange: (value) => emitOpen(emit, value),
     });
     provideOverlayRoot(controller);
+    watch(
+      () =>
+        `${controller.isOpen.value}|${(normalizeSnapPoints(props.snapPoints) ?? []).join("|")}`,
+      () => {
+        ctx.snapSize.value = null;
+        ctx.snapExpanded.value = false;
+        ctx.snapDragging.value = false;
+        ctx.snapFade.value = 0;
+      },
+    );
     if (parent) {
       watch(
         () => controller.isOpen.value,
@@ -271,10 +293,35 @@ export const SheetBackdrop = defineComponent({
         exiting: phase.value === "exiting",
       });
       const slotsMap = ctx?.slots.value;
+      const placement = ctx?.placement.value ?? "bottom";
+      const hasSnaps = !!ctx?.snapPoints.value?.length;
+      const backdropStyle: Record<string, string> = {};
+      const overlayStyle: Record<string, string> = {};
+      if (hasSnaps) {
+        const horizontal = placement === "left" || placement === "right";
+        // The snap sheet has to anchor to the viewport edge. A static overlay
+        // grows downward past the fold, so a taller detent never becomes visible.
+        overlayStyle.position = "fixed";
+        overlayStyle.inset = "0";
+        overlayStyle.display = "flex";
+        overlayStyle.flexDirection = horizontal ? "row" : "column";
+        overlayStyle.justifyContent =
+          placement === "top" || placement === "left" ? "flex-start" : "flex-end";
+        const fade = ctx?.snapFade.value ?? 0;
+        backdropStyle.position = "absolute";
+        backdropStyle.inset = "0";
+        backdropStyle.opacity = String(fade);
+        if (props.variant === "opaque") backdropStyle.backgroundColor = "var(--backdrop)";
+        else if (props.variant === "blur") {
+          backdropStyle.backgroundColor = "color-mix(in oklab, var(--background) 1%, transparent)";
+          backdropStyle.backdropFilter = "blur(4px)";
+        }
+      }
       const backdrop = h("div", {
         class: slotsMap?.backdrop(),
         "data-slot": "sheet-backdrop",
         ...presence,
+        style: backdropStyle,
         onClick: (event: MouseEvent) => {
           event.stopPropagation();
           if (ctx?.isDismissable.value !== false && event.target === event.currentTarget) {
@@ -288,6 +335,7 @@ export const SheetBackdrop = defineComponent({
           ...omitClass(attrs as Record<string, unknown>),
           ref: overlayRef,
           class: slotsMap?.overlay({ class: normalizeClass(attrs.class) }),
+          style: overlayStyle,
           "data-slot": "sheet-overlay",
           "data-closed": controller.isOpen.value ? undefined : "",
           "aria-hidden": controller.isOpen.value ? undefined : "true",
@@ -307,9 +355,23 @@ export const SheetContent = defineComponent({
     const attrs = useAttrs();
     const ctx = useSheetContext();
     return () => {
-      const first = ctx?.snapPoints.value?.[0];
+      const placement = ctx?.placement.value ?? "bottom";
+      const geometry = sheetSnapGeometry(placement, !!ctx?.isDetached.value, ctx?.snapPoints.value);
       const style: Record<string, string> = {};
-      if (first != null) style.height = snapToCss(first);
+      if (geometry.detents.length > 0) {
+        const size = ctx?.snapSize.value ?? geometry.detents[0];
+        const property = geometry.axis === "x" ? "width" : "height";
+        style[property] = snapSizeToCss(size);
+        style.flexShrink = "0";
+        style.display = "flex";
+        style.flexDirection = geometry.axis === "x" ? "row" : "column";
+        style.minHeight = "0";
+        style.minWidth = "0";
+        if (geometry.axis === "x") style.height = "100%";
+        if (!ctx?.snapDragging.value && !prefersReducedSheetMotion()) {
+          style.transition = `${property} 500ms cubic-bezier(0.32, 0.72, 0, 1)`;
+        }
+      }
       return h(
         "div",
         {
@@ -319,6 +381,7 @@ export const SheetContent = defineComponent({
           "data-placement": ctx?.placement.value,
           "data-detached": ctx?.isDetached.value ? "" : undefined,
           "data-snap-points": ctx?.snapPoints.value?.length ? "" : undefined,
+          "data-expanded": ctx?.snapExpanded.value ? "" : undefined,
           "data-has-descendants": ctx?.hasDescendants.value ? "" : undefined,
           style: { ...style, ...(attrs.style as object | undefined) },
         },
@@ -341,13 +404,21 @@ export const SheetDialog = defineComponent({
     const dialogRef = useOverlayDialogRef();
     const surface = computed<SurfaceContext>(() => ({ variant: "default" }));
     provide(surfaceContextKey, surface);
-    return () =>
-      h(
+    return () => {
+      const placement = ctx?.placement.value ?? "bottom";
+      const geometry = sheetSnapGeometry(placement, !!ctx?.isDetached.value, ctx?.snapPoints.value);
+      // The opaque surface is the dialog. The content box only reserves the snap size.
+      const fill: Record<string, string> =
+        geometry.detents.length > 0
+          ? { height: "100%", width: "100%", flex: "1 1 auto", minHeight: "0", minWidth: "0" }
+          : {};
+      return h(
         "div",
         {
           ...omitClass(attrs as Record<string, unknown>),
           ref: dialogRef,
           class: ctx?.slots.value.dialog({ class: normalizeClass(attrs.class) }),
+          style: { ...fill, ...(attrs.style as object | undefined) },
           "data-slot": "sheet-dialog",
           "data-placement": ctx?.placement.value,
           "data-detached": ctx?.isDetached.value ? "" : undefined,
@@ -360,6 +431,7 @@ export const SheetDialog = defineComponent({
         },
         slots.default?.({ close: () => close?.() }) ?? slots.default?.(),
       );
+    };
   },
 });
 
@@ -409,23 +481,108 @@ export const SheetHandle = defineComponent({
     const attrs = useAttrs();
     const ctx = useSheetContext();
     const close = useOverlayClose();
-    let start = 0;
-    let dragging = false;
-    function onPointerDown(event: PointerEvent) {
-      if (ctx?.isDismissable.value === false || event.button !== 0) return;
-      dragging = true;
-      start = event.clientY;
-      (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    }
-    function onPointerUp(event: PointerEvent) {
-      if (!dragging) return;
-      dragging = false;
-      const delta = event.clientY - start;
+    let drag: {
+      pointerId: number;
+      startY: number;
+      originPoint: number;
+      originSize: number;
+      lastPoint: number;
+      lastTime: number;
+      growVelocity: number;
+      hasSnaps: boolean;
+      placement: SheetPlacement;
+    } | null = null;
+
+    function geometry() {
       const placement = ctx?.placement.value ?? "bottom";
-      const dismiss =
-        (placement === "bottom" && delta > 48) || (placement === "top" && delta < -48);
-      if (dismiss) close?.();
+      return sheetSnapGeometry(placement, !!ctx?.isDetached.value, ctx?.snapPoints.value);
     }
+
+    function clearDrag(event: PointerEvent) {
+      const handle = event.currentTarget as HTMLElement | null;
+      if (handle?.hasPointerCapture?.(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+      drag = null;
+      if (ctx) ctx.snapDragging.value = false;
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      if (event.button !== 0 || drag) return;
+      const current = geometry();
+      const hasSnaps = current.detents.length > 0;
+      if (!hasSnaps && ctx?.isDismissable.value === false) return;
+      const point = current.axis === "x" ? event.clientX : event.clientY;
+      drag = {
+        pointerId: event.pointerId,
+        startY: event.clientY,
+        originPoint: point,
+        originSize: ctx?.snapSize.value ?? current.detents[0] ?? 0,
+        lastPoint: point,
+        lastTime: event.timeStamp,
+        growVelocity: 0,
+        hasSnaps,
+        placement: current.placement,
+      };
+      if (ctx) ctx.snapDragging.value = true;
+      (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+      if (hasSnaps) event.preventDefault();
+    }
+
+    function onPointerMove(event: PointerEvent) {
+      if (!drag || event.pointerId !== drag.pointerId || !drag.hasSnaps || !ctx) return;
+      const current = geometry();
+      const point = current.axis === "x" ? event.clientX : event.clientY;
+      const elapsed = event.timeStamp - drag.lastTime;
+      const sign = sheetGrowSign(drag.placement);
+      if (elapsed > 0) drag.growVelocity = (sign * (point - drag.lastPoint)) / elapsed;
+      drag.lastPoint = point;
+      drag.lastTime = event.timeStamp;
+      const size = clampSheetSize(drag.originSize + sign * (point - drag.originPoint), current.viewport);
+      ctx.snapSize.value = size;
+      ctx.snapExpanded.value = current.viewport > 0 && size >= current.viewport - 0.5;
+      ctx.snapFade.value = sheetBackdropFade(size, current.detents, current.viewport);
+    }
+
+    function finishDrag(event: PointerEvent, cancelled: boolean) {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const state = drag;
+      clearDrag(event);
+      if (!state.hasSnaps) {
+        if (cancelled || ctx?.isDismissable.value === false) return;
+        const delta = event.clientY - state.startY;
+        const dismiss =
+          (state.placement === "bottom" && delta > 48) || (state.placement === "top" && delta < -48);
+        if (dismiss) close?.();
+        return;
+      }
+      if (!ctx) return;
+      const current = geometry();
+      if (cancelled) {
+        ctx.snapSize.value = state.originSize;
+        ctx.snapExpanded.value = current.viewport > 0 && state.originSize >= current.viewport - 0.5;
+        ctx.snapFade.value = sheetBackdropFade(state.originSize, current.detents, current.viewport);
+        return;
+      }
+      const settled = settleSheetSnap({
+        detents: current.detents,
+        current: ctx.snapSize.value ?? state.originSize,
+        growVelocity: state.growVelocity,
+        viewport: current.viewport,
+        isDismissable: ctx.isDismissable.value !== false,
+      });
+      if (settled.dismiss) {
+        close?.();
+        return;
+      }
+      ctx.snapSize.value = settled.size;
+      ctx.snapExpanded.value = settled.expanded;
+      ctx.snapFade.value = settled.fade;
+    }
+
+    onBeforeUnmount(() => {
+      drag = null;
+      if (ctx) ctx.snapDragging.value = false;
+    });
+
     return () =>
       h(
         "div",
@@ -434,9 +591,13 @@ export const SheetHandle = defineComponent({
           class: ctx?.slots.value.handle({ class: normalizeClass(attrs.class) }),
           "data-slot": "sheet-handle",
           "data-sheet-handle": "",
+          "data-dragging": ctx?.snapDragging.value ? "" : undefined,
           "aria-hidden": "true",
           onPointerdown: onPointerDown,
-          onPointerup: onPointerUp,
+          onPointermove: onPointerMove,
+          onPointerup: (event: PointerEvent) => finishDrag(event, false),
+          onPointercancel: (event: PointerEvent) => finishDrag(event, true),
+          onLostpointercapture: (event: PointerEvent) => finishDrag(event, true),
         },
         slots.default?.() ??
           h("span", {

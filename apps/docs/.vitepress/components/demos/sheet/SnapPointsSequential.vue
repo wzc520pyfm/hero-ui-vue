@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button, Sheet } from "@hero-ui-vue/vue";
-const snapPoints = [0.3, 0.6, 1];
+const snapPoints = ["148px", "355px"];
 </script>
 <template>
   <Sheet :snap-points="snapPoints">
@@ -16,8 +16,8 @@ const snapPoints = [0.3, 0.6, 1];
           </Sheet.Header>
           <Sheet.Body>
             <p class="text-sm text-muted">
-              Fractions of the viewport (0.3, 0.6) with a trailing full-height sentinel. The Vue
-              port uses the first snap as the initial CSS height.
+              A swipe can move across 148px and 355px. Full height is the end of the gesture, so
+              it is not listed as its own snap point.
             </p>
           </Sheet.Body>
         </Sheet.Dialog>

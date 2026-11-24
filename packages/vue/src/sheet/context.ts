@@ -14,6 +14,12 @@ export type SheetStyleContext = {
   isNested: Ref<boolean>;
   hasDescendants: Ref<boolean>;
   snapPoints: Ref<SheetSnapPoint[] | undefined>;
+  /** Visible snap size in px. Null uses the first detent. */
+  snapSize: Ref<number | null>;
+  snapExpanded: Ref<boolean>;
+  snapDragging: Ref<boolean>;
+  /** 0 through the partial detents, then up to 1 at the implicit full sheet. */
+  snapFade: Ref<number>;
   headingId: string;
   registerDescendant: (open: boolean) => void;
 };

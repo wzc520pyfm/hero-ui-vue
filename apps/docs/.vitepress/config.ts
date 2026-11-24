@@ -1,6 +1,7 @@
 import { defineConfig, type DefaultTheme } from "vitepress";
 import { appearanceBootScript } from "./theme/chrome/boot-script";
 import { docsDarkTheme, docsLightTheme } from "./theme/chrome/docs-shiki-theme";
+import { tableScrollPlugin } from "./markdown/table-scroll";
 import { tocMarkerPlugin } from "./markdown/toc-marker";
 
 const enSidebar: DefaultTheme.Sidebar = [
@@ -380,6 +381,7 @@ export default defineConfig({
     theme: { light: docsLightTheme, dark: docsDarkTheme },
     config(md) {
       tocMarkerPlugin(md);
+      tableScrollPlugin(md);
     },
   },
   ignoreDeadLinks: true,

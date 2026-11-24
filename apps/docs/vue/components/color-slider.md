@@ -168,6 +168,7 @@ The ColorSlider component implements the ARIA slider pattern and provides:
 - Support for disabled states
 - HTML form integration via hidden input elements
 - Internationalization support with locale-aware value formatting
+- Horizontal fill, thumb, pointer, and Left/Right keys follow the `I18nProvider` locale direction, the same way React Aria does. `dir` on the document alone does not flip the slider
 
 For more information, see the [React Aria ColorSlider documentation](https://react-spectrum.adobe.com/react-aria/ColorSlider.html).
 
@@ -192,6 +193,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `isDisabled` | `is-disabled` |
 | `ColorSlider.Output` | defaults to the formatted channel value |
 | `name` | `name` — renders a hidden form input whose value is the current channel number, matching official form integration |
+| locale direction | `I18nProvider` locale. Horizontal geometry flips for RTL locales; `document.dir` alone does not |
 | `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
 
 Works with already-shipped [Label](/vue/components/label). Inside [ColorPicker](/vue/components/color-picker), the slider inherits the shared color when no local value is passed.

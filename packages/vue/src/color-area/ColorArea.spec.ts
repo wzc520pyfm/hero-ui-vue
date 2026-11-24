@@ -2,6 +2,7 @@ import { mount } from "@vue/test-utils";
 import { defineComponent, h, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { parseColor, type Color } from "../color";
+import { I18nProvider } from "../i18n";
 import { ColorArea } from "./index";
 
 function pointer(el: Element, type: "pointerdown" | "pointermove" | "pointerup", x: number, y: number) {
@@ -81,6 +82,41 @@ describe("ColorArea", () => {
     pointer(root.element, "pointerup", 80, 20);
     await wrapper.vm.$nextTick();
     expect(ends.length).toBeGreaterThan(0);
+    wrapper.unmount();
+  });
+
+  it("mirrors the x axis for an RTL locale", async () => {
+    const current = ref(parseColor("hsb(0, 20%, 80%)"));
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "ar-EG" }, () =>
+              h(ColorArea, {
+                modelValue: current.value,
+                "onUpdate:modelValue": (value: Color) => {
+                  current.value = value;
+                },
+              }, () => h(ColorArea.Thumb)),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const root = wrapper.get('[data-slot="color-area"]');
+    expect(root.attributes("dir")).toBe("rtl");
+    const style = root.attributes("style") ?? "";
+    expect(style).toContain("to left");
+    const thumb = wrapper.get('[data-slot="color-area-thumb"]');
+    expect(thumb.attributes("style")).toContain("right:");
+    expect(thumb.attributes("style")).toContain("translate(50%, -50%)");
+    stubRect(root.element);
+    pointer(root.element, "pointerdown", 0, 50);
+    await wrapper.vm.$nextTick();
+    expect(current.value.getChannelValue("saturation")).toBeGreaterThan(20);
+    const painted = current.value.getChannelValue("saturation");
+    await root.trigger("keydown", { key: "ArrowRight" });
+    expect(current.value.getChannelValue("saturation")).toBeLessThan(painted);
     wrapper.unmount();
   });
 

@@ -31,8 +31,6 @@ const localeLabel = computed(() => (isZh.value ? "ZH" : "EN"));
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       </button>
       <AskAiButton />
-      <a class="docs-pill docs-pill--label" :href="altLocale.href" :aria-label="altLocale.label">{{ localeLabel }}</a>
-      <AppearancePill :is-zh="isZh" />
       <button class="docs-pill" type="button" aria-label="Menu" @click="$emit('toggle-sidebar')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>

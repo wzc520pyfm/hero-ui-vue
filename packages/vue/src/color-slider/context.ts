@@ -9,6 +9,7 @@ export type ColorSliderContext = {
   color: ComputedRef<Color>;
   channel: ComputedRef<ColorChannel>;
   orientation: ComputedRef<"horizontal" | "vertical">;
+  direction: ComputedRef<"ltr" | "rtl">;
   isDisabled: ComputedRef<boolean>;
   isDragging: ComputedRef<boolean>;
   percent: ComputedRef<number>;

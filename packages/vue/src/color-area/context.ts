@@ -9,6 +9,7 @@ export type ColorAreaContext = {
   color: ComputedRef<Color>;
   xChannel: ComputedRef<ColorChannel>;
   yChannel: ComputedRef<ColorChannel>;
+  direction: ComputedRef<"ltr" | "rtl">;
   isDisabled: ComputedRef<boolean>;
   isDragging: ComputedRef<boolean>;
   thumbPosition: ComputedRef<{ x: number; y: number }>;

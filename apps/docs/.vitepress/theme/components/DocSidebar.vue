@@ -4,6 +4,8 @@ import { useData, useRoute, withBase } from "vitepress";
 import HeroLogo from "./HeroLogo.vue";
 import VersionMenu from "./VersionMenu.vue";
 import FrameworkNote from "./FrameworkNote.vue";
+import AppearancePill from "./AppearancePill.vue";
+import GitHubLink from "./GitHubLink.vue";
 import { sidebarIcon, sidebarStatus } from "../chrome/sidebar-meta";
 import { chromeCopy } from "../chrome/chrome-copy";
 
@@ -13,6 +15,12 @@ const route = useRoute();
 const { lang } = useData();
 const isZh = computed(() => route.path.includes("/zh/") || lang.value.startsWith("zh"));
 const copy = computed(() => chromeCopy(isZh.value));
+const altLocale = computed(() => {
+  const bare = route.path.replace(/^\/docs(?=\/)/, "") || "/";
+  if (bare.startsWith("/zh/")) return { label: "EN", href: withBase(bare.replace(/^\/zh\//, "/")) };
+  return { label: "中文", href: withBase(`/zh${bare}`) };
+});
+const localeLabel = computed(() => (isZh.value ? "ZH" : "EN"));
 
 function normalize(p: string) {
   return p.replace(/\.html$/, "").replace(/\/$/, "/");
@@ -38,6 +46,9 @@ onMounted(() => {
 
 <template>
   <aside class="doc-sidebar" :class="{ open }">
+    <button class="docs-pill doc-sidebar__close" type="button" :aria-label="copy.closeMenu" @click="$emit('close')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
     <div class="doc-sidebar__brand">
       <a class="doc-sidebar__logo" :href="homeHref" aria-label="HeroUI home">
         <HeroLogo :height="22" />
@@ -85,6 +96,11 @@ onMounted(() => {
           </template>
         </div>
       </div>
+    </div>
+    <div class="doc-sidebar__footer">
+      <GitHubLink />
+      <a class="docs-pill docs-pill--label" :href="altLocale.href" :aria-label="altLocale.label">{{ localeLabel }}</a>
+      <AppearancePill :is-zh="isZh" />
     </div>
   </aside>
 </template>

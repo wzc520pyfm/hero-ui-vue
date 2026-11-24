@@ -172,6 +172,7 @@ ColorSlider 组件实现 ARIA slider 模式，提供：
 - 禁用状态支持
 - 通过隐藏 input 元素集成 HTML 表单
 - 支持 locale 感知值格式化的国际化
+- 水平方向的填充、滑块、指针和左右方向键跟随 `I18nProvider` 的 locale 方向，与 React Aria 一致。仅在文档上设置 `dir` 不会翻转滑块
 
 更多信息请参阅 [React Aria ColorSlider 文档](https://react-spectrum.adobe.com/react-aria/ColorSlider.html)。
 
@@ -189,6 +190,7 @@ ColorSlider 组件实现 ARIA slider 模式，提供：
 | `isDisabled` | `is-disabled` |
 | `ColorSlider.Output` | 默认展示格式化后的通道值 |
 | `name` | `name` — 渲染隐藏表单字段，值为当前通道数值，对应官方的表单集成 |
+| 阅读方向 | 跟随 `I18nProvider` 的 locale。RTL locale 会翻转水平方向的填充、滑块、指针和左右方向键；仅设置 `document.dir` 不会翻转 |
 | `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
 
 可与已提供的 [Label](/zh/vue/components/label) 组合。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。

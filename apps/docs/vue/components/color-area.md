@@ -137,5 +137,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `isDisabled` | `is-disabled` |
 | `showDots` | `show-dots` (default `false`) |
 | `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
+| locale direction | `I18nProvider` locale. The horizontal axis, thumb, pointer, and Left/Right keys flip for RTL locales; `document.dir` alone does not |
 
 When used inside [ColorPicker](/vue/components/color-picker) without a local value, the area reads and writes the shared color.

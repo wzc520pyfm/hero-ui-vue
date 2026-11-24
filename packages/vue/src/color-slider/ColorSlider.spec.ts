@@ -2,6 +2,8 @@ import { mount } from "@vue/test-utils";
 import { defineComponent, h, ref } from "vue";
 import { describe, expect, it, vi } from "vitest";
 import { parseColor, type Color } from "../color";
+import { getColorSliderTrackBackground } from "../color/gradients";
+import { I18nProvider } from "../i18n";
 import { Label } from "../label";
 import { ColorSlider, getValidColorSpace } from "./index";
 
@@ -138,6 +140,40 @@ describe("ColorSlider", () => {
     pointer(track.element, "pointerdown", 90, 10);
     await wrapper.vm.$nextTick();
     expect(current.value.getChannelValue("hue")).toBe(40);
+    wrapper.unmount();
+  });
+
+  it("follows the locale direction for the track, thumb, pointer, and arrow keys", async () => {
+    const current = ref(parseColor("hsl(180, 100%, 50%)"));
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "ar-EG" }, () =>
+              h(ColorSlider, { channel: "hue", colorSpace: "hsl", modelValue: current.value, "onUpdate:modelValue": (value: Color) => { current.value = value; } }, () => [
+                h(ColorSlider.Track, () => h(ColorSlider.Thumb)),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const root = wrapper.get('[data-slot="color-slider"]');
+    expect(root.attributes("dir")).toBe("rtl");
+    expect(root.attributes("data-direction")).toBe("rtl");
+    expect(getColorSliderTrackBackground(parseColor("hsl(180, 100%, 50%)"), "hue", "horizontal", "rtl")).toContain("to left");
+    const track = wrapper.get('[data-slot="color-slider-track"]');
+    expect(track.attributes("style")).toContain("to left");
+    const thumb = wrapper.get('[data-slot="color-slider-thumb"]');
+    expect(thumb.attributes("style")).toContain("right:");
+    expect(thumb.attributes("style")).toContain("translate(50%, -50%)");
+    stubRect(track.element, 100, 20);
+    pointer(track.element, "pointerdown", 0, 10);
+    await wrapper.vm.$nextTick();
+    const painted = current.value.getChannelValue("hue");
+    expect(painted).toBeGreaterThan(180);
+    await root.trigger("keydown", { key: "ArrowRight" });
+    expect(current.value.getChannelValue("hue")).toBeLessThan(painted);
     wrapper.unmount();
   });
 

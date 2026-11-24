@@ -18,15 +18,22 @@ describe("DocHeader mobile controls", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
   });
 
-  it("keeps locale, ask AI, and theme on the mobile bar when desktop actions are not shown", async () => {
+  it("keeps search and ask AI on the mobile bar, and leaves locale and theme for the drawer", () => {
     const wrapper = mount(DocHeader, { props: { lang: "en-US", variant: "mobile" } });
 
-    const locale = wrapper.get("a.docs-pill--label");
+    expect(wrapper.get("button[aria-label='Search']").exists()).toBe(true);
+    expect(wrapper.get("button[aria-label='Ask AI']").exists()).toBe(true);
+    expect(wrapper.get("button[aria-label='Menu']").exists()).toBe(true);
+    expect(wrapper.find("a.docs-pill--label").exists()).toBe(false);
+    expect(wrapper.find("[data-theme-toggle]").exists()).toBe(false);
+  });
+
+  it("keeps locale and theme on the desktop actions bar", async () => {
+    const wrapper = mount(DocHeader, { props: { lang: "en-US", variant: "actions" } });
+    const locale = wrapper.get("a[aria-label='中文']");
     expect(locale.text()).toBe("EN");
     expect(locale.attributes("href")).toBe("/docs/zh/vue/components/button");
     expect(locale.attributes("aria-label")).toBe("中文");
-    expect(wrapper.get("button[aria-label='Ask AI']").exists()).toBe(true);
-
     const theme = wrapper.get("[data-theme-toggle]");
     expect(theme.attributes("aria-label")).toContain("Light");
     await theme.trigger("click");

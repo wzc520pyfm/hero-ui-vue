@@ -20,6 +20,7 @@ export interface ChromeCopy {
   searchOpen: string;
   searchAsk: string;
   askAi: string;
+  closeMenu: string;
   askAiAbout: string;
   askDisclosure: string;
   copyPrompt: string;
@@ -83,6 +84,7 @@ const en: ChromeCopy = {
   searchOpen: "Open",
   searchAsk: "Ask AI",
   askAi: "Ask AI",
+  closeMenu: "Close",
   askAiAbout: "Ask AI about",
   askDisclosure:
     "This Vue docs site does not host the HeroUI docs agent. Copy a prompt, or open this page in ChatGPT or Claude.",
@@ -147,6 +149,7 @@ const zh: ChromeCopy = {
   searchOpen: "打开",
   searchAsk: "询问 AI",
   askAi: "询问 AI",
+  closeMenu: "关闭",
   askAiAbout: "询问 AI：",
   askDisclosure: "本 Vue 文档站不托管 HeroUI 文档助手。可以复制提示词，或在 ChatGPT / Claude 中打开本页。",
   copyPrompt: "复制提示词",

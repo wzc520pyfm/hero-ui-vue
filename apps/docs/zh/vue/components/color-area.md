@@ -134,6 +134,7 @@ ColorArea 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 | `isDisabled` | `is-disabled` |
 | `showDots` | `show-dots`（默认 `false`） |
 | `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
+| 阅读方向 | 跟随 `I18nProvider` 的 locale。RTL locale 会翻转水平轴、滑块、指针和左右方向键；仅设置 `document.dir` 不会翻转 |
 
 在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时，会读写共享颜色。
 

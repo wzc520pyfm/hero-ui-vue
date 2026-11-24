@@ -26,6 +26,7 @@ import {
   inferColorSpace,
   snapValueToStep,
 } from "../color/gradients";
+import { localeDirection, resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { colorAreaContextKey, useColorArea } from "./context";
 
@@ -94,14 +95,16 @@ export const ColorAreaRoot = defineComponent({
         y: 1 - (yValue - yRange.minValue) / (yRange.maxValue - yRange.minValue),
       };
     });
+    const direction = computed(() => localeDirection(resolveLocale()));
     const background = computed(() =>
-      getColorAreaBackground(resolved.value, xChannel.value, yChannel.value),
+      getColorAreaBackground(resolved.value, xChannel.value, yChannel.value, direction.value),
     );
 
     function applyFromPoint(clientX: number, clientY: number, el: HTMLElement) {
       if (props.isDisabled) return;
       const rect = el.getBoundingClientRect();
-      const x = rect.width === 0 ? 0 : (clientX - rect.left) / rect.width;
+      let x = rect.width === 0 ? 0 : (clientX - rect.left) / rect.width;
+      if (direction.value === "rtl") x = 1 - x;
       const y = rect.height === 0 ? 0 : (clientY - rect.top) / rect.height;
       const current = resolved.value;
       const xRange = current.getChannelRange(xChannel.value);
@@ -158,13 +161,14 @@ export const ColorAreaRoot = defineComponent({
       const yRange = current.getChannelRange(yChannel.value);
       const xStep = event.shiftKey ? xRange.pageSize : xRange.step;
       const yStep = event.shiftKey ? yRange.pageSize : yRange.step;
+      const rtl = direction.value === "rtl";
       let next: Color | null = null;
       switch (event.key) {
         case "ArrowLeft":
-          next = setChannel(current, xChannel.value, current.getChannelValue(xChannel.value) - xStep);
+          next = setChannel(current, xChannel.value, current.getChannelValue(xChannel.value) + (rtl ? xStep : -xStep));
           break;
         case "ArrowRight":
-          next = setChannel(current, xChannel.value, current.getChannelValue(xChannel.value) + xStep);
+          next = setChannel(current, xChannel.value, current.getChannelValue(xChannel.value) + (rtl ? -xStep : xStep));
           break;
         case "ArrowDown":
           next = setChannel(current, yChannel.value, current.getChannelValue(yChannel.value) - yStep);
@@ -197,6 +201,7 @@ export const ColorAreaRoot = defineComponent({
       color: resolved,
       xChannel,
       yChannel,
+      direction,
       isDisabled: computed(() => props.isDisabled),
       isDragging,
       thumbPosition,
@@ -231,6 +236,8 @@ export const ColorAreaRoot = defineComponent({
             position: "relative",
           },
           ...dataAttrs.value,
+          "data-direction": direction.value,
+          dir: direction.value,
           "aria-disabled": props.isDisabled || undefined,
           onPointerdown: onPointerDown,
           onPointermove: onPointerMove,
@@ -269,6 +276,7 @@ export const ColorAreaThumb = defineComponent({
     );
     return () => {
       const pos = area?.thumbPosition.value ?? { x: 0, y: 0 };
+      const rtl = area?.direction.value === "rtl";
       const color = area?.color.value;
       const xChannel = area?.xChannel.value;
       const yChannel = area?.yChannel.value;
@@ -282,9 +290,10 @@ export const ColorAreaThumb = defineComponent({
           style: {
             ...(attrs.style as CSSProperties | undefined),
             position: "absolute",
-            left: `${pos.x * 100}%`,
             top: `${pos.y * 100}%`,
-            transform: "translate(-50%, -50%)",
+            ...(rtl
+              ? { right: `${pos.x * 100}%`, transform: "translate(50%, -50%)" }
+              : { left: `${pos.x * 100}%`, transform: "translate(-50%, -50%)" }),
             touchAction: "none",
             forcedColorAdjust: "none",
             ["--color-area-thumb-color" as string]: color?.toString("css") ?? "transparent",

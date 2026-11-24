@@ -28,6 +28,7 @@ import {
   getColorSliderTrackBackground,
   snapValueToStep,
 } from "../color/gradients";
+import { localeDirection, resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { colorSliderContextKey, useColorSlider } from "./context";
 
@@ -138,8 +139,9 @@ export const ColorSliderRoot = defineComponent({
     });
     const displayColor = computed(() => getColorSliderDisplayColor(resolved.value, channel.value));
     const formattedValue = computed(() => resolved.value.formatChannelValue(channel.value));
+    const direction = computed(() => localeDirection(resolveLocale()));
     const trackBackground = computed(() =>
-      getColorSliderTrackBackground(resolved.value, channel.value, props.orientation),
+      getColorSliderTrackBackground(resolved.value, channel.value, props.orientation, direction.value),
     );
     const edgeColors = computed(() => {
       const { minValue, maxValue } = range.value;
@@ -159,6 +161,7 @@ export const ColorSliderRoot = defineComponent({
         ratio = rect.height === 0 ? 0 : 1 - (clientY - rect.top) / rect.height;
       } else {
         ratio = rect.width === 0 ? 0 : (clientX - rect.left) / rect.width;
+        if (direction.value === "rtl") ratio = 1 - ratio;
       }
       ratio = Math.min(1, Math.max(0, ratio));
       const { minValue, maxValue, step } = range.value;
@@ -197,14 +200,17 @@ export const ColorSliderRoot = defineComponent({
       const value = current.getChannelValue(channel.value);
       const delta = event.shiftKey ? pageSize : step;
       let nextValue: number | null = null;
-      const shrinking = props.orientation === "vertical";
+      const rtl = props.orientation !== "vertical" && direction.value === "rtl";
       switch (event.key) {
         case "ArrowLeft":
+          nextValue = value + (rtl ? delta : -delta);
+          break;
         case "ArrowDown":
-          nextValue = value - (event.key === "ArrowDown" && !shrinking ? delta : delta);
-          if (event.key === "ArrowDown" && shrinking) nextValue = value - delta;
+          nextValue = value - delta;
           break;
         case "ArrowRight":
+          nextValue = value + (rtl ? -delta : delta);
+          break;
         case "ArrowUp":
           nextValue = value + delta;
           break;
@@ -235,6 +241,7 @@ export const ColorSliderRoot = defineComponent({
       color: resolved,
       channel,
       orientation: computed(() => props.orientation),
+      direction,
       isDisabled: computed(() => props.isDisabled),
       isDragging,
       percent,
@@ -273,6 +280,8 @@ export const ColorSliderRoot = defineComponent({
           class: className.value,
           ...dataAttrs.value,
           "data-orientation": props.orientation,
+          "data-direction": direction.value,
+          dir: direction.value,
           "aria-disabled": props.isDisabled || undefined,
           "aria-orientation": props.orientation,
           onKeydown: onKeyDown,
@@ -350,8 +359,9 @@ export const ColorSliderTrack = defineComponent({
           "data-slot": "color-slider-track",
           style: {
             ...(attrs.style as CSSProperties | undefined),
+            ["--color-slider-gradient" as string]: slider?.trackBackground.value,
             background: slider
-              ? `${slider.trackBackground.value}, repeating-conic-gradient(#efefef 0% 25%, #f7f7f7 0% 50%) 50% / 16px 16px`
+              ? "var(--color-slider-gradient), repeating-conic-gradient(#efefef 0% 25%, #f7f7f7 0% 50%) 50% / 16px 16px"
               : undefined,
             ["--track-start-color" as string]: slider?.edgeColors.value.start,
             ["--track-end-color" as string]: slider?.edgeColors.value.end,
@@ -396,10 +406,13 @@ export const ColorSliderThumb = defineComponent({
     return () => {
       const orientation = slider?.orientation.value ?? "horizontal";
       const percent = slider?.percent.value ?? 0;
+      const rtl = orientation !== "vertical" && slider?.direction.value === "rtl";
       const position: CSSProperties =
         orientation === "vertical"
           ? { bottom: `${percent * 100}%`, left: "50%", transform: "translate(-50%, 50%)" }
-          : { left: `${percent * 100}%`, top: "50%", transform: "translate(-50%, -50%)" };
+          : rtl
+            ? { right: `${percent * 100}%`, top: "50%", transform: "translate(50%, -50%)" }
+            : { left: `${percent * 100}%`, top: "50%", transform: "translate(-50%, -50%)" };
       return h(
         BehaviorElement,
         {

@@ -14,6 +14,7 @@ const DefaultSlider = defineComponent({
     formatOptions: { type: Object, default: undefined },
     locale: { type: String, default: undefined },
     isDisabled: { type: Boolean, default: undefined },
+    orientation: { type: String, default: "horizontal" },
   },
   emits: ["update:modelValue", "change", "changeEnd"],
   setup(props, { emit }) {
@@ -29,6 +30,7 @@ const DefaultSlider = defineComponent({
           formatOptions: props.formatOptions,
           locale: props.locale,
           isDisabled: props.isDisabled,
+          orientation: props.orientation,
           "onUpdate:modelValue": (value: number | number[]) => emit("update:modelValue", value),
           onChange: (value: number | number[]) => emit("change", value),
           onChangeEnd: (value: number | number[]) => emit("changeEnd", value),
@@ -149,5 +151,54 @@ describe("Slider", () => {
     expect(marks).toHaveLength(3);
     expect(marks[1]!.attributes("data-filled")).toBe("true");
     expect(marks[1]!.text()).toBe("50");
+  });
+});
+
+describe("Slider layout regression", () => {
+  it("centers the thumb with a translate transform (horizontal)", () => {
+    const wrapper = mount(DefaultSlider, { props: { modelValue: 40 } });
+    const thumb = wrapper.get('[data-slot="slider-thumb"]');
+    expect(thumb.attributes("style")).toContain("translate(-50%, -50%)");
+  });
+
+  it("positions the vertical thumb with bottom + translate(-50%, 50%)", () => {
+    for (const value of [0, 50, 100]) {
+      const wrapper = mount(DefaultSlider, { props: { modelValue: value, orientation: "vertical" } });
+      const thumb = wrapper.get('[data-slot="slider-thumb"]');
+      const style = thumb.attributes("style") ?? "";
+      expect(style).toContain(`bottom: ${value}%`);
+      expect(style).toContain("transform: translate(-50%, 50%)");
+      wrapper.unmount();
+    }
+  });
+
+  it("positions the RTL horizontal thumb with right + translate(50%, -50%)", () => {
+    for (const value of [0, 50, 100]) {
+      const wrapper = mount(DefaultSlider, { props: { modelValue: value, locale: "ar-EG" } });
+      const thumb = wrapper.get('[data-slot="slider-thumb"]');
+      const style = thumb.attributes("style") ?? "";
+      expect(style).toContain(`right: ${value}%`);
+      expect(style).toContain("transform: translate(50%, -50%)");
+      wrapper.unmount();
+    }
+  });
+
+  it("positions the RTL horizontal thumb via I18nProvider with right + translate(50%, -50%)", () => {
+    document.documentElement.setAttribute("dir", "ltr");
+    for (const value of [0, 50, 100]) {
+      const wrapper = mount(
+        defineComponent({
+          setup() {
+            return () => h(I18nProvider, { locale: "ar-EG" }, () => h(DefaultSlider, { modelValue: value }));
+          },
+        }),
+      );
+      const thumb = wrapper.get('[data-slot="slider-thumb"]');
+      const style = thumb.attributes("style") ?? "";
+      expect(style).toContain(`right: ${value}%`);
+      expect(style).toContain("transform: translate(50%, -50%)");
+      wrapper.unmount();
+    }
+    document.documentElement.removeAttribute("dir");
   });
 });

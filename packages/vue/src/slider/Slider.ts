@@ -399,6 +399,17 @@ export const SliderThumb = defineComponent({
       const state = ctx?.state.value;
       const percent = state?.getThumbPercent(props.index) ?? 0;
       const isVertical = state?.orientation === "vertical";
+      // This port keeps the unflipped percent on bottom/right/left (it does not
+      // flip percent to top/left like React Aria). Because the anchor is on the
+      // bottom/right for vertical/RTL, the main-axis half of the transform must
+      // be positive so the thumb is centered over the value position; only the
+      // horizontal LTR case (left anchor) keeps React Aria's negative-negative
+      // translate(-50%, -50%).
+      const transform = isVertical
+        ? "translate(-50%, 50%)"
+        : state?.direction === "rtl"
+          ? "translate(50%, -50%)"
+          : "translate(-50%, -50%)";
       const style = {
         ...((attrs.style as object | undefined) ?? {}),
         ...(isVertical
@@ -406,6 +417,7 @@ export const SliderThumb = defineComponent({
           : state?.direction === "rtl"
             ? { right: `${percent * 100}%` }
             : { left: `${percent * 100}%` }),
+        transform,
       };
       const value = state?.values[props.index];
       const dragging = ctx?.draggingIndex.value === props.index;

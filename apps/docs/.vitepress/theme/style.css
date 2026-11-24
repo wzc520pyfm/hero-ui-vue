@@ -967,6 +967,9 @@ html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
 .appearance-pill__switch[aria-checked="true"] span { transform: translateX(16px); background: white; }
 .appearance-pill__edit { width: 100%; justify-content: center; margin-top: 12px; text-decoration: none; }
 .page-actions__copy {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
   height: 28px;
   gap: 6px;
   padding: 0 10px 0 8px;
@@ -985,6 +988,7 @@ html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
 .page-actions__menu button, .page-actions__menu a, .ask-ai__panel button, .ask-ai__panel a {
   flex-direction: column;
   align-items: flex-start;
+  gap: 4px;
   width: 100%;
 }
 .ask-ai__panel button, .ask-ai__panel a { color: var(--docs-fg); font-weight: 500; }

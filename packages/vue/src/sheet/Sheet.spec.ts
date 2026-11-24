@@ -1,3 +1,7 @@
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { mount, flushPromises } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it, afterEach, beforeEach } from "vitest";
@@ -392,7 +396,7 @@ describe("Sheet snap drag", () => {
     expect(contentEl().style.height).toBe("800px");
     expect(usedBox(dialogEl())).toBe(800);
     expect(usedBox(dialogEl())).toBeGreaterThanOrEqual(usedBox(contentEl()));
-    expect(contentEl().hasAttribute("data-expanded")).toBe(true);
+    expect(contentEl().getAttribute("data-expanded")).toBe("true");
     expect(Number(backdropEl().style.opacity)).toBe(1);
     wrapper.unmount();
   });
@@ -548,3 +552,230 @@ describe("Sheet snap drag", () => {
     expect(() => wrapper.unmount()).not.toThrow();
   });
 });
+
+const SCROLLABLE_PARAGRAPH =
+  "Paragraph 1: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Donec nec vestibulum libero.";
+
+/** Official rule: the body scrolls only after the sheet is fully revealed. */
+function installSheetScrollCss() {
+  const style = document.createElement("style");
+  style.setAttribute("data-sheet-scroll-test", "");
+  style.textContent = `
+    .sheet__body { min-height: 0; flex: auto; overflow-x: hidden; overflow-y: hidden; }
+    .sheet__content[data-expanded] .sheet__body { overflow-y: auto; }
+    .sheet__dialog { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .sheet__content { overflow: clip; box-sizing: content-box; }
+  `;
+  document.head.appendChild(style);
+  return () => style.remove();
+}
+
+describe("Sheet scrollable body", () => {
+  let removeCss: (() => void) | undefined;
+
+  beforeEach(() => {
+    removeCss = installSheetScrollCss();
+  });
+
+  afterEach(() => {
+    removeCss?.();
+    document.body.innerHTML = "";
+  });
+
+  function mountScrollable(options?: { snapPoints?: Array<number | string> }) {
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Sheet,
+            {
+              isOpen: true,
+              snapPoints: options?.snapPoints,
+            },
+            () => [
+              h(Sheet.Backdrop, () =>
+                h(Sheet.Content, { class: "mx-auto max-h-[95vh] max-w-[420px]" }, () =>
+                  h(Sheet.Dialog, () => [
+                    h(Sheet.Handle),
+                    h(Sheet.CloseTrigger),
+                    h(Sheet.Header, () => h(Sheet.Heading, () => "Terms & Conditions")),
+                    h(Sheet.Body, () =>
+                      Array.from({ length: 20 }, (_, index) =>
+                        h(
+                          "p",
+                          { key: index, class: "mb-3 text-sm text-muted" },
+                          index === 0
+                            ? SCROLLABLE_PARAGRAPH
+                            : SCROLLABLE_PARAGRAPH.replace("Paragraph 1", `Paragraph ${index + 1}`),
+                        ),
+                      ),
+                    ),
+                    h(Sheet.Footer, () => [
+                      h(Sheet.Close, () => h(Button, { variant: "secondary" }, () => "Decline")),
+                      h(Sheet.Close, () => h(Button, { variant: "secondary" }, () => "Accept")),
+                    ]),
+                  ]),
+                ),
+              ),
+            ],
+          );
+      },
+    });
+    return mount(Host, { attachTo: document.body });
+  }
+
+  it("reveals a sheet without snap points so the body can scroll", async () => {
+    const wrapper = mountScrollable();
+    await nextTick();
+    const content = contentEl();
+    const body = query("sheet-body") as HTMLElement;
+    const dialog = dialogEl();
+    const overlay = query("sheet-overlay") as HTMLElement;
+
+    expect(content.hasAttribute("data-snap-points")).toBe(false);
+    expect(content.getAttribute("data-expanded")).toBe("true");
+    expect(content.className).toContain("max-h-[95vh]");
+    expect(content.className).toContain("max-w-[420px]");
+    expect(content.style.height).toBe("");
+    expect(dialog.style.height).toBe("100%");
+    expect(dialog.style.width).toBe("100%");
+    expect(overlay.style.position).toBe("fixed");
+    expect(overlay.style.display).toBe("flex");
+    expect(overlay.style.alignItems).toBe("center");
+    expect(overlay.style.justifyContent).toBe("flex-end");
+    expect(document.querySelectorAll("[data-slot='sheet-body'] p")).toHaveLength(20);
+
+    // Official CSS keeps the body overflow:hidden until data-expanded.
+    // happy-dom does not lay out scrollports (clientHeight and scrollHeight stay 0),
+    // so the selector and computed overflow are what fail when the body cannot scroll.
+    const scrollport = document.querySelector(
+      ".sheet__content[data-expanded] .sheet__body",
+    ) as HTMLElement | null;
+    expect(scrollport).toBe(body);
+    expect(getComputedStyle(body).overflowY).toBe("auto");
+
+    const chrome = "/usr/bin/google-chrome";
+    if (existsSync(chrome)) {
+      const metrics = measureRenderedSheet(chrome, document.body.innerHTML);
+      expect(metrics.overflowY).toBe("auto");
+      expect(metrics.expanded).toBe("true");
+      expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+      expect(metrics.scrollTop).toBeGreaterThan(0);
+      expect(metrics.dialogBottom).toBe(metrics.viewport);
+      expect(metrics.contentBottom).toBe(metrics.viewport);
+      expect(metrics.gapUnderDialog).toBe(0);
+    }
+    wrapper.unmount();
+  });
+
+  it("keeps the body from scrolling at a partial snap", async () => {
+    const wrapper = mountScrollable({ snapPoints: ["148px", "355px"] });
+    await nextTick();
+    const content = contentEl();
+    const body = query("sheet-body") as HTMLElement;
+    expect(content.style.height).toBe("148px");
+    expect(content.hasAttribute("data-expanded")).toBe(false);
+    expect(document.querySelector(".sheet__content[data-expanded] .sheet__body")).toBeNull();
+    expect(getComputedStyle(body).overflowY).toBe("hidden");
+    expect(dialogEl().style.height).toBe("100%");
+    expect(dialogEl().style.flex).toBe("1 1 auto");
+
+    const chrome = "/usr/bin/google-chrome";
+    if (existsSync(chrome)) {
+      const metrics = measureRenderedSheet(chrome, document.body.innerHTML);
+      expect(metrics.expanded).toBeNull();
+      expect(metrics.overflowY).toBe("hidden");
+      // Chrome still accepts a programmatic scrollTop when overflow is hidden.
+      // The body is clipped, not a scrollport: content is taller than the
+      // visible box, and the white panel sits on the viewport edge.
+      expect(metrics.scrollHeight).toBeGreaterThan(metrics.clientHeight);
+      expect(metrics.clientHeight).toBeLessThan(148);
+      expect(metrics.gapUnderDialog).toBe(0);
+      expect(metrics.dialogBottom).toBe(metrics.contentBottom);
+      expect(metrics.dialogBottom).toBe(metrics.viewport);
+    }
+    wrapper.unmount();
+  });
+});
+
+function measureRenderedSheet(chrome: string, bodyHtml: string) {
+  const dir = mkdtempSync(join(tmpdir(), "sheet-scroll-"));
+  const file = join(dir, "sheet.html");
+  writeFileSync(
+    file,
+    `<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; height: 100%; }
+  .max-h-\\[95vh\\] { max-height: 95vh; }
+  .max-w-\\[420px\\] { max-width: 420px; }
+  .sheet__body { min-height: 0; flex: auto; overflow-x: hidden; overflow-y: hidden; padding: 8px 20px; }
+  .sheet__content[data-expanded] .sheet__body { overflow-y: auto; }
+  .sheet__dialog { display: flex; flex-direction: column; min-height: 0; overflow: hidden; background: white; }
+  .sheet__content { overflow: clip; box-sizing: content-box; width: 100%; }
+  .sheet__header, .sheet__footer, .sheet__handle { flex-shrink: 0; }
+  p { margin: 0 0 12px; font: 14px/20px sans-serif; }
+</style>
+</head>
+<body>
+${bodyHtml}
+<pre id="metrics"></pre>
+<script>
+  const content = document.querySelector("[data-slot='sheet-content']");
+  const dialog = document.querySelector("[data-slot='sheet-dialog']");
+  const body = document.querySelector("[data-slot='sheet-body']");
+  body.scrollTop = 180;
+  const dialogRect = dialog.getBoundingClientRect();
+  const contentRect = content.getBoundingClientRect();
+  document.getElementById("metrics").textContent = JSON.stringify({
+    overflowY: getComputedStyle(body).overflowY,
+    expanded: content.getAttribute("data-expanded"),
+    clientHeight: body.clientHeight,
+    scrollHeight: body.scrollHeight,
+    scrollTop: body.scrollTop,
+    dialogBottom: Math.round(dialogRect.bottom),
+    contentBottom: Math.round(contentRect.bottom),
+    gapUnderDialog: Math.round(window.innerHeight - dialogRect.bottom),
+    viewport: window.innerHeight,
+    contentHeight: Math.round(contentRect.height),
+    dialogHeight: Math.round(dialogRect.height),
+    contentClass: content.className,
+    contentStyle: content.getAttribute("style"),
+    overlayStyle: document.querySelector("[data-slot='sheet-overlay']").getAttribute("style"),
+    dialogStyle: dialog.getAttribute("style")
+  });
+</script>
+</body>
+</html>`,
+  );
+  const html = execFileSync(
+    chrome,
+    [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--window-size=1440,900",
+      "--virtual-time-budget=2000",
+      "--dump-dom",
+      `file://${file}`,
+    ],
+    { encoding: "utf8", timeout: 20000 },
+  );
+  const match = html.match(/<pre id="metrics">([\s\S]*?)<\/pre>/);
+  if (!match) throw new Error(`Chrome did not report sheet metrics:\n${html.slice(0, 500)}`);
+  return JSON.parse(match[1].replaceAll("&quot;", '"')) as {
+    overflowY: string;
+    expanded: string | null;
+    clientHeight: number;
+    scrollHeight: number;
+    scrollTop: number;
+    dialogBottom: number;
+    contentBottom: number;
+    gapUnderDialog: number;
+    viewport: number;
+    contentHeight: number;
+    dialogHeight: number;
+  };
+}

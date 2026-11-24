@@ -295,26 +295,42 @@ export const SheetBackdrop = defineComponent({
       const slotsMap = ctx?.slots.value;
       const placement = ctx?.placement.value ?? "bottom";
       const hasSnaps = !!ctx?.snapPoints.value?.length;
+      const horizontal = placement === "left" || placement === "right";
       const backdropStyle: Record<string, string> = {};
       const overlayStyle: Record<string, string> = {};
+      // Both snap and plain sheets sit in a viewport flex stage. A static overlay
+      // grows with the body, so max-height never becomes a scrollport.
+      overlayStyle.position = "fixed";
+      // Longhands, not `inset`. happy-dom drops `inset` when it serializes style,
+      // and a fixed overlay without edges shrinks to its content.
+      overlayStyle.top = "0";
+      overlayStyle.right = "0";
+      overlayStyle.bottom = "0";
+      overlayStyle.left = "0";
+      overlayStyle.display = "flex";
+      overlayStyle.flexDirection = horizontal ? "row" : "column";
+      overlayStyle.justifyContent =
+        placement === "top" || placement === "left" ? "flex-start" : "flex-end";
+      backdropStyle.position = "absolute";
+      backdropStyle.inset = "0";
       if (hasSnaps) {
-        const horizontal = placement === "left" || placement === "right";
-        // The snap sheet has to anchor to the viewport edge. A static overlay
-        // grows downward past the fold, so a taller detent never becomes visible.
-        overlayStyle.position = "fixed";
-        overlayStyle.inset = "0";
-        overlayStyle.display = "flex";
-        overlayStyle.flexDirection = horizontal ? "row" : "column";
-        overlayStyle.justifyContent =
-          placement === "top" || placement === "left" ? "flex-start" : "flex-end";
         const fade = ctx?.snapFade.value ?? 0;
-        backdropStyle.position = "absolute";
-        backdropStyle.inset = "0";
         backdropStyle.opacity = String(fade);
         if (props.variant === "opaque") backdropStyle.backgroundColor = "var(--backdrop)";
         else if (props.variant === "blur") {
           backdropStyle.backgroundColor = "color-mix(in oklab, var(--background) 1%, transparent)";
           backdropStyle.backdropFilter = "blur(4px)";
+        }
+      } else {
+        // Center a max-width sheet. Snap sheets keep their previous cross-axis
+        // stretch so an explicit detent still fills the snap box.
+        overlayStyle.alignItems = "center";
+        if (ctx?.isNested.value !== true) {
+          if (props.variant === "opaque") backdropStyle.backgroundColor = "var(--backdrop)";
+          else if (props.variant === "blur") {
+            backdropStyle.backgroundColor = "color-mix(in oklab, var(--background) 1%, transparent)";
+            backdropStyle.backdropFilter = "blur(4px)";
+          }
         }
       }
       const backdrop = h("div", {
@@ -358,7 +374,8 @@ export const SheetContent = defineComponent({
       const placement = ctx?.placement.value ?? "bottom";
       const geometry = sheetSnapGeometry(placement, !!ctx?.isDetached.value, ctx?.snapPoints.value);
       const style: Record<string, string> = {};
-      if (geometry.detents.length > 0) {
+      const hasDetents = geometry.detents.length > 0;
+      if (hasDetents) {
         const size = ctx?.snapSize.value ?? geometry.detents[0];
         const property = geometry.axis === "x" ? "width" : "height";
         style[property] = snapSizeToCss(size);
@@ -371,7 +388,19 @@ export const SheetContent = defineComponent({
         if (!ctx?.snapDragging.value && !prefersReducedSheetMotion()) {
           style.transition = `${property} 500ms cubic-bezier(0.32, 0.72, 0, 1)`;
         }
+      } else {
+        // A plain sheet is a column (or row) flex item capped by max-height.
+        // The dialog then fills that cap instead of growing with the body.
+        style.display = "flex";
+        style.flexDirection = geometry.axis === "x" ? "row" : "column";
+        style.minHeight = "0";
+        style.minWidth = "0";
+        if (geometry.axis === "x") style.height = "100%";
       }
+      // React Aria sets data-expanded once the whole sheet is revealed. A sheet
+      // without snap points opens at that detent. A snap sheet reaches it only
+      // at the implicit full size, which is when the body is allowed to scroll.
+      const expanded = hasDetents ? ctx?.snapExpanded.value === true : true;
       return h(
         "div",
         {
@@ -381,7 +410,7 @@ export const SheetContent = defineComponent({
           "data-placement": ctx?.placement.value,
           "data-detached": ctx?.isDetached.value ? "" : undefined,
           "data-snap-points": ctx?.snapPoints.value?.length ? "" : undefined,
-          "data-expanded": ctx?.snapExpanded.value ? "" : undefined,
+          "data-expanded": expanded ? "true" : undefined,
           "data-has-descendants": ctx?.hasDescendants.value ? "" : undefined,
           style: { ...style, ...(attrs.style as object | undefined) },
         },
@@ -407,11 +436,13 @@ export const SheetDialog = defineComponent({
     return () => {
       const placement = ctx?.placement.value ?? "bottom";
       const geometry = sheetSnapGeometry(placement, !!ctx?.isDetached.value, ctx?.snapPoints.value);
-      // The opaque surface is the dialog. The content box only reserves the snap size.
+      // React Aria's sheet dialog is always height/width 100% of the content box.
+      // Overscroll padding sits outside that box. Snap sheets also flex-fill the
+      // detent so the opaque surface has no gap under the snap height.
       const fill: Record<string, string> =
         geometry.detents.length > 0
           ? { height: "100%", width: "100%", flex: "1 1 auto", minHeight: "0", minWidth: "0" }
-          : {};
+          : { height: "100%", width: "100%", maxHeight: "100%", flex: "1 1 auto", minHeight: "0", minWidth: "0" };
       return h(
         "div",
         {

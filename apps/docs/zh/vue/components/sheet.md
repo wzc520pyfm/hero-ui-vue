@@ -90,7 +90,7 @@ export default () => (
 
 ### 可滚动内容
 
-<Demo name="sheet/ScrollableContent" />
+<Demo name="sheet/ScrollableContentZh" />
 
 ### 搭配表单
 
@@ -194,13 +194,13 @@ HeroUI 使用 [BEM](https://bem.info/en/methodology/) 命名规范，使组件�
 - `[data-entering]`, `[data-exiting]` - 打开与关闭的生命周期状态（在 overlay 与 backdrop 上）
 - `[data-closed]` - 保留的已关闭遮罩，禁用指针交互
 
-配置了 `snapPoints` 时，拖动手柄会在这些吸附点之间移动，并可以继续拖到全高。拖动过程中手柄带有 `[data-dragging]`，到达全高时内容带有 `[data-expanded]`。没有吸附点的面板仍只在手柄朝边缘移动超过 48px 时关闭。
+配置了 `snapPoints` 时，拖动手柄会在这些吸附点之间移动，并可以继续拖到全高。拖动过程中手柄带有 `[data-dragging]`，到达全高时内容带有 `[data-expanded="true"]`。没有吸附点的面板一打开就是完全展开，内容会立刻带有 `[data-expanded="true"]`。`Sheet.Body` 只在这个状态下滚动。没有吸附点的面板仍只在手柄朝边缘移动超过 48px 时关闭。在正文上滑动不会移动面板。
 
 ### 数据属性
 
 DOM 部分提供以下 `data-slot`：`sheet-overlay`、`sheet-backdrop`、`sheet-content`、`sheet-dialog`、`sheet-header`、`sheet-heading`、`sheet-body`、`sheet-footer`、`sheet-handle`、`sheet-handle-bar` 和 `sheet-close-trigger`。根组件、Trigger 和 Close 不添加 DOM 元素。
 
-`Sheet.Content` 提供 `data-placement`、`data-detached`、`data-snap-points` 和 `data-has-descendants`。带吸附点的面板在完全展开时还提供 `data-expanded`，拖动中的手柄提供 `data-dragging`。Overlay 与 backdrop 提供 `data-entering` 和 `data-exiting`；overlay 还提供 `data-closed`。本移植不设置 `data-position` 或 `data-stack-index`。
+`Sheet.Content` 提供 `data-placement`、`data-detached`、`data-snap-points` 和 `data-has-descendants`。面板完全展开时提供 `data-expanded="true"`：没有吸附点的面板一打开就是这个状态，带吸附点的面板只在全高档进入这个状态。拖动中的手柄提供 `data-dragging`。Overlay 与 backdrop 提供 `data-entering` 和 `data-exiting`；overlay 还提供 `data-closed`。本移植不设置 `data-position` 或 `data-stack-index`。
 
 ## API 参考
 
@@ -237,7 +237,7 @@ Sheet 面向可滑动、可吸附和嵌套堆叠。Drawer 保留原有 API 和�
 - **焦点管理**：打开时将焦点移入面板并限制在当前模态面板内。关闭后，焦点返回触发器；关闭嵌套面板后返回父面板。
 - **键盘**：使用 `Tab` 和 `Shift+Tab` 在控件间移动；允许关闭时，`Escape` 关闭面板。
 - **关闭控件**：`Sheet.Close` 和 `Sheet.CloseTrigger` 支持键盘操作，即使 `isDismissable` 为 `false` 也可关闭面板。
-- **滚动锁定**：模态面板打开时锁定页面滚动。保留的已关闭内容不会继续锁定页面。嵌套面板不会再次锁定。带吸附点的面板在全高档设置 `[data-expanded]`，此时 `Sheet.Body` 可以滚动。部分档位不会让正文滚动。没有吸附点的面板不设置 `[data-expanded]`。
+- **滚动锁定**：模态面板打开时锁定页面滚动。保留的已关闭内容不会继续锁定页面。嵌套面板不会再次锁定。内容带有 `[data-expanded="true"]` 时 `Sheet.Body` 可以滚动。没有吸附点的面板打开时就是这个状态。带吸附点的面板只在全高档进入这个状态；部分档位不会让正文滚动。
 - **拖动手柄**：手柄对辅助技术隐藏，不可通过键盘拖动。请提供可访问的关闭控件，不要仅依赖滑动手势。
 
 ## 相关组件

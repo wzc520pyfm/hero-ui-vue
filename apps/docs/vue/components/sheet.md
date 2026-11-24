@@ -172,7 +172,7 @@ Only the bottom-most sheet in a nested stack dims the page.
 - `[data-entering]`, `[data-exiting]` - Opening and closing lifecycle states on the overlay and backdrop
 - `[data-closed]` - Retained closed overlay; pointer interaction is disabled
 
-With `snapPoints`, dragging the handle moves between those detents and then to the full sheet. `[data-dragging]` is set on the handle while the pointer is down, and `[data-expanded="true"]` is set on the content at the full detent. A sheet without snap points opens already revealed, so its content has `[data-expanded="true"]` immediately. `Sheet.Body` scrolls only in that state. A sheet without snap points still dismisses from the handle only after a 48px move toward its edge. Body swipes do not move the sheet.
+With `snapPoints`, dragging the handle with a mouse moves between those detents and then to the full sheet. A touch or pen swipe on the panel does the same. A mouse drag on the body does not move the sheet. `[data-dragging]` is set on the handle only while that handle drag is in progress, and `[data-expanded="true"]` is set on the content at the full detent. A sheet without snap points opens already revealed, so its content has `[data-expanded="true"]` immediately. `Sheet.Body` scrolls only in that state. A sheet without snap points still dismisses from the handle only after a 48px move toward its edge. A swipe on the body does not dismiss that sheet.
 
 ### Data Attributes
 
@@ -198,7 +198,11 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `Button slot="close"` | same |
 | `className` | `class` |
 
-Numeric snap points are pixels. Strings are CSS lengths, and percentages resolve against the sheet viewport. A trailing `1` / `"1"` / `"100%"` sentinel is dropped. The sheet opens at the first snap. Dragging the handle settles on the nearest detent, and a fast flick moves one detent in that direction. Full height is implicit. The backdrop stays clear through the partial snaps and fades in past the last one. Official Gravity UI / Iconify icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
+Numeric snap points are pixels. Strings are CSS lengths, and percentages resolve against the sheet viewport. A trailing `1` / `"1"` / `"100%"` sentinel is dropped. The sheet opens at the first snap. A mouse drag on the handle, or a touch/pen swipe on the panel while it is only partly revealed, settles on the nearest detent. A flick faster than 0.4px/ms moves one detent in that direction. A vertical wheel on a top or bottom snap sheet adds its delta to the visible size and settles on the nearest detent when the wheel pauses. Full height is implicit. The backdrop stays clear through the partial snaps and fades in past the last one.
+
+Official Hero UI expands a snap sheet by scrolling a React Aria scrollport. Partial positions are scroll-snap stops, so a touch swipe or wheel on the body moves the sheet, while a mouse drag on the body selects text. The body stays `overflow: hidden` until the sheet is fully revealed, and `overscroll-behavior: auto` chains a swipe back to the sheet only at the body's scroll edge. The handle is the mouse path and scrolls that same scrollport. This port does not run React Aria. Touch and pen on the panel, and the wheel on a vertical snap sheet, use the same detent settle as the handle. The dialog sets `touch-action: none` only while a snap sheet is partly revealed so the browser does not treat that touch as a pan. At the full detent the body scrolls, and a touch swipe or wheel toward the edge moves the sheet only when the body cannot scroll further that way. A press that turns into a swipe does not also activate the control under the pointer. Remaining gap: there is no native scroll-snap scrollport, so there is no rubber-band overscroll padding and no view-timeline backdrop. The content box is the visible detent rather than a full-height sheet clipped by the scrollport. The backdrop still fades from the visible size.
+
+Official Gravity UI / Iconify icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
 The Professions Picker demo uses the exported `SearchField`, `ListBox`, `Virtualizer`, `ListLayout`, and `EmptyState`. The empty-state magnifier is the Gravity UI MIT path inlined in the docs icons, not an Iconify dependency. That example still opens at the official `355px` snap.
 
@@ -229,7 +233,7 @@ Backdrop `variant` is `"opaque" | "blur" | "transparent"`. The root `placement` 
 
 ## Sheet and Drawer
 
-Sheet is designed for swipeable, snapping, and nested stacks. Drawer remains available with its existing API and behavior. Adding Sheet does not migrate or deprecate Drawer. This Vue port keeps both public surfaces. Snap-point dragging follows the documented detents. Sheets without snap points still use the handle's 48px dismiss threshold rather than a scroll-snap sheet.
+Sheet is designed for swipeable, snapping, and nested stacks. Drawer remains available with its existing API and behavior. Adding Sheet does not migrate or deprecate Drawer. This Vue port keeps both public surfaces. Snap-point dragging follows the documented detents from the handle, from a touch or pen swipe on the panel, and from the wheel on a vertical snap sheet. Sheets without snap points still use the handle's 48px dismiss threshold rather than a scroll-snap sheet.
 
 ## Accessibility
 

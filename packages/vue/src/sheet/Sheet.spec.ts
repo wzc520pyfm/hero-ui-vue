@@ -224,13 +224,14 @@ function dispatchPointer(
   x: number,
   y: number,
   timeStamp: number,
+  pointerType: "mouse" | "touch" | "pen" = "mouse",
 ) {
   const event = new PointerEvent(type, {
     bubbles: true,
     cancelable: true,
     button: 0,
     pointerId: 1,
-    pointerType: "mouse",
+    pointerType,
     clientX: x,
     clientY: y,
   });
@@ -268,6 +269,10 @@ function backdropEl() {
 
 function handleEl() {
   return query("sheet-handle") as HTMLElement;
+}
+
+function bodyEl() {
+  return query("sheet-body") as HTMLElement;
 }
 
 describe("Sheet snap drag", () => {
@@ -547,6 +552,206 @@ describe("Sheet snap drag", () => {
     dispatchPointer(handleEl(), "pointerdown", 80, 400, 0);
     expect(() => wrapper.unmount()).not.toThrow();
   });
+
+  async function dragBody(
+    from: { x: number; y: number },
+    to: { x: number; y: number },
+    elapsed = 1000,
+  ) {
+    const body = bodyEl();
+    dispatchPointer(body, "pointerdown", from.x, from.y, 0, "touch");
+    dispatchPointer(body, "pointermove", to.x, to.y, elapsed, "touch");
+    await nextTick();
+    return body;
+  }
+
+  async function releaseBody(to: { x: number; y: number }, elapsed = 1100) {
+    dispatchPointer(bodyEl(), "pointerup", to.x, to.y, elapsed, "touch");
+    await nextTick();
+  }
+
+  it("settles an upward body swipe on the next snap instead of leaving the first height", async () => {
+    const { wrapper, isOpen } = mountSheet();
+    await nextTick();
+    expect(contentEl().style.height).toBe("148px");
+
+    const from = { x: 200, y: 500 };
+    const to = { x: 200, y: 340 };
+    await dragBody(from, to);
+    expect(contentEl().style.height).toBe("308px");
+    expect(handleEl().hasAttribute("data-dragging")).toBe(false);
+    expect(usedBox(dialogEl())).toBe(308);
+
+    await releaseBody(to);
+    expect(isOpen.value).toBe(true);
+    expect(contentEl().style.height).toBe("355px");
+    expect(usedBox(dialogEl())).toBe(355);
+    expect(contentEl().hasAttribute("data-expanded")).toBe(false);
+    expect(backdropEl().style.opacity).toBe("0");
+    wrapper.unmount();
+  });
+
+  it("expands to the full detent when the body is swiped past the last snap", async () => {
+    const { wrapper, isOpen } = mountSheet();
+    await nextTick();
+    await dragBody({ x: 200, y: 500 }, { x: 200, y: 340 });
+    await releaseBody({ x: 200, y: 340 });
+    expect(contentEl().style.height).toBe("355px");
+
+    const from = { x: 200, y: 500 };
+    const mid = { x: 200, y: 277 };
+    await dragBody(from, mid);
+    expect(contentEl().hasAttribute("data-expanded")).toBe(false);
+
+    await releaseBody(mid);
+    expect(isOpen.value).toBe(true);
+    expect(contentEl().style.height).toBe("800px");
+    expect(usedBox(dialogEl())).toBe(800);
+    expect(contentEl().getAttribute("data-expanded")).toBe("true");
+    expect(Number(backdropEl().style.opacity)).toBe(1);
+    wrapper.unmount();
+  });
+
+  it("advances one detent when the body is flicked, and can pass an intermediate snap", async () => {
+    const flicked = mountSheet();
+    await nextTick();
+    await dragBody({ x: 80, y: 400 }, { x: 80, y: 370 }, 20);
+    await releaseBody({ x: 80, y: 370 }, 21);
+    expect(flicked.isOpen.value).toBe(true);
+    expect(contentEl().style.height).toBe("355px");
+    flicked.wrapper.unmount();
+
+    const { wrapper } = mountSheet({ snapPoints: ["148px", "355px", "520px"] });
+    await nextTick();
+    await dragBody({ x: 40, y: 700 }, { x: 40, y: 280 }, 2000);
+    await releaseBody({ x: 40, y: 280 }, 2200);
+    expect(contentEl().style.height).toBe("520px");
+    expect(contentEl().hasAttribute("data-expanded")).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("keeps a click on a body button, and does not press it once the gesture becomes a swipe", async () => {
+    const presses: string[] = [];
+    const isOpen = ref(true);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Sheet,
+            {
+              isOpen: isOpen.value,
+              snapPoints: ["148px", "355px"],
+              "onUpdate:isOpen": (value: boolean) => {
+                isOpen.value = value;
+              },
+            },
+            () =>
+              h(Sheet.Backdrop, () =>
+                h(Sheet.Content, () =>
+                  h(Sheet.Dialog, () => [
+                    h(Sheet.Handle),
+                    h(Sheet.Body, () =>
+                      h(Button, { onPress: () => presses.push("press") }, () => "Save"),
+                    ),
+                  ]),
+                ),
+              ),
+          );
+      },
+    });
+    const wrapper = mount(Host, { attachTo: document.body });
+    await nextTick();
+    const button = document.querySelector("button") as HTMLElement;
+    dispatchPointer(button, "pointerdown", 200, 500, 0);
+    dispatchPointer(button, "pointerup", 200, 500, 30);
+    await nextTick();
+    expect(presses).toEqual(["press"]);
+    expect(contentEl().style.height).toBe("148px");
+
+    dispatchPointer(button, "pointerdown", 200, 500, 0, "touch");
+    dispatchPointer(button, "pointermove", 200, 340, 1000, "touch");
+    dispatchPointer(button, "pointerup", 200, 340, 1100, "touch");
+    await nextTick();
+    expect(presses).toEqual(["press"]);
+    expect(isOpen.value).toBe(true);
+    expect(contentEl().style.height).toBe("355px");
+    wrapper.unmount();
+  });
+
+  it("does not move a snap sheet when the body is dragged with a mouse", async () => {
+    const { wrapper, isOpen } = mountSheet();
+    await nextTick();
+    const body = bodyEl();
+    dispatchPointer(body, "pointerdown", 200, 500, 0, "mouse");
+    dispatchPointer(body, "pointermove", 200, 320, 200, "mouse");
+    dispatchPointer(body, "pointerup", 200, 320, 220, "mouse");
+    await nextTick();
+    expect(isOpen.value).toBe(true);
+    expect(contentEl().style.height).toBe("148px");
+    expect(contentEl().hasAttribute("data-expanded")).toBe(false);
+    expect(handleEl().hasAttribute("data-dragging")).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("settles a wheel on the next detent, and a long wheel on the full sheet", async () => {
+    const { wrapper, isOpen } = mountSheet();
+    await nextTick();
+    bodyEl().dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 200 }));
+    await nextTick();
+    expect(contentEl().style.height).toBe("348px");
+    await new Promise((resolve) => setTimeout(resolve, 160));
+    expect(isOpen.value).toBe(true);
+    expect(contentEl().style.height).toBe("355px");
+    expect(contentEl().hasAttribute("data-expanded")).toBe(false);
+
+    bodyEl().dispatchEvent(new WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 500 }));
+    await new Promise((resolve) => setTimeout(resolve, 160));
+    expect(contentEl().style.height).toBe("800px");
+    expect(contentEl().getAttribute("data-expanded")).toBe("true");
+    wrapper.unmount();
+  });
+
+  it("does not dismiss a sheet without snap points from a body swipe past 48px", async () => {
+    const plain = mountSheet({ snapPoints: undefined });
+    await nextTick();
+    expect(contentEl().getAttribute("data-expanded")).toBe("true");
+    await dragBody({ x: 20, y: 100 }, { x: 20, y: 180 });
+    await releaseBody({ x: 20, y: 180 });
+    expect(plain.isOpen.value).toBe(true);
+    expect(contentEl().style.height).toBe("");
+
+    await drag({ x: 20, y: 100 }, { x: 20, y: 160 });
+    await release({ x: 20, y: 160 });
+    expect(plain.isOpen.value).toBe(false);
+    plain.wrapper.unmount();
+  });
+
+  it("collapses toward the edge from the body only when the expanded body cannot scroll that way", async () => {
+    const { wrapper, isOpen } = mountSheet();
+    await nextTick();
+    await dragBody({ x: 200, y: 700 }, { x: 200, y: 200 }, 2000);
+    await releaseBody({ x: 200, y: 200 }, 2200);
+    expect(contentEl().style.height).toBe("800px");
+    expect(contentEl().getAttribute("data-expanded")).toBe("true");
+
+    const body = bodyEl();
+    Object.defineProperty(body, "scrollHeight", { configurable: true, get: () => 2000 });
+    Object.defineProperty(body, "clientHeight", { configurable: true, get: () => 400 });
+    body.scrollTop = 200;
+    await dragBody({ x: 200, y: 100 }, { x: 200, y: 400 });
+    await releaseBody({ x: 200, y: 400 });
+    expect(isOpen.value).toBe(true);
+    expect(contentEl().style.height).toBe("800px");
+    expect(contentEl().getAttribute("data-expanded")).toBe("true");
+
+    body.scrollTop = 0;
+    await dragBody({ x: 200, y: 100 }, { x: 200, y: 400 });
+    await releaseBody({ x: 200, y: 400 });
+    expect(isOpen.value).toBe(true);
+    expect(contentEl().style.height).toBe("355px");
+    expect(contentEl().hasAttribute("data-expanded")).toBe(false);
+    wrapper.unmount();
+  });
 });
 
 const SCROLLABLE_PARAGRAPH =
@@ -673,6 +878,40 @@ describe("Sheet scrollable body", () => {
     expect(getComputedStyle(body).overflowY).toBe("hidden");
     expect(dialogEl().style.height).toBe("100%");
     expect(dialogEl().style.flex).toBe("1 1 auto");
+    wrapper.unmount();
+  });
+
+  it("keeps partial-detent overflow hidden after a body swipe, then scrolls at the full detent", async () => {
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 1200 });
+    Object.defineProperty(window, "innerHeight", { configurable: true, value: 800 });
+    const proto = HTMLElement.prototype;
+    if (typeof proto.setPointerCapture !== "function") {
+      proto.setPointerCapture = () => {};
+      proto.releasePointerCapture = () => {};
+      proto.hasPointerCapture = () => false;
+    }
+    const wrapper = mountScrollable({ snapPoints: ["148px", "355px"] });
+    await nextTick();
+    const body = query("sheet-body") as HTMLElement;
+    expect(getComputedStyle(body).overflowY).toBe("hidden");
+
+    dispatchPointer(body, "pointerdown", 200, 500, 0, "touch");
+    dispatchPointer(body, "pointermove", 200, 340, 1000, "touch");
+    dispatchPointer(body, "pointerup", 200, 340, 1100, "touch");
+    await nextTick();
+    expect(contentEl().style.height).toBe("355px");
+    expect(contentEl().hasAttribute("data-expanded")).toBe(false);
+    expect(getComputedStyle(body).overflowY).toBe("hidden");
+    expect(dialogEl().style.height).toBe("100%");
+
+    dispatchPointer(body, "pointerdown", 200, 500, 0, "touch");
+    dispatchPointer(body, "pointermove", 200, 277, 1000, "touch");
+    dispatchPointer(body, "pointerup", 200, 277, 1100, "touch");
+    await nextTick();
+    expect(contentEl().style.height).toBe("800px");
+    expect(contentEl().getAttribute("data-expanded")).toBe("true");
+    expect(getComputedStyle(body).overflowY).toBe("auto");
+    expect(dialogEl().style.touchAction).toBe("");
     wrapper.unmount();
   });
 });

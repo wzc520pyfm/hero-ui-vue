@@ -16,6 +16,7 @@ import {
   provide,
   ref,
   Teleport,
+  type Ref,
   useAttrs,
   watch,
   type PropType,
@@ -43,9 +44,18 @@ import { resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { dateFieldStateKey } from "../date-input-group/context";
 import { isoString } from "../date-input-group/segments";
-import type { DateGranularity, DateInputRole, HourCycle } from "../date-input-group/types";
+import type { DateGranularity, DateInputRole, HourCycle, TimeValue } from "../date-input-group/types";
 import { useDateFieldState } from "../date-input-group/use-date-field-state";
 import { datePickerBindingKey, type DatePickerBinding } from "./binding";
+import { commitDateTime, placeholderTime, readTimeValue } from "./time-value";
+
+export type DatePickerSlotState = {
+  value: DateValue | null;
+  /** Time portion of the value. May be set before `value` when only a time has been chosen. */
+  timeValue: TimeValue | null;
+  /** Sets the time portion. A zoned time keeps its zone; a plain time becomes a `CalendarDateTime`. */
+  setTimeValue: (value: TimeValue | null) => void;
+};
 
 const pickerSlots = datePickerVariants();
 export const datePickerSlotsKey = Symbol("hero-ui-vue.date-picker-slots") as import("vue").InjectionKey<{
@@ -135,6 +145,36 @@ const DatePickerRoot = defineComponent({
     });
     provideOverlayRoot(controller);
 
+    const pendingTime: Ref<TimeValue | null> = ref(null);
+    const hasTime = computed(
+      () => props.granularity === "hour" || props.granularity === "minute" || props.granularity === "second",
+    );
+    const timeValue = computed((): TimeValue | null => {
+      const read = readTimeValue(valueState.current.value);
+      if (read) return read;
+      return pendingTime.value;
+    });
+    function setTimeValue(next: TimeValue | null) {
+      const selectedDate = valueState.current.value;
+      if (selectedDate && next) {
+        valueState.set(commitDateTime(selectedDate, next));
+        pendingTime.value = null;
+        return;
+      }
+      pendingTime.value = next;
+    }
+    function selectDate(next: DateValue | null) {
+      if (!next || !hasTime.value) {
+        valueState.set(next);
+        pendingTime.value = null;
+        return;
+      }
+      const selectedTime = readTimeValue(valueState.current.value) ?? pendingTime.value;
+      const time = selectedTime ?? placeholderTime(props.defaultValue ?? props.placeholderValue);
+      valueState.set(commitDateTime(next, time));
+      pendingTime.value = null;
+    }
+
     const fieldState = useDateFieldState({
       kind: "date",
       locale: () => resolveLocale(props.locale),
@@ -155,7 +195,7 @@ const DatePickerRoot = defineComponent({
 
     const binding: DatePickerBinding = {
       dateValue: computed(() => valueState.current.value),
-      setDateValue: (value) => valueState.set(value),
+      setDateValue: (value) => selectDate(value),
       rangeValue: computed(() => null),
       setRangeValue: () => undefined,
       minValue: computed(() => props.minValue),
@@ -184,7 +224,11 @@ const DatePickerRoot = defineComponent({
           slots.default?.({
             isOpen: controller.isOpen.value,
             isDisabled: isDisabled.value,
-            state: { value: valueState.current.value },
+            state: {
+              value: valueState.current.value,
+              timeValue: timeValue.value,
+              setTimeValue,
+            } satisfies DatePickerSlotState,
           }),
           props.name
             ? h("input", {
@@ -291,13 +335,23 @@ export const DatePickerPopover = defineComponent({
     if (!controller) throw new Error("DatePicker.Popover must be used within DatePicker or DateRangePicker");
     provideOverlayContent();
     const floating = ref<HTMLElement | null>(null);
+    const anchor = ref<HTMLElement | null>(null);
     const { present, phase, bind } = useExitHold(controller.isOpen);
     watch(
       () => floating.value,
       (el) => bind(el),
     );
+    // React Aria anchors the popover to the date field group, not the icon button.
+    watch(
+      () => controller.triggerEl.value,
+      (trigger) => {
+        const group = trigger?.closest("[data-slot='date-input-group']");
+        anchor.value = group instanceof HTMLElement ? group : trigger;
+      },
+      { immediate: true },
+    );
     useAnchorPosition({
-      trigger: controller.triggerEl,
+      trigger: anchor,
       floating,
       placement: computed(() => props.placement),
       offset: computed(() => props.offset),

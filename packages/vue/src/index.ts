@@ -524,6 +524,7 @@ export {
   DatePickerTriggerIndicator,
   DatePickerPopover,
 } from "./date-picker";
+export type { DatePickerSlotState } from "./date-picker";
 
 export {
   DateRangePicker,

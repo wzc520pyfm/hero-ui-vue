@@ -533,7 +533,7 @@ export const SelectPopover = defineComponent({
         if (!open) return;
         requestAnimationFrame(() => {
           const list = floating.value?.querySelector<HTMLElement>("[data-slot='list-box']");
-          list?.focus();
+          list?.focus({ preventScroll: true });
         });
       },
     );

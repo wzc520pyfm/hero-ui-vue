@@ -68,6 +68,12 @@ export default () => (
 
 <Demo name="date-picker/WithValidationZh" />
 
+### 格式选项
+
+使用 `granularity`、`hourCycle`、`hideTimeZone`、`shouldForceLeadingZeros` 等 props 控制 DatePicker 值的显示方式。
+
+<Demo name="date-picker/FormatOptionsZh" />
+
 ### 表单示例
 
 <Demo name="date-picker/FormExampleZh" />
@@ -93,8 +99,6 @@ export default () => (
 以下示例展示印度日历系统：
 
 <Demo name="date-picker/InternationalCalendarZh" />
-
-DatePicker 的作用域插槽是 `{ state: { value } }`，没有官方的 `state.timeValue` / `state.setTimeValue`，因此格式选项示例仍略过。
 
 ## 自定义样式
 
@@ -195,6 +199,7 @@ DatePicker 继承 React Aria [DatePicker](https://react-aria.adobe.com/DatePicke
 | `value` / `onChange` | `v-model` + `@change` |
 | `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
 | `DatePicker.TriggerIndicator` | 无子节点时渲染官方日历图标 |
+| `state.timeValue` / `state.setTimeValue` | 作用域插槽 `state.timeValue` / `state.setTimeValue` |
 
 `DatePicker` 负责字段与弹出层状态。请组合 `DateField.Group` / `DateField.Input` / `DateField.Suffix`，并在 `DatePicker.Popover` 中放入 `Calendar` —— 日历会自动绑定选择器的值，并在选定日期后关闭弹出层。`DatePicker.Popover` 复用已有 overlay 定位（默认 `placement="bottom"`）。`hideTimeZone` 默认值为 `false`。可传入 `locale`，或用 `I18nProvider` 包裹。DateField.Input 使用官方 `{ segment }` 作用域插槽（旧的 `v-slot="segment"` 仍然兼容）。
 

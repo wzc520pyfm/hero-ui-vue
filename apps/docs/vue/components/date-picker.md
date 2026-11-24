@@ -68,6 +68,12 @@ export default () => (
 
 <Demo name="date-picker/WithValidation" />
 
+### Format Options
+
+Control how DatePicker values are displayed with props such as `granularity`, `hourCycle`, `hideTimeZone`, and `shouldForceLeadingZeros`.
+
+<Demo name="date-picker/FormatOptions" />
+
 ### Form Example
 
 <Demo name="date-picker/FormExample" />
@@ -93,8 +99,6 @@ By default, DatePicker displays dates using the calendar system for the user's l
 The example below shows the Indian calendar system:
 
 <Demo name="date-picker/InternationalCalendar" />
-
-DatePicker's scoped slot exposes `{ state: { value } }`. It does not expose official `state.timeValue` / `state.setTimeValue`, so the Format Options example stays omitted.
 
 ## Customization
 
@@ -198,5 +202,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `value` / `onChange` | `v-model` + `@change` |
 | `isOpen` / `onOpenChange` | `v-model:is-open` + `@open-change` |
 | `DatePicker.TriggerIndicator` | default official calendar icon when no children are provided |
+| `state.timeValue` / `state.setTimeValue` | scoped slot `state.timeValue` / `state.setTimeValue` |
 
 `DatePicker` owns the field and overlay state. Compose `DateField.Group` / `DateField.Input` / `DateField.Suffix` and put a `Calendar` inside `DatePicker.Popover` — the calendar binds to the picker value automatically and closes the popover after a date is selected. `DatePicker.Popover` reuses the already-shipped overlay positioning (default placement `bottom`). `hideTimeZone` defaults to `false`. Pass `locale`, or wrap the tree in `I18nProvider`. DateField.Input uses the official `{ segment }` scoped slot (legacy `v-slot="segment"` remains compatible).

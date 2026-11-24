@@ -172,13 +172,13 @@ Only the bottom-most sheet in a nested stack dims the page.
 - `[data-entering]`, `[data-exiting]` - Opening and closing lifecycle states on the overlay and backdrop
 - `[data-closed]` - Retained closed overlay; pointer interaction is disabled
 
-This port does not set `[data-dragging]` or `[data-expanded]`. Handle dismiss stays the existing movement threshold, not the official React Aria drag physics.
+With `snapPoints`, dragging the handle moves between those detents and then to the full sheet. `[data-dragging]` is set on the handle while the pointer is down, and `[data-expanded]` is set on the content at the full detent. A sheet without snap points still dismisses from the handle only after a 48px move toward its edge.
 
 ### Data Attributes
 
 The rendered parts expose `data-slot`: `sheet-overlay`, `sheet-backdrop`, `sheet-content`, `sheet-dialog`, `sheet-header`, `sheet-heading`, `sheet-body`, `sheet-footer`, `sheet-handle`, `sheet-handle-bar`, and `sheet-close-trigger`. The root, trigger, and close wrappers do not add DOM elements.
 
-`Sheet.Content` exposes `data-placement`, `data-detached`, `data-snap-points`, and `data-has-descendants`. The overlay and backdrop expose `data-entering` and `data-exiting`; the overlay also exposes `data-closed`. This port does not set `data-position`, `data-expanded`, or `data-stack-index`.
+`Sheet.Content` exposes `data-placement`, `data-detached`, `data-snap-points`, and `data-has-descendants`. A snap sheet also exposes `data-expanded` at the full detent, and the handle exposes `data-dragging` during a drag. The overlay and backdrop expose `data-entering` and `data-exiting`; the overlay also exposes `data-closed`. This port does not set `data-position` or `data-stack-index`.
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/sheet) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
@@ -198,9 +198,9 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `Button slot="close"` | same |
 | `className` | `class` |
 
-Numeric snap points are treated as px; a trailing `1` / `"1"` / `"100%"` sentinel is dropped. This port uses the first snap as the initial CSS height and a simplified handle-drag dismiss rather than full React Aria sheet physics. Official Gravity UI / Iconify icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
+Numeric snap points are pixels. Strings are CSS lengths, and percentages resolve against the sheet viewport. A trailing `1` / `"1"` / `"100%"` sentinel is dropped. The sheet opens at the first snap. Dragging the handle settles on the nearest detent, and a fast flick moves one detent in that direction. Full height is implicit. The backdrop stays clear through the partial snaps and fades in past the last one. Official Gravity UI / Iconify icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
-The Professions Picker demo uses the exported `SearchField`, `ListBox`, `Virtualizer`, `ListLayout`, and `EmptyState`. The empty-state magnifier is the Gravity UI MIT path inlined in the docs icons, not an Iconify dependency. Sheet drag physics remain the simplified handle-drag dismiss described above; the example still opens at the official `355px` snap.
+The Professions Picker demo uses the exported `SearchField`, `ListBox`, `Virtualizer`, `ListLayout`, and `EmptyState`. The empty-state magnifier is the Gravity UI MIT path inlined in the docs icons, not an Iconify dependency. That example still opens at the official `355px` snap.
 
 ## API Reference
 
@@ -229,7 +229,7 @@ Backdrop `variant` is `"opaque" | "blur" | "transparent"`. The root `placement` 
 
 ## Sheet and Drawer
 
-Sheet is designed for swipeable, snapping, and nested stacks. Drawer remains available with its existing API and behavior. Adding Sheet does not migrate or deprecate Drawer. This Vue port keeps both public surfaces; Sheet physics are simplified compared with official React Aria gestures.
+Sheet is designed for swipeable, snapping, and nested stacks. Drawer remains available with its existing API and behavior. Adding Sheet does not migrate or deprecate Drawer. This Vue port keeps both public surfaces. Snap-point dragging follows the documented detents. Sheets without snap points still use the handle's 48px dismiss threshold rather than a scroll-snap sheet.
 
 ## Accessibility
 
@@ -237,7 +237,7 @@ Sheet is designed for swipeable, snapping, and nested stacks. Drawer remains ava
 - **Focus management**: Opening moves focus into the sheet and contains it within the active modal. Closing restores focus to the trigger; closing a nested sheet restores focus within its parent.
 - **Keyboard**: Use `Tab` and `Shift+Tab` to move between controls. `Escape` closes the sheet when dismissal is enabled.
 - **Close controls**: `Sheet.Close` and `Sheet.CloseTrigger` support keyboard activation, including when `isDismissable` is `false`.
-- **Scroll locking**: Page scrolling is locked while the modal is open. Retained closed content does not keep the page locked. Nested sheets do not re-lock. This port does not set `[data-expanded]`, so `Sheet.Body` does not start scrolling after full expansion.
+- **Scroll locking**: Page scrolling is locked while the modal is open. Retained closed content does not keep the page locked. Nested sheets do not re-lock. A snap sheet sets `[data-expanded]` at the full detent, which is when `Sheet.Body` can scroll. Partial detents keep the body from scrolling. Sheets without snap points do not set `[data-expanded]`.
 - **Drag handle**: The handle is hidden from assistive technology and does not support keyboard dragging. Provide accessible close controls instead of relying solely on swipe gestures.
 
 ## Related Components

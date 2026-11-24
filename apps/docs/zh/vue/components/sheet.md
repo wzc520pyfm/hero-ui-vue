@@ -25,9 +25,9 @@ description: 支持原生滚动吸附、分段展开和嵌套的滑动面板
 | `Button slot="close"` | 同名 |
 | `className` | `class` |
 
-数字吸附点按 px 处理；末尾的 `1` / `"1"` / `"100%"` 哨兵会被丢弃。本移植以第一个吸附点作为初始 CSS 高度，手柄拖动关闭为简化实现，并非完整的 React Aria Sheet 物理效果。官方 Gravity UI / Iconify 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
+数字吸附点是像素。字符串是 CSS 长度，百分比相对面板视口计算。末尾的 `1` / `"1"` / `"100%"` 哨兵会被丢弃。面板从第一个吸附点打开。拖动手柄会停在最近的吸附点，快速甩动则沿该方向前进一档。全高是隐含的。背景遮罩在部分吸附点保持透明，越过最后一档后才淡入。官方 Gravity UI / Iconify 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
 
-职业选择器示例使用已导出的 `SearchField`、`ListBox`、`Virtualizer`、`ListLayout` 与 `EmptyState`。空状态放大镜是内联在文档图标里的 Gravity UI MIT 路径，不是 Iconify 依赖。Sheet 拖动物理效果仍是上文所述的简化手柄关闭；示例仍以官方的 `355px` 吸附点打开。
+职业选择器示例使用已导出的 `SearchField`、`ListBox`、`Virtualizer`、`ListLayout` 与 `EmptyState`。空状态放大镜是内联在文档图标里的 Gravity UI MIT 路径，不是 Iconify 依赖。该示例仍以官方的 `355px` 吸附点打开。
 
 ## 组件结构
 
@@ -194,13 +194,13 @@ HeroUI 使用 [BEM](https://bem.info/en/methodology/) 命名规范，使组件�
 - `[data-entering]`, `[data-exiting]` - 打开与关闭的生命周期状态（在 overlay 与 backdrop 上）
 - `[data-closed]` - 保留的已关闭遮罩，禁用指针交互
 
-本移植不设置 `[data-dragging]` 或 `[data-expanded]`。手柄关闭仍是现有的位移阈值，不是官方 React Aria 的拖拽物理。
+配置了 `snapPoints` 时，拖动手柄会在这些吸附点之间移动，并可以继续拖到全高。拖动过程中手柄带有 `[data-dragging]`，到达全高时内容带有 `[data-expanded]`。没有吸附点的面板仍只在手柄朝边缘移动超过 48px 时关闭。
 
 ### 数据属性
 
 DOM 部分提供以下 `data-slot`：`sheet-overlay`、`sheet-backdrop`、`sheet-content`、`sheet-dialog`、`sheet-header`、`sheet-heading`、`sheet-body`、`sheet-footer`、`sheet-handle`、`sheet-handle-bar` 和 `sheet-close-trigger`。根组件、Trigger 和 Close 不添加 DOM 元素。
 
-`Sheet.Content` 提供 `data-placement`、`data-detached`、`data-snap-points` 和 `data-has-descendants`。Overlay 与 backdrop 提供 `data-entering` 和 `data-exiting`；overlay 还提供 `data-closed`。本移植不设置 `data-position`、`data-expanded` 或 `data-stack-index`。
+`Sheet.Content` 提供 `data-placement`、`data-detached`、`data-snap-points` 和 `data-has-descendants`。带吸附点的面板在完全展开时还提供 `data-expanded`，拖动中的手柄提供 `data-dragging`。Overlay 与 backdrop 提供 `data-entering` 和 `data-exiting`；overlay 还提供 `data-closed`。本移植不设置 `data-position` 或 `data-stack-index`。
 
 ## API 参考
 
@@ -229,7 +229,7 @@ Backdrop 的 `variant` 为 `"opaque" | "blur" | "transparent"`。根组件的 `p
 
 ## Sheet 与 Drawer
 
-Sheet 面向可滑动、可吸附和嵌套堆叠。Drawer 保留原有 API 和行为；新增 Sheet 不会迁移或弃用 Drawer。本 Vue 移植同时保留二者的公共接口；Sheet 的物理效果相对官方 React Aria 手势做了简化。
+Sheet 面向可滑动、可吸附和嵌套堆叠。Drawer 保留原有 API 和行为；新增 Sheet 不会迁移或弃用 Drawer。本 Vue 移植同时保留二者的公共接口。吸附点拖动遵循文档中的档位。没有吸附点的面板仍使用手柄 48px 关闭阈值，而不是滚动吸附面板。
 
 ## 无障碍
 
@@ -237,7 +237,7 @@ Sheet 面向可滑动、可吸附和嵌套堆叠。Drawer 保留原有 API 和�
 - **焦点管理**：打开时将焦点移入面板并限制在当前模态面板内。关闭后，焦点返回触发器；关闭嵌套面板后返回父面板。
 - **键盘**：使用 `Tab` 和 `Shift+Tab` 在控件间移动；允许关闭时，`Escape` 关闭面板。
 - **关闭控件**：`Sheet.Close` 和 `Sheet.CloseTrigger` 支持键盘操作，即使 `isDismissable` 为 `false` 也可关闭面板。
-- **滚动锁定**：模态面板打开时锁定页面滚动。保留的已关闭内容不会继续锁定页面。嵌套面板不会再次锁定。本移植不设置 `[data-expanded]`，因此 `Sheet.Body` 不会在完全展开后变为可滚动。
+- **滚动锁定**：模态面板打开时锁定页面滚动。保留的已关闭内容不会继续锁定页面。嵌套面板不会再次锁定。带吸附点的面板在全高档设置 `[data-expanded]`，此时 `Sheet.Body` 可以滚动。部分档位不会让正文滚动。没有吸附点的面板不设置 `[data-expanded]`。
 - **拖动手柄**：手柄对辅助技术隐藏，不可通过键盘拖动。请提供可访问的关闭控件，不要仅依赖滑动手势。
 
 ## 相关组件

@@ -1,4 +1,5 @@
 import { Comment, Fragment, Text, h, type VNode } from "vue";
+import type { Key } from "../selection/keys";
 import {
   DEFAULT_LIST_OVERSCAN,
   DEFAULT_LIST_VIEWPORT,
@@ -15,6 +16,17 @@ export type VirtualListParts = {
   header: object;
 };
 
+/**
+ * One row in collection order. Keyboard movement uses this when the focused
+ * row is outside the mounted window. `disabled` is the item's own prop;
+ * list-level `disabledKeys` are applied by the list.
+ */
+export type VirtualCatalogItem = {
+  key: Key;
+  textValue: string;
+  disabled: boolean;
+};
+
 export type VirtualListInput = {
   items?: readonly unknown[];
   renderItem?: (props: { item: unknown; index: number }) => unknown;
@@ -24,12 +36,27 @@ export type VirtualListInput = {
   options?: ListLayoutOptions;
   overscan?: number;
   parts: VirtualListParts;
+  /**
+   * Keys that stay mounted outside the scroll window.
+   * Official ListLayout treats `virtualizer.persistedKeys` as visible.
+   * RAC always puts the focused key in that set (`useDndPersistedKeys`).
+   */
+  persistedKeys?: ReadonlySet<Key> | null;
+};
+
+type ItemMeta = {
+  key: Key | null;
+  textValue: string;
+  disabled: boolean;
 };
 
 type Entry = {
   kind: "item" | "header" | "loader";
   height: number;
   section: number;
+  itemKey: Key | null;
+  textValue: string;
+  disabled: boolean;
   materialize: (relativeTop: number, absoluteY: number) => VNode | null;
 };
 
@@ -47,8 +74,14 @@ type SectionRec = {
  * Each visible node is a presentation wrapper with the layout rect. The item
  * keeps its CSS box, matching VirtualizerItem (`allowOverflow`, so the focus
  * ring is not clipped by the row).
+ * A persisted key (the focused option) stays mounted at its layout rect when
+ * the scroll window moves past it, matching ListLayout `isVisible`.
  */
-export function buildVirtualList(input: VirtualListInput): { contentHeight: number; nodes: VNode[] } {
+export function buildVirtualList(input: VirtualListInput): {
+  contentHeight: number;
+  nodes: VNode[];
+  catalog: VirtualCatalogItem[];
+} {
   const resolved = resolveListLayoutOptions(input.options);
   const entries: Entry[] = [];
   const sections: SectionRec[] = [];
@@ -89,12 +122,21 @@ export function buildVirtualList(input: VirtualListInput): { contentHeight: numb
     }
   };
 
-  const pushLeaf = (vnode: VNode, kind: Entry["kind"], height: number, section: number) => {
+  const pushLeaf = (
+    vnode: VNode,
+    kind: Entry["kind"],
+    height: number,
+    section: number,
+    meta: ItemMeta = kind === "item" ? describeNode(vnode) : EMPTY_ITEM_META,
+  ) => {
     const index = entries.length;
     entries.push({
       kind,
       height,
       section,
+      itemKey: kind === "item" ? meta.key : null,
+      textValue: meta.textValue,
+      disabled: meta.disabled,
       materialize: (top, absoluteY) =>
         renderLeaf(vnode, top, height, `${kind}-${index}`, resolved.padding, absoluteY),
     });
@@ -105,13 +147,20 @@ export function buildVirtualList(input: VirtualListInput): { contentHeight: numb
     if (items.length === 0) return;
     const probe = asVNodes(callSlot(vnode.children, { item: items[0], index: 0 }));
     if (probe.length === 1 && probe[0]?.type === input.parts.item) {
+      const metas = cachedItemMetas(items, (item, index) =>
+        firstNode(callSlot(vnode.children, { item, index })),
+      );
       for (let index = 0; index < items.length; index += 1) {
         const item = items[index];
+        const meta = metas[index] ?? EMPTY_ITEM_META;
         const keyIndex = entries.length;
         entries.push({
           kind: "item",
           height: resolved.rowHeight,
           section,
+          itemKey: meta.key,
+          textValue: meta.textValue,
+          disabled: meta.disabled,
           materialize: (top, absoluteY) => {
             const rendered = asVNodes(callSlot(vnode.children, { item, index }));
             const node = rendered[0];
@@ -140,14 +189,20 @@ export function buildVirtualList(input: VirtualListInput): { contentHeight: numb
         ? asVNodes(input.renderItem({ item: input.items[0], index: 0 }))
         : [];
     if (probe.length === 1 && probe[0]?.type === input.parts.item) {
-      for (let index = 0; index < input.items.length; index += 1) {
-        const item = input.items[index];
-        const renderItem = input.renderItem;
+      const source = input.items;
+      const renderItem = input.renderItem;
+      const metas = cachedItemMetas(source, (item, index) => firstNode(renderItem({ item, index })));
+      for (let index = 0; index < source.length; index += 1) {
+        const item = source[index];
+        const meta = metas[index] ?? EMPTY_ITEM_META;
         const keyIndex = entries.length;
         entries.push({
           kind: "item",
           height: resolved.rowHeight,
           section: -1,
+          itemKey: meta.key,
+          textValue: meta.textValue,
+          disabled: meta.disabled,
           materialize: (top, absoluteY) => {
             const rendered = asVNodes(renderItem({ item, index }));
             const node = rendered[0];
@@ -182,10 +237,13 @@ export function buildVirtualList(input: VirtualListInput): { contentHeight: numb
   const viewStart = input.scrollTop - overscanPx;
   const viewEnd = input.scrollTop + viewport + overscanPx;
 
+  const persisted = input.persistedKeys;
   const visible = (index: number) => {
     const entry = entries[index];
     if (!entry) return false;
     if (entry.kind === "loader") return true;
+    // ListLayout.isVisible: persisted keys stay in the DOM outside the rect.
+    if (entry.itemKey != null && persisted?.has(entry.itemKey)) return true;
     const y = placed.y[index] ?? 0;
     return y + entry.height > viewStart && y < viewEnd;
   };
@@ -225,9 +283,20 @@ export function buildVirtualList(input: VirtualListInput): { contentHeight: numb
     return nodes;
   };
 
+  const catalog: VirtualCatalogItem[] = [];
+  for (const entry of entries) {
+    if (entry.kind !== "item" || entry.itemKey == null) continue;
+    catalog.push({
+      key: entry.itemKey,
+      textValue: entry.textValue,
+      disabled: entry.disabled,
+    });
+  }
+
   return {
     contentHeight: placed.contentHeight,
     nodes: emit(0, entries.length, -1, 0),
+    catalog,
   };
 }
 
@@ -322,6 +391,46 @@ function sectionKey(section: SectionRec, index: number): string | number {
 function nodeKey(vnode: VNode, fallback: string): string | number {
   const id = vnode.props && "id" in vnode.props ? vnode.props.id : undefined;
   return vnode.key ?? (id as string | number | undefined) ?? fallback;
+}
+
+const EMPTY_ITEM_META: ItemMeta = { key: null, textValue: "", disabled: false };
+
+/**
+ * Item ids for one `items` array. The slot is invoked once per row the first
+ * time that array is seen, then reused so scrolling does not rebuild every row.
+ */
+const itemMetaCache = new WeakMap<object, ItemMeta[]>();
+
+function cachedItemMetas(
+  items: readonly unknown[],
+  render: (item: unknown, index: number) => VNode | null,
+): ItemMeta[] {
+  const cached = itemMetaCache.get(items);
+  if (cached && cached.length === items.length) return cached;
+  const metas = items.map((item, index) => describeNode(render(item, index)));
+  itemMetaCache.set(items, metas);
+  return metas;
+}
+
+function firstNode(source: unknown): VNode | null {
+  return asVNodes(source)[0] ?? null;
+}
+
+function describeNode(vnode: VNode | null): ItemMeta {
+  if (!vnode) return EMPTY_ITEM_META;
+  const props = (vnode.props ?? {}) as Record<string, unknown>;
+  const id = props.id;
+  const key =
+    typeof id === "string" || typeof id === "number"
+      ? id
+      : typeof vnode.key === "string" || typeof vnode.key === "number"
+        ? vnode.key
+        : null;
+  return {
+    key,
+    textValue: typeof props.textValue === "string" ? props.textValue : "",
+    disabled: props.isDisabled === true || props.isDisabled === "",
+  };
 }
 
 function plainStyle(style: unknown): Record<string, unknown> | null {

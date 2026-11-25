@@ -34,7 +34,7 @@ import {
   resolveListLayoutOptions,
 } from "../table/list-window";
 import { normalizeClass, omitClass } from "../utils/class-name";
-import { buildVirtualList, type VirtualListParts } from "./virtual-layout";
+import { buildVirtualList, type VirtualCatalogItem, type VirtualListParts } from "./virtual-layout";
 import {
   isKeySelected,
   normalizeSelection,
@@ -330,18 +330,65 @@ export const ListBoxRoot = defineComponent({
     }
 
     let virtualContentHeight = 0;
+    let virtualCatalog: VirtualCatalogItem[] = [];
+
+    function catalogEnabled() {
+      return virtualCatalog.filter((item) => {
+        if (item.disabled || ctx.isItemDisabled(item.key)) return false;
+        if (filter && !filter.isVisible(item.textValue, item.key)) return false;
+        return true;
+      });
+    }
+
+    /**
+     * Move to the next catalog row. Official ListKeyboardDelegate walks the
+     * whole collection, and the focused key stays mounted via persistedKeys,
+     * so arrowing still starts from that key after the row leaves the window.
+     */
+    function moveVirtualFocus(delta: number) {
+      const mounted = enabledItems();
+      const catalog = catalogEnabled();
+      const current = catalog.findIndex((item) => item.key === focusedKey.value);
+      if (current < 0) {
+        if (!nudgeVirtual(delta)) {
+          moveFocus(delta);
+          revealFocusedRow();
+        }
+        return;
+      }
+      const next = catalog[current + delta];
+      if (!next) {
+        nudgeVirtual(delta);
+        return;
+      }
+      const mountedIndex = mounted.findIndex((item) => item.key === focusedKey.value);
+      const mountedNext = mountedIndex >= 0 ? mounted[mountedIndex + delta] : undefined;
+      ctx.focusItem(next.key);
+      if (mountedNext?.key === next.key && mountedNext.el) {
+        revealFocusedRow();
+        return;
+      }
+      void nextTick(() => {
+        ctx.focusItem(next.key);
+        revealFocusedRow();
+      });
+    }
 
     function onKeydown(event: KeyboardEvent) {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         const delta = event.key === "ArrowDown" ? 1 : -1;
-        if (!nudgeVirtual(delta)) {
+        if (virtualizer?.isListLayout.value && virtualCatalog.length > 0) {
+          moveVirtualFocus(delta);
+        } else if (!nudgeVirtual(delta)) {
           moveFocus(delta);
           revealFocusedRow();
         }
       } else if (event.key === "Home") {
         event.preventDefault();
         if (virtualizer?.isListLayout.value) {
+          const first = catalogEnabled()[0];
+          if (first) focusedKey.value = first.key;
           virtualizer.setScrollTop(0);
           void nextTick(() => {
             moveFocus(-1, true);
@@ -353,6 +400,9 @@ export const ListBoxRoot = defineComponent({
       } else if (event.key === "End") {
         event.preventDefault();
         if (virtualizer?.isListLayout.value) {
+          const enabled = catalogEnabled();
+          const last = enabled[enabled.length - 1];
+          if (last) focusedKey.value = last.key;
           const viewport = virtualizer.viewportHeight.value || DEFAULT_LIST_VIEWPORT;
           virtualizer.setScrollTop(Math.max(0, virtualContentHeight - viewport));
           void nextTick(() => {
@@ -394,8 +444,10 @@ export const ListBoxRoot = defineComponent({
           viewportHeight: virtualizer.viewportHeight.value,
           options: virtualizer.layoutOptions.value,
           parts: listParts(),
+          persistedKeys: focusedKey.value == null ? null : new Set([focusedKey.value]),
         });
         virtualContentHeight = built.contentHeight;
+        virtualCatalog = built.catalog;
         children = h(
           "div",
           {
@@ -409,8 +461,10 @@ export const ListBoxRoot = defineComponent({
           built.nodes,
         );
       } else if (props.items !== undefined) {
+        virtualCatalog = [];
         children = props.items.map((item, index) => slots.default?.({ item, index }));
       } else {
+        virtualCatalog = [];
         children = slots.default?.();
       }
       const empty =

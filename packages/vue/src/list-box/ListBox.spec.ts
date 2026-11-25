@@ -408,6 +408,90 @@ describe("ListBox", () => {
     wrapper.unmount();
   });
 
+  it("moves between rows and does not wrap arrows on a non-virtual list", async () => {
+    const wrapper = mount(fruitList(), { attachTo: document.body });
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    expect(focusedText(wrapper)).toBe("Apple");
+
+    press(list, "ArrowUp");
+    await nextTick();
+    expect(focusedText(wrapper)).toBe("Apple");
+
+    press(list, "ArrowDown");
+    await nextTick();
+    expect(focusedText(wrapper)).toBe("Apricot");
+
+    press(list, "End");
+    await nextTick();
+    expect(focusedText(wrapper)).toBe("Cafe Latte");
+
+    press(list, "ArrowDown");
+    await nextTick();
+    expect(focusedText(wrapper)).toBe("Cafe Latte");
+
+    press(list, "ArrowUp");
+    await nextTick();
+    expect(focusedText(wrapper)).toBe("Café");
+    wrapper.unmount();
+  });
+
+  it("does not wrap arrows past leading or trailing disabled rows", async () => {
+    const disabledProps = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit" }, () => [
+              h(ListBox.Item, { id: "apple", textValue: "Apple", isDisabled: true }, () => "Apple"),
+              h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+              h(ListBox.Item, { id: "plum", textValue: "Plum" }, () => "Plum"),
+              h(ListBox.Item, { id: "quince", textValue: "Quince", isDisabled: true }, () => "Quince"),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const propsList = disabledProps.get("[data-slot='list-box']").element as HTMLElement;
+    propsList.focus();
+    await nextTick();
+    expect(focusedId(disabledProps)).toBe("pear");
+    press(propsList, "ArrowUp");
+    await nextTick();
+    expect(focusedId(disabledProps)).toBe("pear");
+    press(propsList, "End");
+    await nextTick();
+    expect(focusedId(disabledProps)).toBe("plum");
+    press(propsList, "ArrowDown");
+    await nextTick();
+    expect(focusedId(disabledProps)).toBe("plum");
+    press(propsList, "ArrowUp");
+    await nextTick();
+    expect(focusedId(disabledProps)).toBe("pear");
+    disabledProps.unmount();
+
+    const disabledKeys = mount(fruitList({ disabledKeys: ["apple", "latte"] }), {
+      attachTo: document.body,
+    });
+    const keysList = disabledKeys.get("[data-slot='list-box']").element as HTMLElement;
+    keysList.focus();
+    await nextTick();
+    expect(focusedText(disabledKeys)).toBe("Apricot");
+    press(keysList, "ArrowUp");
+    await nextTick();
+    expect(focusedText(disabledKeys)).toBe("Apricot");
+    press(keysList, "End");
+    await nextTick();
+    expect(focusedText(disabledKeys)).toBe("Café");
+    press(keysList, "ArrowDown");
+    await nextTick();
+    expect(focusedText(disabledKeys)).toBe("Café");
+    press(keysList, "Home");
+    await nextTick();
+    expect(focusedText(disabledKeys)).toBe("Apricot");
+    disabledKeys.unmount();
+  });
+
   it("matches typeahead with base search sensitivity", async () => {
     const wrapper = mount(fruitList(), { attachTo: document.body });
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;

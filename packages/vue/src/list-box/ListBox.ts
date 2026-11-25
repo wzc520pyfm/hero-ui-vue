@@ -272,7 +272,16 @@ export const ListBoxRoot = defineComponent({
         return;
       }
       const current = enabled.findIndex((item) => item.key === focusedKey.value);
-      const nextIndex = current < 0 ? 0 : (current + delta + enabled.length) % enabled.length;
+      // No focused row yet. ArrowDown starts at the first enabled row.
+      if (current < 0) {
+        ctx.focusItem(enabled[0].key);
+        return;
+      }
+      const nextIndex = current + delta;
+      // ListKeyboardDelegate.getNextKey / getPreviousKey return null at the
+      // ends. useSelectableCollection wraps only when shouldFocusWrap is set,
+      // and Hero UI ListBox leaves that default (false).
+      if (nextIndex < 0 || nextIndex >= enabled.length) return;
       ctx.focusItem(enabled[nextIndex].key);
     }
 

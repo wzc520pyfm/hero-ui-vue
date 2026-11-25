@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@hero-ui-vue/behavior": "workspace:*",
-    "@heroui/styles": "^3.2.7",
+    "@heroui/styles": "^3.2.8",
     "@internationalized/date": "^3.12.4"
   }
 }

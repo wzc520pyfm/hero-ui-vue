@@ -55,7 +55,7 @@ Wave 16（Input、TextField、Select、Autocomplete、Dropdown）对照的是 li
 
 文档壳已尽量对齐官方 docs chrome，并保持 VitePress。下面这些不是本站的产品，只做了诚实的近似：
 
-- 版本菜单显示本移植所跟踪的 HeroUI 样式 `v3.2.7`，并链到官方 React v3 / v2 文档。这里没有第二套 Vue 版本。
+- 版本菜单显示本移植所跟踪的 HeroUI 样式 `v3.2.8`，并链到官方 React v3 / v2 文档。这里没有第二套 Vue 版本。
 - Web 是当前表面。Native 不会切到一个空的 Vue Native 产品；它说明本仓库没有 Native 表面，并链到官方 HeroUI Native 文档。
 - Copy prompt 复制的是面向本 Vue 移植的提示词。Ask AI 不托管 HeroUI 文档助手，只提供复制提示词，或在 ChatGPT / Claude 中打开本页。不安装 `@heroui/react-mcp`。
 - GitHub 星标指向本仓库。仓库保持 private 时，公开 API 读不到星标，按钮只显示图标，不编造数字。

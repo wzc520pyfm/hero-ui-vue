@@ -8,7 +8,10 @@ export type ListBoxItemVariant = "default" | "danger";
 export type ListBoxItemRecord = {
   key: Key;
   textValue: string;
+  /** Item `isDisabled` or a list `disabledKeys` entry. Keyboard movement uses this. */
   disabled: boolean;
+  /** The item's own `isDisabled` prop. Does not include `disabledKeys`. */
+  propDisabled: boolean;
   el: HTMLElement | null;
 };
 

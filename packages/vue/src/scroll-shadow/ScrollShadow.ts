@@ -115,6 +115,9 @@ export const ScrollShadow = defineComponent({
       if (rafId != null) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         rafId = null;
+        // Keep an explicit "false" on each inactive edge. @heroui/styles@3.2.8
+        // cancels a stale scroll-driven fade only when both edge attributes are
+        // the string "false" (content that overflowed, then shrank to fit).
         if (isVertical) {
           if (hasBefore && hasAfter) {
             el.dataset.topBottomScroll = "true";
@@ -122,10 +125,8 @@ export const ScrollShadow = defineComponent({
             delete el.dataset.bottomScroll;
             notify("both");
           } else {
-            if (hasBefore) el.dataset.topScroll = "true";
-            else delete el.dataset.topScroll;
-            if (hasAfter) el.dataset.bottomScroll = "true";
-            else delete el.dataset.bottomScroll;
+            el.dataset.topScroll = String(hasBefore);
+            el.dataset.bottomScroll = String(hasAfter);
             delete el.dataset.topBottomScroll;
             notify(hasBefore ? "top" : hasAfter ? "bottom" : "none");
           }
@@ -135,10 +136,8 @@ export const ScrollShadow = defineComponent({
           delete el.dataset.rightScroll;
           notify("both");
         } else {
-          if (hasBefore) el.dataset.leftScroll = "true";
-          else delete el.dataset.leftScroll;
-          if (hasAfter) el.dataset.rightScroll = "true";
-          else delete el.dataset.rightScroll;
+          el.dataset.leftScroll = String(hasBefore);
+          el.dataset.rightScroll = String(hasAfter);
           delete el.dataset.leftRightScroll;
           notify(hasBefore ? "left" : hasAfter ? "right" : "none");
         }

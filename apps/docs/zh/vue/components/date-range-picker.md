@@ -66,6 +66,12 @@ export default () => (
 
 <Demo name="date-range-picker/WithValidationZh" />
 
+### 格式选项
+
+使用 `granularity`、`hourCycle`、`hideTimeZone`、`shouldForceLeadingZeros` 等 props 控制 DateRangePicker 值的显示方式。
+
+<Demo name="date-range-picker/FormatOptionsZh" />
+
 ### 表单示例
 
 <Demo name="date-range-picker/FormExampleZh" />
@@ -89,8 +95,6 @@ export default () => (
 以下示例展示印度日历系统：
 
 <Demo name="date-range-picker/InternationalCalendarZh" />
-
-作用域插槽是 `{ state: { value } }`，没有官方的 `state.timeRange` / `state.setTimeRange`，因此格式选项示例仍略过。
 
 ## 自定义样式
 
@@ -200,6 +204,7 @@ DateRangePicker 继承 React Aria [DateRangePicker](https://react-aria.adobe.com
 | `DateField.Input slot="start" \| "end"` | 同名 `slot` prop |
 | `startName` / `endName` | 同名，隐藏表单字段 |
 | `RangeSeparator` | 默认文本 ` - ` |
+| `state.timeRange` / `state.setTimeRange` | 作用域插槽 `state.timeRange` / `state.setTimeRange` |
 
 弹出层中的 `RangeCalendar` 会自动绑定选择器的值，并在起止日期都选定后关闭，包括起止为同一天的情况（与官方 RAC DateRangePicker 行为一致）。`hideTimeZone` 默认值为 `false`。可传入 `locale`，或用 `I18nProvider` 包裹。DateField.Input 使用官方 `{ segment }` 作用域插槽（旧的 `v-slot="segment"` 仍然兼容）。
 

@@ -489,6 +489,7 @@ export {
   parseTime,
   parseZonedDateTime,
   toCalendarDate,
+  DateFormatter,
 } from "@internationalized/date";
 export type { DateValue, DayOfWeek } from "@internationalized/date";
 
@@ -534,7 +535,7 @@ export {
   DateRangePickerPopover,
   DateRangePickerRangeSeparator,
 } from "./date-range-picker";
-export type { DateRangePickerValue } from "./date-range-picker";
+export type { DateRangePickerSlotState, DateRangePickerTimeRange, DateRangePickerValue } from "./date-range-picker";
 
 export {
   parseColor,

@@ -66,6 +66,12 @@ export default () => (
 
 <Demo name="date-range-picker/WithValidation" />
 
+### Format Options
+
+Control how DateRangePicker values are displayed with props such as `granularity`, `hourCycle`, `hideTimeZone`, and `shouldForceLeadingZeros`.
+
+<Demo name="date-range-picker/FormatOptions" />
+
 ### Form Example
 
 <Demo name="date-range-picker/FormExample" />
@@ -89,8 +95,6 @@ By default, DateRangePicker displays dates using the calendar system for the use
 The example below shows the Indian calendar system:
 
 <Demo name="date-range-picker/InternationalCalendar" />
-
-The scoped slot exposes `{ state: { value } }`. It does not expose official `state.timeRange` / `state.setTimeRange`, so the Format Options example stays omitted.
 
 ## Customization
 
@@ -203,5 +207,6 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `DateField.Input slot="start" \| "end"` | same `slot` prop |
 | `startName` / `endName` | same, hidden form inputs |
 | `RangeSeparator` | default text ` - ` |
+| `state.timeRange` / `state.setTimeRange` | scoped slot `state.timeRange` / `state.setTimeRange` |
 
 The popover `RangeCalendar` binds to the picker value automatically and closes once both ends of the range are selected, including when the start and end are the same day (matching official RAC DateRangePicker behavior). `hideTimeZone` defaults to `false`. Pass `locale`, or wrap the tree in `I18nProvider`. DateField.Input uses the official `{ segment }` scoped slot (legacy `v-slot="segment"` remains compatible).

@@ -1,8 +1,29 @@
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { mount, flushPromises } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it, afterEach, beforeEach } from "vitest";
 import { Button } from "../button";
+import { Modal } from "../modal";
 import { Sheet } from "./index";
+
+const installedStyles = readFileSync(
+  join(dirname(createRequire(import.meta.url).resolve("@heroui/styles/package.json")), "dist/heroui.min.css"),
+  "utf8",
+);
+
+/** Rules taken from the installed @heroui/styles 3.2.8 bundle, not a local rewrite. */
+function officialSheetStackCss() {
+  const overlayAt = installedStyles.indexOf(".sheet__overlay{z-index:var(--z-index-overlay)}");
+  const contentAt = installedStyles.indexOf(".sheet__content{", overlayAt);
+  const sheetRules = overlayAt >= 0 && contentAt > overlayAt ? installedStyles.slice(overlayAt, contentAt) : "";
+  const modalAt = installedStyles.indexOf(".modal__backdrop{z-index:var(--z-index-overlay)");
+  const modalEnd = modalAt >= 0 ? installedStyles.indexOf("}", modalAt) : -1;
+  const modalRule = modalAt >= 0 && modalEnd > modalAt ? installedStyles.slice(modalAt, modalEnd + 1) : "";
+  const blur = installedStyles.match(/--blur-sm:([^;}]+)/)?.[1] ?? "";
+  return { sheetRules, modalRule, blur };
+}
 
 function pointerClick(el: Element) {
   el.dispatchEvent(
@@ -215,6 +236,206 @@ describe("Sheet", () => {
     expect(overlays[0].hasAttribute("data-closed")).toBe(true);
     expect(document.body.style.overflow).toBe("");
     wrapper.unmount();
+  });
+});
+
+describe("Sheet overlay stack", () => {
+  let removeCss: (() => void) | undefined;
+
+  beforeEach(() => {
+    const { sheetRules, modalRule, blur } = officialSheetStackCss();
+    expect(sheetRules).toContain('.sheet__overlay{z-index:var(--z-index-overlay)}');
+    expect(sheetRules).toContain('.sheet__backdrop[data-stack-index="0"].sheet__backdrop--opaque');
+    expect(sheetRules).toContain('.sheet__backdrop[data-stack-index="0"].sheet__backdrop--blur');
+    expect(sheetRules).toContain("blur(var(--blur-sm))");
+    expect(sheetRules).not.toContain("data-entering");
+    expect(sheetRules).not.toContain("data-exiting");
+    expect(blur).toBe("8px");
+    expect(modalRule).toContain("z-index:var(--z-index-overlay)");
+    const style = document.createElement("style");
+    style.setAttribute("data-sheet-stack-test", "");
+    style.textContent = `
+      :root { --z-index-overlay: 100000; --backdrop: #00000080; --background: #fff; --blur-sm: ${blur}; }
+      ${sheetRules}
+      ${modalRule}
+    `;
+    document.head.appendChild(style);
+    removeCss = () => style.remove();
+  });
+
+  afterEach(() => {
+    removeCss?.();
+    document.body.innerHTML = "";
+  });
+
+  function sheetParts(slot: string) {
+    return [...document.querySelectorAll(`[data-slot='${slot}']`)] as HTMLElement[];
+  }
+
+  function paintsBackdrop(el: HTMLElement) {
+    const style = getComputedStyle(el);
+    const color = style.backgroundColor.replace(/\s/g, "").toLowerCase();
+    const clear = color === "#0000" || color === "#00000000" || color === "transparent" || color === "rgba(0,0,0,0)";
+    const filter = style.backdropFilter;
+    const blur = /blur\((?!0)/.test(filter);
+    return !clear || blur;
+  }
+
+  function sheetTree(variant: "opaque" | "blur" | "transparent" = "opaque") {
+    return h(Sheet.Backdrop, { variant }, () =>
+      h(Sheet.Content, () => h(Sheet.Dialog, () => h(Sheet.Heading, () => "Sheet"))),
+    );
+  }
+
+  it("numbers the bottom sheet 0 and shares the modal overlay z-index", async () => {
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h("div", [
+            h(Modal, { isOpen: true }, () =>
+              h(Modal.Backdrop, () => h(Modal.Dialog, () => h(Modal.Heading, () => "Modal"))),
+            ),
+            h(Sheet, { isOpen: true }, () => sheetTree("opaque")),
+          ]);
+      },
+    });
+    const wrapper = mount(Host, { attachTo: document.body });
+    try {
+      await nextTick();
+      const overlay = sheetParts("sheet-overlay")[0];
+      const backdrop = sheetParts("sheet-backdrop")[0];
+      const content = sheetParts("sheet-content")[0];
+      const modalBackdrop = document.querySelector("[data-slot='modal-backdrop']") as HTMLElement;
+
+      expect(overlay.getAttribute("data-stack-index")).toBe("0");
+      expect(backdrop.getAttribute("data-stack-index")).toBe("0");
+      expect(content.getAttribute("data-stack-index")).toBe("0");
+      expect(overlay.classList.contains("sheet__overlay")).toBe(true);
+      expect(backdrop.classList.contains("sheet__backdrop--opaque")).toBe(true);
+      expect(overlay.style.zIndex).toBe("");
+      expect(backdrop.style.backgroundColor).toBe("");
+      expect(backdrop.style.backdropFilter).toBe("");
+      expect(getComputedStyle(overlay).zIndex).toBe("100000");
+      expect(getComputedStyle(overlay).zIndex).toBe(getComputedStyle(modalBackdrop).zIndex);
+      expect(getComputedStyle(backdrop).backgroundColor).toBe("#00000080");
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it("keeps later and nested sheets transparent, including a nested blur sheet", async () => {
+    const secondOpen = ref(false);
+    const nestedOpen = ref(false);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h("div", [
+            h(Sheet, { isOpen: true }, () =>
+              h(Sheet.Backdrop, () =>
+                h(Sheet.Content, () =>
+                  h(Sheet.Dialog, () =>
+                    h(Sheet.Body, () =>
+                      h(Sheet.NestedRoot, {
+                        isOpen: nestedOpen.value,
+                        "onUpdate:isOpen": (value: boolean) => (nestedOpen.value = value),
+                      }, () =>
+                        h(Sheet.Backdrop, { variant: "blur" }, () =>
+                          h(Sheet.Content, () => h(Sheet.Dialog, () => h(Sheet.Heading, () => "Nested"))),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            h(Sheet, {
+              isOpen: secondOpen.value,
+              "onUpdate:isOpen": (value: boolean) => (secondOpen.value = value),
+            }, () => sheetTree("blur")),
+          ]);
+      },
+    });
+    const wrapper = mount(Host, { attachTo: document.body });
+    try {
+      await nextTick();
+      expect(sheetParts("sheet-backdrop").map((el) => el.getAttribute("data-stack-index"))).toEqual(["0"]);
+
+      secondOpen.value = true;
+      nestedOpen.value = true;
+      await nextTick();
+      const backdrops = sheetParts("sheet-backdrop");
+      const contents = sheetParts("sheet-content");
+      expect(backdrops.map((el) => el.getAttribute("data-stack-index")).sort()).toEqual(["0", "1", "2"]);
+      expect(contents.map((el) => el.getAttribute("data-stack-index")).sort()).toEqual(["0", "1", "2"]);
+      const bottom = backdrops.find((el) => el.getAttribute("data-stack-index") === "0")!;
+      const upper = backdrops.filter((el) => el.getAttribute("data-stack-index") !== "0");
+      expect(bottom.classList.contains("sheet__backdrop--opaque")).toBe(true);
+      expect(upper).toHaveLength(2);
+      expect(upper.every((el) => el.classList.contains("sheet__backdrop--blur"))).toBe(true);
+      for (const backdrop of backdrops) {
+        expect(backdrop.style.backgroundColor).toBe("");
+        expect(backdrop.style.backdropFilter).toBe("");
+      }
+      expect(getComputedStyle(bottom).backgroundColor).toBe("#00000080");
+      for (const backdrop of upper) {
+        expect(paintsBackdrop(backdrop)).toBe(false);
+      }
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it("gives stack index 0 to the first opened sheet and releases it after exit", async () => {
+    const firstOpen = ref(false);
+    const secondOpen = ref(true);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h("div", [
+            h(Sheet, {
+              isOpen: firstOpen.value,
+              "onUpdate:isOpen": (value: boolean) => (firstOpen.value = value),
+            }, () => sheetTree("opaque")),
+            h(Sheet, {
+              isOpen: secondOpen.value,
+              "onUpdate:isOpen": (value: boolean) => (secondOpen.value = value),
+            }, () => sheetTree("blur")),
+          ]);
+      },
+    });
+    const wrapper = mount(Host, { attachTo: document.body });
+    try {
+      await nextTick();
+      expect(sheetParts("sheet-backdrop")).toHaveLength(1);
+      expect(sheetParts("sheet-backdrop")[0].getAttribute("data-stack-index")).toBe("0");
+      expect(sheetParts("sheet-backdrop")[0].classList.contains("sheet__backdrop--blur")).toBe(true);
+      expect(getComputedStyle(sheetParts("sheet-backdrop")[0]).backdropFilter).toContain("blur(8px)");
+
+      firstOpen.value = true;
+      await nextTick();
+      const open = sheetParts("sheet-backdrop");
+      const bottom = open.find((el) => el.classList.contains("sheet__backdrop--blur"))!;
+      const upper = open.find((el) => el.classList.contains("sheet__backdrop--opaque"))!;
+      expect(bottom.getAttribute("data-stack-index")).toBe("0");
+      expect(upper.getAttribute("data-stack-index")).toBe("1");
+      expect(paintsBackdrop(upper)).toBe(false);
+      expect(getComputedStyle(bottom).backdropFilter).toContain("blur(8px)");
+
+      secondOpen.value = false;
+      await nextTick();
+      expect(sheetParts("sheet-overlay")).toHaveLength(2);
+      expect(bottom.getAttribute("data-stack-index")).toBe("0");
+      expect(upper.getAttribute("data-stack-index")).toBe("1");
+
+      await new Promise((resolve) => setTimeout(resolve, 320));
+      const remaining = sheetParts("sheet-backdrop");
+      expect(remaining).toHaveLength(1);
+      expect(remaining[0]).toBe(upper);
+      expect(remaining[0].getAttribute("data-stack-index")).toBe("0");
+      expect(getComputedStyle(remaining[0]).backgroundColor).toBe("#00000080");
+    } finally {
+      wrapper.unmount();
+    }
   });
 });
 

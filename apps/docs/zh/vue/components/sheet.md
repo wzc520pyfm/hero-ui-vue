@@ -178,7 +178,7 @@ HeroUI 使用 [BEM](https://bem.info/en/methodology/) 命名规范，使组件�
 - `.sheet__backdrop--blur` - 模糊背景遮罩
 - `.sheet__backdrop--transparent` - 透明背景遮罩
 
-嵌套时，仅最底层面板显示背景遮罩。
+嵌套时，仅最底层面板显示背景遮罩。该面板为 `data-stack-index="0"`。`@heroui/styles` 只在这个属性上应用不透明和模糊遮罩；模糊为 `backdrop-blur-sm`，没有触摸设备进入或退出时的例外。
 
 #### 位置变体 [!toc]
 
@@ -204,7 +204,7 @@ HeroUI 使用 [BEM](https://bem.info/en/methodology/) 命名规范，使组件�
 
 DOM 部分提供以下 `data-slot`：`sheet-overlay`、`sheet-backdrop`、`sheet-content`、`sheet-dialog`、`sheet-header`、`sheet-heading`、`sheet-body`、`sheet-footer`、`sheet-handle`、`sheet-handle-bar` 和 `sheet-close-trigger`。根组件、Trigger 和 Close 不添加 DOM 元素。
 
-`Sheet.Content` 提供 `data-placement`、`data-detached`、`data-snap-points` 和 `data-has-descendants`。面板完全展开时提供 `data-expanded="true"`：没有吸附点的面板一打开就是这个状态，带吸附点的面板只在全高档进入这个状态。拖动中的手柄提供 `data-dragging`。Overlay 与 backdrop 提供 `data-entering` 和 `data-exiting`；overlay 还提供 `data-closed`。本移植不设置 `data-position` 或 `data-stack-index`。
+`Sheet.Content` 提供 `data-placement`、`data-detached`、`data-snap-points`、`data-has-descendants` 和 `data-stack-index`。面板完全展开时提供 `data-expanded="true"`：没有吸附点的面板一打开就是这个状态，带吸附点的面板只在全高档进入这个状态。拖动中的手柄提供 `data-dragging`。Overlay 与 backdrop 提供 `data-entering`、`data-exiting` 和 `data-stack-index`；overlay 还提供 `data-closed`。已挂载的 overlay（包括仍在退出动画中的 overlay）从栈底开始编号。`.sheet__overlay` 使用 `z-index: var(--z-index-overlay)`，与其他模态浮层同一层级。本移植不设置 `data-position`。
 
 ## API 参考
 

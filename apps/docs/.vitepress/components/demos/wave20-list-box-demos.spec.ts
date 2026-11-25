@@ -50,6 +50,13 @@ describe("wave 20 ListBox docs demos", () => {
     expect(rows.some((node) => node.textContent?.includes("emma.smith@acme.com"))).toBe(true);
     expect(rows.some((node) => node.textContent?.includes("Benjamin Martinez"))).toBe(false);
     expect((rows[0] as HTMLElement).style.height).toBe("50px");
+    expect((rows[0] as HTMLElement).style.position).toBe("absolute");
+    expect((rows[0] as HTMLElement).style.top).toBe("0px");
+    const content = list.firstElementChild as HTMLElement;
+    expect(content.getAttribute("role")).toBe("presentation");
+    expect(content.style.height).toBe("50000px");
+    expect(list.style.padding).toBe("0px");
+    expect(list.style.overflowY).toBe("auto");
 
     list.scrollTop = 50 * 900;
     list.dispatchEvent(new Event("scroll"));

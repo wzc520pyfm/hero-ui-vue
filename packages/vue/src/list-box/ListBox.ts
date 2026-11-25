@@ -25,10 +25,12 @@ import {
   listboxVariants,
   type ListBoxVariants,
 } from "@heroui/styles";
+import { Header } from "../header";
 import { listBoxHostContextKey, listFilterContextKey } from "../selection/host";
 import { tableVirtualizerContextKey } from "../table/context";
 import { computeListWindow, resolveListLayoutOptions } from "../table/list-window";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { buildVirtualList, type VirtualListParts } from "./virtual-layout";
 import {
   isKeySelected,
   normalizeSelection,
@@ -297,6 +299,8 @@ export const ListBoxRoot = defineComponent({
       return true;
     }
 
+    let virtualContentHeight = 0;
+
     function onKeydown(event: KeyboardEvent) {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
@@ -304,10 +308,20 @@ export const ListBoxRoot = defineComponent({
         if (!nudgeVirtual(delta)) moveFocus(delta);
       } else if (event.key === "Home") {
         event.preventDefault();
-        moveFocus(-1, true);
+        if (virtualizer?.isListLayout.value) {
+          virtualizer.setScrollTop(0);
+          void nextTick(() => moveFocus(-1, true));
+        } else {
+          moveFocus(-1, true);
+        }
       } else if (event.key === "End") {
         event.preventDefault();
-        moveFocus(1, true);
+        if (virtualizer?.isListLayout.value) {
+          virtualizer.setScrollTop(virtualContentHeight);
+          void nextTick(() => moveFocus(1, true));
+        } else {
+          moveFocus(1, true);
+        }
       } else if (event.key === "Enter" || event.key === " ") {
         if (focusedKey.value != null) {
           event.preventDefault();
@@ -329,15 +343,36 @@ export const ListBoxRoot = defineComponent({
     provide(listBoxContextKey, ctx);
 
     return () => {
-      const windowed =
-        props.items !== undefined ? windowRows(props.items, virtualizer) : null;
-      const children = windowed
-        ? [
-            listSpacer(windowed.top),
-            ...windowed.rows.map(({ item, index }) => slots.default?.({ item, index })),
-            listSpacer(windowed.bottom),
-          ]
-        : slots.default?.();
+      let children: unknown;
+      if (virtualizer?.isListLayout.value) {
+        const built = buildVirtualList({
+          items: props.items,
+          renderItem:
+            props.items !== undefined ? (payload) => slots.default?.(payload) : undefined,
+          staticChildren: props.items === undefined ? slots.default?.() : undefined,
+          scrollTop: virtualizer.scrollTop.value,
+          viewportHeight: virtualizer.viewportHeight.value,
+          options: virtualizer.layoutOptions.value,
+          parts: listParts(),
+        });
+        virtualContentHeight = built.contentHeight;
+        children = h(
+          "div",
+          {
+            role: "presentation",
+            style: {
+              position: "relative",
+              width: "100%",
+              height: `${built.contentHeight}px`,
+            },
+          },
+          built.nodes,
+        );
+      } else if (props.items !== undefined) {
+        children = props.items.map((item, index) => slots.default?.({ item, index }));
+      } else {
+        children = slots.default?.();
+      }
       const empty =
         slots.empty || props.renderEmptyState
           ? h(ListBoxEmpty, () => slots.empty?.() ?? props.renderEmptyState?.())
@@ -348,11 +383,16 @@ export const ListBoxRoot = defineComponent({
       delete passed["aria-labelledby"];
       delete passed.ariaLabelledby;
       delete passed.as;
+      const userStyle = passed.style;
+      delete passed.style;
       return h(
         BehaviorElement,
         {
           ...passed,
           as: props.as,
+          style: virtualizer?.isListLayout.value
+            ? [{ padding: 0 }, userStyle, { overflowX: "hidden", overflowY: "auto" }]
+            : userStyle,
           class: listboxVariants({
             variant: props.variant,
             class: normalizeClass(attrs.class),
@@ -485,19 +525,7 @@ export const ListBoxItem = defineComponent({
           id: String(key.value),
           hidden: isFilteredOut || undefined,
           "aria-hidden": isFilteredOut ? "true" : undefined,
-          style: {
-            ...(typeof attrs.style === "object" && attrs.style ? attrs.style : {}),
-            ...(virtualizer?.isListLayout.value
-              ? {
-                  height: `${resolveListLayoutOptions(virtualizer.layoutOptions.value).rowHeight}px`,
-                  boxSizing: "border-box",
-                  marginBottom: resolveListLayoutOptions(virtualizer.layoutOptions.value).gap
-                    ? `${resolveListLayoutOptions(virtualizer.layoutOptions.value).gap}px`
-                    : undefined,
-                }
-              : {}),
-            ...(isFilteredOut ? { display: "none" } : {}),
-          },
+          style: itemVirtualStyle(attrs.style, virtualizer, isFilteredOut),
           class: slotsMap.item({ class: normalizeClass(attrs.class) }),
           "aria-selected": isSelected.value,
           "aria-disabled": isDisabled.value || undefined,
@@ -656,7 +684,9 @@ export const ListBoxLoadMoreItem = defineComponent({
     const virtualizer = inject(tableVirtualizerContextKey, null);
     return () => {
       const loaderHeight = virtualizer?.isListLayout.value
-        ? resolveListLayoutOptions(virtualizer.layoutOptions.value).loaderHeight
+        ? props.isLoading
+          ? resolveListLayoutOptions(virtualizer.layoutOptions.value).loaderHeight
+          : 0
         : undefined;
       return h(
         "div",
@@ -675,6 +705,47 @@ export const ListBoxLoadMoreItem = defineComponent({
     };
   },
 });
+
+function listParts(): VirtualListParts {
+  return {
+    item: ListBoxItem,
+    section: ListBoxSection,
+    collection: ListBoxCollection,
+    loader: ListBoxLoadMoreItem,
+    header: Header,
+  };
+}
+
+function plainStyle(style: unknown): Record<string, unknown> | null {
+  if (!style || typeof style !== "object" || Array.isArray(style)) return null;
+  return style as Record<string, unknown>;
+}
+
+function itemVirtualStyle(
+  style: unknown,
+  virtualizer: {
+    isListLayout: { value: boolean };
+    layoutOptions: { value: Parameters<typeof resolveListLayoutOptions>[0] };
+  } | null,
+  isFilteredOut: boolean,
+) {
+  const userStyle = plainStyle(style) ?? {};
+  const layout = virtualizer?.isListLayout.value
+    ? resolveListLayoutOptions(virtualizer.layoutOptions.value)
+    : null;
+  const positioned = userStyle.position === "absolute";
+  return {
+    ...userStyle,
+    ...(layout
+      ? {
+          height: `${layout.rowHeight}px`,
+          boxSizing: "border-box",
+          ...(positioned || !layout.gap ? {} : { marginBottom: `${layout.gap}px` }),
+        }
+      : {}),
+    ...(isFilteredOut ? { display: "none" } : {}),
+  };
+}
 
 function scrollParent(el: HTMLElement): Element | null {
   let node: HTMLElement | null = el.parentElement;

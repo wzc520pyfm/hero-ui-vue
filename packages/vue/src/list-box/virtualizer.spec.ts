@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { defineComponent, h, nextTick } from "vue";
+import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { Header } from "../header";
 import { ListLayout, Virtualizer } from "../table";
@@ -295,6 +295,146 @@ describe("ListLayout virtualization", () => {
     expect(y).toBeGreaterThanOrEqual(list.scrollTop);
     expect(y + height).toBeLessThanOrEqual(list.scrollTop + viewport + 0.5);
     expect(box.style.overflow).toBe("visible");
+    wrapper.unmount();
+  });
+
+  it("keeps the focused collection row mounted when the window scrolls past it", async () => {
+    const wrapper = mount(collectionList(), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    const first = wrapper.get("[data-slot='list-box-item']").element as HTMLElement;
+    first.focus();
+    await nextTick();
+    expect(document.activeElement).toBe(first);
+    expect(first.getAttribute("data-focused")).toBe("true");
+
+    list.scrollTop = 50 * 190;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+
+    expect(itemNames(wrapper)).toContain("User 1");
+    expect(itemNames(wrapper)).toContain("User 200");
+    const kept = wrapper
+      .findAll("[data-slot='list-box-item']")
+      .find((item) => item.text() === "User 1");
+    expect(kept?.element).toBe(first);
+    expect(document.activeElement).toBe(first);
+    expect(kept?.attributes("data-focused")).toBe("true");
+    expect((first.parentElement as HTMLElement).dataset.layoutY).toBe("0");
+
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+    await nextTick();
+    const next = wrapper
+      .findAll("[data-slot='list-box-item']")
+      .find((item) => item.attributes("data-focused") === "true");
+    expect(next?.text()).toBe("User 2");
+    expect(document.activeElement).toBe(next?.element);
+    const nextBox = next?.element.parentElement as HTMLElement;
+    const y = Number(nextBox.dataset.layoutY);
+    const height = Number(nextBox.dataset.layoutHeight);
+    const viewport = list.clientHeight || 320;
+    expect(y).toBeGreaterThanOrEqual(list.scrollTop);
+    expect(y + height).toBeLessThanOrEqual(list.scrollTop + viewport + 0.5);
+    wrapper.unmount();
+  });
+
+  it("keeps a focused items-prop row mounted after the array is replaced", async () => {
+    const source = ref(users.map((user) => ({ ...user })));
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+              () =>
+                h(
+                  ListBox,
+                  {
+                    "aria-label": "Users",
+                    items: source.value,
+                    style: { height: "200px", overflow: "auto" },
+                  },
+                  {
+                    default: ({ item }: { item: (typeof users)[number] }) =>
+                      h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                  },
+                ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    const first = wrapper.get("[data-slot='list-box-item']").element as HTMLElement;
+    first.focus();
+    await nextTick();
+    list.scrollTop = 50 * 190;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    source.value = users.map((user) => ({ ...user }));
+    await nextTick();
+    expect(itemNames(wrapper)).toContain("User 1");
+    expect(itemNames(wrapper)).toContain("User 200");
+    const kept = wrapper
+      .findAll("[data-slot='list-box-item']")
+      .find((item) => item.text() === "User 1");
+    expect(kept?.attributes("data-focused")).toBe("true");
+    expect(kept?.attributes("id")).toBe("1");
+    expect(document.activeElement).toBe(kept?.element);
+    wrapper.unmount();
+  });
+
+  it("keeps a focused row inside a scrolled-away section", async () => {
+    const group = (prefix: string) =>
+      Array.from({ length: 10 }, (_, index) => ({ id: `${prefix}${index}`, name: `${prefix}${index}` }));
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 50, headingHeight: 30 } },
+              () =>
+                h(ListBox, { "aria-label": "Grouped", style: { height: "200px", overflow: "auto" } }, () => [
+                  h(ListBox.Section, () => [
+                    h(Header, () => "A"),
+                    h(ListBox.Collection, { items: group("A") }, {
+                      default: ({ item }: { item: { id: string; name: string } }) =>
+                        h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                    }),
+                  ]),
+                  h(ListBox.Section, () => [
+                    h(Header, () => "B"),
+                    h(ListBox.Collection, { items: group("B") }, {
+                      default: ({ item }: { item: { id: string; name: string } }) =>
+                        h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                    }),
+                  ]),
+                ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    const first = wrapper
+      .findAll("[data-slot='list-box-item']")
+      .find((item) => item.text() === "A0");
+    (first?.element as HTMLElement).focus();
+    await nextTick();
+    list.scrollTop = 400;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    expect(itemNames(wrapper)).toContain("A0");
+    expect(itemNames(wrapper)).toContain("B0");
+    const kept = wrapper
+      .findAll("[data-slot='list-box-item']")
+      .find((item) => item.text() === "A0");
+    expect(kept?.attributes("data-focused")).toBe("true");
+    expect(document.activeElement).toBe(kept?.element);
     wrapper.unmount();
   });
 });

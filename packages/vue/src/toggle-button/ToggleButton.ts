@@ -42,6 +42,10 @@ export const ToggleButton = defineComponent({
       type: Boolean,
       default: false,
     },
+    fullWidth: {
+      type: Boolean,
+      default: false,
+    },
     isSelected: {
       type: Boolean as PropType<boolean | undefined>,
       default: undefined,
@@ -130,6 +134,7 @@ export const ToggleButton = defineComponent({
         variant: inherited.value.variant,
         size: inherited.value.size,
         isIconOnly: props.isIconOnly,
+        fullWidth: props.fullWidth,
         class: normalizeClass(attrs.class),
       }),
     );

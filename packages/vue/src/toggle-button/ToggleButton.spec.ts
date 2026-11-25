@@ -53,6 +53,36 @@ describe("ToggleButton", () => {
     expect(wrapper.emitted("change")?.[0]).toEqual([true]);
   });
 
+  it("maps fullWidth to the official toggle-button--full-width class", () => {
+    const full = mount(ToggleButton, {
+      props: { fullWidth: true, size: "sm", defaultSelected: true },
+      slots: { default: "Like" },
+    });
+    expect(full.get("button").classes()).toEqual(
+      expect.arrayContaining([
+        "toggle-button",
+        "toggle-button--sm",
+        "toggle-button--full-width",
+      ]),
+    );
+    expect(full.get("button").attributes("data-selected")).toBe("true");
+
+    const compact = mount(ToggleButton, {
+      props: { fullWidth: false, variant: "ghost", size: "lg", isIconOnly: true },
+      attrs: { "aria-label": "Like" },
+      slots: { default: "♥" },
+    });
+    expect(compact.get("button").classes()).not.toContain("toggle-button--full-width");
+    expect(compact.get("button").classes()).toEqual(
+      expect.arrayContaining([
+        "toggle-button",
+        "toggle-button--ghost",
+        "toggle-button--lg",
+        "toggle-button--icon-only",
+      ]),
+    );
+  });
+
   it("supports controlled isSelected / defaultSelected and disabled", async () => {
     const Host = defineComponent({
       components: { ToggleButton },

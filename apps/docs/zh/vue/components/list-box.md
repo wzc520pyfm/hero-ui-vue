@@ -162,7 +162,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 - 不引入 Gravity UI / Iconify。文件操作示例保留 `Label`、`Description` 和 `Kbd`。受控选择与自定义指示器在 `ItemIndicator` 插槽中使用文本勾号。
 - 官方 `ListLayout` 列出了 `dropIndicatorThickness`（默认 2），本移植不读取它。HeroUI 3.2.8 没有 ListBox 放置指示器，也没有拖放示例。表格行重排仍从 `TableLayout` 读取该选项。
-- `estimatedRowHeight` 与 `estimatedHeadingHeight` 是固定高度。行在渲染后不会重新测量，首字母导航只匹配当前窗口里已挂载的行。
+- `estimatedRowHeight` 与 `estimatedHeadingHeight` 是固定高度。行在渲染后不会重新测量。
 
 ## API 参考
 

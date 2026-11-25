@@ -437,4 +437,164 @@ describe("ListLayout virtualization", () => {
     expect(document.activeElement).toBe(kept?.element);
     wrapper.unmount();
   });
+
+  it("typeahead finds a collection row outside the mounted window", async () => {
+    const wrapper = mount(typeaheadCollection(), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    expect(itemNames(wrapper)).not.toContain("Zebra");
+    list.focus();
+    await nextTick();
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "z", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    const focused = focusedRow(wrapper);
+    expect(focused?.text()).toBe("Zebra");
+    expect(focused?.attributes("id")).toBe("zebra");
+    expect(focusedInView(list, focused?.element as HTMLElement)).toBe(true);
+    expect(itemNames(wrapper)).not.toContain("Apple");
+    wrapper.unmount();
+  });
+
+  it("typeahead finds an items-prop row outside the mounted window", async () => {
+    const wrapper = mount(typeaheadItems(), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    expect(itemNames(wrapper)).not.toContain("Yak");
+    list.focus();
+    await nextTick();
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "y", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    const focused = focusedRow(wrapper);
+    expect(focused?.text()).toBe("Yak");
+    expect(focused?.attributes("id")).toBe("yak");
+    expect(focusedInView(list, focused?.element as HTMLElement)).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("typeahead skips disabled virtual rows and stays when the focused row matches", async () => {
+    const stayed = mount(typeaheadCollection(), { attachTo: document.body });
+    await nextTick();
+    const list = stayed.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
+    await nextTick();
+    expect(focusedRow(stayed)?.attributes("id")).toBe("apple");
+    stayed.unmount();
+
+    const queen = mount(typeaheadCollection(), { attachTo: document.body });
+    await nextTick();
+    const queenList = queen.get("[data-slot='list-box']").element as HTMLElement;
+    queenList.focus();
+    await nextTick();
+    queenList.dispatchEvent(new KeyboardEvent("keydown", { key: "q", bubbles: true }));
+    await nextTick();
+    expect(focusedRow(queen)?.attributes("id")).toBe("queen");
+    queen.unmount();
+
+    const skipped = mount(typeaheadCollection({ disabledKeys: ["xenon"] }), {
+      attachTo: document.body,
+    });
+    await nextTick();
+    const other = skipped.get("[data-slot='list-box']").element as HTMLElement;
+    other.focus();
+    await nextTick();
+    other.dispatchEvent(new KeyboardEvent("keydown", { key: "x", bubbles: true }));
+    await nextTick();
+    expect(focusedRow(skipped)?.attributes("id")).toBe("xray");
+    skipped.unmount();
+  });
 });
+
+type TypeaheadRow = { id: string; name: string; disabled?: boolean; plain?: boolean };
+
+const typeaheadRows: TypeaheadRow[] = [
+  { id: "apple", name: "Apple" },
+  { id: "avocado", name: "Avocado" },
+  ...Array.from({ length: 28 }, (_, index) => ({ id: `n${index}`, name: `Name ${index}` })),
+  { id: "quartz", name: "Quartz", disabled: true },
+  { id: "queen", name: "Queen" },
+  { id: "xenon", name: "Xenon" },
+  { id: "xray", name: "X-ray" },
+  { id: "yak", name: "Yak", plain: true },
+  { id: "zebra", name: "Zebra" },
+];
+
+function typeaheadItem(item: TypeaheadRow) {
+  const props = item.plain
+    ? { id: item.id, isDisabled: Boolean(item.disabled) }
+    : { id: item.id, textValue: item.name, isDisabled: Boolean(item.disabled) };
+  return h(ListBox.Item, props, () => item.name);
+}
+
+function typeaheadCollection(extra: { disabledKeys?: string[] } = {}) {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+          () =>
+            h(
+              ListBox,
+              {
+                "aria-label": "Rows",
+                disabledKeys: extra.disabledKeys,
+                style: { height: "200px", overflow: "auto" },
+              },
+              () =>
+                h(ListBox.Collection, { items: typeaheadRows }, {
+                  default: ({ item }: { item: TypeaheadRow }) => typeaheadItem(item),
+                }),
+            ),
+        );
+    },
+  });
+}
+
+function typeaheadItems() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+          () =>
+            h(
+              ListBox,
+              {
+                "aria-label": "Rows",
+                items: typeaheadRows,
+                style: { height: "200px", overflow: "auto" },
+              },
+              {
+                default: ({ item }: { item: TypeaheadRow }) => typeaheadItem(item),
+              },
+            ),
+        );
+    },
+  });
+}
+
+function focusedRow(wrapper: {
+  findAll: (selector: string) => {
+    text: () => string;
+    attributes: (name: string) => string | undefined;
+    element: Element;
+  }[];
+}) {
+  return wrapper
+    .findAll("[data-slot='list-box-item']")
+    .find((item) => item.attributes("data-focused") === "true");
+}
+
+function focusedInView(list: HTMLElement, item: HTMLElement | undefined) {
+  const box = item?.parentElement as HTMLElement | null;
+  if (!box) return false;
+  const y = Number(box.dataset.layoutY);
+  const height = Number(box.dataset.layoutHeight);
+  const viewport = list.clientHeight || 320;
+  return y >= list.scrollTop && y + height <= list.scrollTop + viewport + 0.5;
+}

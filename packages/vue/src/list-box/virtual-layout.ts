@@ -48,6 +48,8 @@ type ItemMeta = {
   key: Key | null;
   textValue: string;
   disabled: boolean;
+  /** False when this row did not render a vnode. */
+  rendered: boolean;
 };
 
 type Entry = {
@@ -90,6 +92,13 @@ export function buildVirtualList(input: VirtualListInput): {
   const resolved = resolveListLayoutOptions(input.options);
   const entries: Entry[] = [];
   const sections: SectionRec[] = [];
+  // Document.setProps uses `id ?? react-aria-${++nodeId}` when the item has no id.
+  // Count keyless ListBox items in walk order so the id stays stable across scroll rebuilds.
+  let generatedItemId = 0;
+  const nextGenerated = (): string => {
+    generatedItemId += 1;
+    return `react-aria-${generatedItemId}`;
+  };
 
   const walk = (source: unknown, section: number) => {
     for (const vnode of asVNodes(source)) {
@@ -132,18 +141,27 @@ export function buildVirtualList(input: VirtualListInput): {
     kind: Entry["kind"],
     height: number,
     section: number,
-    meta: ItemMeta = kind === "item" ? describeNode(vnode) : EMPTY_ITEM_META,
+    meta: ItemMeta = kind === "item" ? itemMeta(vnode) : EMPTY_ITEM_META,
   ) => {
     const index = entries.length;
+    const collectionItem = kind === "item" && vnode.type === input.parts.item;
+    const itemKey = kind === "item" ? itemKeyFor(collectionItem, vnode, meta, nextGenerated) : null;
     entries.push({
       kind,
       height,
       section,
-      itemKey: kind === "item" ? meta.key : null,
+      itemKey,
       textValue: meta.textValue,
       disabled: meta.disabled,
       materialize: (top, absoluteY) =>
-        renderLeaf(vnode, top, height, `${kind}-${index}`, resolved.padding, absoluteY),
+        renderLeaf(
+          collectionItem && itemKey != null ? stampItemId(vnode, itemKey) : vnode,
+          top,
+          height,
+          itemKey ?? `${kind}-${index}`,
+          resolved.padding,
+          absoluteY,
+        ),
     });
   };
 
@@ -158,12 +176,12 @@ export function buildVirtualList(input: VirtualListInput): {
       for (let index = 0; index < items.length; index += 1) {
         const item = items[index];
         const meta = metas[index] ?? EMPTY_ITEM_META;
-        const keyIndex = entries.length;
+        const itemKey = meta.rendered ? (meta.key ?? nextGenerated()) : null;
         entries.push({
           kind: "item",
           height: resolved.rowHeight,
           section,
-          itemKey: meta.key,
+          itemKey,
           textValue: meta.textValue,
           disabled: meta.disabled,
           materialize: (top, absoluteY) => {
@@ -171,10 +189,10 @@ export function buildVirtualList(input: VirtualListInput): {
             const node = rendered[0];
             if (!node) return null;
             return renderLeaf(
-              node,
+              itemKey != null ? stampItemId(node, itemKey) : node,
               top,
               resolved.rowHeight,
-              nodeKey(node, `item-${keyIndex}`),
+              itemKey ?? `item-${index}`,
               resolved.padding,
               absoluteY,
             );
@@ -200,12 +218,12 @@ export function buildVirtualList(input: VirtualListInput): {
       for (let index = 0; index < source.length; index += 1) {
         const item = source[index];
         const meta = metas[index] ?? EMPTY_ITEM_META;
-        const keyIndex = entries.length;
+        const itemKey = meta.rendered ? (meta.key ?? nextGenerated()) : null;
         entries.push({
           kind: "item",
           height: resolved.rowHeight,
           section: -1,
-          itemKey: meta.key,
+          itemKey,
           textValue: meta.textValue,
           disabled: meta.disabled,
           materialize: (top, absoluteY) => {
@@ -213,10 +231,10 @@ export function buildVirtualList(input: VirtualListInput): {
             const node = rendered[0];
             if (!node) return null;
             return renderLeaf(
-              node,
+              itemKey != null ? stampItemId(node, itemKey) : node,
               top,
               resolved.rowHeight,
-              nodeKey(node, `item-${keyIndex}`),
+              itemKey ?? `item-${index}`,
               resolved.padding,
               absoluteY,
             );
@@ -415,12 +433,12 @@ function sectionKey(section: SectionRec, index: number): string | number {
   return id ?? `section-${index}`;
 }
 
-function nodeKey(vnode: VNode, fallback: string): string | number {
+function nodeKey(vnode: VNode, fallback: string | number): string | number {
   const id = vnode.props && "id" in vnode.props ? vnode.props.id : undefined;
-  return vnode.key ?? (id as string | number | undefined) ?? fallback;
+  return vnode.key ?? (isItemKey(id) ? id : undefined) ?? fallback;
 }
 
-const EMPTY_ITEM_META: ItemMeta = { key: null, textValue: "", disabled: false };
+const EMPTY_ITEM_META: ItemMeta = { key: null, textValue: "", disabled: false, rendered: false };
 
 /**
  * Item ids for one `items` array. The slot is invoked once per row the first
@@ -434,7 +452,7 @@ function cachedItemMetas(
 ): ItemMeta[] {
   const cached = itemMetaCache.get(items);
   if (cached && cached.length === items.length) return cached;
-  const metas = items.map((item, index) => describeNode(render(item, index)));
+  const metas = items.map((item, index) => itemMeta(render(item, index), item));
   itemMetaCache.set(items, metas);
   return metas;
 }
@@ -443,21 +461,53 @@ function firstNode(source: unknown): VNode | null {
   return asVNodes(source)[0] ?? null;
 }
 
-function describeNode(vnode: VNode | null): ItemMeta {
+function isItemKey(value: unknown): value is Key {
+  return typeof value === "string" || typeof value === "number";
+}
+
+/**
+ * Collection id for a ListBox item.
+ * react-aria `useCachedChildren` (addIdAndValue) uses
+ * `rendered.props.id ?? item.key ?? item.id` and passes that `id` through.
+ * `Document.setProps` then uses `id`, or `react-aria-${++nodeId}` when it is missing.
+ * The React/Vue element key is only the reconciler key. It is not the collection id.
+ */
+function itemMeta(vnode: VNode | null, item?: unknown): ItemMeta {
   if (!vnode) return EMPTY_ITEM_META;
   const props = (vnode.props ?? {}) as Record<string, unknown>;
-  const id = props.id;
-  const key =
-    typeof id === "string" || typeof id === "number"
-      ? id
-      : typeof vnode.key === "string" || typeof vnode.key === "number"
-        ? vnode.key
-        : null;
   return {
-    key,
+    key: isItemKey(props.id) ? props.id : dataItemKey(item),
     textValue: catalogText(vnode, props),
     disabled: props.isDisabled === true || props.isDisabled === "",
+    rendered: true,
   };
+}
+
+function dataItemKey(item: unknown): Key | null {
+  if (!item || typeof item !== "object") return null;
+  const record = item as { key?: unknown; id?: unknown };
+  if (isItemKey(record.key)) return record.key;
+  if (isItemKey(record.id)) return record.id;
+  return null;
+}
+
+/** ListBox items get a generated id. Other rows keep a vnode key when that is all they have. */
+function itemKeyFor(
+  collectionItem: boolean,
+  vnode: VNode,
+  meta: ItemMeta,
+  nextGenerated: () => string,
+): Key | null {
+  if (meta.key != null) return meta.key;
+  if (collectionItem) return nextGenerated();
+  return isItemKey(vnode.key) ? vnode.key : null;
+}
+
+/** Mirrors `cloneElement(rendered, { id })` so the mounted item uses the collection id. */
+function stampItemId(vnode: VNode, id: Key): VNode {
+  const props = (vnode.props ?? {}) as Record<string, unknown>;
+  if (isItemKey(props.id)) return vnode;
+  return { ...vnode, props: { ...props, id } };
 }
 
 /**

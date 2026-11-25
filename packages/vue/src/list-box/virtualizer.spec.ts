@@ -775,6 +775,105 @@ describe("ListLayout virtualization", () => {
     expect(focusedRow(skipped)?.attributes("id")).toBe("xray");
     skipped.unmount();
   });
+
+  it("uses the element id, then the data key, then the data id", async () => {
+    const rows: InferredRow[] = [
+      { key: "from-key", id: "from-id", name: "Alpha", elementId: "explicit", vueKey: "vue-alpha" },
+      { id: 0, name: "Nil" },
+      ...Array.from({ length: 30 }, (_, index) => ({ key: `n${index}`, name: `Name ${index}` })),
+      { key: "keyed", id: "not-keyed", name: "Keyed" },
+      { id: "zebra", name: "Zebra", vueKey: "vue-zebra" },
+    ];
+    const keyed = mount(inferredItems(rows), { attachTo: document.body });
+    await nextTick();
+    const alpha = keyed.get("[data-slot='list-box-item']");
+    expect(alpha.text()).toBe("Alpha");
+    expect(alpha.attributes("id")).toBe("explicit");
+    const zero = keyed.findAll("[data-slot='list-box-item']").find((item) => item.text() === "Nil");
+    expect(zero?.attributes("id")).toBe("0");
+    const keyedList = keyed.get("[data-slot='list-box']").element as HTMLElement;
+    keyedList.focus();
+    await nextTick();
+    keyedList.dispatchEvent(new KeyboardEvent("keydown", { key: "k", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    expect(focusedRow(keyed)?.text()).toBe("Keyed");
+    expect(focusedRow(keyed)?.attributes("id")).toBe("keyed");
+    keyed.unmount();
+
+    const zebra = mount(inferredItems(rows), { attachTo: document.body });
+    await nextTick();
+    const zebraList = zebra.get("[data-slot='list-box']").element as HTMLElement;
+    expect(zebra.find("#zebra").exists()).toBe(false);
+    zebraList.focus();
+    await nextTick();
+    zebraList.dispatchEvent(new KeyboardEvent("keydown", { key: "z", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    expect(focusedRow(zebra)?.text()).toBe("Zebra");
+    expect(focusedRow(zebra)?.attributes("id")).toBe("zebra");
+    zebra.unmount();
+  });
+
+  it("keeps a keyless item in the catalog and ignores the vnode key", async () => {
+    const rows = [
+      ...Array.from({ length: 36 }, (_, index) => ({ name: `Name ${index}` })),
+      { name: "Omega", vueKey: "vue-omega" },
+    ];
+    const wrapper = mount(inferredCollection(rows), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("react-aria-1");
+    list.scrollTop = 50 * 30;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    const kept = wrapper
+      .findAll("[data-slot='list-box-item']")
+      .find((item) => item.attributes("id") === "react-aria-1");
+    expect(kept?.attributes("data-focused")).toBe("true");
+    expect(itemNames(wrapper)).toContain("Name 0");
+
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "o", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    const omega = focusedRow(wrapper);
+    expect(omega?.text()).toBe("Omega");
+    expect(omega?.attributes("id")).toBe(`react-aria-${rows.length}`);
+    wrapper.unmount();
+  });
+
+  it("gives a static item a generated id and keeps an explicit id", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+              () =>
+                h(
+                  ListBox,
+                  { "aria-label": "Static", style: { height: "200px", overflow: "auto" } },
+                  () => [
+                    h(ListBox.Item, { key: "vue-only", textValue: "Ada" }, () => "Ada"),
+                    h(ListBox.Item, { id: "grace", textValue: "Grace" }, () => "Grace"),
+                  ],
+                ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const rows = wrapper.findAll("[data-slot='list-box-item']");
+    const ada = rows.find((item) => item.text() === "Ada");
+    const grace = rows.find((item) => item.text() === "Grace");
+    expect(ada?.attributes("id")).toBe("react-aria-1");
+    expect(grace?.attributes("id")).toBe("grace");
+    wrapper.unmount();
+  });
 });
 
 type TypeaheadRow = { id: string; name: string; disabled?: boolean; plain?: boolean };
@@ -895,6 +994,69 @@ function typeaheadItems() {
               {
                 default: ({ item }: { item: TypeaheadRow }) => typeaheadItem(item),
               },
+            ),
+        );
+    },
+  });
+}
+
+type InferredRow = {
+  key?: string;
+  id?: string | number;
+  name: string;
+  elementId?: string;
+  vueKey?: string;
+};
+
+function inferredItem(item: InferredRow) {
+  const props: Record<string, unknown> = { textValue: item.name };
+  if (item.elementId != null) props.id = item.elementId;
+  if (item.vueKey != null) props.key = item.vueKey;
+  return h(ListBox.Item, props, () => item.name);
+}
+
+function inferredItems(rows: readonly InferredRow[]) {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+          () =>
+            h(
+              ListBox,
+              {
+                "aria-label": "Rows",
+                items: rows,
+                style: { height: "200px", overflow: "auto" },
+              },
+              {
+                default: ({ item }: { item: InferredRow }) => inferredItem(item),
+              },
+            ),
+        );
+    },
+  });
+}
+
+function inferredCollection(rows: readonly InferredRow[]) {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+          () =>
+            h(
+              ListBox,
+              {
+                "aria-label": "Rows",
+                style: { height: "200px", overflow: "auto" },
+              },
+              () =>
+                h(ListBox.Collection, { items: rows }, {
+                  default: ({ item }: { item: InferredRow }) => inferredItem(item),
+                }),
             ),
         );
     },

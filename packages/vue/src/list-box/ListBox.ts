@@ -441,6 +441,61 @@ export const ListBoxRoot = defineComponent({
     }
 
     /**
+     * Rows `ListKeyboardDelegate.getFirstKey` / `getLastKey` can land on.
+     * Virtual lists walk the catalog. Mounted rows are only the scroll window.
+     */
+    function entryItems(): { key: Key }[] {
+      if (virtualizer?.isListLayout.value && virtualCatalog.length > 0) return catalogEnabled();
+      return enabledItems();
+    }
+
+    /**
+     * `SelectionManager.firstSelectedKey` / `lastSelectedKey`.
+     * A selection of `"all"` has no single key (`getFirstKey` is the fallback).
+     * Filtered rows are not in the React Aria collection, so they are skipped.
+     * Disabled selected keys stay; `getFirstKey` is what skips `isDisabled`.
+     */
+    function selectedEntryKey(fromBack: boolean): Key | null {
+      const selection = selectedKeys.value;
+      if (selection === "all" || selection.size === 0) return null;
+      const order = collectionOrder();
+      let chosen: Key | null = null;
+      let chosenIndex = -1;
+      for (const key of selection) {
+        const index = order.findIndex((item) => item.key === key);
+        if (index < 0) continue;
+        const text = order[index]?.textValue || mountedText(key);
+        if (filter && !filter.isVisible(text, key)) continue;
+        if (chosen == null || (fromBack ? index > chosenIndex : index < chosenIndex)) {
+          chosen = key;
+          chosenIndex = index;
+        }
+      }
+      return chosen;
+    }
+
+    /**
+     * `useSelectableCollection` onFocus when nothing is focused yet:
+     * `lastSelectedKey ?? getLastKey()` if the previous element follows the list,
+     * otherwise `firstSelectedKey ?? getFirstKey()`.
+     */
+    function entryKey(fromBack: boolean): Key | null {
+      const selected = selectedEntryKey(fromBack);
+      if (selected != null) return selected;
+      const enabled = entryItems();
+      if (enabled.length === 0) return null;
+      return fromBack ? enabled[enabled.length - 1].key : enabled[0].key;
+    }
+
+    function focusComesFromAfter(event: FocusEvent): boolean {
+      const current = event.currentTarget;
+      const related = event.relatedTarget;
+      if (!(current instanceof Node) || !(related instanceof Node)) return false;
+      // DOCUMENT_POSITION_FOLLOWING (4). Shift-tab from an element after the list.
+      return (current.compareDocumentPosition(related) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+    }
+
+    /**
      * Move to the next catalog row. Official ListKeyboardDelegate walks the
      * whole collection, and the focused key stays mounted via persistedKeys,
      * so arrowing still starts from that key after the row leaves the window.
@@ -527,7 +582,12 @@ export const ListBoxRoot = defineComponent({
         const character = typeaheadCharacter(event);
         if (character) {
           if (onTypeahead(character)) event.preventDefault();
-        } else if (event.key === "Enter" || event.key === " ") {
+        } else if (
+          (event.key === "Enter" || event.key === " ") &&
+          event.target === event.currentTarget
+        ) {
+          // The option's press handler selects once focus has moved onto it.
+          // Handling the bubbled key as well would toggle twice.
           if (focusedKey.value != null) {
             event.preventDefault();
             ctx.select(focusedKey.value);
@@ -608,10 +668,9 @@ export const ListBoxRoot = defineComponent({
           onKeydown,
           onFocusin: (event: FocusEvent) => {
             isFocusVisible.value = (event.target as HTMLElement).matches?.(":focus-visible") ?? false;
-            if (focusedKey.value == null) {
-              const first = enabledItems()[0];
-              if (first) focusedKey.value = first.key;
-            }
+            if (focusedKey.value != null) return;
+            const key = entryKey(focusComesFromAfter(event));
+            if (key != null) focusSearchedKey(key);
           },
         },
         () => [children, empty],
@@ -669,6 +728,11 @@ export const ListBoxItem = defineComponent({
 
     const { isPressed, pressProps } = usePress({
       isDisabled,
+      onPressStart: () => {
+        // A pointer on a row focuses the listbox (the row is not tabbable yet).
+        // Claim this key before that focusin so tab-in does not jump to getFirstKey.
+        if (list && list.focusedKey.value == null) list.focusedKey.value = key.value;
+      },
       onPress: () => {
         list?.focusItem(key.value);
         list?.select(key.value);

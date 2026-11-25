@@ -491,7 +491,154 @@ describe("ListBox", () => {
     expect(selecting.get("#york").attributes("aria-selected")).toBe("true");
     selecting.unmount();
   });
+
+  it("tabs to the first enabled row and shift-tabs to the last", async () => {
+    const forward = mount(boundsList(), { attachTo: document.body });
+    const forwardList = forward.get("[data-slot='list-box']").element as HTMLElement;
+    (forward.get("#before").element as HTMLElement).focus();
+    forwardList.focus();
+    await nextTick();
+    expect(focusedId(forward)).toBe("pear");
+    expect(document.activeElement).toBe(forward.get("#pear").element);
+    expect(forward.get("#pear").attributes("aria-selected")).toBe("false");
+    forward.unmount();
+
+    const backward = mount(boundsList(), { attachTo: document.body });
+    const backwardList = backward.get("[data-slot='list-box']").element as HTMLElement;
+    (backward.get("#after").element as HTMLElement).focus();
+    backwardList.focus();
+    await nextTick();
+    expect(focusedId(backward)).toBe("plum");
+    expect(document.activeElement).toBe(backward.get("#plum").element);
+    expect(backward.get("#quince").attributes("aria-disabled")).toBe("true");
+    expect(backward.get("#papaya").attributes("aria-disabled")).toBe("true");
+    backward.unmount();
+  });
+
+  it("tabs to the selected key and shift-tabs to the last selected key", async () => {
+    const single = mount(boundsList({ defaultSelectedKeys: ["plum"] }), { attachTo: document.body });
+    const singleList = single.get("[data-slot='list-box']").element as HTMLElement;
+    (single.get("#before").element as HTMLElement).focus();
+    singleList.focus();
+    await nextTick();
+    expect(focusedId(single)).toBe("plum");
+    expect(document.activeElement).toBe(single.get("#plum").element);
+    expect(single.get("#pear").attributes("aria-selected")).toBe("false");
+    expect(single.get("#plum").attributes("aria-selected")).toBe("true");
+    single.unmount();
+
+    const multi = mount(boundsList({ defaultSelectedKeys: ["plum", "pear"] }), {
+      attachTo: document.body,
+    });
+    const multiList = multi.get("[data-slot='list-box']").element as HTMLElement;
+    (multi.get("#after").element as HTMLElement).focus();
+    multiList.focus();
+    await nextTick();
+    expect(focusedId(multi)).toBe("plum");
+    expect(document.activeElement).toBe(multi.get("#plum").element);
+    multi.unmount();
+
+    const all = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h("div", [
+              h("button", { id: "before", type: "button" }, () => "Before"),
+              h(
+                ListBox,
+                { "aria-label": "Letters", selectionMode: "multiple", selectedKeys: "all" },
+                () => [
+                  h(ListBox.Item, { id: "b", textValue: "B" }, () => "B"),
+                  h(ListBox.Item, { id: "a", textValue: "A" }, () => "A"),
+                ],
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const allList = all.get("[data-slot='list-box']").element as HTMLElement;
+    (all.get("#before").element as HTMLElement).focus();
+    allList.focus();
+    await nextTick();
+    expect(focusedId(all)).toBe("b");
+    all.unmount();
+  });
+
+  it("selects the pressed row when the list takes focus during the press", async () => {
+    const wrapper = mount(boundsList({ selectionMode: "multiple" }), { attachTo: document.body });
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    const plum = wrapper.get("#plum").element as HTMLElement;
+    plum.dispatchEvent(pointerDown());
+    list.focus();
+    plum.dispatchEvent(pointerUp());
+    await nextTick();
+    expect(plum.getAttribute("aria-selected")).toBe("true");
+    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("false");
+    expect(document.activeElement).toBe(plum);
+    wrapper.unmount();
+  });
+
+  it("selects a tabbed-in option once from Space on that option", async () => {
+    const wrapper = mount(boundsList({ selectionMode: "multiple" }), { attachTo: document.body });
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    (wrapper.get("#before").element as HTMLElement).focus();
+    list.focus();
+    await nextTick();
+    const pear = wrapper.get("#pear").element as HTMLElement;
+    expect(document.activeElement).toBe(pear);
+    pear.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+    pear.dispatchEvent(new KeyboardEvent("keyup", { key: " ", bubbles: true }));
+    await nextTick();
+    expect(pear.getAttribute("aria-selected")).toBe("true");
+    pear.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("plum");
+    expect(document.activeElement).toBe(wrapper.get("#plum").element);
+    wrapper.unmount();
+  });
 });
+
+function pointerDown() {
+  return new PointerEvent("pointerdown", {
+    bubbles: true,
+    button: 0,
+    pointerId: 1,
+    pointerType: "mouse",
+    clientX: 8,
+    clientY: 8,
+  });
+}
+
+function pointerUp() {
+  return new PointerEvent("pointerup", {
+    bubbles: true,
+    button: 0,
+    pointerId: 1,
+    pointerType: "mouse",
+    clientX: 8,
+    clientY: 8,
+  });
+}
+
+function boundsList(extra: Record<string, unknown> = {}) {
+  return defineComponent({
+    setup() {
+      return () =>
+        h("div", [
+          h("button", { id: "before", type: "button" }, () => "Before"),
+          h(ListBox, { "aria-label": "Fruit", disabledKeys: ["papaya"], ...extra }, () => [
+            h(ListBox.Item, { id: "apple", textValue: "Apple", isDisabled: true }, () => "Apple"),
+            h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+            h(ListBox.Item, { id: "plum", textValue: "Plum" }, () => "Plum"),
+            h(ListBox.Item, { id: "papaya", textValue: "Papaya" }, () => "Papaya"),
+            h(ListBox.Item, { id: "quince", textValue: "Quince", isDisabled: true }, () => "Quince"),
+          ]),
+          h("button", { id: "after", type: "button" }, () => "After"),
+        ]);
+    },
+  });
+}
 
 function fruitList(extra: Record<string, unknown> = {}) {
   return defineComponent({

@@ -540,6 +540,58 @@ describe("ListLayout virtualization", () => {
     wrapper.unmount();
   });
 
+  it("tabs to the first enabled catalog row and shift-tabs to the last", async () => {
+    const forward = mount(edgeCatalog(), { attachTo: document.body });
+    await nextTick();
+    expect(forward.find("#alpha").exists()).toBe(false);
+    expect(forward.find("#omega").exists()).toBe(false);
+    const forwardList = forward.get("[data-slot='list-box']").element as HTMLElement;
+    (forward.get("#before").element as HTMLElement).focus();
+    forwardList.focus();
+    await nextTick();
+    await nextTick();
+    const alpha = focusedRow(forward);
+    expect(alpha?.attributes("id")).toBe("alpha");
+    expect(document.activeElement).toBe(alpha?.element);
+    expect(focusedInView(forwardList, alpha?.element as HTMLElement)).toBe(true);
+    forward.unmount();
+
+    const backward = mount(edgeCatalog(), { attachTo: document.body });
+    await nextTick();
+    const backwardList = backward.get("[data-slot='list-box']").element as HTMLElement;
+    (backward.get("#after").element as HTMLElement).focus();
+    backwardList.focus();
+    await nextTick();
+    await nextTick();
+    const omega = focusedRow(backward);
+    expect(omega?.attributes("id")).toBe("omega");
+    expect(document.activeElement).toBe(omega?.element);
+    expect(focusedInView(backwardList, omega?.element as HTMLElement)).toBe(true);
+    const tail = backward.find("#tail");
+    if (tail.exists()) expect(tail.attributes("aria-disabled")).toBe("true");
+    backward.unmount();
+  });
+
+  it("tabs a virtual list to a selected row outside the window", async () => {
+    const wrapper = mount(edgeCatalog({ defaultSelectedKeys: ["omega"] }), {
+      attachTo: document.body,
+    });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    expect(wrapper.find("#omega").exists()).toBe(false);
+    (wrapper.get("#before").element as HTMLElement).focus();
+    list.focus();
+    await nextTick();
+    await nextTick();
+    const omega = focusedRow(wrapper);
+    expect(omega?.attributes("id")).toBe("omega");
+    expect(omega?.attributes("aria-selected")).toBe("true");
+    expect(document.activeElement).toBe(omega?.element);
+    expect(focusedInView(list, omega?.element as HTMLElement)).toBe(true);
+    expect(wrapper.find("#alpha").exists()).toBe(false);
+    wrapper.unmount();
+  });
+
   it("typeahead skips disabled virtual rows and stays when the focused row matches", async () => {
     const stayed = mount(typeaheadCollection(), { attachTo: document.body });
     await nextTick();
@@ -594,6 +646,60 @@ function typeaheadItem(item: TypeaheadRow) {
     ? { id: item.id, isDisabled: Boolean(item.disabled) }
     : { id: item.id, textValue: item.name, isDisabled: Boolean(item.disabled) };
   return h(ListBox.Item, props, () => item.name);
+}
+
+type EdgeRow = { id: string; name: string; disabled?: boolean };
+
+function edgeRows(): EdgeRow[] {
+  return [
+    ...Array.from({ length: 30 }, (_, index) => ({
+      id: `off${index}`,
+      name: `Off ${index}`,
+      disabled: true,
+    })),
+    { id: "blocked", name: "Blocked" },
+    { id: "alpha", name: "Alpha" },
+    ...Array.from({ length: 20 }, (_, index) => ({ id: `mid${index}`, name: `Mid ${index}` })),
+    { id: "omega", name: "Omega" },
+    { id: "tail", name: "Tail", disabled: true },
+    { id: "sealed", name: "Sealed" },
+  ];
+}
+
+function edgeCatalog(extra: Record<string, unknown> = {}) {
+  const rows = edgeRows();
+  return defineComponent({
+    setup() {
+      return () =>
+        h("div", [
+          h("button", { id: "before", type: "button" }, () => "Before"),
+          h(
+            Virtualizer,
+            { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+            () =>
+              h(
+                ListBox,
+                {
+                  "aria-label": "Rows",
+                  disabledKeys: ["blocked", "sealed"],
+                  style: { height: "200px", overflow: "auto" },
+                  ...extra,
+                },
+                () =>
+                  h(ListBox.Collection, { items: rows }, {
+                    default: ({ item }: { item: EdgeRow }) =>
+                      h(
+                        ListBox.Item,
+                        { id: item.id, textValue: item.name, isDisabled: Boolean(item.disabled) },
+                        () => item.name,
+                      ),
+                  }),
+              ),
+          ),
+          h("button", { id: "after", type: "button" }, () => "After"),
+        ]);
+    },
+  });
 }
 
 function typeaheadCollection(extra: { disabledKeys?: string[] } = {}) {

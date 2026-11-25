@@ -74,12 +74,22 @@ describe("wave 20 ListBox docs demos", () => {
     expect(rows.some((node) => node.textContent?.includes("Emma Smith"))).toBe(false);
     expect(rows.some((node) => node.textContent?.includes("Emma Garcia"))).toBe(true);
 
+    // Tabbing in with no focused key uses the collection's first enabled row
+    // and scrolls it into view, the same as React Aria getFirstKey().
     list.focus();
+    await nextTick();
+    await nextTick();
+    expect(items().some((node) => node.textContent?.includes("Emma Smith"))).toBe(true);
+    expect(
+      items().find((node) => node.getAttribute("data-focused") === "true")?.textContent,
+    ).toContain("Emma Smith");
     for (let i = 0; i < 8; i += 1) {
       list.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
       await nextTick();
     }
-    expect(items().some((node) => node.textContent?.includes("Emma Smith"))).toBe(false);
+    expect(
+      items().find((node) => node.getAttribute("data-focused") === "true")?.textContent,
+    ).toContain("Isabella Smith");
     english.unmount();
 
     const chinese = mount(VirtualizationZh, { attachTo: document.body });

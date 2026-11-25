@@ -50,9 +50,24 @@ describe("ListLayout virtualization", () => {
     expect(items.length).toBeLessThan(80);
     expect(names).toContain("User 1");
     expect(names).not.toContain("User 200");
-    expect((items[0].element as HTMLElement).style.height).toBe("50px");
-    expect((items[0].element as HTMLElement).style.position).toBe("absolute");
-    const content = wrapper.get("[data-slot='list-box']").element.firstElementChild as HTMLElement;
+    const item = items[0].element as HTMLElement;
+    const slot = item.parentElement as HTMLElement;
+    // Layout rect lives on the VirtualizerItem wrapper. The option keeps its CSS box.
+    expect(item.style.height).toBe("");
+    expect(item.style.position).toBe("");
+    expect(item.hasAttribute("data-layout-y")).toBe(false);
+    expect(slot.getAttribute("role")).toBe("presentation");
+    expect(slot.style.position).toBe("absolute");
+    expect(slot.style.height).toBe("50px");
+    expect(slot.style.overflow).toBe("visible");
+    expect(slot.style.contain).toBe("size layout style");
+    expect(slot.dataset.layoutY).toBe("0");
+    expect(slot.dataset.layoutHeight).toBe("50");
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    expect(list.style.padding).toBe("0px");
+    expect(list.style.overflowX).toBe("hidden");
+    expect(list.style.overflowY).toBe("auto");
+    const content = list.firstElementChild as HTMLElement;
     expect(content.getAttribute("role")).toBe("presentation");
     expect(content.style.position).toBe("relative");
     expect(content.style.height).toBe("10000px");
@@ -135,8 +150,12 @@ describe("ListLayout virtualization", () => {
       }),
     );
     await nextTick();
-    expect((wrapper.get("[data-slot='header']").element as HTMLElement).style.height).toBe("28px");
-    expect((wrapper.get("[data-slot='list-box-load-more']").element as HTMLElement).style.height).toBe("36px");
+    const header = wrapper.get("[data-slot='header']").element as HTMLElement;
+    const loader = wrapper.get("[data-slot='list-box-load-more']").element as HTMLElement;
+    expect(header.style.height).toBe("");
+    expect((header.parentElement as HTMLElement).style.height).toBe("28px");
+    expect(loader.style.height).toBe("");
+    expect((loader.parentElement as HTMLElement).style.height).toBe("36px");
     wrapper.unmount();
   });
 
@@ -157,7 +176,9 @@ describe("ListLayout virtualization", () => {
       }),
     );
     await nextTick();
-    expect((wrapper.get("[data-slot='header']").element as HTMLElement).style.height).toBe("48px");
+    const header = wrapper.get("[data-slot='header']").element as HTMLElement;
+    expect(header.style.height).toBe("");
+    expect((header.parentElement as HTMLElement).style.height).toBe("48px");
     const content = wrapper.get("[data-slot='list-box']").element.firstElementChild as HTMLElement;
     expect(content.style.height).toBe("98px");
     wrapper.unmount();
@@ -207,8 +228,8 @@ describe("ListLayout virtualization", () => {
     const rowA = wrapper
       .findAll("[data-slot='list-box-item']")
       .find((item) => item.text() === "A0");
-    // Header A is 30px, so the first row does not start at 0.
-    expect((rowA?.element as HTMLElement).style.top).toBe("30px");
+    // Header A is 30px, so the first row slot does not start at 0.
+    expect((rowA?.element.parentElement as HTMLElement).style.top).toBe("30px");
 
     list.scrollTop = 400;
     list.dispatchEvent(new Event("scroll"));
@@ -219,12 +240,15 @@ describe("ListLayout virtualization", () => {
     const sectionB = wrapper
       .findAll("[role='group']")
       .find((section) => section.text().includes("B0"));
-    expect((sectionB?.element as HTMLElement).style.position).toBe("absolute");
-    expect((sectionB?.element as HTMLElement).style.top).toBe("530px");
+    const sectionSlot = sectionB?.element.parentElement as HTMLElement;
+    expect(sectionSlot.getAttribute("role")).toBe("presentation");
+    expect(sectionSlot.style.position).toBe("absolute");
+    expect(sectionSlot.style.top).toBe("530px");
+    expect(sectionSlot.style.overflow).toBe("visible");
     const rowB = wrapper
       .findAll("[data-slot='list-box-item']")
       .find((item) => item.text() === "B0");
-    expect((rowB?.element as HTMLElement).style.top).toBe("30px");
+    expect((rowB?.element.parentElement as HTMLElement).style.top).toBe("30px");
     wrapper.unmount();
   });
 
@@ -241,6 +265,36 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     expect(itemNames(wrapper)).toContain("User 1");
     expect(itemNames(wrapper)).not.toContain("User 200");
+    wrapper.unmount();
+  });
+
+  it("scrolls the focused row into view before arrowing through overscan", async () => {
+    const wrapper = mount(collectionList(), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    const viewport = list.clientHeight || 320;
+    list.focus();
+    let scrolledAt = -1;
+    for (let i = 0; i < 20; i += 1) {
+      list.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      await nextTick();
+      if (list.scrollTop > 0) {
+        scrolledAt = i;
+        break;
+      }
+    }
+    // Overscan is 5 rows. Scrolling only at the last mounted row would wait past this.
+    expect(scrolledAt).toBeGreaterThanOrEqual(0);
+    expect(scrolledAt).toBeLessThan(10);
+    const focused = wrapper
+      .findAll("[data-slot='list-box-item']")
+      .find((item) => item.attributes("data-focused") === "true");
+    const box = focused?.element.parentElement as HTMLElement;
+    const y = Number(box.dataset.layoutY);
+    const height = Number(box.dataset.layoutHeight);
+    expect(y).toBeGreaterThanOrEqual(list.scrollTop);
+    expect(y + height).toBeLessThanOrEqual(list.scrollTop + viewport + 0.5);
+    expect(box.style.overflow).toBe("visible");
     wrapper.unmount();
   });
 });

@@ -28,7 +28,11 @@ import {
 import { Header } from "../header";
 import { listBoxHostContextKey, listFilterContextKey } from "../selection/host";
 import { tableVirtualizerContextKey } from "../table/context";
-import { computeListWindow, resolveListLayoutOptions } from "../table/list-window";
+import {
+  computeListWindow,
+  DEFAULT_LIST_VIEWPORT,
+  resolveListLayoutOptions,
+} from "../table/list-window";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { buildVirtualList, type VirtualListParts } from "./virtual-layout";
 import {
@@ -270,7 +274,10 @@ export const ListBoxRoot = defineComponent({
       const current = enabled.findIndex((item) => item.key === focusedKey.value);
       const ordered = [...enabled.slice(current + 1), ...enabled.slice(0, current + 1)];
       const match = ordered.find((item) => item.textValue.toLowerCase().startsWith(typeahead));
-      if (match) ctx.focusItem(match.key);
+      if (match) {
+        ctx.focusItem(match.key);
+        revealFocusedRow();
+      }
     }
 
     function nudgeVirtual(delta: number) {
@@ -295,8 +302,31 @@ export const ListBoxRoot = defineComponent({
             ? again[Math.min(again.length - 1, still < 0 ? again.length - 1 : still + 1)]
             : again[Math.max(0, still < 0 ? 0 : still - 1)];
         if (target) ctx.focusItem(target.key);
+        revealFocusedRow();
       });
       return true;
+    }
+
+    /**
+     * React Aria `scrollIntoView` with `block: "nearest"` after the focused key
+     * changes from the keyboard. The layout rect is on the presentation wrapper.
+     * Overscan rows stay mounted, so this must run before focus walks off the scrollport.
+     */
+    function revealFocusedRow() {
+      if (!virtualizer?.isListLayout.value || focusedKey.value == null) return;
+      const el = items.find((item) => item.key === focusedKey.value)?.el;
+      const box = el?.parentElement;
+      if (!box || box.dataset.layoutY == null) return;
+      const y = Number(box.dataset.layoutY);
+      const height = Number(box.dataset.layoutHeight);
+      if (!Number.isFinite(y) || !Number.isFinite(height)) return;
+      const viewport = virtualizer.viewportHeight.value || DEFAULT_LIST_VIEWPORT;
+      const scrollTop = virtualizer.scrollTop.value;
+      const start = y - scrollTop;
+      const end = y + height - (scrollTop + viewport);
+      if (start >= 0 && end <= 0) return;
+      const delta = Math.abs(start) <= Math.abs(end) ? start : end;
+      virtualizer.setScrollTop(scrollTop + delta);
     }
 
     let virtualContentHeight = 0;
@@ -305,20 +335,30 @@ export const ListBoxRoot = defineComponent({
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         const delta = event.key === "ArrowDown" ? 1 : -1;
-        if (!nudgeVirtual(delta)) moveFocus(delta);
+        if (!nudgeVirtual(delta)) {
+          moveFocus(delta);
+          revealFocusedRow();
+        }
       } else if (event.key === "Home") {
         event.preventDefault();
         if (virtualizer?.isListLayout.value) {
           virtualizer.setScrollTop(0);
-          void nextTick(() => moveFocus(-1, true));
+          void nextTick(() => {
+            moveFocus(-1, true);
+            revealFocusedRow();
+          });
         } else {
           moveFocus(-1, true);
         }
       } else if (event.key === "End") {
         event.preventDefault();
         if (virtualizer?.isListLayout.value) {
-          virtualizer.setScrollTop(virtualContentHeight);
-          void nextTick(() => moveFocus(1, true));
+          const viewport = virtualizer.viewportHeight.value || DEFAULT_LIST_VIEWPORT;
+          virtualizer.setScrollTop(Math.max(0, virtualContentHeight - viewport));
+          void nextTick(() => {
+            moveFocus(1, true);
+            revealFocusedRow();
+          });
         } else {
           moveFocus(1, true);
         }
@@ -500,6 +540,7 @@ export const ListBoxItem = defineComponent({
       const isFilteredOut = Boolean(
         filter && !filter.isVisible(textValue.value, key.value),
       );
+      const layoutOwned = attrs["data-layout-y"] != null;
       const slotsMap = listboxItemVariants({
         variant: props.variant ?? list?.variant.value ?? "default",
       });
@@ -509,10 +550,13 @@ export const ListBoxItem = defineComponent({
         isDisabled: isDisabled.value,
         isPressed: isPressed.value,
       };
+      const passed = omitClass(attrs as Record<string, unknown>);
+      delete passed["data-layout-y"];
+      delete passed["data-layout-height"];
       return h(
         BehaviorElement,
         {
-          ...omitClass(attrs as Record<string, unknown>),
+          ...passed,
           ...pressProps,
           ...hoverProps,
           ...focusProps,
@@ -525,7 +569,7 @@ export const ListBoxItem = defineComponent({
           id: String(key.value),
           hidden: isFilteredOut || undefined,
           "aria-hidden": isFilteredOut ? "true" : undefined,
-          style: itemVirtualStyle(attrs.style, virtualizer, isFilteredOut),
+          style: itemVirtualStyle(attrs.style, virtualizer, isFilteredOut, layoutOwned),
           class: slotsMap.item({ class: normalizeClass(attrs.class) }),
           "aria-selected": isSelected.value,
           "aria-disabled": isDisabled.value || undefined,
@@ -683,15 +727,20 @@ export const ListBoxLoadMoreItem = defineComponent({
 
     const virtualizer = inject(tableVirtualizerContextKey, null);
     return () => {
-      const loaderHeight = virtualizer?.isListLayout.value
-        ? props.isLoading
-          ? resolveListLayoutOptions(virtualizer.layoutOptions.value).loaderHeight
-          : 0
-        : undefined;
+      const layoutOwned = attrs["data-layout-y"] != null;
+      const loaderHeight =
+        !layoutOwned && virtualizer?.isListLayout.value
+          ? props.isLoading
+            ? resolveListLayoutOptions(virtualizer.layoutOptions.value).loaderHeight
+            : 0
+          : undefined;
+      const passed = omitClass(attrs as Record<string, unknown>);
+      delete passed["data-layout-y"];
+      delete passed["data-layout-height"];
       return h(
         "div",
         {
-          ...omitClass(attrs as Record<string, unknown>),
+          ...passed,
           class: normalizeClass(attrs.class),
           role: "option",
           "aria-selected": "false",
@@ -728,11 +777,15 @@ function itemVirtualStyle(
     layoutOptions: { value: Parameters<typeof resolveListLayoutOptions>[0] };
   } | null,
   isFilteredOut: boolean,
+  layoutOwned: boolean,
 ) {
   const userStyle = plainStyle(style) ?? {};
-  const layout = virtualizer?.isListLayout.value
-    ? resolveListLayoutOptions(virtualizer.layoutOptions.value)
-    : null;
+  // The presentation wrapper owns the slot. Forcing height here would stretch
+  // the item to rowHeight and move the focus ring off the CSS box.
+  const layout =
+    !layoutOwned && virtualizer?.isListLayout.value
+      ? resolveListLayoutOptions(virtualizer.layoutOptions.value)
+      : null;
   const positioned = userStyle.position === "absolute";
   return {
     ...userStyle,

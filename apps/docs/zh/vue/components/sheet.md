@@ -27,7 +27,7 @@ description: 支持原生滚动吸附、分段展开和嵌套的滑动面板
 
 数字吸附点是像素。字符串是 CSS 长度，百分比相对面板视口计算。末尾的 `1` / `"1"` / `"100%"` 哨兵会被丢弃。面板从第一个吸附点打开。用鼠标拖动手柄，或在部分展开时用触摸/手写笔滑动面板，会停在最近的吸附点。快于 0.4px/ms 的甩动沿该方向前进一档。在顶部或底部吸附面板上，垂直滚轮把滚动量加到可见高度上，停轮后落到最近的吸附点。全高是隐含的。背景遮罩在部分吸附点保持透明，越过最后一档后才淡入。
 
-官方 Hero UI 用 React Aria 的滚动容器展开带吸附点的面板。部分位置是 scroll-snap 停止点，因此在正文上触摸滑动或滚动滚轮会移动面板，而鼠标拖动正文只会选中文字。正文在完全展开前保持 `overflow: hidden`，`overscroll-behavior: auto` 只在正文滚到边缘时才把滑动交回面板。手柄是鼠标路径，它滚动的是同一个滚动容器。本移植不运行 React Aria。面板上的触摸和手写笔，以及垂直吸附面板上的滚轮，使用与手柄相同的吸附结算。只在吸附面板尚未完全展开时给对话框设置 `touch-action: none`，避免浏览器把这次触摸当成平移。完全展开后正文滚动；朝边缘的触摸或滚轮只有在正文无法再往该方向滚动时才会移动面板。按压一旦变成滑动，就不会再触发指针下的控件。仍存在的差距：没有原生 scroll-snap 滚动容器，因此没有橡皮筋 overscroll padding，也没有 view-timeline 遮罩。内容盒子就是可见档位，而不是被滚动容器裁切的全高面板。遮罩仍按可见尺寸淡入。
+官方 Hero UI 用 React Aria 的滚动容器展开带吸附点的面板。部分位置是 scroll-snap 停止点，因此在正文上触摸滑动或滚动滚轮会移动面板，而鼠标拖动正文只会选中文字。正文在完全展开前保持 `overflow: hidden`，`overscroll-behavior: auto` 只在正文滚到边缘时才把滑动交回面板。手柄是鼠标路径，它滚动的是同一个滚动容器。本移植不运行 React Aria。面板上的触摸和手写笔，以及垂直吸附面板上的滚轮，使用与手柄相同的吸附结算。只在吸附面板尚未完全展开时给对话框设置 `touch-action: none`，避免浏览器把这次触摸当成平移。完全展开后正文滚动；朝边缘的触摸或滚轮只有在正文无法再往该方向滚动时才会移动面板。按压一旦变成滑动，就不会再触发指针下的控件。仍存在的差距：没有原生 scroll-snap 滚动容器，因此没有橡皮筋 overscroll padding，也没有 view-timeline 遮罩。内容盒子就是可见档位，而不是被滚动容器裁切的全高面板。遮罩仍按可见尺寸淡入。`isExiting` 在退出保持结束后继续挂载已关闭的面板并把它隐藏；React Aria 会保留该节点，并把它滚出滚动容器。
 
 官方 Gravity UI / Iconify 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
 
@@ -204,7 +204,7 @@ HeroUI 使用 [BEM](https://bem.info/en/methodology/) 命名规范，使组件�
 
 DOM 部分提供以下 `data-slot`：`sheet-overlay`、`sheet-backdrop`、`sheet-content`、`sheet-dialog`、`sheet-header`、`sheet-heading`、`sheet-body`、`sheet-footer`、`sheet-handle`、`sheet-handle-bar` 和 `sheet-close-trigger`。根组件、Trigger 和 Close 不添加 DOM 元素。
 
-`Sheet.Content` 提供 `data-placement`、`data-detached`、`data-snap-points`、`data-has-descendants` 和 `data-stack-index`。面板完全展开时提供 `data-expanded="true"`：没有吸附点的面板一打开就是这个状态，带吸附点的面板只在全高档进入这个状态。拖动中的手柄提供 `data-dragging`。Overlay 与 backdrop 提供 `data-entering`、`data-exiting` 和 `data-stack-index`；overlay 还提供 `data-closed`。已挂载的 overlay（包括仍在退出动画中的 overlay）从栈底开始编号。`.sheet__overlay` 使用 `z-index: var(--z-index-overlay)`，与其他模态浮层同一层级。本移植不设置 `data-position`。
+`Sheet.Content` 提供 `data-placement`、`data-position`、`data-detached`、`data-snap-points`、`data-has-descendants` 和 `data-stack-index`。面板完全展开时提供 `data-expanded="true"`：没有吸附点的面板一打开就是这个状态，带吸附点的面板只在全高档进入这个状态。拖动中的手柄提供 `data-dragging`。Overlay 与 backdrop 提供 `data-position`、`data-entering`、`data-exiting` 和 `data-stack-index`；overlay 还提供 `data-closed`。`data-position` 是物理边缘（`bottom`、`top`、`left` 或 `right`），与传给 React Aria 的 `position` 相同。打开中或仍在退出的 overlay 从栈底开始编号。`isExiting` 在退出保持结束后仍保留的面板留在文档中，并离开这个栈。`.sheet__overlay` 使用 `z-index: var(--z-index-overlay)`，与其他模态浮层同一层级，并保持 `position: fixed`。
 
 ## API 参考
 
@@ -229,7 +229,7 @@ DOM 部分提供以下 `data-slot`：`sheet-overlay`、`sheet-backdrop`、`sheet
 
 ### Sheet.Backdrop / Sheet.Content / Sheet.Dialog / 其他部件
 
-Backdrop 的 `variant` 为 `"opaque" | "blur" | "transparent"`。根组件的 `placement` 会设置 Content 与 Dialog 上的 `data-placement`。Dialog 默认 `role` 为 `"dialog"`。Header、Heading、Body、Footer、Handle 与 CloseTrigger 接受 `class` 和默认插槽。Handle 在没有子节点时渲染默认横条。CloseTrigger 的 `@press` 会与关闭一起执行。
+Backdrop 的 `variant` 为 `"opaque" | "blur" | "transparent"`。`isExiting` 在退出保持结束后继续保留已关闭的面板，直到该标志被清除。保留的 overlay 仍在文档中，带有 `hidden`、`inert` 和 `data-closed`，离开堆叠，并且不再锁定页面滚动。清除 `isExiting` 会卸载它。再次打开会复用同一 DOM。根组件的 `placement` 会设置 Content 与 Dialog 上的 `data-placement`，以及 overlay、backdrop 和 content 上的 `data-position`。Dialog 默认 `role` 为 `"dialog"`。Header、Heading、Body、Footer、Handle 与 CloseTrigger 接受 `class` 和默认插槽。Handle 在没有子节点时渲染默认横条。CloseTrigger 的 `@press` 会与关闭一起执行。
 
 ## Sheet 与 Drawer
 

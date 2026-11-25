@@ -2,6 +2,7 @@ import {
   computed,
   defineComponent,
   h,
+  inject,
   onBeforeUnmount,
   provide,
   ref,
@@ -50,6 +51,7 @@ import {
   sheetSnapGeometry,
   snapSizeToCss,
 } from "./sheet-snap";
+import { sheetStackIndexKey, useSheetStackIndex } from "./sheet-stack";
 
 let uid = 0;
 function nextId(prefix: string) {
@@ -255,6 +257,12 @@ export const SheetBackdrop = defineComponent({
     const dialogRef = ref<HTMLElement | null>(null);
     provide(overlayDialogRefKey, dialogRef);
     const { present, phase, bind } = useExitHold(controller.isOpen);
+    // React Aria registers the overlay while its DOM is mounted, including the
+    // exit hold, and numbers that list from the bottom. @heroui/styles 3.2.8
+    // paints opaque/blur only at data-stack-index="0". z-index stays on
+    // .sheet__overlay (z-index: var(--z-index-overlay)), shared with Modal.
+    const stackIndex = useSheetStackIndex(present);
+    provide(sheetStackIndexKey, stackIndex);
     watch(
       () => overlayRef.value,
       (el) => bind(el),
@@ -316,28 +324,19 @@ export const SheetBackdrop = defineComponent({
       backdropStyle.position = "absolute";
       backdropStyle.inset = "0";
       if (hasSnaps) {
-        const fade = ctx?.snapFade.value ?? 0;
-        backdropStyle.opacity = String(fade);
-        if (props.variant === "opaque") backdropStyle.backgroundColor = "var(--backdrop)";
-        else if (props.variant === "blur") {
-          backdropStyle.backgroundColor = "color-mix(in oklab, var(--background) 1%, transparent)";
-          backdropStyle.backdropFilter = "blur(4px)";
-        }
+        // Opacity stands in for React Aria's view-timeline backdrop fade.
+        // Color and blur come from the stylesheet, and only for stack index 0.
+        backdropStyle.opacity = String(ctx?.snapFade.value ?? 0);
       } else {
         // Center a max-width sheet. Snap sheets keep their previous cross-axis
         // stretch so an explicit detent still fills the snap box.
         overlayStyle.alignItems = "center";
-        if (ctx?.isNested.value !== true) {
-          if (props.variant === "opaque") backdropStyle.backgroundColor = "var(--backdrop)";
-          else if (props.variant === "blur") {
-            backdropStyle.backgroundColor = "color-mix(in oklab, var(--background) 1%, transparent)";
-            backdropStyle.backdropFilter = "blur(4px)";
-          }
-        }
       }
+      const stack = String(stackIndex.value);
       const backdrop = h("div", {
         class: slotsMap?.backdrop(),
         "data-slot": "sheet-backdrop",
+        "data-stack-index": stack,
         ...presence,
         style: backdropStyle,
         onClick: (event: MouseEvent) => {
@@ -355,6 +354,7 @@ export const SheetBackdrop = defineComponent({
           class: slotsMap?.overlay({ class: normalizeClass(attrs.class) }),
           style: overlayStyle,
           "data-slot": "sheet-overlay",
+          "data-stack-index": stack,
           "data-closed": controller.isOpen.value ? undefined : "",
           "aria-hidden": controller.isOpen.value ? undefined : "true",
           ...presence,
@@ -372,6 +372,7 @@ export const SheetContent = defineComponent({
   setup(_props, { slots }) {
     const attrs = useAttrs();
     const ctx = useSheetContext();
+    const stackIndex = inject(sheetStackIndexKey, null);
     return () => {
       const placement = ctx?.placement.value ?? "bottom";
       const geometry = sheetSnapGeometry(placement, !!ctx?.isDetached.value, ctx?.snapPoints.value);
@@ -414,6 +415,7 @@ export const SheetContent = defineComponent({
           "data-snap-points": ctx?.snapPoints.value?.length ? "" : undefined,
           "data-expanded": expanded ? "true" : undefined,
           "data-has-descendants": ctx?.hasDescendants.value ? "" : undefined,
+          "data-stack-index": String(stackIndex?.value ?? 0),
           style: { ...style, ...(attrs.style as object | undefined) },
         },
         slots.default?.(),

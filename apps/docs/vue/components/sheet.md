@@ -152,7 +152,7 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to keep c
 - `.sheet__backdrop--blur` - Blurred backdrop
 - `.sheet__backdrop--transparent` - Transparent backdrop
 
-Only the bottom-most sheet in a nested stack dims the page.
+Only the bottom-most sheet in a nested stack dims the page. That sheet is `data-stack-index="0"`. `@heroui/styles` applies the opaque and blur backdrops only on that attribute; blur is `backdrop-blur-sm`, with no touch enter or exit exception.
 
 #### Placement Variants [!toc]
 
@@ -178,7 +178,7 @@ With `snapPoints`, dragging the handle with a mouse moves between those detents 
 
 The rendered parts expose `data-slot`: `sheet-overlay`, `sheet-backdrop`, `sheet-content`, `sheet-dialog`, `sheet-header`, `sheet-heading`, `sheet-body`, `sheet-footer`, `sheet-handle`, `sheet-handle-bar`, and `sheet-close-trigger`. The root, trigger, and close wrappers do not add DOM elements.
 
-`Sheet.Content` exposes `data-placement`, `data-detached`, `data-snap-points`, and `data-has-descendants`. It exposes `data-expanded="true"` when the sheet is fully revealed: as soon as a sheet without snap points opens, and at the full detent of a snap sheet. The handle exposes `data-dragging` during a drag. The overlay and backdrop expose `data-entering` and `data-exiting`; the overlay also exposes `data-closed`. This port does not set `data-position` or `data-stack-index`.
+`Sheet.Content` exposes `data-placement`, `data-detached`, `data-snap-points`, `data-has-descendants`, and `data-stack-index`. It exposes `data-expanded="true"` when the sheet is fully revealed: as soon as a sheet without snap points opens, and at the full detent of a snap sheet. The handle exposes `data-dragging` during a drag. The overlay and backdrop expose `data-entering`, `data-exiting`, and `data-stack-index`; the overlay also exposes `data-closed`. Mounted overlays, including one still exiting, are numbered from the bottom of the stack. `.sheet__overlay` carries `z-index: var(--z-index-overlay)`, the same level as other modal overlays. This port does not set `data-position`.
 
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/sheet) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.

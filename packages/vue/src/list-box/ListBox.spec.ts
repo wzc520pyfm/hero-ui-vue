@@ -1,8 +1,9 @@
 import { mount, flushPromises } from "@vue/test-utils";
-import { defineComponent, h, markRaw, nextTick, ref } from "vue";
+import { createTextVNode, defineComponent, h, markRaw, nextTick, ref } from "vue";
 import { describe, expect, it, vi } from "vitest";
 import { EmptyState } from "../empty-state";
 import { Header } from "../header";
+import { I18nProvider } from "../i18n";
 import { ListBox } from "./index";
 
 function pointerClick(el: Element) {
@@ -576,6 +577,192 @@ describe("ListBox", () => {
     selecting.unmount();
   });
 
+  it("keeps a missed space in the typeahead buffer and does not select the row", async () => {
+    vi.useFakeTimers();
+    try {
+      const seen: string[] = [];
+      const wrapper = mount(placeList(seen), { attachTo: document.body });
+      const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+      list.focus();
+      await nextTick();
+      expect(document.activeElement).toBe(wrapper.get("#newyork").element);
+      for (const key of ["n", "e", "w"]) press(list, key);
+      await nextTick();
+      expect(focusedId(wrapper)).toBe("newyork");
+
+      const option = wrapper.get("#newyork").element as HTMLElement;
+      const optionKeys: string[] = [];
+      option.addEventListener("keydown", (event) => {
+        optionKeys.push((event as KeyboardEvent).key);
+      });
+      const space = new KeyboardEvent("keydown", { key: " ", bubbles: true, cancelable: true });
+      option.dispatchEvent(space);
+      option.dispatchEvent(new KeyboardEvent("keyup", { key: " ", bubbles: true, cancelable: true }));
+      await nextTick();
+      expect(space.defaultPrevented).toBe(true);
+      expect(optionKeys).not.toContain(" ");
+      expect(seen).not.toContain(" ");
+      expect(wrapper.get("#newyork").attributes("aria-selected")).toBe("false");
+      expect(focusedId(wrapper)).toBe("newyork");
+      press(list, "y");
+      await nextTick();
+      expect(focusedId(wrapper)).toBe("newyork");
+      wrapper.unmount();
+
+      const later = mount(placeList(), { attachTo: document.body });
+      const laterList = later.get("[data-slot='list-box']").element as HTMLElement;
+      laterList.focus();
+      await nextTick();
+      for (const key of ["n", "e", "w", " "]) press(laterList, key);
+      await nextTick();
+      expect(focusedId(later)).toBe("newyork");
+      expect(later.get("#newyork").attributes("aria-selected")).toBe("false");
+      vi.advanceTimersByTime(1000);
+      press(laterList, "y");
+      await nextTick();
+      expect(focusedId(later)).toBe("york");
+      later.unmount();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops a typeahead hit, and lets a miss reach the parent", async () => {
+    const seen: string[] = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              "div",
+              {
+                onKeydown: (event: KeyboardEvent) => {
+                  seen.push(event.key);
+                },
+              },
+              [
+                h(ListBox, { "aria-label": "Places" }, () => [
+                  h(ListBox.Item, { id: "york", textValue: "New York" }, () => "New York"),
+                  h(ListBox.Item, { id: "newark", textValue: "Newark" }, () => "Newark"),
+                ]),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    const hit = pressActive("n");
+    await nextTick();
+    expect(hit.defaultPrevented).toBe(true);
+    expect(seen).toEqual([]);
+    expect(focusedId(wrapper)).toBe("york");
+    expect(wrapper.get("#york").attributes("aria-selected")).toBe("false");
+    const space = pressActive(" ");
+    await nextTick();
+    expect(space.defaultPrevented).toBe(true);
+    expect(wrapper.get("#york").attributes("aria-selected")).toBe("false");
+    expect(focusedId(wrapper)).toBe("york");
+    const miss = pressActive("z");
+    await nextTick();
+    expect(miss.defaultPrevented).toBe(false);
+    expect(seen).toEqual(["z"]);
+    expect(focusedId(wrapper)).toBe("york");
+    wrapper.unmount();
+  });
+
+  it("matches typeahead with the I18nProvider locale", async () => {
+    const swedish = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "sv" }, () =>
+              h(ListBox, { "aria-label": "Words" }, () => [
+                h(ListBox.Item, { id: "ae", textValue: "äpple" }, () => "äpple"),
+                h(ListBox.Item, { id: "apple", textValue: "apple" }, () => "apple"),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const swedishList = swedish.get("[data-slot='list-box']").element as HTMLElement;
+    swedishList.focus();
+    await nextTick();
+    press(swedishList, "a");
+    await nextTick();
+    expect(focusedId(swedish)).toBe("apple");
+    swedish.unmount();
+
+    const english = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "en" }, () =>
+              h(ListBox, { "aria-label": "Words" }, () => [
+                h(ListBox.Item, { id: "ae", textValue: "äpple" }, () => "äpple"),
+                h(ListBox.Item, { id: "apple", textValue: "apple" }, () => "apple"),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const englishList = english.get("[data-slot='list-box']").element as HTMLElement;
+    englishList.focus();
+    await nextTick();
+    press(englishList, "a");
+    await nextTick();
+    expect(focusedId(english)).toBe("ae");
+    english.unmount();
+  });
+
+  it("searches string children and aria-label, not text inside elements", async () => {
+    const wrapper = mount(searchTextList(), { attachTo: document.body });
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    press(list, "z");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("apple");
+    press(list, "y");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("labeled");
+    wrapper.unmount();
+
+    const plain = mount(searchTextList(), { attachTo: document.body });
+    const plainList = plain.get("[data-slot='list-box']").element as HTMLElement;
+    plainList.focus();
+    await nextTick();
+    press(plainList, "p");
+    await nextTick();
+    expect(focusedId(plain)).toBe("blank");
+    plain.unmount();
+
+    const named = mount(searchTextList(), { attachTo: document.body });
+    const namedList = named.get("[data-slot='list-box']").element as HTMLElement;
+    namedList.focus();
+    await nextTick();
+    press(namedList, "m");
+    await nextTick();
+    expect(focusedId(named)).toBe("named");
+    press(namedList, "z");
+    await nextTick();
+    expect(focusedId(named)).toBe("named");
+    named.unmount();
+
+    const vnode = mount(searchTextList(), { attachTo: document.body });
+    const vnodeList = vnode.get("[data-slot='list-box']").element as HTMLElement;
+    vnodeList.focus();
+    await nextTick();
+    for (const key of ["a", "p", "r"]) press(vnodeList, key);
+    await nextTick();
+    expect(focusedId(vnode)).toBe("vnode");
+    vnode.unmount();
+  });
+
   it("tabs to the first enabled row and shift-tabs to the last", async () => {
     const forward = mount(boundsList(), { attachTo: document.body });
     const forwardList = forward.get("[data-slot='list-box']").element as HTMLElement;
@@ -910,7 +1097,56 @@ function fruitList(extra: Record<string, unknown> = {}) {
 }
 
 function press(list: HTMLElement, key: string) {
-  list.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+  list.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
+}
+
+function pressActive(key: string) {
+  const target = document.activeElement;
+  if (!(target instanceof HTMLElement)) throw new Error("expected an active element");
+  const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+  target.dispatchEvent(event);
+  if (key === " " || key === "Enter") {
+    target.dispatchEvent(new KeyboardEvent("keyup", { key, bubbles: true, cancelable: true }));
+  }
+  return event;
+}
+
+function searchTextList() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(ListBox, { "aria-label": "Words" }, () => [
+          h(ListBox.Item, { id: "apple" }, () => "Apple"),
+          h(ListBox.Item, { id: "nested" }, () => h("span", "Zebra")),
+          h(ListBox.Item, { id: "labeled", "aria-label": "Yak" }, () => h("em", "hidden")),
+          h(ListBox.Item, { id: "blank", textValue: "" }, () => "Pear"),
+          h(ListBox.Item, { id: "named", textValue: "Mango" }, () => "Zucchini"),
+          h(ListBox.Item, { id: "vnode" }, () => [createTextVNode("Apricot")]),
+        ]);
+    },
+  });
+}
+
+function placeList(seen?: string[]) {
+  return defineComponent({
+    setup() {
+      return () =>
+          h(
+          "div",
+          {
+            onKeydown: (event: KeyboardEvent) => {
+              seen?.push(event.key);
+            },
+          },
+          [
+            h(ListBox, { "aria-label": "Places" }, () => [
+              h(ListBox.Item, { id: "newyork", textValue: "NewYork" }, () => "NewYork"),
+              h(ListBox.Item, { id: "york", textValue: "York" }, () => "York"),
+            ]),
+          ],
+        );
+    },
+  });
 }
 
 function focusedText(wrapper: { findAll: (selector: string) => { text: () => string; attributes: (name: string) => string | undefined }[] }) {

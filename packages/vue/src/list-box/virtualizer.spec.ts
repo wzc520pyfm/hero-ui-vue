@@ -690,6 +690,90 @@ describe("ListLayout virtualization", () => {
     wrapper.unmount();
   });
 
+  it("typeahead ignores element text outside the window and uses aria-label", async () => {
+    const rows = [
+      ...Array.from({ length: 36 }, (_, index) => ({
+        id: `n${index}`,
+        name: `Name ${index}`,
+        mode: "value" as const,
+      })),
+      { id: "nested", name: "Quokka", mode: "element" as const },
+      { id: "labeled", name: "Yak", mode: "label" as const },
+      { id: "plain", name: "Apple", mode: "plain" as const },
+    ];
+    function searchList() {
+      return defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+              () =>
+                h(
+                  ListBox,
+                  { "aria-label": "Rows", style: { height: "200px", overflow: "auto" } },
+                  () =>
+                    h(ListBox.Collection, { items: rows }, {
+                      default: ({ item }: { item: (typeof rows)[number] }) => {
+                        if (item.mode === "element") {
+                          return h(ListBox.Item, { id: item.id }, () => h("span", item.name));
+                        }
+                        if (item.mode === "label") {
+                          return h(
+                            ListBox.Item,
+                            { id: item.id, "aria-label": item.name },
+                            () => h("span", "hidden"),
+                          );
+                        }
+                        if (item.mode === "plain") {
+                          return h(ListBox.Item, { id: item.id }, () => item.name);
+                        }
+                        return h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name);
+                      },
+                    }),
+                ),
+            );
+        },
+      });
+    }
+
+    const nested = mount(searchList(), { attachTo: document.body });
+    await nextTick();
+    const nestedList = nested.get("[data-slot='list-box']").element as HTMLElement;
+    expect(nested.find("#nested").exists()).toBe(false);
+    nestedList.focus();
+    await nextTick();
+    nestedList.dispatchEvent(new KeyboardEvent("keydown", { key: "q", bubbles: true }));
+    await nextTick();
+    expect(focusedRow(nested)?.attributes("id")).toBe("n0");
+    nested.unmount();
+
+    const labeled = mount(searchList(), { attachTo: document.body });
+    await nextTick();
+    const labeledList = labeled.get("[data-slot='list-box']").element as HTMLElement;
+    expect(labeled.find("#labeled").exists()).toBe(false);
+    labeledList.focus();
+    await nextTick();
+    labeledList.dispatchEvent(new KeyboardEvent("keydown", { key: "y", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    expect(focusedRow(labeled)?.attributes("id")).toBe("labeled");
+    labeled.unmount();
+
+    const plain = mount(searchList(), { attachTo: document.body });
+    await nextTick();
+    const plainList = plain.get("[data-slot='list-box']").element as HTMLElement;
+    expect(plain.find("#plain").exists()).toBe(false);
+    plainList.focus();
+    await nextTick();
+    plainList.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    expect(focusedRow(plain)?.text()).toBe("Apple");
+    expect(focusedRow(plain)?.attributes("id")).toBe("plain");
+    plain.unmount();
+  });
+
   it("tabs to the first enabled catalog row and shift-tabs to the last", async () => {
     const forward = mount(edgeCatalog(), { attachTo: document.body });
     await nextTick();

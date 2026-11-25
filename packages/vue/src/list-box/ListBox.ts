@@ -26,6 +26,7 @@ import {
   type ListBoxVariants,
 } from "@heroui/styles";
 import { Header } from "../header";
+import { useLocale } from "../i18n";
 import { listBoxHostContextKey, listFilterContextKey } from "../selection/host";
 import { tableVirtualizerContextKey } from "../table/context";
 import {
@@ -36,6 +37,7 @@ import {
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
   buildVirtualList,
+  collectionSearchText,
   createItemMetaCache,
   type VirtualCatalogItem,
   type VirtualListParts,
@@ -43,7 +45,6 @@ import {
 import {
   isKeySelected,
   normalizeSelection,
-  textFromChildren,
   toKeySet,
   type Key,
   type Selection,
@@ -194,13 +195,17 @@ export const ListBoxRoot = defineComponent({
     const isFocusVisible = ref(false);
     /**
      * React Aria `useTypeSelect` waits 1s before clearing the buffer.
-     * Matching uses `useCollator({ usage: "search", sensitivity: "base" })`.
+     * `useCollator({ usage: "search", sensitivity: "base" })` takes its locale
+     * from `useLocale()` (I18nProvider, then the runtime default).
      */
     const TYPEAHEAD_TIMEOUT_MS = 1000;
-    const startsWithSearch = useFilter({ sensitivity: "base" }).startsWith;
+    const { locale } = useLocale();
+    let startsWithSearch = useFilter({ sensitivity: "base", locale: locale.value }).startsWith;
     let typeahead = "";
     let typeaheadTimer: ReturnType<typeof setTimeout> | undefined;
+    let rootEl: HTMLElement | null = null;
     onBeforeUnmount(() => {
+      rootEl?.removeEventListener("keydown", onKeydownCapture, true);
       clearTimeout(typeaheadTimer);
     });
 
@@ -391,21 +396,33 @@ export const ListBoxRoot = defineComponent({
       });
     }
 
-    /** `useTypeSelect` + `getKeyForSearch`. Returns whether a row matched. */
-    function onTypeahead(character: string) {
+    function armTypeaheadTimer() {
+      clearTimeout(typeaheadTimer);
+      typeaheadTimer = setTimeout(() => {
+        typeahead = "";
+      }, TYPEAHEAD_TIMEOUT_MS);
+    }
+
+    /**
+     * `useTypeSelect` + `getKeyForSearch`. Returns whether a row matched.
+     * A Space miss keeps the buffer (`onKeyDownCapture`). Any other miss clears it.
+     */
+    function onTypeahead(character: string, clearOnMiss = true) {
+      startsWithSearch = useFilter({ sensitivity: "base", locale: locale.value }).startsWith;
       typeahead += character;
       let match = keyForSearch(typeahead, focusedKey.value);
       if (match == null) match = keyForSearch(typeahead);
       if (match == null) {
+        if (!clearOnMiss) {
+          armTypeaheadTimer();
+          return false;
+        }
         typeahead = "";
         clearTimeout(typeaheadTimer);
         typeaheadTimer = undefined;
         return false;
       }
-      clearTimeout(typeaheadTimer);
-      typeaheadTimer = setTimeout(() => {
-        typeahead = "";
-      }, TYPEAHEAD_TIMEOUT_MS);
+      armTypeaheadTimer();
       focusSearchedKey(match);
       return true;
     }
@@ -419,8 +436,42 @@ export const ListBoxRoot = defineComponent({
     function typeaheadCharacter(event: KeyboardEvent): string {
       if (event.ctrlKey || event.metaKey || event.altKey) return "";
       const character = characterFromKey(event.key);
-      if (!character || (typeahead.length === 0 && character === " ")) return "";
+      // Space is owned by the capture listener while a search is active.
+      // An empty buffer leaves Space for selection (`useSelectableItem`).
+      if (!character || character === " ") return "";
       return character;
+    }
+
+    /**
+     * `useTypeSelect` `onKeyDownCapture`. While the buffer is active, Space is
+     * always preventDefault + stopPropagation, including a miss, and a miss does
+     * not clear the buffer. This is a native capture listener so it runs before
+     * the option's press handler. Vue's `onKeydownCapture` stamps `event._vts`
+     * and then drops the bubble listener when `Date.now()` has not moved, which
+     * fake timers freeze. Native events have no React `continuePropagation`.
+     */
+    function onKeydownCapture(event: KeyboardEvent) {
+      if (typeahead.length === 0 || event.key !== " ") return;
+      event.preventDefault();
+      const reactLike = event as KeyboardEvent & { isPropagationStopped?: () => boolean };
+      if (!("continuePropagation" in reactLike) || !reactLike.isPropagationStopped?.()) {
+        event.stopPropagation();
+      }
+      onTypeahead(" ", false);
+    }
+
+    function bindTypeaheadCapture(node: unknown) {
+      const next =
+        (node as { $el?: HTMLElement } | null)?.$el ??
+        (node instanceof HTMLElement ? node : null);
+      if (rootEl === next) return;
+      rootEl?.removeEventListener("keydown", onKeydownCapture, true);
+      rootEl = next;
+      rootEl?.addEventListener("keydown", onKeydownCapture, true);
+    }
+
+    function stopTypeaheadHit(event: KeyboardEvent) {
+      if (!("continuePropagation" in event)) event.stopPropagation();
     }
 
     function nudgeVirtual(delta: number) {
@@ -623,7 +674,10 @@ export const ListBoxRoot = defineComponent({
       } else {
         const character = typeaheadCharacter(event);
         if (character) {
-          if (onTypeahead(character)) event.preventDefault();
+          if (onTypeahead(character)) {
+            event.preventDefault();
+            stopTypeaheadHit(event);
+          }
         } else if (
           (event.key === "Enter" || event.key === " ") &&
           event.target === event.currentTarget
@@ -709,6 +763,7 @@ export const ListBoxRoot = defineComponent({
           "aria-labelledby": ariaValue(props, attrs, "aria-labelledby", "ariaLabelledby"),
           id: host?.listId,
           "aria-multiselectable": selectionMode.value === "multiple" ? "true" : undefined,
+          ref: bindTypeaheadCapture,
           onKeydown,
           onFocusin: (event: FocusEvent) => {
             isFocusVisible.value = (event.target as HTMLElement).matches?.(":focus-visible") ?? false;
@@ -744,8 +799,8 @@ export const ListBoxItem = defineComponent({
     const autoId = `list-box-item-${Math.random().toString(36).slice(2, 9)}`;
     const key = computed(() => props.id ?? autoId);
     const el = ref<HTMLElement | null>(null);
-    const extractedText = ref(props.textValue ?? String(key.value));
-    const textValue = computed(() => props.textValue ?? extractedText.value);
+    const extractedText = ref(props.textValue || "");
+    const textValue = computed(() => extractedText.value);
     const isDisabled = computed(
       () => props.isDisabled || Boolean(list?.isItemDisabled(key.value)),
     );
@@ -804,10 +859,11 @@ export const ListBoxItem = defineComponent({
 
     return () => {
       record.key = key.value;
-      if (props.textValue == null) {
-        const extracted = textFromChildren(slots.default?.());
-        if (extracted) extractedText.value = extracted;
-      }
+      extractedText.value = collectionSearchText(props.textValue ? undefined : slots.default?.(), {
+        textValue: props.textValue,
+        "aria-label": attrs["aria-label"],
+        ariaLabel: attrs.ariaLabel,
+      });
       host?.rememberItem({ key: key.value, textValue: textValue.value });
       const isFilteredOut = Boolean(
         filter && !filter.isVisible(textValue.value, key.value),

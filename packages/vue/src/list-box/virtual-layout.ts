@@ -1,5 +1,5 @@
 import { Comment, Fragment, Text, h, type VNode } from "vue";
-import { textFromChildren, type Key } from "../selection/keys";
+import type { Key } from "../selection/keys";
 import {
   DEFAULT_LIST_OVERSCAN,
   DEFAULT_LIST_VIEWPORT,
@@ -623,27 +623,51 @@ function stampItemId(vnode: VNode, id: Key): VNode {
 }
 
 /**
- * Same sources as React Aria collection nodes (`textValue`, string children,
- * then `aria-label`). The catalog is built for every row, including rows the
- * virtual window does not mount.
+ * Search text for a collection row, including rows the virtual window does not mount.
+ * React Aria `Document.setProps` (`packages/react-aria/src/collections/Document.ts`) sets
+ * `textValue || (typeof props.children === 'string' ? props.children : '') || aria-label`.
+ * Element and component children do not contribute. Vue templates represent plain text
+ * as text vnodes (often a one-item array), so those count as string children.
  */
-function catalogText(vnode: VNode, props: Record<string, unknown>): string {
+export function collectionSearchText(children: unknown, props: Record<string, unknown>): string {
   if (typeof props.textValue === "string" && props.textValue) return props.textValue;
-  const fromChildren = textFromVNodeChildren(vnode.children);
-  if (fromChildren) return fromChildren;
+  const plain = plainSlotText(children);
+  if (plain) return plain;
   const label = props["aria-label"] ?? props.ariaLabel;
   return typeof label === "string" ? label : "";
 }
 
-function textFromVNodeChildren(children: unknown): string {
-  if (typeof children === "function") {
-    return textFromChildren(children()) ?? "";
+function catalogText(vnode: VNode, props: Record<string, unknown>): string {
+  return collectionSearchText(vnode.children, props);
+}
+
+function plainSlotText(children: unknown): string {
+  const text = readPlainSlot(children);
+  return text ?? "";
+}
+
+/** `null` means the slot contains an element or component, so children are not plain text. */
+function readPlainSlot(input: unknown): string | null {
+  if (input == null || typeof input === "boolean") return "";
+  if (typeof input === "string") return input;
+  if (typeof input === "number") return null;
+  if (typeof input === "function") return readPlainSlot((input as () => unknown)());
+  if (Array.isArray(input)) {
+    let text = "";
+    for (const part of input) {
+      const piece = readPlainSlot(part);
+      if (piece == null) return null;
+      text += piece;
+    }
+    return text;
   }
-  if (children && typeof children === "object" && "default" in children) {
-    const slot = (children as { default?: unknown }).default;
-    if (typeof slot === "function") return textFromChildren(slot()) ?? "";
-  }
-  return textFromChildren(children) ?? "";
+  if (typeof input !== "object") return null;
+  const record = input as { type?: unknown; children?: unknown; default?: unknown };
+  if (record.type === Comment) return "";
+  if (record.type === Text || record.type === Fragment) return readPlainSlot(record.children);
+  if (record.type != null) return null;
+  if (typeof record.default === "function") return readPlainSlot(record.default());
+  return null;
 }
 
 function plainStyle(style: unknown): Record<string, unknown> | null {

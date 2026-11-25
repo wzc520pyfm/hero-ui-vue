@@ -874,6 +874,53 @@ describe("ListLayout virtualization", () => {
     expect(grace?.attributes("id")).toBe("grace");
     wrapper.unmount();
   });
+
+  it("updates virtual metas when the same items array gains a new object", async () => {
+    const rows = virtualRows();
+    const tick = ref(0);
+    const wrapper = mount(virtualItemsList(rows, tick), { attachTo: document.body });
+    await nextTick();
+    rows[rows.length - 1] = { id: "quokka", name: "Quokka" };
+    tick.value += 1;
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).toBe("Quokka");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("quokka");
+    wrapper.unmount();
+
+    const collectionRows = virtualRows();
+    const collectionTick = ref(0);
+    const collection = mount(virtualCollectionList(collectionRows, collectionTick), {
+      attachTo: document.body,
+    });
+    await nextTick();
+    collectionRows[collectionRows.length - 1] = { id: "quokka", name: "Quokka" };
+    collectionTick.value += 1;
+    await nextTick();
+    await typeahead(collection, "q");
+    expect(focusedRow(collection)?.text()).toBe("Quokka");
+    expect(focusedRow(collection)?.attributes("id")).toBe("quokka");
+    collection.unmount();
+  });
+
+  it("keeps a cached item until dependencies change", async () => {
+    const rows = virtualRows();
+    const tick = ref(0);
+    const dependencies = ref<unknown[]>([0]);
+    const wrapper = mount(virtualItemsList(rows, tick, dependencies), { attachTo: document.body });
+    await nextTick();
+    rows[rows.length - 1].name = "Quokka";
+    tick.value += 1;
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).not.toBe("Quokka");
+    dependencies.value = [1];
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).toBe("Quokka");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
+    wrapper.unmount();
+  });
 });
 
 type TypeaheadRow = { id: string; name: string; disabled?: boolean; plain?: boolean };
@@ -1082,4 +1129,82 @@ function focusedInView(list: HTMLElement, item: HTMLElement | undefined) {
   const height = Number(box.dataset.layoutHeight);
   const viewport = list.clientHeight || 320;
   return y >= list.scrollTop && y + height <= list.scrollTop + viewport + 0.5;
+}
+
+type VirtualRow = { id: string; name: string };
+
+function virtualRows(): VirtualRow[] {
+  return [
+    { id: "apple", name: "Apple" },
+    ...Array.from({ length: 40 }, (_, index) => ({ id: `n${index}`, name: `Name ${index}` })),
+    { id: "zebra", name: "Zebra" },
+  ];
+}
+
+function virtualItemsList(
+  rows: VirtualRow[],
+  tick: { value: number },
+  dependencies?: { value: unknown[] },
+) {
+  return defineComponent({
+    setup() {
+      return () => {
+        void tick.value;
+        return h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+          () =>
+            h(
+              ListBox,
+              {
+                "aria-label": "Rows",
+                items: rows,
+                dependencies: dependencies?.value,
+                style: { height: "200px", overflow: "auto" },
+              },
+              {
+                default: ({ item }: { item: VirtualRow }) =>
+                  h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+              },
+            ),
+        );
+      };
+    },
+  });
+}
+
+function virtualCollectionList(rows: VirtualRow[], tick: { value: number }) {
+  return defineComponent({
+    setup() {
+      return () => {
+        void tick.value;
+        return h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+          () =>
+            h(
+              ListBox,
+              { "aria-label": "Rows", style: { height: "200px", overflow: "auto" } },
+              () =>
+                h(ListBox.Collection, { items: rows }, {
+                  default: ({ item }: { item: VirtualRow }) =>
+                    h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                }),
+            ),
+        );
+      };
+    },
+  });
+}
+
+async function typeahead(
+  wrapper: { get: (selector: string) => { element: Element } },
+  letter: string,
+) {
+  const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+  list.focus();
+  await nextTick();
+  list.dispatchEvent(new KeyboardEvent("keydown", { key: letter, bubbles: true }));
+  await nextTick();
+  await nextTick();
 }

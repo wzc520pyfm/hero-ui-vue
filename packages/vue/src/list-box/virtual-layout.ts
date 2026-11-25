@@ -42,6 +42,13 @@ export type VirtualListInput = {
    * RAC always puts the focused key in that set (`useDndPersistedKeys`).
    */
   persistedKeys?: ReadonlySet<Key> | null;
+  /**
+   * RAC `Collection` `dependencies`. A change drops the item-meta WeakMap,
+   * matching `useCachedChildren`.
+   */
+  dependencies?: readonly unknown[];
+  /** Per list instance. Item objects are the cache keys, not this array. */
+  metaCaches?: ItemMetaCache;
 };
 
 type ItemMeta = {
@@ -92,6 +99,7 @@ export function buildVirtualList(input: VirtualListInput): {
   const resolved = resolveListLayoutOptions(input.options);
   const entries: Entry[] = [];
   const sections: SectionRec[] = [];
+  let collectionCursor = 0;
   // Document.setProps uses `id ?? react-aria-${++nodeId}` when the item has no id.
   // Count keyless ListBox items in walk order so the id stays stable across scroll rebuilds.
   let generatedItemId = 0;
@@ -166,12 +174,16 @@ export function buildVirtualList(input: VirtualListInput): {
   };
 
   const addCollection = (vnode: VNode, section: number) => {
+    const cache = collectionMetaCache(input, vnode, collectionCursor);
+    collectionCursor += 1;
     const items = Array.isArray(vnode.props?.items) ? (vnode.props.items as readonly unknown[]) : [];
     if (items.length === 0) return;
     const probe = asVNodes(callSlot(vnode.children, { item: items[0], index: 0 }));
     if (probe.length === 1 && probe[0]?.type === input.parts.item) {
-      const metas = cachedItemMetas(items, (item, index) =>
-        firstNode(callSlot(vnode.children, { item, index })),
+      const metas = cachedItemMetas(
+        items,
+        (item, index) => firstNode(callSlot(vnode.children, { item, index })),
+        cache,
       );
       for (let index = 0; index < items.length; index += 1) {
         const item = items[index];
@@ -214,7 +226,11 @@ export function buildVirtualList(input: VirtualListInput): {
     if (probe.length === 1 && probe[0]?.type === input.parts.item) {
       const source = input.items;
       const renderItem = input.renderItem;
-      const metas = cachedItemMetas(source, (item, index) => firstNode(renderItem({ item, index })));
+      const metas = cachedItemMetas(
+        source,
+        (item, index) => firstNode(renderItem({ item, index })),
+        rootMetaCache(input),
+      );
       for (let index = 0; index < source.length; index += 1) {
         const item = source[index];
         const meta = metas[index] ?? EMPTY_ITEM_META;
@@ -249,6 +265,7 @@ export function buildVirtualList(input: VirtualListInput): {
   } else {
     walk(input.staticChildren, -1);
   }
+  if (input.metaCaches) input.metaCaches.collections.length = collectionCursor;
 
   const placed = placeListEntries(
     entries.map((entry) => entry.height),
@@ -441,20 +458,115 @@ function nodeKey(vnode: VNode, fallback: string | number): string | number {
 const EMPTY_ITEM_META: ItemMeta = { key: null, textValue: "", disabled: false, rendered: false };
 
 /**
- * Item ids for one `items` array. The slot is invoked once per row the first
- * time that array is seen, then reused so scrolling does not rebuild every row.
+ * Per-list cache of item metas.
+ * `useCachedChildren` stores the rendered element on the item object
+ * (`WeakMap` keyed by the item when it is an object or function), inside the
+ * collection hook. Replacing the `items` array does not drop hits for the
+ * same item objects. `dependencies` replaces the map, matching that hook's
+ * `useMemo` deps. Primitives are not cached.
  */
-const itemMetaCache = new WeakMap<object, ItemMeta[]>();
+interface MetaCacheSlot {
+  deps: readonly unknown[];
+  map: WeakMap<object, ItemMeta>;
+}
+
+export interface ItemMetaCache {
+  root: MetaCacheSlot;
+  collections: MetaCacheSlot[];
+}
+
+const EMPTY_DEPS: readonly unknown[] = [];
+
+export function createItemMetaCache(): ItemMetaCache {
+  return { root: { deps: EMPTY_DEPS, map: new WeakMap() }, collections: [] };
+}
 
 function cachedItemMetas(
   items: readonly unknown[],
   render: (item: unknown, index: number) => VNode | null,
+  cache: WeakMap<object, ItemMeta>,
 ): ItemMeta[] {
-  const cached = itemMetaCache.get(items);
-  if (cached && cached.length === items.length) return cached;
-  const metas = items.map((item, index) => itemMeta(render(item, index), item));
-  itemMetaCache.set(items, metas);
+  const metas = new Array<ItemMeta>(items.length);
+  for (let index = 0; index < items.length; index += 1) {
+    const item = items[index];
+    if (!isCacheKey(item)) {
+      metas[index] = itemMeta(render(item, index), item);
+      continue;
+    }
+    const hit = cache.get(item);
+    if (hit) {
+      metas[index] = hit;
+      continue;
+    }
+    const meta = itemMeta(render(item, index), item);
+    cache.set(item, meta);
+    metas[index] = meta;
+  }
   return metas;
+}
+
+function rootMetaCache(input: VirtualListInput): WeakMap<object, ItemMeta> {
+  return resolveMetaCache(input.metaCaches?.root, dependencyList(undefined, input.dependencies));
+}
+
+function collectionMetaCache(
+  input: VirtualListInput,
+  vnode: VNode,
+  cursor: number,
+): WeakMap<object, ItemMeta> {
+  const deps = dependencyList(input.dependencies, readDependencies(vnode.props));
+  const caches = input.metaCaches;
+  if (!caches) return new WeakMap();
+  let slot = caches.collections[cursor];
+  if (!slot) {
+    slot = { deps: EMPTY_DEPS, map: new WeakMap() };
+    caches.collections[cursor] = slot;
+  }
+  return resolveMetaCache(slot, deps);
+}
+
+function resolveMetaCache(
+  slot: MetaCacheSlot | undefined,
+  dependencies: readonly unknown[],
+): WeakMap<object, ItemMeta> {
+  if (!slot) return new WeakMap();
+  if (!sameDependencies(slot.deps, dependencies)) {
+    slot.deps = dependencies.slice();
+    slot.map = new WeakMap();
+  }
+  return slot.map;
+}
+
+/**
+ * `Collection` does `(ctx?.dependencies || []).concat(props.dependencies)`.
+ * A missing prop is one stable `undefined` entry (`concat(undefined)`).
+ */
+function dependencyList(
+  parent: readonly unknown[] | undefined,
+  own: readonly unknown[] | undefined,
+): readonly unknown[] {
+  const base = parent ?? EMPTY_DEPS;
+  return own === undefined ? base.concat([undefined]) : base.concat(own);
+}
+
+function readDependencies(props: VNode["props"]): readonly unknown[] | undefined {
+  if (!props || !("dependencies" in props)) return undefined;
+  const value = (props as { dependencies?: unknown }).dependencies;
+  return Array.isArray(value) ? value : undefined;
+}
+
+function sameDependencies(left: readonly unknown[], right: readonly unknown[]): boolean {
+  if (left.length !== right.length) return false;
+  for (let index = 0; index < left.length; index += 1) {
+    if (!Object.is(left[index], right[index])) return false;
+  }
+  return true;
+}
+
+function isCacheKey(value: unknown): value is object {
+  if (value === null) return false;
+  const type = typeof value;
+  return type === "object" || type === "function";
 }
 
 function firstNode(source: unknown): VNode | null {

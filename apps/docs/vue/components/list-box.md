@@ -180,6 +180,7 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | `@selection-change` | `(keys: Selection) => void` | - | Handler called when selection changes |
 | `@action` | `(key: Key) => void` | - | Handler called when an item is activated |
 | `items` | `readonly unknown[]` | - | Collection. The default slot receives `{ item, index }` |
+| `dependencies` | `readonly unknown[]` | - | Drops the virtual item cache when an entry changes. React Aria `Collection` `dependencies` |
 | `variant` | `"default" \| "danger"` | `"default"` | Visual variant |
 | `class` | `string` | - | Additional CSS classes |
 | `default slot` | `VNode` | - | ListBox items and sections |

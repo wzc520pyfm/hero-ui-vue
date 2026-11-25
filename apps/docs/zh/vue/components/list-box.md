@@ -178,6 +178,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 | `@selection-change` | `(keys: Selection) => void` | - | 选中变化时调用的事件处理函数。 |
 | `@action` | `(key: Key) => void` | - | 激活某项时调用的事件处理函数。 |
 | `items` | `readonly unknown[]` | - | 集合。默认插槽收到 `{ item, index }` |
+| `dependencies` | `readonly unknown[]` | - | 某一项变化时丢弃虚拟列表的条目缓存。对应 React Aria `Collection` 的 `dependencies` |
 | `variant` | `"default" \| "danger"` | `"default"` | 视觉变体 |
 | `class` | `string` | - | 额外的 Tailwind CSS 类。 |
 | `default slot` | `VNode` | - | ListBox 项与分组。 |

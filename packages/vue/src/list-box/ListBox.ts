@@ -34,7 +34,12 @@ import {
   resolveListLayoutOptions,
 } from "../table/list-window";
 import { normalizeClass, omitClass } from "../utils/class-name";
-import { buildVirtualList, type VirtualCatalogItem, type VirtualListParts } from "./virtual-layout";
+import {
+  buildVirtualList,
+  createItemMetaCache,
+  type VirtualCatalogItem,
+  type VirtualListParts,
+} from "./virtual-layout";
 import {
   isKeySelected,
   normalizeSelection,
@@ -139,6 +144,11 @@ export const ListBoxRoot = defineComponent({
     disabledKeys: { type: Object as PropType<Iterable<Key>>, default: undefined },
     variant: { type: String as PropType<ListBoxVariant>, default: "default" },
     items: { type: Array as PropType<readonly unknown[] | undefined>, default: undefined },
+    /**
+     * Drops the virtual item-meta cache when an entry changes.
+     * React Aria `Collection` `dependencies`, forwarded by Hero UI ListBox.
+     */
+    dependencies: { type: Array as PropType<readonly unknown[] | undefined>, default: undefined },
     renderEmptyState: { type: Function as PropType<(() => unknown) | undefined>, default: undefined },
     /**
      * Vue stand-in for React `render={(props) => <div {...props} />}`.
@@ -160,6 +170,7 @@ export const ListBoxRoot = defineComponent({
     const host = inject(listBoxHostContextKey, null);
     const filter = inject(listFilterContextKey, null);
     const virtualizer = inject(tableVirtualizerContextKey, null);
+    const itemMetaCaches = createItemMetaCache();
     const items: ListBoxItemRecord[] = [];
     let virtualCatalog: VirtualCatalogItem[] = [];
     const internal = ref<Selection>(
@@ -643,6 +654,8 @@ export const ListBoxRoot = defineComponent({
           options: virtualizer.layoutOptions.value,
           parts: listParts(),
           persistedKeys: focusedKey.value == null ? null : new Set([focusedKey.value]),
+          dependencies: props.dependencies,
+          metaCaches: itemMetaCaches,
         });
         virtualContentHeight = built.contentHeight;
         virtualCatalog = built.catalog;
@@ -920,6 +933,11 @@ export const ListBoxCollection = defineComponent({
   inheritAttrs: false,
   props: {
     items: { type: Array as PropType<readonly unknown[]>, default: () => [] },
+    /**
+     * Extra cache deps for this collection, concatenated after the list's
+     * `dependencies`, matching nested RAC `Collection`.
+     */
+    dependencies: { type: Array as PropType<readonly unknown[] | undefined>, default: undefined },
   },
   setup(props, { slots }) {
     const virtualizer = inject(tableVirtualizerContextKey, null);

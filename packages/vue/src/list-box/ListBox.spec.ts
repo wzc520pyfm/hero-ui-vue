@@ -681,6 +681,176 @@ describe("ListBox", () => {
     expect(document.activeElement).toBe(wrapper.get("#plum").element);
     wrapper.unmount();
   });
+
+  it("does not select or act on an isDisabled row from the list keyboard", async () => {
+    const actions: string[] = [];
+    const selections: Array<"all" | string[]> = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              ListBox,
+              {
+                "aria-label": "Fruit",
+                selectionMode: "multiple",
+                defaultSelectedKeys: ["apple"],
+                onAction: (key: string) => {
+                  actions.push(key);
+                },
+                "onUpdate:selectedKeys": (value: "all" | Set<string>) => {
+                  selections.push(value === "all" ? "all" : [...value]);
+                },
+              },
+              () => [
+                h(ListBox.Item, { id: "apple", textValue: "Apple", isDisabled: true }, () => "Apple"),
+                h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    const apple = wrapper.get("#apple");
+    list.focus();
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("apple");
+    expect(apple.attributes("aria-selected")).toBe("true");
+
+    press(list, " ");
+    press(list, "Enter");
+    await nextTick();
+    expect(actions).toEqual([]);
+    expect(selections).toEqual([]);
+    expect(apple.attributes("aria-selected")).toBe("true");
+
+    apple.element.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+    apple.element.dispatchEvent(new KeyboardEvent("keyup", { key: " ", bubbles: true }));
+    apple.element.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    apple.element.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", bubbles: true }));
+    pointerClick(apple.element);
+    await nextTick();
+    expect(actions).toEqual([]);
+    expect(selections).toEqual([]);
+    expect(apple.attributes("aria-selected")).toBe("true");
+
+    press(list, "ArrowDown");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("pear");
+    press(list, " ");
+    await nextTick();
+    expect(actions).toEqual(["pear"]);
+    expect(selections).toEqual([["apple", "pear"]]);
+    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("true");
+    wrapper.unmount();
+  });
+
+  it("keeps an explicit isDisabled selection and blocks a new one", async () => {
+    const actions: string[] = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              ListBox,
+              {
+                "aria-label": "Fruit",
+                onAction: (key: string) => {
+                  actions.push(key);
+                },
+              },
+              () => [
+                h(ListBox.Item, { id: "apple", textValue: "Apple", isDisabled: true }, () => "Apple"),
+                h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    const apple = wrapper.get("#apple").element as HTMLElement;
+    apple.dispatchEvent(new FocusEvent("focus", { bubbles: false }));
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("apple");
+    press(list, " ");
+    press(list, "Enter");
+    pointerClick(apple);
+    await nextTick();
+    expect(actions).toEqual([]);
+    expect(wrapper.get("#apple").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("false");
+    wrapper.unmount();
+
+    const kept = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit", selectedKeys: new Set(["apple"]) }, () => [
+              h(ListBox.Item, { id: "apple", textValue: "Apple", isDisabled: true }, () => "Apple"),
+              h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+            ]);
+        },
+      }),
+    );
+    expect(kept.get("#apple").attributes("aria-selected")).toBe("true");
+    expect(kept.get("#apple").attributes("data-selected")).toBe("true");
+    kept.unmount();
+  });
+
+  it("leaves disabled rows out of select-all", async () => {
+    const keys = ref<"all" | Set<string>>("all");
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              ListBox,
+              {
+                "aria-label": "Fruit",
+                selectionMode: "multiple",
+                disabledKeys: ["papaya"],
+                selectedKeys: keys.value,
+                "onUpdate:selectedKeys": (value: "all" | Set<string>) => {
+                  keys.value = value;
+                },
+              },
+              () => [
+                h(ListBox.Item, { id: "apple", textValue: "Apple", isDisabled: true }, () => "Apple"),
+                h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+                h(ListBox.Item, { id: "plum", textValue: "Plum" }, () => "Plum"),
+                h(ListBox.Item, { id: "papaya", textValue: "Papaya" }, () => "Papaya"),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    expect(wrapper.get("#apple").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get("#apple").attributes("data-selected")).toBeUndefined();
+    expect(wrapper.get("#papaya").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("true");
+    expect(wrapper.get("#plum").attributes("data-selected")).toBe("true");
+
+    pointerClick(wrapper.get("#plum").element);
+    await nextTick();
+    expect(keys.value).toEqual(new Set(["pear"]));
+    expect(wrapper.get("#apple").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get("#papaya").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("true");
+    expect(wrapper.get("#plum").attributes("aria-selected")).toBe("false");
+
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "a", ctrlKey: true, bubbles: true }));
+    await nextTick();
+    expect(keys.value).toBe("all");
+    expect(wrapper.get("#apple").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get("#papaya").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("true");
+    expect(wrapper.get("#plum").attributes("aria-selected")).toBe("true");
+    wrapper.unmount();
+  });
 });
 
 function pointerDown() {

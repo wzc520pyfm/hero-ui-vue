@@ -161,6 +161,7 @@ export const ListBoxRoot = defineComponent({
     const filter = inject(listFilterContextKey, null);
     const virtualizer = inject(tableVirtualizerContextKey, null);
     const items: ListBoxItemRecord[] = [];
+    let virtualCatalog: VirtualCatalogItem[] = [];
     const internal = ref<Selection>(
       flattenKeys(props.defaultSelectedKeys) ?? new Set(),
     );
@@ -203,6 +204,19 @@ export const ListBoxRoot = defineComponent({
       selectedKeys.value = next;
     };
 
+    /**
+     * `SelectionManager.canSelectItem` rejects `disabledKeys` and `item.props.isDisabled`.
+     * `useSelectableItem` also withholds actions while that item is disabled
+     * (default `disabledBehavior` `"all"`).
+     * Mounted rows expose the prop. Virtual rows outside the window are in the catalog.
+     */
+    function rowBlocksSelection(key: Key): boolean {
+      if (disabledKeys.value.has(key)) return true;
+      const mounted = items.find((item) => item.key === key);
+      if (mounted) return mounted.propDisabled;
+      return virtualCatalog.some((item) => item.key === key && item.disabled);
+    }
+
     const ctx = {
       selectionMode,
       selectedKeys,
@@ -210,10 +224,14 @@ export const ListBoxRoot = defineComponent({
       focusedKey,
       isFocusVisible,
       variant: computed(() => props.variant),
-      isSelected: (key: Key) => isKeySelected(selectedKeys.value, key, items.map((item) => item.key)),
+      isSelected: (key: Key) => {
+        // A selection of `"all"` is every selectable key (`isSelected` → `canSelectItem`).
+        if (selectedKeys.value === "all" && rowBlocksSelection(key)) return false;
+        return isKeySelected(selectedKeys.value, key, items.map((item) => item.key));
+      },
       isItemDisabled: (key: Key) => disabledKeys.value.has(key),
       select(key: Key) {
-        if (ctx.isItemDisabled(key) || selectionMode.value === "none") return;
+        if (rowBlocksSelection(key) || selectionMode.value === "none") return;
         if (selectionMode.value === "single") {
           emitSelection(new Set([key]));
           host?.onItemChosen(key);
@@ -231,7 +249,7 @@ export const ListBoxRoot = defineComponent({
         );
       },
       action(key: Key) {
-        if (ctx.isItemDisabled(key)) return;
+        if (rowBlocksSelection(key)) return;
         emit("action", key);
       },
       focusItem(key: Key) {
@@ -250,7 +268,12 @@ export const ListBoxRoot = defineComponent({
     };
 
     function toggleFromAll(key: Key): Selection {
-      const next = new Set(items.map((item) => item.key).filter((item) => item !== key));
+      // `getSelectAllKeys` materializes `"all"` through `canSelectItem`.
+      const next = new Set<Key>();
+      for (const item of items) {
+        if (item.key === key || rowBlocksSelection(item.key)) continue;
+        next.add(item.key);
+      }
       return next;
     }
 
@@ -439,7 +462,6 @@ export const ListBoxRoot = defineComponent({
     }
 
     let virtualContentHeight = 0;
-    let virtualCatalog: VirtualCatalogItem[] = [];
 
     function catalogEnabled() {
       return virtualCatalog.filter((item) => {
@@ -724,6 +746,9 @@ export const ListBoxItem = defineComponent({
       },
       get disabled() {
         return isDisabled.value;
+      },
+      get propDisabled() {
+        return props.isDisabled;
       },
       get el() {
         return el.value;

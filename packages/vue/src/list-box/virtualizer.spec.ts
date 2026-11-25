@@ -319,6 +319,69 @@ describe("ListLayout virtualization", () => {
     wrapper.unmount();
   });
 
+  it("does not select an unmounted isDisabled row from the list keyboard", async () => {
+    const actions: string[] = [];
+    const rows = [
+      { id: "alpha", name: "Alpha" },
+      ...Array.from({ length: 40 }, (_, index) => ({ id: `n${index}`, name: `Name ${index}` })),
+      { id: "blocked", name: "Blocked", disabled: true },
+    ];
+    const keys = ref<Set<string>>(new Set(["blocked"]));
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+              () =>
+                h(
+                  ListBox,
+                  {
+                    "aria-label": "Rows",
+                    selectionMode: "multiple",
+                    selectedKeys: keys.value,
+                    style: { height: "200px", overflow: "auto" },
+                    onAction: (key: string) => {
+                      actions.push(key);
+                    },
+                    "onUpdate:selectedKeys": (value: "all" | Set<string>) => {
+                      if (value !== "all") keys.value = value;
+                    },
+                  },
+                  () =>
+                    h(ListBox.Collection, { items: rows }, {
+                      default: ({ item }: { item: (typeof rows)[number] }) =>
+                        h(
+                          ListBox.Item,
+                          {
+                            id: item.id,
+                            textValue: item.name,
+                            isDisabled: "disabled" in item && item.disabled,
+                          },
+                          () => item.name,
+                        ),
+                    }),
+                ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    expect(wrapper.find("#blocked").exists()).toBe(false);
+    list.focus();
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    expect(actions).toEqual([]);
+    expect(keys.value.has("blocked")).toBe(true);
+    expect(keys.value.size).toBe(1);
+    wrapper.unmount();
+  });
+
   it("scrolls a virtualized list to the first and last row with Home and End", async () => {
     const wrapper = mount(collectionList(), { attachTo: document.body });
     await nextTick();

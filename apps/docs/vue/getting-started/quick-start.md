@@ -46,7 +46,7 @@ In this monorepo, applications depend on the workspace package:
 {
   "dependencies": {
     "@hero-ui-vue/vue": "workspace:*",
-    "@heroui/styles": "^3.2.7"
+    "@heroui/styles": "^3.2.8"
   }
 }
 ```

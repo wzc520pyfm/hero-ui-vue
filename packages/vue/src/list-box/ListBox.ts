@@ -44,6 +44,7 @@ import {
   type Selection,
   type SelectionMode,
 } from "../selection/keys";
+import { useFilter } from "../selection/use-filter";
 import {
   listBoxContextKey,
   listBoxItemContextKey,
@@ -179,8 +180,17 @@ export const ListBoxRoot = defineComponent({
     });
     const focusedKey = ref<Key | null>(null);
     const isFocusVisible = ref(false);
+    /**
+     * React Aria `useTypeSelect` waits 1s before clearing the buffer.
+     * Matching uses `useCollator({ usage: "search", sensitivity: "base" })`.
+     */
+    const TYPEAHEAD_TIMEOUT_MS = 1000;
+    const startsWithSearch = useFilter({ sensitivity: "base" }).startsWith;
     let typeahead = "";
     let typeaheadTimer: ReturnType<typeof setTimeout> | undefined;
+    onBeforeUnmount(() => {
+      clearTimeout(typeaheadTimer);
+    });
 
     const disabledKeys = computed(() =>
       host ? host.disabledKeys.value : toKeySet(props.disabledKeys),
@@ -264,20 +274,108 @@ export const ListBoxRoot = defineComponent({
       ctx.focusItem(enabled[nextIndex].key);
     }
 
+    /**
+     * Rows typeahead is allowed to land on. Virtualized lists use the full
+     * catalog (`ListKeyboardDelegate` walks `collection`, not the mounted
+     * window). Mounted text fills in when the catalog has none.
+     */
+    function searchableItems(): { key: Key; textValue: string }[] {
+      if (virtualizer?.isListLayout.value && virtualCatalog.length > 0) {
+        return catalogEnabled().map((item) => ({
+          key: item.key,
+          textValue: item.textValue || mountedText(item.key),
+        }));
+      }
+      return enabledItems();
+    }
+
+    function collectionOrder(): readonly { key: Key; textValue?: string }[] {
+      if (virtualizer?.isListLayout.value && virtualCatalog.length > 0) return virtualCatalog;
+      return items;
+    }
+
+    function mountedText(key: Key): string {
+      return items.find((item) => item.key === key)?.textValue ?? "";
+    }
+
+    function searchFrom(
+      list: readonly { key: Key; textValue: string }[],
+      search: string,
+      start: number,
+    ): Key | null {
+      for (let index = start; index < list.length; index += 1) {
+        const text = list[index]?.textValue ?? "";
+        if (text && startsWithSearch(text, search)) return list[index].key;
+      }
+      return null;
+    }
+
+    /**
+     * `ListKeyboardDelegate.getKeyForSearch`: start at `fromKey` (inclusive),
+     * then the caller searches again from the first item when that misses.
+     * Disabled keys are skipped after the starting item, matching `getNextKey`.
+     */
+    function keyForSearch(search: string, fromKey?: Key | null): Key | null {
+      const list = searchableItems();
+      if (!search) return null;
+      if (fromKey == null) return searchFrom(list, search, 0);
+      const direct = list.findIndex((item) => item.key === fromKey);
+      if (direct >= 0) return searchFrom(list, search, direct);
+      const order = collectionOrder();
+      const at = order.findIndex((item) => item.key === fromKey);
+      if (at < 0) return null;
+      const startText = order[at]?.textValue || mountedText(fromKey);
+      if (startText && startsWithSearch(startText, search)) return fromKey;
+      const next = list.findIndex(
+        (item) => order.findIndex((entry) => entry.key === item.key) > at,
+      );
+      if (next < 0) return null;
+      return searchFrom(list, search, next);
+    }
+
+    function focusSearchedKey(key: Key) {
+      const mounted = items.find((item) => item.key === key);
+      ctx.focusItem(key);
+      if (mounted?.el) {
+        revealFocusedRow();
+        return;
+      }
+      void nextTick(() => {
+        ctx.focusItem(key);
+        revealFocusedRow();
+      });
+    }
+
+    /** `useTypeSelect` + `getKeyForSearch`. Returns whether a row matched. */
     function onTypeahead(character: string) {
-      typeahead += character.toLowerCase();
+      typeahead += character;
+      let match = keyForSearch(typeahead, focusedKey.value);
+      if (match == null) match = keyForSearch(typeahead);
+      if (match == null) {
+        typeahead = "";
+        clearTimeout(typeaheadTimer);
+        typeaheadTimer = undefined;
+        return false;
+      }
       clearTimeout(typeaheadTimer);
       typeaheadTimer = setTimeout(() => {
         typeahead = "";
-      }, 500);
-      const enabled = enabledItems();
-      const current = enabled.findIndex((item) => item.key === focusedKey.value);
-      const ordered = [...enabled.slice(current + 1), ...enabled.slice(0, current + 1)];
-      const match = ordered.find((item) => item.textValue.toLowerCase().startsWith(typeahead));
-      if (match) {
-        ctx.focusItem(match.key);
-        revealFocusedRow();
-      }
+      }, TYPEAHEAD_TIMEOUT_MS);
+      focusSearchedKey(match);
+      return true;
+    }
+
+    function characterFromKey(key: string): string {
+      // React Aria `getStringForKey`: one-character keys, or non-ASCII names.
+      if (key.length === 1 || !/^[A-Z]/i.test(key)) return key;
+      return "";
+    }
+
+    function typeaheadCharacter(event: KeyboardEvent): string {
+      if (event.ctrlKey || event.metaKey || event.altKey) return "";
+      const character = characterFromKey(event.key);
+      if (!character || (typeahead.length === 0 && character === " ")) return "";
+      return character;
     }
 
     function nudgeVirtual(delta: number) {
@@ -412,12 +510,6 @@ export const ListBoxRoot = defineComponent({
         } else {
           moveFocus(1, true);
         }
-      } else if (event.key === "Enter" || event.key === " ") {
-        if (focusedKey.value != null) {
-          event.preventDefault();
-          ctx.select(focusedKey.value);
-          ctx.action(focusedKey.value);
-        }
       } else if (
         event.key === "a" &&
         (event.metaKey || event.ctrlKey) &&
@@ -425,8 +517,17 @@ export const ListBoxRoot = defineComponent({
       ) {
         event.preventDefault();
         emitSelection("all");
-      } else if (event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
-        onTypeahead(event.key);
+      } else {
+        const character = typeaheadCharacter(event);
+        if (character) {
+          if (onTypeahead(character)) event.preventDefault();
+        } else if (event.key === "Enter" || event.key === " ") {
+          if (focusedKey.value != null) {
+            event.preventDefault();
+            ctx.select(focusedKey.value);
+            ctx.action(focusedKey.value);
+          }
+        }
       }
     }
 

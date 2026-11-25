@@ -164,7 +164,7 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 
 - Gravity UI / Iconify icons are not dependencies. File-action examples keep `Label`, `Description`, and `Kbd`. Controlled selection and the custom indicator use a text checkmark in the `ItemIndicator` slot.
 - `dropIndicatorThickness` is listed on official `ListLayout` (default 2) and is not read. HeroUI 3.2.8 does not document a ListBox drop indicator or a drag-and-drop example. Table row reorder reads that option from `TableLayout`.
-- `estimatedRowHeight` and `estimatedHeadingHeight` are fixed heights. Rows are not remeasured after render, and typeahead only matches rows mounted in the current window.
+- `estimatedRowHeight` and `estimatedHeadingHeight` are fixed heights. Rows are not remeasured after render.
 
 ## API Reference
 

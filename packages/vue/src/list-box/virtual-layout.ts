@@ -1,5 +1,5 @@
 import { Comment, Fragment, Text, h, type VNode } from "vue";
-import type { Key } from "../selection/keys";
+import { textFromChildren, type Key } from "../selection/keys";
 import {
   DEFAULT_LIST_OVERSCAN,
   DEFAULT_LIST_VIEWPORT,
@@ -428,9 +428,33 @@ function describeNode(vnode: VNode | null): ItemMeta {
         : null;
   return {
     key,
-    textValue: typeof props.textValue === "string" ? props.textValue : "",
+    textValue: catalogText(vnode, props),
     disabled: props.isDisabled === true || props.isDisabled === "",
   };
+}
+
+/**
+ * Same sources as React Aria collection nodes (`textValue`, string children,
+ * then `aria-label`). The catalog is built for every row, including rows the
+ * virtual window does not mount.
+ */
+function catalogText(vnode: VNode, props: Record<string, unknown>): string {
+  if (typeof props.textValue === "string" && props.textValue) return props.textValue;
+  const fromChildren = textFromVNodeChildren(vnode.children);
+  if (fromChildren) return fromChildren;
+  const label = props["aria-label"] ?? props.ariaLabel;
+  return typeof label === "string" ? label : "";
+}
+
+function textFromVNodeChildren(children: unknown): string {
+  if (typeof children === "function") {
+    return textFromChildren(children()) ?? "";
+  }
+  if (children && typeof children === "object" && "default" in children) {
+    const slot = (children as { default?: unknown }).default;
+    if (typeof slot === "function") return textFromChildren(slot()) ?? "";
+  }
+  return textFromChildren(children) ?? "";
 }
 
 function plainStyle(style: unknown): Record<string, unknown> | null {

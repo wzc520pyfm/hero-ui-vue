@@ -284,8 +284,24 @@ export const ListBoxRoot = defineComponent({
     };
 
     function toggleFromAll(key: Key): Selection {
-      // `getSelectAllKeys` materializes `"all"` through `canSelectItem`.
+      // `SelectionManager.toggleSelection` materializes `"all"` with
+      // `getSelectAllKeys`. That walk uses `getFirstKey` / `getKeyAfter` on
+      // the collection and keeps keys `canSelectItem` accepts.
+      // Virtualizer renders `visibleViews` only. The collection is still
+      // complete. `virtualCatalog` is that collection; `items` is the window.
       const next = new Set<Key>();
+      if (virtualizer?.isListLayout.value && virtualCatalog.length > 0) {
+        const mounted = new Map(items.map((item) => [item.key, item]));
+        for (const item of virtualCatalog) {
+          if (item.key === key || disabledKeys.value.has(item.key)) continue;
+          // Same order as `rowBlocksSelection`: a mounted row's `isDisabled`
+          // wins, then the catalog flag for a row outside the window.
+          const row = mounted.get(item.key);
+          if (row ? row.propDisabled : item.disabled) continue;
+          next.add(item.key);
+        }
+        return next;
+      }
       for (const item of items) {
         if (item.key === key || rowBlocksSelection(item.key)) continue;
         next.add(item.key);

@@ -40,6 +40,29 @@ function itemNames(wrapper: { findAll: (selector: string) => { text: () => strin
   return wrapper.findAll("[data-slot='list-box-item']").map((item) => item.text());
 }
 
+function pointerClick(el: Element) {
+  el.dispatchEvent(
+    new PointerEvent("pointerdown", {
+      bubbles: true,
+      button: 0,
+      pointerId: 1,
+      pointerType: "mouse",
+      clientX: 8,
+      clientY: 8,
+    }),
+  );
+  el.dispatchEvent(
+    new PointerEvent("pointerup", {
+      bubbles: true,
+      button: 0,
+      pointerId: 1,
+      pointerType: "mouse",
+      clientX: 8,
+      clientY: 8,
+    }),
+  );
+}
+
 function headerNames(wrapper: { findAll: (selector: string) => { text: () => string }[] }) {
   return wrapper.findAll("[data-slot='header']").map((header) => header.text());
 }
@@ -466,6 +489,129 @@ describe("ListLayout virtualization", () => {
     expect(actions).toEqual([]);
     expect(keys.value.has("blocked")).toBe(true);
     expect(keys.value.size).toBe(1);
+    wrapper.unmount();
+  });
+
+  it("materializes select-all from the full collection, not the mounted window", async () => {
+    const middle = Array.from({ length: 30 }, (_, index) => ({
+      id: `n${index}`,
+      name: `Name ${index}`,
+    }));
+    const rows = [
+      { id: "alpha", name: "Alpha" },
+      ...middle,
+      { id: "tail", name: "Tail" },
+      { id: "blocked", name: "Blocked", disabled: true },
+      { id: "keyed", name: "Keyed" },
+    ];
+    const keys = ref<"all" | Set<string>>("all");
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+              () =>
+                h(
+                  ListBox,
+                  {
+                    "aria-label": "Rows",
+                    selectionMode: "multiple",
+                    disabledKeys: ["keyed"],
+                    selectedKeys: keys.value,
+                    style: { height: "200px", overflow: "auto" },
+                    "onUpdate:selectedKeys": (value: "all" | Set<string>) => {
+                      keys.value = value;
+                    },
+                  },
+                  () =>
+                    h(ListBox.Collection, { items: rows }, {
+                      default: ({ item }: { item: (typeof rows)[number] }) =>
+                        h(
+                          ListBox.Item,
+                          {
+                            id: item.id,
+                            textValue: item.name,
+                            isDisabled: "disabled" in item && item.disabled,
+                          },
+                          () => item.name,
+                        ),
+                    }),
+                ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    expect(wrapper.find("#tail").exists()).toBe(false);
+    expect(wrapper.find("#blocked").exists()).toBe(false);
+    expect(wrapper.find("#keyed").exists()).toBe(false);
+    expect(wrapper.get("#alpha").attributes("aria-selected")).toBe("true");
+
+    pointerClick(wrapper.get("#alpha").element);
+    await nextTick();
+    const expected = new Set(
+      rows.map((row) => row.id).filter((id) => id !== "alpha" && id !== "blocked" && id !== "keyed"),
+    );
+    expect(keys.value).toEqual(expected);
+
+    // happy-dom has no overflow, so a scroll event only moves the window forward.
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.scrollTop = 50 * (rows.length - 1);
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    // The pressed row stays mounted as the focused key. It is no longer selected.
+    expect(wrapper.get("#alpha").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get("#tail").attributes("aria-selected")).toBe("true");
+    expect(wrapper.get("#blocked").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get("#keyed").attributes("aria-selected")).toBe("false");
+    wrapper.unmount();
+  });
+
+  it("materializes select-all for a virtualized items prop", async () => {
+    const rows = [
+      { id: "alpha", name: "Alpha" },
+      ...Array.from({ length: 30 }, (_, index) => ({ id: `n${index}`, name: `Name ${index}` })),
+      { id: "tail", name: "Tail" },
+    ];
+    const keys = ref<"all" | Set<string>>("all");
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+              () =>
+                h(
+                  ListBox,
+                  {
+                    "aria-label": "Rows",
+                    items: rows,
+                    selectionMode: "multiple",
+                    selectedKeys: keys.value,
+                    style: { height: "200px", overflow: "auto" },
+                    "onUpdate:selectedKeys": (value: "all" | Set<string>) => {
+                      keys.value = value;
+                    },
+                  },
+                  {
+                    default: ({ item }: { item: (typeof rows)[number] }) =>
+                      h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                  },
+                ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    expect(wrapper.find("#tail").exists()).toBe(false);
+    pointerClick(wrapper.get("#alpha").element);
+    await nextTick();
+    expect(keys.value).toEqual(new Set(rows.map((row) => row.id).filter((id) => id !== "alpha")));
     wrapper.unmount();
   });
 

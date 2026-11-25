@@ -59,6 +59,10 @@ function nextId(prefix: string) {
   return `${prefix}-${uid}`;
 }
 
+function stackAttr(index: number | null): string | undefined {
+  return index == null ? undefined : String(index);
+}
+
 const overlayEmits = {
   "update:isOpen": (_value: boolean) => true,
   "open-change": (_value: boolean) => true,
@@ -261,7 +265,16 @@ export const SheetBackdrop = defineComponent({
     // exit hold, and numbers that list from the bottom. @heroui/styles 3.2.8
     // paints opaque/blur only at data-stack-index="0". z-index stays on
     // .sheet__overlay (z-index: var(--z-index-overlay)), shared with Modal.
+    // `isExiting` keeps the closed sheet mounted after this hold, but that
+    // retained sheet is no longer in the stack.
     const stackIndex = useSheetStackIndex(present);
+    const hasOpened = ref(controller.isOpen.value);
+    watch(
+      () => controller.isOpen.value,
+      (open) => {
+        if (open) hasOpened.value = true;
+      },
+    );
     provide(sheetStackIndexKey, stackIndex);
     watch(
       () => overlayRef.value,
@@ -297,7 +310,14 @@ export const SheetBackdrop = defineComponent({
 
     return () => {
       if (ctx) ctx.variant.value = props.variant;
-      if (!present.value) return null;
+      const closed = !controller.isOpen.value;
+      // Official Backdrop `isExiting` retains the closed tree after the exit.
+      // RAC keeps that node and scrolls it out of the scrollport, which detaches
+      // the stack ref. This port has no scrollport, so the same node stays
+      // mounted and is hidden until the flag is cleared. The overlay stays
+      // position: fixed; retention does not need the scrollport wrapper.
+      const retained = props.isExiting === true && hasOpened.value && closed && !present.value;
+      if (!present.value && !retained) return null;
       const presence = toHeroDataAttrs({
         entering: phase.value === "entering",
         exiting: phase.value === "exiting",
@@ -317,7 +337,9 @@ export const SheetBackdrop = defineComponent({
       overlayStyle.right = "0";
       overlayStyle.bottom = "0";
       overlayStyle.left = "0";
-      overlayStyle.display = "flex";
+      // Inline display beats the `hidden` attribute, so a retained sheet must
+      // not keep the flex stage.
+      overlayStyle.display = retained ? "none" : "flex";
       overlayStyle.flexDirection = horizontal ? "row" : "column";
       overlayStyle.justifyContent =
         placement === "top" || placement === "left" ? "flex-start" : "flex-end";
@@ -332,10 +354,11 @@ export const SheetBackdrop = defineComponent({
         // stretch so an explicit detent still fills the snap box.
         overlayStyle.alignItems = "center";
       }
-      const stack = String(stackIndex.value);
+      const stack = stackAttr(stackIndex.value);
       const backdrop = h("div", {
         class: slotsMap?.backdrop(),
         "data-slot": "sheet-backdrop",
+        "data-position": placement,
         "data-stack-index": stack,
         ...presence,
         style: backdropStyle,
@@ -354,9 +377,12 @@ export const SheetBackdrop = defineComponent({
           class: slotsMap?.overlay({ class: normalizeClass(attrs.class) }),
           style: overlayStyle,
           "data-slot": "sheet-overlay",
+          "data-position": placement,
           "data-stack-index": stack,
-          "data-closed": controller.isOpen.value ? undefined : "",
-          "aria-hidden": controller.isOpen.value ? undefined : "true",
+          "data-closed": closed ? "" : undefined,
+          "aria-hidden": closed ? "true" : undefined,
+          hidden: retained ? "" : undefined,
+          inert: closed ? "" : undefined,
           ...presence,
         },
         [backdrop, slots.default?.()],
@@ -411,11 +437,12 @@ export const SheetContent = defineComponent({
           class: ctx?.slots.value.content({ class: normalizeClass(attrs.class) }),
           "data-slot": "sheet-content",
           "data-placement": ctx?.placement.value,
+          "data-position": ctx?.placement.value,
           "data-detached": ctx?.isDetached.value ? "" : undefined,
           "data-snap-points": ctx?.snapPoints.value?.length ? "" : undefined,
           "data-expanded": expanded ? "true" : undefined,
           "data-has-descendants": ctx?.hasDescendants.value ? "" : undefined,
-          "data-stack-index": String(stackIndex?.value ?? 0),
+          "data-stack-index": stackIndex ? stackAttr(stackIndex.value) : "0",
           style: { ...style, ...(attrs.style as object | undefined) },
         },
         slots.default?.(),

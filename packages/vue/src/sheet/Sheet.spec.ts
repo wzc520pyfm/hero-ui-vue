@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { mount, flushPromises } from "@vue/test-utils";
-import { defineComponent, h, nextTick, ref } from "vue";
+import { defineComponent, h, nextTick, onUnmounted, ref } from "vue";
 import { describe, expect, it, afterEach, beforeEach } from "vitest";
 import { Button } from "../button";
 import { Modal } from "../modal";
@@ -81,11 +81,19 @@ describe("Sheet", () => {
     pointerClick(wrapper.get("button").element);
     await nextTick();
     await flushPromises();
-    expect(query("sheet-overlay")!.classList.contains("sheet__overlay")).toBe(true);
-    expect(query("sheet-backdrop")!.classList.contains("sheet__backdrop")).toBe(true);
+    const overlay = query("sheet-overlay")!;
+    expect(overlay.classList.contains("sheet__overlay")).toBe(true);
+    expect(overlay.getAttribute("data-position")).toBe("bottom");
+    expect((overlay as HTMLElement).style.position).toBe("fixed");
+    expect(overlay.hasAttribute("hidden")).toBe(false);
+    expect(overlay.hasAttribute("inert")).toBe(false);
+    const backdrop = query("sheet-backdrop")!;
+    expect(backdrop.classList.contains("sheet__backdrop")).toBe(true);
+    expect(backdrop.getAttribute("data-position")).toBe("bottom");
     const content = query("sheet-content")!;
     expect(content.classList.contains("sheet__content--bottom")).toBe(true);
     expect(content.getAttribute("data-placement")).toBe("bottom");
+    expect(content.getAttribute("data-position")).toBe("bottom");
     expect(content.hasAttribute("data-snap-points")).toBe(true);
     expect((content as HTMLElement).style.height).toBe("148px");
     expect(query("sheet-dialog")!.getAttribute("role")).toBe("dialog");
@@ -169,6 +177,9 @@ describe("Sheet", () => {
     const content = query("sheet-content")!;
     expect(content.hasAttribute("data-detached")).toBe(true);
     expect(content.getAttribute("data-placement")).toBe("right");
+    expect(content.getAttribute("data-position")).toBe("right");
+    expect(query("sheet-overlay")!.getAttribute("data-position")).toBe("right");
+    expect(query("sheet-backdrop")!.getAttribute("data-position")).toBe("right");
     const nestedTrigger = Array.from(document.querySelectorAll("button")).find(
       (el) => el.textContent === "Open Nested",
     )!;
@@ -235,6 +246,97 @@ describe("Sheet", () => {
     expect(overlays.length).toBeGreaterThan(0);
     expect(overlays[0].hasAttribute("data-closed")).toBe(true);
     expect(document.body.style.overflow).toBe("");
+    wrapper.unmount();
+  });
+
+  it("retains the closed sheet after the exit hold when isExiting is set", async () => {
+    const isOpen = ref(true);
+    const retain = ref(true);
+    let cleanups = 0;
+    const Marker = defineComponent({
+      setup(_props, { slots }) {
+        onUnmounted(() => {
+          cleanups += 1;
+        });
+        return () => slots.default?.();
+      },
+    });
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Sheet,
+            {
+              isOpen: isOpen.value,
+              placement: "left",
+              "onUpdate:isOpen": (value: boolean) => (isOpen.value = value),
+            },
+            () =>
+              h(Sheet.Backdrop, { isExiting: retain.value }, () =>
+                h(Sheet.Content, () =>
+                  h(Sheet.Dialog, () =>
+                    h(Sheet.Body, () =>
+                      h(Marker, () => h("input", { "aria-label": "Retained input" })),
+                    ),
+                  ),
+                ),
+              ),
+          );
+      },
+    });
+    const wrapper = mount(Host, { attachTo: document.body });
+    await nextTick();
+    const input = document.querySelector("input") as HTMLInputElement;
+    input.value = "Preserved value";
+    const overlay = query("sheet-overlay") as HTMLElement;
+
+    isOpen.value = false;
+    await nextTick();
+    expect(overlay.isConnected).toBe(true);
+    expect(overlay.hasAttribute("data-closed")).toBe(true);
+    expect(overlay.hasAttribute("data-exiting")).toBe(true);
+    expect(overlay.hasAttribute("inert")).toBe(true);
+    expect(overlay.hasAttribute("hidden")).toBe(false);
+    expect(overlay.getAttribute("data-position")).toBe("left");
+    expect(overlay.getAttribute("data-stack-index")).toBe("0");
+    expect(document.body.style.overflow).toBe("");
+    expect(cleanups).toBe(0);
+
+    await new Promise((resolve) => setTimeout(resolve, 320));
+    expect(input.isConnected).toBe(true);
+    expect(input.value).toBe("Preserved value");
+    expect(overlay.isConnected).toBe(true);
+    expect(overlay.hasAttribute("hidden")).toBe(true);
+    expect(overlay.style.display).toBe("none");
+    expect(overlay.hasAttribute("inert")).toBe(true);
+    expect(overlay.hasAttribute("data-closed")).toBe(true);
+    expect(overlay.hasAttribute("data-exiting")).toBe(false);
+    expect(overlay.hasAttribute("data-stack-index")).toBe(false);
+    expect(query("sheet-backdrop")!.hasAttribute("data-stack-index")).toBe(false);
+    expect(query("sheet-content")!.getAttribute("data-position")).toBe("left");
+    expect(document.body.style.overflow).toBe("");
+    expect(cleanups).toBe(0);
+
+    isOpen.value = true;
+    await nextTick();
+    expect(document.querySelector("input")).toBe(input);
+    expect(input.value).toBe("Preserved value");
+    expect(overlay.hasAttribute("hidden")).toBe(false);
+    expect(overlay.style.display).toBe("flex");
+    expect(overlay.hasAttribute("inert")).toBe(false);
+    expect(overlay.hasAttribute("data-closed")).toBe(false);
+    expect(overlay.getAttribute("data-stack-index")).toBe("0");
+    expect(cleanups).toBe(0);
+
+    isOpen.value = false;
+    await nextTick();
+    await new Promise((resolve) => setTimeout(resolve, 320));
+    expect(input.isConnected).toBe(true);
+    retain.value = false;
+    await nextTick();
+    expect(input.isConnected).toBe(false);
+    expect(query("sheet-overlay")).toBeNull();
+    expect(cleanups).toBe(1);
     wrapper.unmount();
   });
 });
@@ -312,6 +414,7 @@ describe("Sheet overlay stack", () => {
       expect(content.getAttribute("data-stack-index")).toBe("0");
       expect(overlay.classList.contains("sheet__overlay")).toBe(true);
       expect(backdrop.classList.contains("sheet__backdrop--opaque")).toBe(true);
+      expect(overlay.style.position).toBe("fixed");
       expect(overlay.style.zIndex).toBe("");
       expect(backdrop.style.backgroundColor).toBe("");
       expect(backdrop.style.backdropFilter).toBe("");
@@ -433,6 +536,78 @@ describe("Sheet overlay stack", () => {
       expect(remaining[0]).toBe(upper);
       expect(remaining[0].getAttribute("data-stack-index")).toBe("0");
       expect(getComputedStyle(remaining[0]).backgroundColor).toBe("#00000080");
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it("keeps a retained closed sheet out of the stack so the next sheet is index 0", async () => {
+    const firstOpen = ref(true);
+    const secondOpen = ref(false);
+    const retain = ref(true);
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h("div", [
+            h(
+              Sheet,
+              {
+                isOpen: firstOpen.value,
+                "onUpdate:isOpen": (value: boolean) => (firstOpen.value = value),
+              },
+              () =>
+                h(Sheet.Backdrop, { variant: "blur", isExiting: retain.value }, () =>
+                  h(Sheet.Content, () => h(Sheet.Dialog, () => h(Sheet.Heading, () => "Retained"))),
+                ),
+            ),
+            h(
+              Sheet,
+              {
+                isOpen: secondOpen.value,
+                "onUpdate:isOpen": (value: boolean) => (secondOpen.value = value),
+              },
+              () => sheetTree("opaque"),
+            ),
+          ]);
+      },
+    });
+    const wrapper = mount(Host, { attachTo: document.body });
+    try {
+      await nextTick();
+      const retainedBackdrop = sheetParts("sheet-backdrop")[0];
+      expect(retainedBackdrop.getAttribute("data-stack-index")).toBe("0");
+
+      firstOpen.value = false;
+      await nextTick();
+      expect(sheetParts("sheet-overlay")).toHaveLength(1);
+      expect(sheetParts("sheet-overlay")[0].hasAttribute("hidden")).toBe(false);
+      expect(retainedBackdrop.getAttribute("data-stack-index")).toBe("0");
+      expect(getComputedStyle(retainedBackdrop).backdropFilter).toContain("blur(8px)");
+
+      await new Promise((resolve) => setTimeout(resolve, 320));
+      const retainedOverlay = sheetParts("sheet-overlay")[0];
+      expect(retainedBackdrop.isConnected).toBe(true);
+      expect(retainedOverlay.hasAttribute("hidden")).toBe(true);
+      expect(retainedOverlay.style.display).toBe("none");
+      expect(retainedBackdrop.hasAttribute("data-stack-index")).toBe(false);
+      expect(document.body.style.overflow).toBe("");
+
+      secondOpen.value = true;
+      await nextTick();
+      const openOverlay = sheetParts("sheet-overlay").find((el) => !el.hasAttribute("data-closed"))!;
+      const openBackdrop = openOverlay.querySelector("[data-slot='sheet-backdrop']") as HTMLElement;
+      expect(openBackdrop).not.toBe(retainedBackdrop);
+      expect(openOverlay.getAttribute("data-stack-index")).toBe("0");
+      expect(openBackdrop.getAttribute("data-stack-index")).toBe("0");
+      expect(openBackdrop.classList.contains("sheet__backdrop--opaque")).toBe(true);
+      expect(getComputedStyle(openBackdrop).backgroundColor).toBe("#00000080");
+      expect(retainedBackdrop.hasAttribute("data-stack-index")).toBe(false);
+
+      retain.value = false;
+      await nextTick();
+      expect(retainedBackdrop.isConnected).toBe(false);
+      expect(sheetParts("sheet-backdrop")).toEqual([openBackdrop]);
+      expect(openBackdrop.getAttribute("data-stack-index")).toBe("0");
     } finally {
       wrapper.unmount();
     }

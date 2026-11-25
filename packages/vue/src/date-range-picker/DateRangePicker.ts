@@ -1,6 +1,6 @@
 import { dateRangePickerVariants } from "@heroui/styles";
 import type { DateValue } from "@internationalized/date";
-import { computed, defineComponent, h, inject, provide, useAttrs, type PropType } from "vue";
+import { computed, defineComponent, h, inject, provide, ref, useAttrs, type PropType, type Ref } from "vue";
 import type { DateRangeValue } from "../calendar-core/utils";
 import {
   DatePickerPopover,
@@ -9,9 +9,10 @@ import {
   datePickerSlotsKey,
 } from "../date-picker/DatePicker";
 import { datePickerBindingKey, type DatePickerBinding } from "../date-picker/binding";
+import { commitDateTime, placeholderTime, readTimeValue } from "../date-picker/time-value";
 import { dateFieldStateKey } from "../date-input-group/context";
 import { isoString } from "../date-input-group/segments";
-import type { DateGranularity, DateInputRole, HourCycle } from "../date-input-group/types";
+import type { DateGranularity, DateInputRole, HourCycle, TimeValue } from "../date-input-group/types";
 import { useDateFieldState } from "../date-input-group/use-date-field-state";
 import {
   createFieldContext,
@@ -26,6 +27,20 @@ import { resolveLocale } from "../i18n";
 import { normalizeClass, omitClass } from "../utils/class-name";
 
 export type DateRangePickerValue = DateRangeValue | null;
+
+/** Time portion of a range. Either side may be chosen before its date exists. */
+export type DateRangePickerTimeRange = {
+  start: TimeValue | null;
+  end: TimeValue | null;
+};
+
+export type DateRangePickerSlotState = {
+  value: DateRangePickerValue;
+  /** Time portion of the range. May be set before `value` when only times have been chosen. */
+  timeRange: DateRangePickerTimeRange | null;
+  /** Sets the time portion. A zoned time keeps its zone; a plain time becomes a `CalendarDateTime`. */
+  setTimeRange: (value: DateRangePickerTimeRange) => void;
+};
 
 const rangeSlots = dateRangePickerVariants();
 
@@ -114,6 +129,47 @@ const DateRangePickerRoot = defineComponent({
     });
     provideOverlayRoot(controller);
 
+    const pendingTimeRange: Ref<DateRangePickerTimeRange | null> = ref(null);
+    const hasTime = computed(
+      () => props.granularity === "hour" || props.granularity === "minute" || props.granularity === "second",
+    );
+    const timeRange = computed((): DateRangePickerTimeRange | null => {
+      const current = valueState.current.value;
+      if (current?.start && current.end && "hour" in current.start) {
+        return {
+          start: readTimeValue(current.start),
+          end: readTimeValue(current.end),
+        };
+      }
+      return pendingTimeRange.value;
+    });
+    function setTimeRange(next: DateRangePickerTimeRange) {
+      const current = valueState.current.value;
+      if (current?.start && current.end && next.start && next.end) {
+        valueState.set({
+          start: commitDateTime(current.start, next.start),
+          end: commitDateTime(current.end, next.end),
+        });
+        pendingTimeRange.value = null;
+        return;
+      }
+      pendingTimeRange.value = { start: next.start ?? null, end: next.end ?? null };
+    }
+    function selectRange(next: DateRangePickerValue) {
+      if (!next?.start || !next.end || !hasTime.value) {
+        valueState.set(next);
+        if (!next) pendingTimeRange.value = null;
+        return;
+      }
+      const times = timeRange.value;
+      const placeholder = placeholderTime(props.placeholderValue);
+      valueState.set({
+        start: commitDateTime(next.start, times?.start ?? placeholder),
+        end: commitDateTime(next.end, times?.end ?? placeholder),
+      });
+      pendingTimeRange.value = null;
+    }
+
     const fieldState = useDateFieldState({
       kind: "date",
       locale: () => resolveLocale(props.locale),
@@ -159,7 +215,7 @@ const DateRangePickerRoot = defineComponent({
       dateValue: computed(() => valueState.current.value?.start ?? null),
       setDateValue: () => undefined,
       rangeValue: computed(() => valueState.current.value),
-      setRangeValue: (value) => valueState.set(value),
+      setRangeValue: (value) => selectRange(value),
       minValue: computed(() => props.minValue),
       maxValue: computed(() => props.maxValue),
       isDateUnavailable: props.isDateUnavailable,
@@ -186,7 +242,11 @@ const DateRangePickerRoot = defineComponent({
           slots.default?.({
             isOpen: controller.isOpen.value,
             isDisabled: isDisabled.value,
-            state: { value: valueState.current.value },
+            state: {
+              value: valueState.current.value,
+              timeRange: timeRange.value,
+              setTimeRange,
+            } satisfies DateRangePickerSlotState,
           }),
           props.startName
             ? h("input", {

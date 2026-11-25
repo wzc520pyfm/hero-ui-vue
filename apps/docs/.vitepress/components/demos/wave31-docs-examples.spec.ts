@@ -9,7 +9,7 @@ const wave31Demos = import.meta.glob(
     "./calendar/{Disabled,ReadOnly,DefaultValue,MinMaxDates,UnavailableDates,WeeksInMonth,WeekView,DayView,FocusedValue,WithIndicators,CustomIcons,BookingCalendar,InternationalCalendar}*.vue",
     "./date-field/{Granularity,RenderFunction}*.vue",
     "./date-picker/{Disabled,WithValidation,FormExample,WithCustomIndicator,RenderFunction,InternationalCalendar,FormatOptions}*.vue",
-    "./date-range-picker/{Disabled,Controlled,WithValidation,FormExample,WithCustomIndicator,RenderFunction,InternationalCalendar}*.vue",
+    "./date-range-picker/{Disabled,Controlled,WithValidation,FormExample,WithCustomIndicator,RenderFunction,InternationalCalendar,FormatOptions}*.vue",
     "./tag-group/{Sizes,Variants,Disabled,SelectionModes,Controlled,WithErrorMessage,WithListData,WithPrefix,WithRemoveButton,RenderFunction}*.vue",
     "./time-field/{WithPrefixIcon,WithSuffixIcon,WithPrefixAndSuffix,OnSurface,WithDescription,Required,Disabled,FullWidth,Invalid,Controlled,FormExample,WithValidation,RenderFunction}*.vue",
   ],
@@ -112,7 +112,7 @@ describe("wave 31 docs examples", () => {
       ["vue/components/date-field.md", ["date-field/Granularity", "date-field/RenderFunction"]],
       ["zh/vue/components/date-field.md", ["date-field/GranularityZh", "date-field/RenderFunctionZh"]],
       ["vue/components/date-picker.md", ["date-picker/WithValidation", "date-picker/FormatOptions", "date-picker/InternationalCalendar"]],
-      ["vue/components/date-range-picker.md", ["date-range-picker/Controlled", "date-range-picker/RenderFunction"]],
+      ["vue/components/date-range-picker.md", ["date-range-picker/Controlled", "date-range-picker/FormatOptions", "date-range-picker/RenderFunction"]],
     ];
     for (const [file, names] of pages) {
       const source = readFileSync(join(docsRoot, file), "utf8");
@@ -121,13 +121,19 @@ describe("wave 31 docs examples", () => {
     const picker = readFileSync(join(docsRoot, "vue/components/date-picker.md"), "utf8");
     const pickerZh = readFileSync(join(docsRoot, "zh/vue/components/date-picker.md"), "utf8");
     const range = readFileSync(join(docsRoot, "vue/components/date-range-picker.md"), "utf8");
+    const rangeZh = readFileSync(join(docsRoot, "zh/vue/components/date-range-picker.md"), "utf8");
     expect(picker).toContain("### Format Options");
     expect(picker).toContain('<Demo name="date-picker/FormatOptions" />');
     expect(picker).not.toContain("Format Options example stays omitted");
     expect(pickerZh).toContain("### 格式选项");
     expect(pickerZh).toContain('<Demo name="date-picker/FormatOptionsZh" />');
     expect(pickerZh).not.toContain("格式选项示例仍略过");
-    expect(range).toContain("Format Options example stays omitted");
+    expect(range).toContain("### Format Options");
+    expect(range).toContain('<Demo name="date-range-picker/FormatOptions" />');
+    expect(range).not.toContain("Format Options example stays omitted");
+    expect(rangeZh).toContain("### 格式选项");
+    expect(rangeZh).toContain('<Demo name="date-range-picker/FormatOptionsZh" />');
+    expect(rangeZh).not.toContain("格式选项示例仍略过");
     const css = readFileSync(join(docsRoot, ".vitepress/theme/style.css"), "utf8");
     expect(css).toContain('font-family: "Inter Fallback"');
     expect(css).toContain("size-adjust: 107.12%");

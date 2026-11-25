@@ -252,6 +252,73 @@ describe("ListLayout virtualization", () => {
     wrapper.unmount();
   });
 
+  it("skips virtual rows disabled only with isDisabled", async () => {
+    const rows = [
+      { id: "first", name: "First", disabled: true },
+      { id: "alpha", name: "Alpha" },
+      { id: "beta", name: "Beta", disabled: true },
+      { id: "gamma", name: "Gamma" },
+      ...Array.from({ length: 36 }, (_, index) => ({ id: `n${index}`, name: `Name ${index}` })),
+      { id: "omega", name: "Omega" },
+      { id: "zebra", name: "Zebra", disabled: true },
+    ];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+              () =>
+                h(
+                  ListBox,
+                  {
+                    "aria-label": "Rows",
+                    style: { height: "200px", overflow: "auto" },
+                  },
+                  () =>
+                    h(ListBox.Collection, { items: rows }, {
+                      default: ({ item }: { item: (typeof rows)[number] }) =>
+                        h(
+                          ListBox.Item,
+                          { id: item.id, textValue: item.name, isDisabled: Boolean(item.disabled) },
+                          () => item.name,
+                        ),
+                    }),
+                ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("alpha");
+
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+    await nextTick();
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("gamma");
+
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("omega");
+    expect(wrapper.get("#zebra").attributes("aria-disabled")).toBe("true");
+
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("alpha");
+
+    list.dispatchEvent(new KeyboardEvent("keydown", { key: "z", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("alpha");
+    wrapper.unmount();
+  });
+
   it("scrolls a virtualized list to the first and last row with Home and End", async () => {
     const wrapper = mount(collectionList(), { attachTo: document.body });
     await nextTick();

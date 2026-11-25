@@ -362,6 +362,52 @@ describe("ListBox", () => {
     wrapper.unmount();
   });
 
+  it("skips rows disabled only with isDisabled while moving and searching", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit", disabledKeys: ["papaya"] }, () => [
+              h(ListBox.Item, { id: "apple", textValue: "Apple", isDisabled: true }, () => "Apple"),
+              h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+              h(ListBox.Item, { id: "peach", textValue: "Peach", isDisabled: true }, () => "Peach"),
+              h(ListBox.Item, { id: "papaya", textValue: "Papaya" }, () => "Papaya"),
+              h(ListBox.Item, { id: "plum", textValue: "Plum" }, () => "Plum"),
+              h(ListBox.Item, { id: "quince", textValue: "Quince", isDisabled: true }, () => "Quince"),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    expect(wrapper.get("#peach").attributes("aria-disabled")).toBe("true");
+    expect(wrapper.get("#papaya").attributes("aria-disabled")).toBe("true");
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("pear");
+
+    press(list, "ArrowDown");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("plum");
+
+    press(list, "ArrowUp");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("pear");
+
+    press(list, "End");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("plum");
+
+    press(list, "Home");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("pear");
+
+    for (const key of ["p", "e", "a"]) press(list, key);
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("pear");
+    wrapper.unmount();
+  });
+
   it("matches typeahead with base search sensitivity", async () => {
     const wrapper = mount(fruitList(), { attachTo: document.body });
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
@@ -471,4 +517,11 @@ function focusedText(wrapper: { findAll: (selector: string) => { text: () => str
     .findAll("[data-slot='list-box-item']")
     .find((item) => item.attributes("data-focused") === "true")
     ?.text();
+}
+
+function focusedId(wrapper: { findAll: (selector: string) => { attributes: (name: string) => string | undefined }[] }) {
+  return wrapper
+    .findAll("[data-slot='list-box-item']")
+    .find((item) => item.attributes("data-focused") === "true")
+    ?.attributes("id");
 }

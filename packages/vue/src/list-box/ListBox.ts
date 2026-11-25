@@ -255,8 +255,10 @@ export const ListBoxRoot = defineComponent({
     }
 
     function enabledItems() {
+      // ListKeyboardDelegate skips collection disabledKeys and item.props.isDisabled.
+      // The mounted record's disabled flag is that item prop or a disabled key.
       return items.filter((item) => {
-        if (ctx.isItemDisabled(item.key)) return false;
+        if (item.disabled) return false;
         if (filter && !filter.isVisible(item.textValue, item.key)) return false;
         return true;
       });
@@ -485,11 +487,14 @@ export const ListBoxRoot = defineComponent({
       } else if (event.key === "Home") {
         event.preventDefault();
         if (virtualizer?.isListLayout.value) {
+          // getFirstKey walks the collection. Mounted rows are not in collection
+          // order after a window change, so do not re-pick from enabledItems().
           const first = catalogEnabled()[0];
           if (first) focusedKey.value = first.key;
           virtualizer.setScrollTop(0);
           void nextTick(() => {
-            moveFocus(-1, true);
+            if (first) ctx.focusItem(first.key);
+            else moveFocus(-1, true);
             revealFocusedRow();
           });
         } else {
@@ -504,7 +509,8 @@ export const ListBoxRoot = defineComponent({
           const viewport = virtualizer.viewportHeight.value || DEFAULT_LIST_VIEWPORT;
           virtualizer.setScrollTop(Math.max(0, virtualContentHeight - viewport));
           void nextTick(() => {
-            moveFocus(1, true);
+            if (last) ctx.focusItem(last.key);
+            else moveFocus(1, true);
             revealFocusedRow();
           });
         } else {

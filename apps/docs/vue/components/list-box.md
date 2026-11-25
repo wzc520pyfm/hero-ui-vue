@@ -55,7 +55,7 @@ export default () => (
 
 ListBox supports virtualization through [Virtualizer](https://react-aria.adobe.com/Virtualizer), enabling efficient rendering of large datasets by displaying only the rows visible within the viewport.
 
-Pass `ListLayout` and `layout-options` (`rowHeight` 50, matching the live example). React `items` render props map to the default slot `{ item, index }`. This port windows fixed-height rows, the same way Table does, and the list is the scrollport.
+The example matches the official Hero UI 3.2.8 demo: 1000 users, `Virtualizer` with `ListLayout`, `rowHeight` 50, and a 400×300 scrollport (`h-[400px] w-[300px] overflow-y-auto`). React `items={(user) => ...}` maps to the default slot `{ item, index }`. The list is the scrollport. Visible rows, section headers, and loading rows share one content box. A section `Header` takes `headingHeight` (default 48) in that order, and `gap` sits between rows with no extra gap after the last row.
 
 <Demo name="list-box/Virtualization" />
 
@@ -158,12 +158,13 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 | `layout` / `layoutOptions` | `:layout` / `:layout-options` |
 | `ListBox.Item` / `ItemIndicator` render props | scoped slot `{ isSelected, isFocused, isDisabled, isPressed }` |
 
-`ListBox.Section` anatomy uses the official standalone `Header` (`data-slot="header"`), which is exported from `@hero-ui-vue/vue`. `Virtualizer`, `ListLayout`, and `EmptyState` are exported. `ListLayout` windows `ListBox` `items` and `ListBox.Collection`.
+`ListBox.Section` anatomy uses the official standalone `Header` (`data-slot="header"`), which is exported from `@hero-ui-vue/vue`. `Virtualizer`, `ListLayout`, and `EmptyState` are exported. `ListLayout` windows `ListBox` `items`, `ListBox.Collection`, and section `Header` rows on one axis.
 
 ### Not yet ported
 
 - Gravity UI / Iconify icons are not dependencies. File-action examples keep `Label`, `Description`, and `Kbd`. Controlled selection and the custom indicator use a text checkmark in the `ItemIndicator` slot.
-- `headingHeight` (or `estimatedHeadingHeight`) sets the height of a `Header` inside a `ListLayout` virtualizer. `loaderHeight` sets `ListBox.LoadMoreItem` height there. Both fall back to the resolved row height. The item window stays a flat row list and does not interleave section headers the way React Aria's layout does. `dropIndicatorThickness` is not read: ListBox has no drop indicator. Table row reorder reads that option from `TableLayout`.
+- `dropIndicatorThickness` is listed on official `ListLayout` (default 2) and is not read. HeroUI 3.2.8 does not document a ListBox drop indicator or a drag-and-drop example. Table row reorder reads that option from `TableLayout`.
+- `estimatedRowHeight` and `estimatedHeadingHeight` are fixed heights. Rows are not remeasured after render, and typeahead only matches rows mounted in the current window.
 
 ## API Reference
 
@@ -220,14 +221,19 @@ Render props: `isSelected`, `isFocused`, `isDisabled`, `isPressed`.
 
 ### Virtualizer / ListLayout
 
+Pass these as `layout-options` on `Virtualizer` with `:layout="ListLayout"`. While the list is virtualized, its CSS padding is reset to 0 and this `padding` value is the inset.
+
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `layout` | `ListLayout` \| `TableLayout` | `TableLayout` | Pass `ListLayout` for a list |
 | `rowHeight` | `number` | `48` | Fixed row height in px. `estimatedRowHeight` fills this in when `rowHeight` is omitted |
-| `gap` | `number` | `0` | Gap between items, added to the row stride |
-| `padding` | `number` | `0` | Padding around the list |
-| `headingHeight` | `number` | row height | `Header` height inside this virtualizer. `estimatedHeadingHeight` is used when `headingHeight` is omitted |
-| `loaderHeight` | `number` | row height | `ListBox.LoadMoreItem` height inside this virtualizer |
+| `estimatedRowHeight` | `number` | — | Fixed stand-in when `rowHeight` is omitted. Rows are not remeasured after render |
+| `headingHeight` | `number` | `48` | Fixed section `Header` height in px. Does not follow `rowHeight` |
+| `estimatedHeadingHeight` | `number` | — | Fixed stand-in when `headingHeight` is omitted |
+| `loaderHeight` | `number` | row height | `ListBox.LoadMoreItem` height while `isLoading` is true. Omitted values use the resolved row height (48 when that is also omitted). A loader that is not loading takes no height |
+| `gap` | `number` | `0` | Space between rows. Nothing is added after the last row |
+| `padding` | `number` | `0` | Inset around the virtual content |
+| `dropIndicatorThickness` | `number` | `2` | Documented on official `ListLayout`. Not applied: HeroUI 3.2.8 ListBox has no drop indicator |
 
 ## Accessibility
 

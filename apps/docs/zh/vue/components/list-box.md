@@ -55,7 +55,7 @@ Gravity UI 的 `SquarePlus`、`Pencil`、`TrashBin` 未引入。列表项保留�
 
 ListBox 通过 [Virtualizer](https://react-aria.adobe.com/Virtualizer) 支持虚拟化，仅渲染视口内可见行，从而高效展示大数据集。
 
-传入 `ListLayout` 与 `layout-options`（线上示例的 `rowHeight` 为 50）。React 的 `items` 渲染函数对应默认插槽 `{ item, index }`。本移植按固定行高做窗口，与表格相同，列表本身是滚动容器。无障碍名称使用线上中文示例的「包含 1000 项的虚拟化列表」。
+示例与官方 Hero UI 3.2.8 一致：1000 个用户、`Virtualizer` 加 `ListLayout`、`rowHeight` 50，滚动区域为 400×300（`h-[400px] w-[300px] overflow-y-auto`）。无障碍名称使用线上中文示例的「包含 1000 项的虚拟化列表」。React 的 `items={(user) => ...}` 对应默认插槽 `{ item, index }`。列表本身是滚动容器。可见行、分组标题和加载行共用一个内容盒。分组 `Header` 在这条轴上占 `headingHeight`（默认 48），`gap` 加在行与行之间，最后一行后面不加间距。
 
 <Demo name="list-box/VirtualizationZh" />
 
@@ -156,12 +156,13 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 | `layout` / `layoutOptions` | `:layout` / `:layout-options` |
 | `ListBox.Item` / `ItemIndicator` render props | 作用域插槽 `{ isSelected, isFocused, isDisabled, isPressed }` |
 
-`ListBox.Section` 解剖使用官方独立的 `Header`（`data-slot="header"`），已从 `@hero-ui-vue/vue` 导出。`Virtualizer`、`ListLayout` 和 `EmptyState` 也已导出。`ListLayout` 会窗口化 `ListBox` 的 `items` 与 `ListBox.Collection`。
+`ListBox.Section` 解剖使用官方独立的 `Header`（`data-slot="header"`），已从 `@hero-ui-vue/vue` 导出。`Virtualizer`、`ListLayout` 和 `EmptyState` 也已导出。`ListLayout` 会把 `ListBox` 的 `items`、`ListBox.Collection` 和分组 `Header` 排在同一条轴上并做窗口。
 
 ### 尚未移植
 
 - 不引入 Gravity UI / Iconify。文件操作示例保留 `Label`、`Description` 和 `Kbd`。受控选择与自定义指示器在 `ItemIndicator` 插槽中使用文本勾号。
-- `headingHeight`（或 `estimatedHeadingHeight`）会设置 `ListLayout` 虚拟滚动里 `Header` 的高度。`loaderHeight` 设置其中 `ListBox.LoadMoreItem` 的高度。两者都回退到解析后的行高。条目窗口仍是扁平行列表，不会像 React Aria 的布局那样把分组标题插进行距。`dropIndicatorThickness` 不会被读取：ListBox 没有放置指示器。表格行重排从 `TableLayout` 读取该选项。
+- 官方 `ListLayout` 列出了 `dropIndicatorThickness`（默认 2），本移植不读取它。HeroUI 3.2.8 没有 ListBox 放置指示器，也没有拖放示例。表格行重排仍从 `TableLayout` 读取该选项。
+- `estimatedRowHeight` 与 `estimatedHeadingHeight` 是固定高度。行在渲染后不会重新测量，首字母导航只匹配当前窗口里已挂载的行。
 
 ## API 参考
 
@@ -218,14 +219,19 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 ### Virtualizer / ListLayout
 
+把这些字段作为 `Virtualizer` 的 `layout-options` 传入，并设置 `:layout="ListLayout"`。列表处于虚拟滚动时，CSS 内边距会重置为 0，由这里的 `padding` 提供内边距。
+
 | 名称 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `layout` | `ListLayout` \| `TableLayout` | `TableLayout` | 列表使用 `ListLayout` |
 | `rowHeight` | `number` | `48` | 行固定高度（px）。未传 `rowHeight` 时使用 `estimatedRowHeight` |
-| `gap` | `number` | `0` | 项间距，会计入行步进 |
-| `padding` | `number` | `0` | 列表内边距 |
-| `headingHeight` | `number` | 行高 | 该虚拟滚动中 `Header` 的高度。未传 `headingHeight` 时使用 `estimatedHeadingHeight` |
-| `loaderHeight` | `number` | 行高 | 该虚拟滚动中 `ListBox.LoadMoreItem` 的高度 |
+| `estimatedRowHeight` | `number` | — | 未传 `rowHeight` 时的固定估算高度。渲染后不会重新测量 |
+| `headingHeight` | `number` | `48` | 分组 `Header` 的固定高度（px）。不跟随 `rowHeight` |
+| `estimatedHeadingHeight` | `number` | — | 未传 `headingHeight` 时的固定估算高度 |
+| `loaderHeight` | `number` | 行高 | `isLoading` 为真时 `ListBox.LoadMoreItem` 的高度。省略时使用解析后的行高（行高也省略时为 48）。未在加载的加载器不占高度 |
+| `gap` | `number` | `0` | 行与行之间的间距。最后一行后面不加 |
+| `padding` | `number` | `0` | 虚拟内容四周的内边距 |
+| `dropIndicatorThickness` | `number` | `2` | 官方 `ListLayout` 有该字段。不生效：HeroUI 3.2.8 的 ListBox 没有放置指示器 |
 
 ## 无障碍
 

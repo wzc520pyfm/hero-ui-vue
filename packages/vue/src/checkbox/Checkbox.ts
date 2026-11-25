@@ -305,6 +305,9 @@ export const CheckboxIndicator = defineComponent({
     return () => {
       const state = ctx?.state.value;
       const custom = slots.default?.(state) ?? slots.default?.();
+      // Both icons stay mounted. @heroui/styles 3.2.8 fades the dash with
+      // opacity and paints the fill on the control ::before; creating the
+      // dash only while indeterminate skips the fade from opacity 0.
       const content =
         custom ??
         [
@@ -321,18 +324,16 @@ export const CheckboxIndicator = defineComponent({
             "stroke-width": 2,
             viewBox: "0 0 17 18",
           }, [h("polyline", { points: "1 9 7 14 15 4" })]),
-          state?.isIndeterminate
-            ? h("svg", {
-                "aria-hidden": "true",
-                "data-slot": "checkbox-default-indicator--indeterminate",
-                fill: "none",
-                role: "presentation",
-                stroke: "currentColor",
-                "stroke-linecap": "round",
-                "stroke-width": 3,
-                viewBox: "0 0 24 24",
-              }, [h("line", { x1: "21", x2: "3", y1: "12", y2: "12" })])
-            : null,
+          h("svg", {
+            "aria-hidden": "true",
+            "data-slot": "checkbox-default-indicator--indeterminate",
+            fill: "none",
+            role: "presentation",
+            stroke: "currentColor",
+            "stroke-linecap": "round",
+            "stroke-width": 3,
+            viewBox: "0 0 24 24",
+          }, [h("line", { x1: "21", x2: "3", y1: "12", y2: "12" })]),
         ];
       return h(
         BehaviorElement,

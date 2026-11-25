@@ -72,4 +72,85 @@ describe("Checkbox", () => {
     await nextTick();
     expect(value.value).toEqual(["a", "b"]);
   });
+
+  it("keeps the default dash mounted so indeterminate opacity can fade", async () => {
+    const isIndeterminate = ref(false);
+    const isSelected = ref(false);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Checkbox,
+              {
+                isIndeterminate: isIndeterminate.value,
+                isSelected: isSelected.value,
+              },
+              () =>
+                h(Checkbox.Content, () => [
+                  h(Checkbox.Control, () => h(Checkbox.Indicator)),
+                  h(Label, () => "Accept terms"),
+                ]),
+            );
+        },
+      }),
+    );
+
+    const field = wrapper.get("[data-slot='checkbox']");
+    const checkmark = wrapper.get("[data-slot='checkbox-default-indicator--checkmark']").element;
+    const dash = wrapper.get("[data-slot='checkbox-default-indicator--indeterminate']").element;
+
+    expect(field.attributes("data-indeterminate")).toBeUndefined();
+    expect(checkmark.getAttribute("stroke-dashoffset")).toBe("66");
+    expect(dash.getAttribute("aria-hidden")).toBe("true");
+
+    isIndeterminate.value = true;
+    await nextTick();
+    expect(field.attributes("data-indeterminate")).toBe("true");
+    expect(wrapper.get("[data-slot='checkbox-default-indicator--checkmark']").element).toBe(checkmark);
+    expect(checkmark.getAttribute("stroke-dashoffset")).toBe("66");
+    expect(wrapper.get("[data-slot='checkbox-default-indicator--indeterminate']").element).toBe(dash);
+
+    isIndeterminate.value = false;
+    await nextTick();
+    expect(field.attributes("data-indeterminate")).toBeUndefined();
+    expect(wrapper.get("[data-slot='checkbox-default-indicator--checkmark']").element).toBe(checkmark);
+    expect(checkmark.getAttribute("stroke-dashoffset")).toBe("66");
+    expect(wrapper.get("[data-slot='checkbox-default-indicator--indeterminate']").element).toBe(dash);
+
+    isSelected.value = true;
+    await nextTick();
+    expect(field.attributes("data-indeterminate")).toBeUndefined();
+    expect(field.attributes("data-selected")).toBe("true");
+    expect(wrapper.get("[data-slot='checkbox-default-indicator--checkmark']").element).toBe(checkmark);
+    expect(checkmark.getAttribute("stroke-dashoffset")).toBe("44");
+    expect(wrapper.get("[data-slot='checkbox-default-indicator--indeterminate']").element).toBe(dash);
+  });
+
+  it("renders only custom indicator children while indeterminate", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Checkbox,
+              { isIndeterminate: true },
+              () =>
+                h(Checkbox.Content, () => [
+                  h(Checkbox.Control, () =>
+                    h(Checkbox.Indicator, (state: { isIndeterminate?: boolean }) =>
+                      state?.isIndeterminate ? h("span", "partial") : null,
+                    ),
+                  ),
+                  h(Label, () => "Accept terms"),
+                ]),
+            );
+        },
+      }),
+    );
+
+    expect(wrapper.get("[data-slot='checkbox-indicator']").text()).toBe("partial");
+    expect(wrapper.find("[data-slot='checkbox-default-indicator--indeterminate']").exists()).toBe(false);
+    expect(wrapper.find("[data-slot='checkbox-default-indicator--checkmark']").exists()).toBe(false);
+  });
 });

@@ -14,14 +14,19 @@ export const Header = defineComponent({
       headerVariants({ class: normalizeClass(attrs.class) }),
     );
     const headingHeight = computed(() => {
-      if (!virtualizer?.isListLayout.value) return undefined;
+      // ListLayout's presentation wrapper owns the slot height. The header keeps
+      // its CSS size inside that slot, matching HeroUI's Header.
+      if (attrs["data-layout-y"] != null || !virtualizer?.isListLayout.value) return undefined;
       return resolveListLayoutOptions(virtualizer.layoutOptions.value).headingHeight;
     });
-    return () =>
-      h(
+    return () => {
+      const passed = omitClass(attrs as Record<string, unknown>);
+      delete passed["data-layout-y"];
+      delete passed["data-layout-height"];
+      return h(
         "header",
         {
-          ...omitClass(attrs as Record<string, unknown>),
+          ...passed,
           class: className.value,
           "data-slot": "header",
           ...(headingHeight.value != null
@@ -30,5 +35,6 @@ export const Header = defineComponent({
         },
         slots.default?.(),
       );
+    };
   },
 });

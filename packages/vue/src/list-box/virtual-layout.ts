@@ -30,7 +30,7 @@ type Entry = {
   kind: "item" | "header" | "loader";
   height: number;
   section: number;
-  materialize: (top: number) => VNode | null;
+  materialize: (relativeTop: number, absoluteY: number) => VNode | null;
 };
 
 type SectionRec = {
@@ -44,6 +44,9 @@ type SectionRec = {
  * Build the visible ListLayout tree.
  * Flat `items` stay lazy. Section headers, rows, and loaders share one y-axis,
  * matching React Aria's ListLayout (headers use `headingHeight`, default 48).
+ * Each visible node is a presentation wrapper with the layout rect. The item
+ * keeps its CSS box, matching VirtualizerItem (`allowOverflow`, so the focus
+ * ring is not clipped by the row).
  */
 export function buildVirtualList(input: VirtualListInput): { contentHeight: number; nodes: VNode[] } {
   const resolved = resolveListLayoutOptions(input.options);
@@ -92,7 +95,8 @@ export function buildVirtualList(input: VirtualListInput): { contentHeight: numb
       kind,
       height,
       section,
-      materialize: (top) => renderLeaf(vnode, top, height, `${kind}-${index}`, resolved.padding),
+      materialize: (top, absoluteY) =>
+        renderLeaf(vnode, top, height, `${kind}-${index}`, resolved.padding, absoluteY),
     });
   };
 
@@ -108,11 +112,18 @@ export function buildVirtualList(input: VirtualListInput): { contentHeight: numb
           kind: "item",
           height: resolved.rowHeight,
           section,
-          materialize: (top) => {
+          materialize: (top, absoluteY) => {
             const rendered = asVNodes(callSlot(vnode.children, { item, index }));
             const node = rendered[0];
             if (!node) return null;
-            return renderLeaf(node, top, resolved.rowHeight, nodeKey(node, `item-${keyIndex}`), resolved.padding);
+            return renderLeaf(
+              node,
+              top,
+              resolved.rowHeight,
+              nodeKey(node, `item-${keyIndex}`),
+              resolved.padding,
+              absoluteY,
+            );
           },
         });
       }
@@ -137,11 +148,18 @@ export function buildVirtualList(input: VirtualListInput): { contentHeight: numb
           kind: "item",
           height: resolved.rowHeight,
           section: -1,
-          materialize: (top) => {
+          materialize: (top, absoluteY) => {
             const rendered = asVNodes(renderItem({ item, index }));
             const node = rendered[0];
             if (!node) return null;
-            return renderLeaf(node, top, resolved.rowHeight, nodeKey(node, `item-${keyIndex}`), resolved.padding);
+            return renderLeaf(
+              node,
+              top,
+              resolved.rowHeight,
+              nodeKey(node, `item-${keyIndex}`),
+              resolved.padding,
+              absoluteY,
+            );
           },
         });
       }
@@ -192,13 +210,14 @@ export function buildVirtualList(input: VirtualListInput): { contentHeight: numb
             section.end > section.start
               ? (placed.y[last] ?? 0) + (entries[last]?.height ?? 0) - originY
               : 0;
-          nodes.push(renderSection(section, children, originY - origin, height, entry.section));
+          nodes.push(renderSection(section, children, originY - origin, height, entry.section, originY));
         }
         index = section.end;
         continue;
       }
       if (visible(index)) {
-        const node = entry.materialize((placed.y[index] ?? 0) - origin);
+        const absoluteY = placed.y[index] ?? 0;
+        const node = entry.materialize(absoluteY - origin, absoluteY);
         if (node) nodes.push(node);
       }
       index += 1;
@@ -218,46 +237,81 @@ function renderSection(
   top: number,
   height: number,
   index: number,
+  absoluteY: number,
 ): VNode {
   const props = { ...(section.props ?? {}) };
+  const key = sectionKey(section, index);
   return h(
-    section.type as object,
+    "div",
     {
-      ...props,
-      key: sectionKey(section, index),
-      style: {
-        ...(plainStyle(props.style) ?? {}),
-        position: "absolute",
-        top: `${top}px`,
-        left: "0px",
-        width: "100%",
-        height: `${height}px`,
-        boxSizing: "border-box",
-      },
+      ...layoutBox(top, height, 0, absoluteY),
+      key,
     },
-    () => children,
+    [
+      h(section.type as object, { ...props, key }, () => children),
+    ],
   );
 }
 
-function renderLeaf(vnode: VNode, top: number, height: number, key: string | number, padding: number): VNode {
+function renderLeaf(
+  vnode: VNode,
+  top: number,
+  height: number,
+  key: string | number,
+  padding: number,
+  absoluteY: number,
+): VNode {
   const props = { ...(vnode.props ?? {}) };
+  const nodeKey = vnode.key ?? props.id ?? key;
   return h(
-    vnode.type as object,
+    "div",
     {
-      ...props,
-      key: vnode.key ?? props.id ?? key,
-      style: {
-        ...(plainStyle(props.style) ?? {}),
-        position: "absolute",
-        top: `${top}px`,
-        left: padding ? `${padding}px` : "0px",
-        width: padding ? `calc(100% - ${padding * 2}px)` : "100%",
-        height: `${height}px`,
-        boxSizing: "border-box",
-      },
+      ...layoutBox(top, height, padding, absoluteY),
+      key: nodeKey,
     },
-    vnode.children as VNode["children"],
+    [
+      h(
+        vnode.type as object,
+        {
+          ...props,
+          key: nodeKey,
+          ...layoutSignal(absoluteY, height),
+        },
+        vnode.children as VNode["children"],
+      ),
+    ],
   );
+}
+
+/**
+ * React Aria `layoutInfoToStyle` for ListLayout.
+ * `buildChild` sets `allowOverflow`, so the wrapper is `overflow: visible`
+ * and the focus ring is not clipped to the slot. `contain` matches VirtualizerItem.
+ */
+function layoutBox(top: number, height: number, inset: number, absoluteY: number) {
+  return {
+    role: "presentation" as const,
+    "data-layout-y": String(absoluteY),
+    "data-layout-height": String(height),
+    style: {
+      position: "absolute",
+      top: `${top}px`,
+      left: inset ? `${inset}px` : "0px",
+      width: inset ? `calc(100% - ${inset * 2}px)` : "100%",
+      height: `${height}px`,
+      boxSizing: "border-box",
+      overflow: "visible",
+      contain: "size layout style",
+    },
+  };
+}
+
+/** Tells the inner component the wrapper owns the slot, so CSS sizing stays on the item. */
+function layoutSignal(absoluteY: number, height: number) {
+  return {
+    "data-layout-y": String(absoluteY),
+    "data-layout-height": String(height),
+  };
 }
 
 function sectionKey(section: SectionRec, index: number): string | number {

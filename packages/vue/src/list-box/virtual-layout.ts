@@ -76,6 +76,11 @@ type SectionRec = {
  * ring is not clipped by the row).
  * A persisted key (the focused option) stays mounted at its layout rect when
  * the scroll window moves past it, matching ListLayout `isVisible`.
+ * A section header stays mounted while that section intersects the window or
+ * contains a persisted key. ListLayout treats `type === "header"` as visible,
+ * and the virtualizer only walks children of a visible parent. A parent stays
+ * visible when its rect intersects the window or it is an ancestor of a
+ * persisted key.
  */
 export function buildVirtualList(input: VirtualListInput): {
   contentHeight: number;
@@ -238,12 +243,34 @@ export function buildVirtualList(input: VirtualListInput): {
   const viewEnd = input.scrollTop + viewport + overscanPx;
 
   const persisted = input.persistedKeys;
+  const activeSections = new Set<number>();
+  for (let sectionIndex = 0; sectionIndex < sections.length; sectionIndex += 1) {
+    const section = sections[sectionIndex];
+    if (!section || section.end <= section.start) continue;
+    const top = placed.y[section.start] ?? 0;
+    const last = section.end - 1;
+    const bottom = (placed.y[last] ?? 0) + (entries[last]?.height ?? 0);
+    let holdsPersisted = false;
+    if (persisted && persisted.size > 0) {
+      for (let index = section.start; index < section.end; index += 1) {
+        const key = entries[index]?.itemKey;
+        if (key != null && persisted.has(key)) {
+          holdsPersisted = true;
+          break;
+        }
+      }
+    }
+    if (holdsPersisted || (bottom > viewStart && top < viewEnd)) activeSections.add(sectionIndex);
+  }
+
   const visible = (index: number) => {
     const entry = entries[index];
     if (!entry) return false;
     if (entry.kind === "loader") return true;
     // ListLayout.isVisible: persisted keys stay in the DOM outside the rect.
     if (entry.itemKey != null && persisted?.has(entry.itemKey)) return true;
+    // Headers under a visible section stay mounted after they leave the window.
+    if (entry.kind === "header" && activeSections.has(entry.section)) return true;
     const y = placed.y[index] ?? 0;
     return y + entry.height > viewStart && y < viewEnd;
   };

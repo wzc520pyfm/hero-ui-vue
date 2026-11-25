@@ -40,6 +40,39 @@ function itemNames(wrapper: { findAll: (selector: string) => { text: () => strin
   return wrapper.findAll("[data-slot='list-box-item']").map((item) => item.text());
 }
 
+function headerNames(wrapper: { findAll: (selector: string) => { text: () => string }[] }) {
+  return wrapper.findAll("[data-slot='header']").map((header) => header.text());
+}
+
+function groupedList(prefixes: string[]) {
+  const group = (prefix: string) =>
+    Array.from({ length: 10 }, (_, index) => ({ id: `${prefix}${index}`, name: `${prefix}${index}` }));
+  return defineComponent({
+    setup() {
+      return () =>
+        h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50, headingHeight: 30 } },
+          () =>
+            h(
+              ListBox,
+              { "aria-label": "Grouped", style: { height: "200px", overflow: "auto" } },
+              () =>
+                prefixes.map((prefix) =>
+                  h(ListBox.Section, () => [
+                    h(Header, () => prefix),
+                    h(ListBox.Collection, { items: group(prefix) }, {
+                      default: ({ item }: { item: { id: string; name: string } }) =>
+                        h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                    }),
+                  ]),
+                ),
+            ),
+        );
+    },
+  });
+}
+
 describe("ListLayout virtualization", () => {
   it("mounts only a window of Collection items", async () => {
     const wrapper = mount(collectionList());
@@ -236,7 +269,10 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     expect(itemNames(wrapper)).toContain("B0");
     expect(itemNames(wrapper)).not.toContain("A0");
-    expect(wrapper.findAll("[data-slot='header']").map((header) => header.text())).toEqual(["B"]);
+    // Header A is above the window, but section A still overlaps it.
+    expect(headerNames(wrapper)).toEqual(["A", "B"]);
+    const headerA = wrapper.findAll("[data-slot='header']").find((header) => header.text() === "A");
+    expect((headerA?.element.parentElement as HTMLElement).dataset.layoutY).toBe("0");
     const sectionB = wrapper
       .findAll("[role='group']")
       .find((section) => section.text().includes("B0"));
@@ -249,6 +285,57 @@ describe("ListLayout virtualization", () => {
       .findAll("[data-slot='list-box-item']")
       .find((item) => item.text() === "B0");
     expect((rowB?.element.parentElement as HTMLElement).style.top).toBe("30px");
+    wrapper.unmount();
+  });
+
+  it("drops a section header only after the whole section leaves the window", async () => {
+    const wrapper = mount(groupedList(["A", "B", "C"]), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+
+    list.scrollTop = 400;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    // A is above the overscan, B still overlaps, C is still below it.
+    expect(headerNames(wrapper)).toEqual(["A", "B"]);
+    expect(itemNames(wrapper)).not.toContain("A0");
+    expect(itemNames(wrapper)).toContain("B0");
+    expect(itemNames(wrapper)).not.toContain("C0");
+
+    list.scrollTop = 800;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    expect(headerNames(wrapper)).not.toContain("A");
+    expect(headerNames(wrapper)).toContain("B");
+    expect(itemNames(wrapper)).not.toContain("A0");
+    expect(itemNames(wrapper)).not.toContain("A9");
+    wrapper.unmount();
+  });
+
+  it("keeps the header of a persisted section that has left the window", async () => {
+    const wrapper = mount(groupedList(["A", "B"]), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    const first = wrapper
+      .findAll("[data-slot='list-box-item']")
+      .find((item) => item.text() === "A0");
+    (first?.element as HTMLElement).focus();
+    await nextTick();
+
+    list.scrollTop = 800;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+
+    expect(headerNames(wrapper)).toContain("A");
+    expect(headerNames(wrapper)).toContain("B");
+    const kept = wrapper
+      .findAll("[data-slot='list-box-item']")
+      .find((item) => item.text() === "A0");
+    expect(kept?.attributes("data-focused")).toBe("true");
+    expect(document.activeElement).toBe(kept?.element);
+    expect((kept?.element.parentElement as HTMLElement).dataset.layoutY).toBe("30");
+    const headerA = wrapper.findAll("[data-slot='header']").find((header) => header.text() === "A");
+    expect((headerA?.element.parentElement as HTMLElement).dataset.layoutY).toBe("0");
     wrapper.unmount();
   });
 

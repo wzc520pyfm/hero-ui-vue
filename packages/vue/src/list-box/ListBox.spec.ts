@@ -1232,6 +1232,90 @@ describe("ListBox", () => {
     english.unmount();
   });
 
+  it("reuses one cached search collator across typeahead keys, lists, and locales", async () => {
+    const RealCollator = Intl.Collator;
+    const created: { locales: unknown; options?: Intl.CollatorOptions }[] = [];
+    const spy = vi.spyOn(Intl, "Collator").mockImplementation(((
+      locales?: Intl.LocalesArgument,
+      options?: Intl.CollatorOptions,
+    ) => {
+      created.push({ locales, options });
+      return new RealCollator(locales, options);
+    }) as unknown as typeof Intl.Collator);
+
+    const firstLocale = "en-US-x-ta-a";
+    const nextLocale = "en-US-x-ta-b";
+    function forLocale(locale: string) {
+      return created.filter(
+        (entry) =>
+          entry.locales === locale &&
+          entry.options?.usage === "search" &&
+          entry.options?.sensitivity === "base",
+      );
+    }
+    function words(locale: () => string) {
+      return defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: locale() }, () =>
+              h(ListBox, { "aria-label": "Words" }, () => [
+                h(ListBox.Item, { id: "apple", textValue: "Apple" }, () => "Apple"),
+                h(ListBox.Item, { id: "cafe", textValue: "Café" }, () => "Café"),
+              ]),
+            );
+        },
+      });
+    }
+
+    try {
+      const first = mount(words(() => firstLocale), { attachTo: document.body });
+      const list = first.get("[data-slot='list-box']").element as HTMLElement;
+      list.focus();
+      await nextTick();
+      expect(forLocale(firstLocale)).toHaveLength(1);
+      expect(forLocale(firstLocale)[0]?.options).toEqual({
+        usage: "search",
+        sensitivity: "base",
+      });
+      for (const key of ["c", "a", "f", "e"]) press(list, key);
+      await nextTick();
+      expect(focusedId(first)).toBe("cafe");
+      expect(forLocale(firstLocale)).toHaveLength(1);
+
+      const second = mount(words(() => firstLocale), { attachTo: document.body });
+      const secondList = second.get("[data-slot='list-box']").element as HTMLElement;
+      secondList.focus();
+      await nextTick();
+      press(secondList, "a");
+      await nextTick();
+      expect(focusedId(second)).toBe("apple");
+      expect(forLocale(firstLocale)).toHaveLength(1);
+      first.unmount();
+      second.unmount();
+
+      const locale = ref(firstLocale);
+      const switched = mount(words(() => locale.value), { attachTo: document.body });
+      const switchedList = switched.get("[data-slot='list-box']").element as HTMLElement;
+      switchedList.focus();
+      await nextTick();
+      expect(forLocale(firstLocale)).toHaveLength(1);
+      locale.value = nextLocale;
+      await nextTick();
+      for (const key of ["c", "a"]) press(switchedList, key);
+      await nextTick();
+      expect(focusedId(switched)).toBe("cafe");
+      expect(forLocale(nextLocale)).toHaveLength(1);
+      expect(forLocale(nextLocale)[0]?.options).toEqual({
+        usage: "search",
+        sensitivity: "base",
+      });
+      expect(forLocale(firstLocale)).toHaveLength(1);
+      switched.unmount();
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
   it("searches string children and aria-label, not text inside elements", async () => {
     const wrapper = mount(searchTextList(), { attachTo: document.body });
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;

@@ -30,6 +30,7 @@ import {
 } from "@heroui/styles";
 import { Header } from "../header";
 import { useLocale } from "../i18n";
+import { cachedCollator } from "../i18n/use-collator";
 import { listBoxHostContextKey, listFilterContextKey } from "../selection/host";
 import { tableVirtualizerContextKey } from "../table/context";
 import {
@@ -53,7 +54,6 @@ import {
   type Selection,
   type SelectionMode,
 } from "../selection/keys";
-import { useFilter } from "../selection/use-filter";
 import {
   listBoxContextKey,
   listBoxItemContextKey,
@@ -235,12 +235,14 @@ export const ListBoxRoot = defineComponent({
     let cachedVisibleKeys: Key[] | null = null;
     /**
      * React Aria `useTypeSelect` waits 1s before clearing the buffer.
-     * `useCollator({ usage: "search", sensitivity: "base" })` takes its locale
-     * from `useLocale()` (I18nProvider, then the runtime default).
+     * RAC ListBox passes `useCollator({ usage: "search", sensitivity: "base" })`
+     * into `ListKeyboardDelegate`. That collator reads `useLocale()` and reuses
+     * one instance per locale and options.
      */
     const TYPEAHEAD_TIMEOUT_MS = 1000;
+    const TYPEAHEAD_COLLATOR: Intl.CollatorOptions = { usage: "search", sensitivity: "base" };
     const { locale } = useLocale();
-    let startsWithSearch = useFilter({ sensitivity: "base", locale: locale.value }).startsWith;
+    let searchCollator = cachedCollator(locale.value, TYPEAHEAD_COLLATOR);
     let typeahead = "";
     let typeaheadTimer: ReturnType<typeof setTimeout> | undefined;
     let rootEl: HTMLElement | null = null;
@@ -575,7 +577,7 @@ export const ListBoxRoot = defineComponent({
     ): Key | null {
       for (let index = start; index < list.length; index += 1) {
         const text = list[index]?.textValue ?? "";
-        if (text && startsWithSearch(text, search)) return list[index].key;
+        if (text && typeaheadStartsWith(text, search)) return list[index].key;
       }
       return null;
     }
@@ -595,7 +597,7 @@ export const ListBoxRoot = defineComponent({
       const at = order.findIndex((item) => item.key === fromKey);
       if (at < 0) return null;
       const startText = order[at]?.textValue || mountedText(fromKey);
-      if (startText && startsWithSearch(startText, search)) return fromKey;
+      if (startText && typeaheadStartsWith(startText, search)) return fromKey;
       const next = list.findIndex(
         (item) => order.findIndex((entry) => entry.key === item.key) > at,
       );
@@ -616,6 +618,11 @@ export const ListBoxRoot = defineComponent({
       });
     }
 
+    function typeaheadStartsWith(text: string, search: string) {
+      if (!search) return true;
+      return searchCollator.compare(text.slice(0, search.length), search) === 0;
+    }
+
     function armTypeaheadTimer() {
       clearTimeout(typeaheadTimer);
       typeaheadTimer = setTimeout(() => {
@@ -628,7 +635,7 @@ export const ListBoxRoot = defineComponent({
      * A Space miss keeps the buffer (`onKeyDownCapture`). Any other miss clears it.
      */
     function onTypeahead(character: string, clearOnMiss = true) {
-      startsWithSearch = useFilter({ sensitivity: "base", locale: locale.value }).startsWith;
+      searchCollator = cachedCollator(locale.value, TYPEAHEAD_COLLATOR);
       typeahead += character;
       let match = keyForSearch(typeahead, focusedKey.value);
       if (match == null) match = keyForSearch(typeahead);

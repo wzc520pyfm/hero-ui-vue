@@ -1240,6 +1240,240 @@ describe("ListLayout virtualization", () => {
     expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
     wrapper.unmount();
   });
+
+  it("keeps the cache when a new array holds the same item objects", async () => {
+    const rows = virtualRows();
+    const items = ref(rows);
+    const tick = ref(0);
+    const wrapper = mount(metaCacheList({ mode: "items", items, tick }), { attachTo: document.body });
+    await nextTick();
+    rows[rows.length - 1].name = "Quokka";
+    items.value = rows.slice();
+    tick.value += 1;
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).not.toBe("Quokka");
+    wrapper.unmount();
+
+    const collectionRows = virtualRows();
+    const collectionItems = ref(collectionRows);
+    const collectionTick = ref(0);
+    const collection = mount(
+      metaCacheList({ mode: "collection", items: collectionItems, tick: collectionTick }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    collectionRows[collectionRows.length - 1].name = "Quokka";
+    collectionItems.value = collectionRows.slice();
+    collectionTick.value += 1;
+    await nextTick();
+    await typeahead(collection, "q");
+    expect(focusedRow(collection)?.text()).not.toBe("Quokka");
+    collection.unmount();
+  });
+
+  it("does not cache string or number items", async () => {
+    const stringItems = ref<readonly unknown[]>(primitiveRows("zebra"));
+    const stringLabels = ref(primitiveLabels(stringItems.value, { zebra: "Zebra" }));
+    const stringTick = ref(0);
+    const strings = mount(
+      metaCacheList({
+        mode: "items",
+        items: stringItems,
+        tick: stringTick,
+        text: (item) => stringLabels.value[String(item)] ?? "",
+        id: (item) => String(item),
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    stringLabels.value = { ...stringLabels.value, zebra: "Quokka" };
+    stringTick.value += 1;
+    await nextTick();
+    await typeahead(strings, "q");
+    expect(focusedRow(strings)?.text()).toBe("Quokka");
+    expect(focusedRow(strings)?.attributes("id")).toBe("zebra");
+    strings.unmount();
+
+    const numberItems = ref<readonly unknown[]>(primitiveRows(404));
+    const numberLabels = ref(primitiveLabels(numberItems.value, { 404: "Zebra" }));
+    const numberTick = ref(0);
+    const numbers = mount(
+      metaCacheList({
+        mode: "collection",
+        items: numberItems,
+        tick: numberTick,
+        text: (item) => numberLabels.value[String(item)] ?? "",
+        id: (item) => (typeof item === "number" ? item : String(item)),
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    numberLabels.value = { ...numberLabels.value, 404: "Quokka" };
+    numberTick.value += 1;
+    await nextTick();
+    await typeahead(numbers, "q");
+    expect(focusedRow(numbers)?.text()).toBe("Quokka");
+    expect(focusedRow(numbers)?.attributes("id")).toBe("404");
+    numbers.unmount();
+  });
+
+  it("caches symbol items until dependencies change", async () => {
+    const zebra = Symbol("zebra");
+    const rows = virtualRows() as unknown[];
+    rows[rows.length - 1] = zebra;
+    const items = ref(rows);
+    const label = ref("Zebra");
+    const tick = ref(0);
+    const dependencies = ref<unknown[]>([0]);
+    const text = (item: unknown) =>
+      typeof item === "symbol" ? label.value : (item as VirtualRow).name;
+    const id = (item: unknown) => (typeof item === "symbol" ? "zebra" : (item as VirtualRow).id);
+    const wrapper = mount(
+      metaCacheList({ mode: "items", items, tick, dependencies, text, id }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    label.value = "Quokka";
+    tick.value += 1;
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).not.toBe("Quokka");
+    dependencies.value = [1];
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).toBe("Quokka");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
+    wrapper.unmount();
+
+    const collectionZebra = Symbol("zebra");
+    const collectionRows = virtualRows() as unknown[];
+    collectionRows[collectionRows.length - 1] = collectionZebra;
+    const collectionItems = ref(collectionRows);
+    const collectionLabel = ref("Zebra");
+    const collectionTick = ref(0);
+    const collectionDependencies = ref<unknown[]>([0]);
+    const collectionText = (item: unknown) =>
+      typeof item === "symbol" ? collectionLabel.value : (item as VirtualRow).name;
+    const collection = mount(
+      metaCacheList({
+        mode: "collection",
+        items: collectionItems,
+        tick: collectionTick,
+        collectionDependencies,
+        text: collectionText,
+        id,
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    collectionLabel.value = "Quokka";
+    collectionTick.value += 1;
+    await nextTick();
+    await typeahead(collection, "q");
+    expect(focusedRow(collection)?.text()).not.toBe("Quokka");
+    collectionDependencies.value = [1];
+    await nextTick();
+    await typeahead(collection, "q");
+    expect(focusedRow(collection)?.text()).toBe("Quokka");
+    expect(focusedRow(collection)?.attributes("id")).toBe("zebra");
+    collection.unmount();
+  });
+
+  it("drops a collection cache when its dependencies change", async () => {
+    const rows = virtualRows();
+    const items = ref(rows);
+    const tick = ref(0);
+    const collectionDependencies = ref<unknown[]>([0]);
+    const wrapper = mount(
+      metaCacheList({ mode: "collection", items, tick, collectionDependencies }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    rows[rows.length - 1].name = "Quokka";
+    tick.value += 1;
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).not.toBe("Quokka");
+    collectionDependencies.value = [1];
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).toBe("Quokka");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
+    wrapper.unmount();
+  });
+
+  it("drops a collection cache when parent dependencies go from omitted to empty", async () => {
+    const rows = virtualRows();
+    const items = ref(rows);
+    const tick = ref(0);
+    const dependencies = ref<unknown[] | undefined>(undefined);
+    const wrapper = mount(metaCacheList({ mode: "collection", items, tick, dependencies }), {
+      attachTo: document.body,
+    });
+    await nextTick();
+    rows[rows.length - 1].name = "Quokka";
+    tick.value += 1;
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).not.toBe("Quokka");
+    dependencies.value = [];
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).toBe("Quokka");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
+    wrapper.unmount();
+  });
+
+  it("drops a nested collection cache when the parent collection dependencies change", async () => {
+    const rows = virtualRows();
+    const tick = ref(0);
+    const group = { id: "group" };
+    const dependencies = ref<unknown[]>([0]);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => {
+            void tick.value;
+            return h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+              () =>
+                h(
+                  ListBox,
+                  { "aria-label": "Rows", style: { height: "200px", overflow: "auto" } },
+                  () =>
+                    h(
+                      ListBox.Collection,
+                      { items: [group], dependencies: dependencies.value },
+                      {
+                        default: () =>
+                          h(ListBox.Collection, { items: rows }, {
+                            default: ({ item }: { item: VirtualRow }) =>
+                              h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                          }),
+                      },
+                    ),
+                ),
+            );
+          };
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    rows[rows.length - 1].name = "Quokka";
+    tick.value += 1;
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).not.toBe("Quokka");
+    dependencies.value = [1];
+    await nextTick();
+    await typeahead(wrapper, "q");
+    expect(focusedRow(wrapper)?.text()).toBe("Quokka");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
+    wrapper.unmount();
+  });
 });
 
 type TypeaheadRow = { id: string; name: string; disabled?: boolean; plain?: boolean };
@@ -1485,6 +1719,74 @@ function virtualItemsList(
                 default: ({ item }: { item: VirtualRow }) =>
                   h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
               },
+            ),
+        );
+      };
+    },
+  });
+}
+
+function primitiveRows(last: unknown): readonly unknown[] {
+  return ["apple", ...Array.from({ length: 40 }, (_, index) => `n${index}`), last];
+}
+
+function primitiveLabels(
+  items: readonly unknown[],
+  overrides: Record<string, string>,
+): Record<string, string> {
+  const labels: Record<string, string> = {};
+  for (const item of items) {
+    const id = String(item);
+    labels[id] = id === "apple" ? "Apple" : `Name ${id}`;
+  }
+  return { ...labels, ...overrides };
+}
+
+function metaCacheList(options: {
+  mode: "items" | "collection";
+  items: { value: readonly unknown[] };
+  tick: { value: number };
+  dependencies?: { value: unknown[] | undefined };
+  collectionDependencies?: { value: unknown[] | undefined };
+  text?: (item: unknown) => string;
+  id?: (item: unknown) => string | number;
+}) {
+  const text = options.text ?? ((item: unknown) => (item as VirtualRow).name);
+  const id = options.id ?? ((item: unknown) => (item as VirtualRow).id);
+  return defineComponent({
+    setup() {
+      return () => {
+        void options.tick.value;
+        const renderItem = (item: unknown) =>
+          h(ListBox.Item, { id: id(item), textValue: text(item) }, () => text(item));
+        const listProps: Record<string, unknown> = {
+          "aria-label": "Rows",
+          style: { height: "200px", overflow: "auto" },
+        };
+        if (options.dependencies) listProps.dependencies = options.dependencies.value;
+        if (options.mode === "items") {
+          listProps.items = options.items.value;
+          return h(
+            Virtualizer,
+            { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+            () =>
+              h(ListBox, listProps, {
+                default: ({ item }: { item: unknown }) => renderItem(item),
+              }),
+          );
+        }
+        const collectionProps: Record<string, unknown> = { items: options.items.value };
+        if (options.collectionDependencies) {
+          collectionProps.dependencies = options.collectionDependencies.value;
+        }
+        return h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+          () =>
+            h(ListBox, listProps, () =>
+              h(ListBox.Collection, collectionProps, {
+                default: ({ item }: { item: unknown }) => renderItem(item),
+              }),
             ),
         );
       };

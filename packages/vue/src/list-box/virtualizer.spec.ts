@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { Header } from "../header";
 import { ListLayout, Virtualizer } from "../table";
 import { ListBox } from "./index";
+import { listBoxItemDomId } from "./item-id";
 
 const users = Array.from({ length: 200 }, (_, index) => ({
   id: index + 1,
@@ -38,6 +39,19 @@ function collectionList() {
 
 function itemNames(wrapper: { findAll: (selector: string) => { text: () => string }[] }) {
   return wrapper.findAll("[data-slot='list-box-item']").map((item) => item.text());
+}
+
+function listDomId(wrapper: { get: (selector: string) => { attributes: (name: string) => string | undefined } }) {
+  const id = wrapper.get("[data-slot='list-box']").attributes("id");
+  if (!id) throw new Error("ListBox is missing an id");
+  return id;
+}
+
+function optionQuery(
+  wrapper: { get: (selector: string) => { attributes: (name: string) => string | undefined } },
+  key: string,
+) {
+  return `#${CSS.escape(listBoxItemDomId(listDomId(wrapper), key))}`;
 }
 
 function pointerClick(el: Element) {
@@ -494,27 +508,27 @@ describe("ListLayout virtualization", () => {
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
     list.focus();
     await nextTick();
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("alpha");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "alpha"));
 
     list.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     await nextTick();
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("gamma");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "gamma"));
 
     list.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
     await nextTick();
     await nextTick();
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("omega");
-    expect(wrapper.get("#zebra").attributes("aria-disabled")).toBe("true");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "omega"));
+    expect(wrapper.get(optionQuery(wrapper, "zebra")).attributes("aria-disabled")).toBe("true");
 
     list.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
     await nextTick();
     await nextTick();
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("alpha");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "alpha"));
 
     list.dispatchEvent(new KeyboardEvent("keydown", { key: "z", bubbles: true }));
     await nextTick();
     await nextTick();
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("alpha");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "alpha"));
     wrapper.unmount();
   });
 
@@ -566,13 +580,13 @@ describe("ListLayout virtualization", () => {
       downList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
       await nextTick();
     }
-    expect(focusedRow(down)?.attributes("id")).toBe("pear");
+    expect(focusedRow(down)?.attributes("id")).toBe(listBoxItemDomId(listDomId(down), "pear"));
     blocked.value = ["banana", "pear", "plum"];
     await nextTick();
     downList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     await nextTick();
     await nextTick();
-    expect(focusedRow(down)?.attributes("id")).toBe("quince");
+    expect(focusedRow(down)?.attributes("id")).toBe(listBoxItemDomId(listDomId(down), "quince"));
     down.unmount();
 
     blocked.value = [];
@@ -585,13 +599,13 @@ describe("ListLayout virtualization", () => {
       upList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
       await nextTick();
     }
-    expect(focusedRow(up)?.attributes("id")).toBe("pear");
+    expect(focusedRow(up)?.attributes("id")).toBe(listBoxItemDomId(listDomId(up), "pear"));
     blocked.value = ["banana", "pear", "plum"];
     await nextTick();
     upList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
     await nextTick();
     await nextTick();
-    expect(focusedRow(up)?.attributes("id")).toBe("berry");
+    expect(focusedRow(up)?.attributes("id")).toBe(listBoxItemDomId(listDomId(up), "berry"));
     up.unmount();
   });
 
@@ -632,12 +646,12 @@ describe("ListLayout virtualization", () => {
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
     list.focus();
     await nextTick();
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("a0");
-    expect(wrapper.find("#a16").exists()).toBe(false);
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "a0"));
+    expect(wrapper.find(optionQuery(wrapper, "a16")).exists()).toBe(false);
     showFirst.value = false;
     await nextTick();
     await nextTick();
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("a16");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "a16"));
     wrapper.unmount();
   });
 
@@ -692,7 +706,7 @@ describe("ListLayout virtualization", () => {
     );
     await nextTick();
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
-    expect(wrapper.find("#blocked").exists()).toBe(false);
+    expect(wrapper.find(optionQuery(wrapper, "blocked")).exists()).toBe(false);
     list.focus();
     list.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
     list.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
@@ -757,12 +771,12 @@ describe("ListLayout virtualization", () => {
       { attachTo: document.body },
     );
     await nextTick();
-    expect(wrapper.find("#tail").exists()).toBe(false);
-    expect(wrapper.find("#blocked").exists()).toBe(false);
-    expect(wrapper.find("#keyed").exists()).toBe(false);
-    expect(wrapper.get("#alpha").attributes("aria-selected")).toBe("true");
+    expect(wrapper.find(optionQuery(wrapper, "tail")).exists()).toBe(false);
+    expect(wrapper.find(optionQuery(wrapper, "blocked")).exists()).toBe(false);
+    expect(wrapper.find(optionQuery(wrapper, "keyed")).exists()).toBe(false);
+    expect(wrapper.get(optionQuery(wrapper, "alpha")).attributes("aria-selected")).toBe("true");
 
-    pointerClick(wrapper.get("#alpha").element);
+    pointerClick(wrapper.get(optionQuery(wrapper, "alpha")).element);
     await nextTick();
     const expected = new Set(
       rows.map((row) => row.id).filter((id) => id !== "alpha" && id !== "blocked" && id !== "keyed"),
@@ -775,10 +789,10 @@ describe("ListLayout virtualization", () => {
     list.dispatchEvent(new Event("scroll"));
     await nextTick();
     // The pressed row stays mounted as the focused key. It is no longer selected.
-    expect(wrapper.get("#alpha").attributes("aria-selected")).toBe("false");
-    expect(wrapper.get("#tail").attributes("aria-selected")).toBe("true");
-    expect(wrapper.get("#blocked").attributes("aria-selected")).toBe("false");
-    expect(wrapper.get("#keyed").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "alpha")).attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "tail")).attributes("aria-selected")).toBe("true");
+    expect(wrapper.get(optionQuery(wrapper, "blocked")).attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "keyed")).attributes("aria-selected")).toBe("false");
     wrapper.unmount();
   });
 
@@ -820,8 +834,8 @@ describe("ListLayout virtualization", () => {
       { attachTo: document.body },
     );
     await nextTick();
-    expect(wrapper.find("#tail").exists()).toBe(false);
-    pointerClick(wrapper.get("#alpha").element);
+    expect(wrapper.find(optionQuery(wrapper, "tail")).exists()).toBe(false);
+    pointerClick(wrapper.get(optionQuery(wrapper, "alpha")).element);
     await nextTick();
     expect(keys.value).toEqual(new Set(rows.map((row) => row.id).filter((id) => id !== "alpha")));
     wrapper.unmount();
@@ -956,7 +970,7 @@ describe("ListLayout virtualization", () => {
       .findAll("[data-slot='list-box-item']")
       .find((item) => item.text() === "User 1");
     expect(kept?.attributes("data-focused")).toBe("true");
-    expect(kept?.attributes("id")).toBe("1");
+    expect(kept?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), 1));
     expect(document.activeElement).toBe(kept?.element);
     wrapper.unmount();
   });
@@ -1025,7 +1039,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     const focused = focusedRow(wrapper);
     expect(focused?.text()).toBe("Zebra");
-    expect(focused?.attributes("id")).toBe("zebra");
+    expect(focused?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "zebra"));
     expect(focusedInView(list, focused?.element as HTMLElement)).toBe(true);
     expect(itemNames(wrapper)).not.toContain("Apple");
     wrapper.unmount();
@@ -1043,7 +1057,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     const focused = focusedRow(wrapper);
     expect(focused?.text()).toBe("Yak");
-    expect(focused?.attributes("id")).toBe("yak");
+    expect(focused?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "yak"));
     expect(focusedInView(list, focused?.element as HTMLElement)).toBe(true);
     wrapper.unmount();
   });
@@ -1098,52 +1112,52 @@ describe("ListLayout virtualization", () => {
     const nested = mount(searchList(), { attachTo: document.body });
     await nextTick();
     const nestedList = nested.get("[data-slot='list-box']").element as HTMLElement;
-    expect(nested.find("#nested").exists()).toBe(false);
+    expect(nested.find(optionQuery(nested, "nested")).exists()).toBe(false);
     nestedList.focus();
     await nextTick();
     nestedList.dispatchEvent(new KeyboardEvent("keydown", { key: "q", bubbles: true }));
     await nextTick();
-    expect(focusedRow(nested)?.attributes("id")).toBe("n0");
+    expect(focusedRow(nested)?.attributes("id")).toBe(listBoxItemDomId(listDomId(nested), "n0"));
     nested.unmount();
 
     const labeled = mount(searchList(), { attachTo: document.body });
     await nextTick();
     const labeledList = labeled.get("[data-slot='list-box']").element as HTMLElement;
-    expect(labeled.find("#labeled").exists()).toBe(false);
+    expect(labeled.find(optionQuery(labeled, "labeled")).exists()).toBe(false);
     labeledList.focus();
     await nextTick();
     labeledList.dispatchEvent(new KeyboardEvent("keydown", { key: "y", bubbles: true }));
     await nextTick();
     await nextTick();
-    expect(focusedRow(labeled)?.attributes("id")).toBe("labeled");
+    expect(focusedRow(labeled)?.attributes("id")).toBe(listBoxItemDomId(listDomId(labeled), "labeled"));
     labeled.unmount();
 
     const plain = mount(searchList(), { attachTo: document.body });
     await nextTick();
     const plainList = plain.get("[data-slot='list-box']").element as HTMLElement;
-    expect(plain.find("#plain").exists()).toBe(false);
+    expect(plain.find(optionQuery(plain, "plain")).exists()).toBe(false);
     plainList.focus();
     await nextTick();
     plainList.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
     await nextTick();
     await nextTick();
     expect(focusedRow(plain)?.text()).toBe("Apple");
-    expect(focusedRow(plain)?.attributes("id")).toBe("plain");
+    expect(focusedRow(plain)?.attributes("id")).toBe(listBoxItemDomId(listDomId(plain), "plain"));
     plain.unmount();
   });
 
   it("tabs to the first enabled catalog row and shift-tabs to the last", async () => {
     const forward = mount(edgeCatalog(), { attachTo: document.body });
     await nextTick();
-    expect(forward.find("#alpha").exists()).toBe(false);
-    expect(forward.find("#omega").exists()).toBe(false);
+    expect(forward.find(optionQuery(forward, "alpha")).exists()).toBe(false);
+    expect(forward.find(optionQuery(forward, "omega")).exists()).toBe(false);
     const forwardList = forward.get("[data-slot='list-box']").element as HTMLElement;
     (forward.get("#before").element as HTMLElement).focus();
     forwardList.focus();
     await nextTick();
     await nextTick();
     const alpha = focusedRow(forward);
-    expect(alpha?.attributes("id")).toBe("alpha");
+    expect(alpha?.attributes("id")).toBe(listBoxItemDomId(listDomId(forward), "alpha"));
     expect(document.activeElement).toBe(alpha?.element);
     expect(focusedInView(forwardList, alpha?.element as HTMLElement)).toBe(true);
     forward.unmount();
@@ -1156,10 +1170,10 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await nextTick();
     const omega = focusedRow(backward);
-    expect(omega?.attributes("id")).toBe("omega");
+    expect(omega?.attributes("id")).toBe(listBoxItemDomId(listDomId(backward), "omega"));
     expect(document.activeElement).toBe(omega?.element);
     expect(focusedInView(backwardList, omega?.element as HTMLElement)).toBe(true);
-    const tail = backward.find("#tail");
+    const tail = backward.find(optionQuery(backward, "tail"));
     if (tail.exists()) expect(tail.attributes("aria-disabled")).toBe("true");
     backward.unmount();
   });
@@ -1170,17 +1184,17 @@ describe("ListLayout virtualization", () => {
     });
     await nextTick();
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
-    expect(wrapper.find("#omega").exists()).toBe(false);
+    expect(wrapper.find(optionQuery(wrapper, "omega")).exists()).toBe(false);
     (wrapper.get("#before").element as HTMLElement).focus();
     list.focus();
     await nextTick();
     await nextTick();
     const omega = focusedRow(wrapper);
-    expect(omega?.attributes("id")).toBe("omega");
+    expect(omega?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "omega"));
     expect(omega?.attributes("aria-selected")).toBe("true");
     expect(document.activeElement).toBe(omega?.element);
     expect(focusedInView(list, omega?.element as HTMLElement)).toBe(true);
-    expect(wrapper.find("#alpha").exists()).toBe(false);
+    expect(wrapper.find(optionQuery(wrapper, "alpha")).exists()).toBe(false);
     wrapper.unmount();
   });
 
@@ -1192,7 +1206,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     list.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
     await nextTick();
-    expect(focusedRow(stayed)?.attributes("id")).toBe("apple");
+    expect(focusedRow(stayed)?.attributes("id")).toBe(listBoxItemDomId(listDomId(stayed), "apple"));
     stayed.unmount();
 
     const queen = mount(typeaheadCollection(), { attachTo: document.body });
@@ -1202,7 +1216,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     queenList.dispatchEvent(new KeyboardEvent("keydown", { key: "q", bubbles: true }));
     await nextTick();
-    expect(focusedRow(queen)?.attributes("id")).toBe("queen");
+    expect(focusedRow(queen)?.attributes("id")).toBe(listBoxItemDomId(listDomId(queen), "queen"));
     queen.unmount();
 
     const skipped = mount(typeaheadCollection({ disabledKeys: ["xenon"] }), {
@@ -1214,7 +1228,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     other.dispatchEvent(new KeyboardEvent("keydown", { key: "x", bubbles: true }));
     await nextTick();
-    expect(focusedRow(skipped)?.attributes("id")).toBe("xray");
+    expect(focusedRow(skipped)?.attributes("id")).toBe(listBoxItemDomId(listDomId(skipped), "xray"));
     skipped.unmount();
   });
 
@@ -1230,9 +1244,9 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     const alpha = keyed.get("[data-slot='list-box-item']");
     expect(alpha.text()).toBe("Alpha");
-    expect(alpha.attributes("id")).toBe("explicit");
+    expect(alpha.attributes("id")).toBe(listBoxItemDomId(listDomId(keyed), "explicit"));
     const zero = keyed.findAll("[data-slot='list-box-item']").find((item) => item.text() === "Nil");
-    expect(zero?.attributes("id")).toBe("0");
+    expect(zero?.attributes("id")).toBe(listBoxItemDomId(listDomId(keyed), 0));
     const keyedList = keyed.get("[data-slot='list-box']").element as HTMLElement;
     keyedList.focus();
     await nextTick();
@@ -1240,20 +1254,20 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await nextTick();
     expect(focusedRow(keyed)?.text()).toBe("Keyed");
-    expect(focusedRow(keyed)?.attributes("id")).toBe("keyed");
+    expect(focusedRow(keyed)?.attributes("id")).toBe(listBoxItemDomId(listDomId(keyed), "keyed"));
     keyed.unmount();
 
     const zebra = mount(inferredItems(rows), { attachTo: document.body });
     await nextTick();
     const zebraList = zebra.get("[data-slot='list-box']").element as HTMLElement;
-    expect(zebra.find("#zebra").exists()).toBe(false);
+    expect(zebra.find(optionQuery(zebra, "zebra")).exists()).toBe(false);
     zebraList.focus();
     await nextTick();
     zebraList.dispatchEvent(new KeyboardEvent("keydown", { key: "z", bubbles: true }));
     await nextTick();
     await nextTick();
     expect(focusedRow(zebra)?.text()).toBe("Zebra");
-    expect(focusedRow(zebra)?.attributes("id")).toBe("zebra");
+    expect(focusedRow(zebra)?.attributes("id")).toBe(listBoxItemDomId(listDomId(zebra), "zebra"));
     zebra.unmount();
   });
 
@@ -1267,13 +1281,13 @@ describe("ListLayout virtualization", () => {
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
     list.focus();
     await nextTick();
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("react-aria-1");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "react-aria-1"));
     list.scrollTop = 50 * 30;
     list.dispatchEvent(new Event("scroll"));
     await nextTick();
     const kept = wrapper
       .findAll("[data-slot='list-box-item']")
-      .find((item) => item.attributes("id") === "react-aria-1");
+      .find((item) => item.attributes("id") === listBoxItemDomId(list.id, "react-aria-1"));
     expect(kept?.attributes("data-focused")).toBe("true");
     expect(itemNames(wrapper)).toContain("Name 0");
 
@@ -1282,7 +1296,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     const omega = focusedRow(wrapper);
     expect(omega?.text()).toBe("Omega");
-    expect(omega?.attributes("id")).toBe(`react-aria-${rows.length}`);
+    expect(omega?.attributes("id")).toBe(listBoxItemDomId(list.id, `react-aria-${rows.length}`));
     wrapper.unmount();
   });
 
@@ -1312,8 +1326,8 @@ describe("ListLayout virtualization", () => {
     const rows = wrapper.findAll("[data-slot='list-box-item']");
     const ada = rows.find((item) => item.text() === "Ada");
     const grace = rows.find((item) => item.text() === "Grace");
-    expect(ada?.attributes("id")).toBe("react-aria-1");
-    expect(grace?.attributes("id")).toBe("grace");
+    expect(ada?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "react-aria-1"));
+    expect(grace?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "grace"));
     wrapper.unmount();
   });
 
@@ -1327,7 +1341,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await typeahead(wrapper, "q");
     expect(focusedRow(wrapper)?.text()).toBe("Quokka");
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("quokka");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "quokka"));
     wrapper.unmount();
 
     const collectionRows = virtualRows();
@@ -1341,7 +1355,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await typeahead(collection, "q");
     expect(focusedRow(collection)?.text()).toBe("Quokka");
-    expect(focusedRow(collection)?.attributes("id")).toBe("quokka");
+    expect(focusedRow(collection)?.attributes("id")).toBe(listBoxItemDomId(listDomId(collection), "quokka"));
     collection.unmount();
   });
 
@@ -1360,7 +1374,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await typeahead(wrapper, "q");
     expect(focusedRow(wrapper)?.text()).toBe("Quokka");
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "zebra"));
     wrapper.unmount();
   });
 
@@ -1415,7 +1429,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await typeahead(strings, "q");
     expect(focusedRow(strings)?.text()).toBe("Quokka");
-    expect(focusedRow(strings)?.attributes("id")).toBe("zebra");
+    expect(focusedRow(strings)?.attributes("id")).toBe(listBoxItemDomId(listDomId(strings), "zebra"));
     strings.unmount();
 
     const numberItems = ref<readonly unknown[]>(primitiveRows(404));
@@ -1437,7 +1451,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await typeahead(numbers, "q");
     expect(focusedRow(numbers)?.text()).toBe("Quokka");
-    expect(focusedRow(numbers)?.attributes("id")).toBe("404");
+    expect(focusedRow(numbers)?.attributes("id")).toBe(listBoxItemDomId(listDomId(numbers), "404"));
     numbers.unmount();
   });
 
@@ -1466,7 +1480,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await typeahead(wrapper, "q");
     expect(focusedRow(wrapper)?.text()).toBe("Quokka");
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "zebra"));
     wrapper.unmount();
 
     const collectionZebra = Symbol("zebra");
@@ -1499,7 +1513,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await typeahead(collection, "q");
     expect(focusedRow(collection)?.text()).toBe("Quokka");
-    expect(focusedRow(collection)?.attributes("id")).toBe("zebra");
+    expect(focusedRow(collection)?.attributes("id")).toBe(listBoxItemDomId(listDomId(collection), "zebra"));
     collection.unmount();
   });
 
@@ -1522,7 +1536,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await typeahead(wrapper, "q");
     expect(focusedRow(wrapper)?.text()).toBe("Quokka");
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "zebra"));
     wrapper.unmount();
   });
 
@@ -1544,7 +1558,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await typeahead(wrapper, "q");
     expect(focusedRow(wrapper)?.text()).toBe("Quokka");
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "zebra"));
     wrapper.unmount();
   });
 
@@ -1594,7 +1608,7 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     await typeahead(wrapper, "q");
     expect(focusedRow(wrapper)?.text()).toBe("Quokka");
-    expect(focusedRow(wrapper)?.attributes("id")).toBe("zebra");
+    expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "zebra"));
     wrapper.unmount();
   });
 });

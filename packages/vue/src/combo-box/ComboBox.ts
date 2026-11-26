@@ -45,7 +45,7 @@ import {
   listFilterContextKey,
 } from "../selection/host";
 import { type Key, type Selection, type SelectionMode, toKeySet } from "../selection/keys";
-import { defaultContains } from "../selection/use-filter";
+import { useFilter } from "../selection/use-filter";
 import { surfaceContextKey, type SurfaceContext } from "../surface";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
@@ -374,7 +374,8 @@ export const ComboBoxRoot = defineComponent({
       const keys = selectedKeys.value === "all" ? [...itemText.keys()] : [...selectedKeys.value];
       return keys.map((key) => ({ key, textValue: itemText.get(key) ?? String(key) }));
     });
-    const filterFn = computed(() => props.defaultFilter ?? defaultContains);
+    const { contains } = useFilter({ sensitivity: "base" });
+    const filterFn = computed(() => props.defaultFilter ?? contains);
     const showAllItems = ref(false);
     let pendingTrigger: ComboBoxMenuTrigger = "focus";
     const filteredCount = computed(() => {

@@ -1,47 +1,89 @@
+import { useLocale } from "../i18n";
+import { cachedCollator } from "../i18n/use-collator";
+
 export type FilterSensitivity = "base" | "accent" | "case" | "variant";
 
+/**
+ * Sensitivity subset of the options `useFilter` forwards to the search collator.
+ * Locale comes from `useLocale()` (`I18nProvider`, then the runtime default),
+ * matching React Aria `useCollator`.
+ */
 export type FilterOptions = {
   sensitivity?: FilterSensitivity;
-  locale?: string;
 };
 
-/**
- * Vue port of React Aria's `useFilter` (`Intl.Collator` with `usage: "search"`),
- * used by official Autocomplete examples.
- * `sensitivity: "base"` ignores case and accents; `"accent"` ignores case but
- * treats accents as different — the previous toLocaleLowerCase path treated
- * those two the same.
- */
-export function useFilter(options: FilterOptions = {}) {
-  const sensitivity = options.sensitivity ?? "base";
-  const collator = new Intl.Collator(options.locale, { usage: "search", sensitivity });
-
-  function compareSlice(left: string, right: string) {
-    return collator.compare(left, right) === 0;
+function startsWith(collator: Intl.Collator, string: string, substring: string) {
+  if (substring.length === 0) {
+    return true;
   }
 
-  function contains(text: string, input: string) {
-    if (!input) return true;
-    const length = input.length;
-    for (let index = 0; index + length <= text.length; index += 1) {
-      if (compareSlice(text.slice(index, index + length), input)) return true;
-    }
-    return false;
-  }
-
-  function startsWith(text: string, input: string) {
-    if (!input) return true;
-    return compareSlice(text.slice(0, input.length), input);
-  }
-
-  function endsWith(text: string, input: string) {
-    if (!input) return true;
-    return compareSlice(text.slice(text.length - input.length), input);
-  }
-
-  return { contains, startsWith, endsWith };
+  // Normalize both strings so we can slice safely. Official `useFilter` does this
+  // before comparing; `Intl.Collator` does not repair a slice that splits a character.
+  string = string.normalize("NFC");
+  substring = substring.normalize("NFC");
+  return collator.compare(string.slice(0, substring.length), substring) === 0;
 }
 
-export function defaultContains(text: string, input: string) {
-  return useFilter({ sensitivity: "base" }).contains(text, input);
+function endsWith(collator: Intl.Collator, string: string, substring: string) {
+  if (substring.length === 0) {
+    return true;
+  }
+
+  string = string.normalize("NFC");
+  substring = substring.normalize("NFC");
+  return collator.compare(string.slice(-substring.length), substring) === 0;
+}
+
+function contains(collator: Intl.Collator, string: string, substring: string) {
+  if (substring.length === 0) {
+    return true;
+  }
+
+  string = string.normalize("NFC");
+  substring = substring.normalize("NFC");
+
+  const sliceLen = substring.length;
+  for (let scan = 0; scan + sliceLen <= string.length; scan++) {
+    const slice = string.slice(scan, scan + sliceLen);
+    if (collator.compare(substring, slice) === 0) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Vue port of React Aria `useFilter` (react-aria 3.53.1,
+ * `packages/react-aria/src/i18n/useFilter.ts`).
+ * The collator is `cachedCollator(locale, { usage: "search", ...options })`,
+ * the same module cache as `useCollator`. Comparisons NFC-normalize both strings.
+ */
+export function useFilter(options: Intl.CollatorOptions = {}) {
+  const { locale } = useLocale();
+  const collatorOptions: Intl.CollatorOptions = {
+    usage: "search",
+    ...options,
+  };
+
+  function collator() {
+    return cachedCollator(locale.value, collatorOptions);
+  }
+
+  // `useCollator` resolves during render. Read once here so the cache entry
+  // exists when `useFilter` is called, then read again while filtering so a
+  // later locale change reuses the entry for the new locale.
+  collator();
+
+  return {
+    startsWith(string: string, substring: string) {
+      return startsWith(collator(), string, substring);
+    },
+    endsWith(string: string, substring: string) {
+      return endsWith(collator(), string, substring);
+    },
+    contains(string: string, substring: string) {
+      return contains(collator(), string, substring);
+    },
+  };
 }

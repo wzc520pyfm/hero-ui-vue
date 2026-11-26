@@ -1,5 +1,14 @@
 import { mount, flushPromises } from "@vue/test-utils";
-import { createTextVNode, defineComponent, h, markRaw, nextTick, ref } from "vue";
+import {
+  Fragment,
+  createCommentVNode,
+  createTextVNode,
+  defineComponent,
+  h,
+  markRaw,
+  nextTick,
+  ref,
+} from "vue";
 import { describe, expect, it, vi } from "vitest";
 import { EmptyState } from "../empty-state";
 import { Header } from "../header";
@@ -1267,6 +1276,29 @@ describe("ListBox", () => {
     vnode.unmount();
   });
 
+  it("typeahead accepts only a single string child", async () => {
+    async function search(key: string) {
+      const wrapper = mount(singleStringSearchList(), { attachTo: document.body });
+      const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+      list.focus();
+      await nextTick();
+      press(list, key);
+      await nextTick();
+      const id = focusedId(wrapper);
+      wrapper.unmount();
+      return id;
+    }
+
+    expect(await search("a")).toBe("apple");
+    expect(await search("b")).toBe("berry");
+    expect(await search("z")).toBe("comment");
+    expect(await search("y")).toBe("other");
+    expect(await search("m")).toBe("other");
+    expect(await search("h")).toBe("pear");
+    expect(await search("q")).toBe("quince");
+    expect(await search("u")).toBe("umbrella");
+  });
+
   it("tabs to the first enabled row and shift-tabs to the last", async () => {
     const forward = mount(boundsList(), { attachTo: document.body });
     const forwardList = forward.get("[data-slot='list-box']").element as HTMLElement;
@@ -1710,6 +1742,37 @@ function pressActive(key: string) {
     target.dispatchEvent(new KeyboardEvent("keyup", { key, bubbles: true, cancelable: true }));
   }
   return event;
+}
+
+function singleStringSearchList() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(ListBox, { "aria-label": "Words" }, () => [
+          h(ListBox.Item, { id: "other" }, () => "Other"),
+          h(ListBox.Item, { id: "apple" }, () => "Apple"),
+          h(ListBox.Item, { id: "berry" }, () => [createTextVNode("Berry")]),
+          h(ListBox.Item, { id: "comment" }, () => [
+            createCommentVNode("note"),
+            createTextVNode("Zebra"),
+          ]),
+          h(ListBox.Item, { id: "fragment" }, () => h(Fragment, [createTextVNode("Yak")])),
+          h(ListBox.Item, { id: "multi" }, () => [createTextVNode("Man"), createTextVNode("go")]),
+          h(
+            ListBox.Item,
+            { id: "pear", "aria-label": "Pear" },
+            () => [createCommentVNode("note"), createTextVNode("hidden")],
+          ),
+          h(ListBox.Item, { id: "quince", "aria-label": "Quince" }, () =>
+            h(Fragment, [createTextVNode("hidden")]),
+          ),
+          h(ListBox.Item, { id: "umbrella", "aria-label": "Umbrella" }, () => [
+            createTextVNode("hid"),
+            createTextVNode("den"),
+          ]),
+        ]);
+    },
+  });
 }
 
 function searchTextList() {

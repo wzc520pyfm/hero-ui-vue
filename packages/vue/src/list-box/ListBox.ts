@@ -1,8 +1,10 @@
 import {
+  cloneVNode,
   computed,
   defineComponent,
   h,
   inject,
+  isVNode,
   nextTick,
   onBeforeUnmount,
   onMounted,
@@ -73,6 +75,34 @@ const CHECKMARK = {
   "stroke-width": 2,
   viewBox: "0 0 17 18",
 };
+
+function isItemKey(value: unknown): value is Key {
+  return typeof value === "string" || typeof value === "number";
+}
+
+/** `rendered.props.id ?? item.key ?? item.id` from `useCachedChildren`. */
+function dataItemKey(item: unknown): Key | null {
+  if (!item || typeof item !== "object") return null;
+  const record = item as { key?: unknown; id?: unknown };
+  if (isItemKey(record.key)) return record.key;
+  if (isItemKey(record.id)) return record.id;
+  return null;
+}
+
+/**
+ * Stamp a collection row the way `useCachedChildren({ addIdAndValue: true })` does.
+ * An explicit rendered id is kept. Otherwise the data key wins over the data id.
+ * When both are missing, the id stays unset and the item draws `react-aria-N`.
+ */
+function stampCollectionChildren(source: unknown, item: unknown): unknown {
+  if (Array.isArray(source)) return source.map((child) => stampCollectionChildren(child, item));
+  if (!isVNode(source)) return source;
+  const props = (source.props ?? {}) as Record<string, unknown>;
+  if (isItemKey(props.id)) return source;
+  const id = dataItemKey(item);
+  if (id == null) return source;
+  return cloneVNode(source, { id });
+}
 
 function listSpacer(height: number) {
   if (height <= 0) return null;
@@ -233,6 +263,9 @@ export const ListBoxRoot = defineComponent({
       return virtualCatalog.some((item) => item.key === key && item.disabled);
     }
 
+    // Document.nodeId starts at 0. `++nodeId` runs only when the item id is missing.
+    let generatedItemId = 0;
+
     const ctx = {
       selectionMode,
       selectedKeys,
@@ -240,6 +273,10 @@ export const ListBoxRoot = defineComponent({
       focusedKey,
       isFocusVisible,
       variant: computed(() => props.variant),
+      allocateItemId: () => {
+        generatedItemId += 1;
+        return `react-aria-${generatedItemId}`;
+      },
       isSelected: (key: Key) => {
         // A selection of `"all"` is every selectable key (`isSelected` → `canSelectItem`).
         if (selectedKeys.value === "all" && rowBlocksSelection(key)) return false;
@@ -776,7 +813,9 @@ export const ListBoxRoot = defineComponent({
         );
       } else if (props.items !== undefined) {
         virtualCatalog = [];
-        children = props.items.map((item, index) => slots.default?.({ item, index }));
+        children = props.items.map((item, index) =>
+          stampCollectionChildren(slots.default?.({ item, index }), item),
+        );
       } else {
         virtualCatalog = [];
         children = slots.default?.();
@@ -845,8 +884,10 @@ export const ListBoxItem = defineComponent({
     const attrs = useAttrs();
     const list = inject(listBoxContextKey, null);
     const virtualizer = inject(tableVirtualizerContextKey, null);
-    const autoId = `list-box-item-${Math.random().toString(36).slice(2, 9)}`;
-    const key = computed(() => props.id ?? autoId);
+    // Assigned once, when this item instance is created. A later parent
+    // re-render keeps it. An explicit id does not consume the counter.
+    const generatedId = isItemKey(props.id) ? null : (list?.allocateItemId() ?? "react-aria-1");
+    const key = computed(() => (isItemKey(props.id) ? props.id : generatedId!));
     const el = ref<HTMLElement | null>(null);
     const extractedText = ref(props.textValue || "");
     const textValue = computed(() => extractedText.value);
@@ -1050,7 +1091,9 @@ export const ListBoxCollection = defineComponent({
       const windowed = windowRows(props.items ?? [], virtualizer);
       return [
         listSpacer(windowed.top),
-        ...windowed.rows.map(({ item, index }) => slots.default?.({ item, index })),
+        ...windowed.rows.map(({ item, index }) =>
+          stampCollectionChildren(slots.default?.({ item, index }), item),
+        ),
         listSpacer(windowed.bottom),
       ];
     };

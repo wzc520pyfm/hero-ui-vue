@@ -518,6 +518,83 @@ describe("ListLayout virtualization", () => {
     wrapper.unmount();
   });
 
+  it("steps a virtual list from a focused row that is no longer enabled", async () => {
+    const blocked = ref<string[]>([]);
+    const rows = [
+      { id: "apple", name: "Apple" },
+      { id: "berry", name: "Berry" },
+      { id: "banana", name: "Banana" },
+      { id: "pear", name: "Pear" },
+      { id: "plum", name: "Plum" },
+      { id: "quince", name: "Quince" },
+      ...Array.from({ length: 30 }, (_, index) => ({ id: `n${index}`, name: `Name ${index}` })),
+    ];
+    const mountList = () =>
+      mount(
+        defineComponent({
+          setup() {
+            return () =>
+              h(
+                Virtualizer,
+                { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+                () =>
+                  h(
+                    ListBox,
+                    {
+                      "aria-label": "Rows",
+                      disabledKeys: blocked.value,
+                      style: { height: "200px", overflow: "auto" },
+                    },
+                    () =>
+                      h(ListBox.Collection, { items: rows }, {
+                        default: ({ item }: { item: (typeof rows)[number] }) =>
+                          h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                      }),
+                  ),
+              );
+          },
+        }),
+        { attachTo: document.body },
+      );
+
+    const down = mountList();
+    await nextTick();
+    const downList = down.get("[data-slot='list-box']").element as HTMLElement;
+    downList.focus();
+    await nextTick();
+    for (let step = 0; step < 3; step += 1) {
+      downList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      await nextTick();
+    }
+    expect(focusedRow(down)?.attributes("id")).toBe("pear");
+    blocked.value = ["banana", "pear", "plum"];
+    await nextTick();
+    downList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    expect(focusedRow(down)?.attributes("id")).toBe("quince");
+    down.unmount();
+
+    blocked.value = [];
+    const up = mountList();
+    await nextTick();
+    const upList = up.get("[data-slot='list-box']").element as HTMLElement;
+    upList.focus();
+    await nextTick();
+    for (let step = 0; step < 3; step += 1) {
+      upList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+      await nextTick();
+    }
+    expect(focusedRow(up)?.attributes("id")).toBe("pear");
+    blocked.value = ["banana", "pear", "plum"];
+    await nextTick();
+    upList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+    await nextTick();
+    await nextTick();
+    expect(focusedRow(up)?.attributes("id")).toBe("berry");
+    up.unmount();
+  });
+
   it("does not select an unmounted isDisabled row from the list keyboard", async () => {
     const actions: string[] = [];
     const rows = [

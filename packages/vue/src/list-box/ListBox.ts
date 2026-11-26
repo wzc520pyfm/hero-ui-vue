@@ -356,6 +356,48 @@ export const ListBoxRoot = defineComponent({
       });
     }
 
+    /**
+     * Arrow movement when `focusedKey` is set and that key is not in the
+     * enabled list.
+     *
+     * `ListKeyboardDelegate.getNextKey` / `getPreviousKey` (`react-aria`
+     * 3.53.1) start at `collection.getKeyAfter` / `getKeyBefore` and skip
+     * disabled nodes. Disabled rows stay in the collection, so ArrowDown lands
+     * on the next enabled row and ArrowUp on the previous one. A key that is
+     * not in the collection makes `getKeyAfter` / `getKeyBefore` return null,
+     * and `useSelectableCollection` does not move (`shouldFocusWrap` is false).
+     * Filtered rows are omitted from that collection.
+     */
+    function focusFromMissingEnabledKey(delta: number) {
+      const order = collectionOrder() as readonly {
+        key: Key;
+        textValue?: string;
+        disabled?: boolean;
+      }[];
+      const at = order.findIndex((item) => item.key === focusedKey.value);
+      if (at < 0) return;
+      const origin = order[at];
+      if (!origin || !isKeyboardVisible(origin)) return;
+      const step = delta < 0 ? -1 : 1;
+      for (let index = at + step; index >= 0 && index < order.length; index += step) {
+        const candidate = order[index];
+        if (!candidate || !isKeyboardVisible(candidate) || isKeyboardDisabled(candidate)) continue;
+        focusSearchedKey(candidate.key);
+        return;
+      }
+    }
+
+    function isKeyboardVisible(item: { key: Key; textValue?: string }): boolean {
+      if (!filter) return true;
+      return filter.isVisible(item.textValue || mountedText(item.key), item.key);
+    }
+
+    function isKeyboardDisabled(item: { key: Key; disabled?: boolean }): boolean {
+      // Catalog `disabled` is the item prop. `disabledKeys` are separate.
+      // A mounted record's `disabled` flag already includes both.
+      return Boolean(item.disabled) || ctx.isItemDisabled(item.key);
+    }
+
     function moveFocus(delta: number, toEnd = false) {
       const enabled = enabledItems();
       if (enabled.length === 0) return;
@@ -372,7 +414,10 @@ export const ListBoxRoot = defineComponent({
       }
       const current = enabled.findIndex((item) => item.key === focusedKey.value);
       if (current < 0) {
-        ctx.focusItem(enabled[0].key);
+        // The key is still focused, but it is not an enabled row. Do not
+        // restart at the first enabled item. `getKeyBelow` / `getKeyAbove`
+        // walk from that key, and a key missing from the collection stays put.
+        focusFromMissingEnabledKey(delta);
         return;
       }
       const nextIndex = current + delta;
@@ -684,10 +729,9 @@ export const ListBoxRoot = defineComponent({
           focusInitialArrow(delta);
           return;
         }
-        if (!nudgeVirtual(delta)) {
-          moveFocus(delta);
-          revealFocusedRow();
-        }
+        // The key is outside the enabled catalog. A scroll nudge treats index
+        // -1 as the top edge and then lands on the first mounted row.
+        focusFromMissingEnabledKey(delta);
         return;
       }
       const next = catalog[current + delta];

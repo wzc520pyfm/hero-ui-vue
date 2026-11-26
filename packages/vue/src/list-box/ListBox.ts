@@ -12,6 +12,7 @@ import {
   provide,
   ref,
   useAttrs,
+  useId,
   watch,
   type PropType,
 } from "vue";
@@ -61,6 +62,7 @@ import {
   type ListBoxItemVariant,
   type ListBoxVariant,
 } from "./context";
+import { listBoxItemDomId } from "./item-id";
 
 export type { ListBoxVariants, ListBoxVariant, ListBoxItemVariant, Key, Selection, SelectionMode };
 
@@ -151,6 +153,11 @@ function flattenKeys(value: Selection | Iterable<Key> | undefined): Selection | 
   return normalizeSelection(value);
 }
 
+/** `useId(props.id)` keeps a non-empty string id and generates one otherwise. */
+function explicitListId(value: unknown): string | undefined {
+  return typeof value === "string" && value.length > 0 ? value : undefined;
+}
+
 /** Vue camelizes `aria-label` to `ariaLabel`. Read both so template attrs survive. */
 function ariaValue(
   props: object,
@@ -201,6 +208,15 @@ export const ListBoxRoot = defineComponent({
     const attrs = useAttrs();
     const host = inject(listBoxHostContextKey, null);
     const filter = inject(listFilterContextKey, null);
+    /**
+     * React Aria `useListBox` stores `useId(props.id)` on `listData`.
+     * A picker host already owns that id (`aria-controls`). A standalone
+     * list uses an explicit `id`, then Vue `useId()`.
+     */
+    const generatedListId = useId();
+    const listId = computed(
+      () => host?.listId || explicitListId(attrs.id) || generatedListId,
+    );
     const virtualizer = inject(tableVirtualizerContextKey, null);
     const itemMetaCaches = createItemMetaCache();
     const items: ListBoxItemRecord[] = [];
@@ -285,6 +301,7 @@ export const ListBoxRoot = defineComponent({
       focusedKey,
       isFocusVisible,
       variant: computed(() => props.variant),
+      listId,
       allocateItemId: () => {
         generatedItemId += 1;
         return `react-aria-${generatedItemId}`;
@@ -1016,7 +1033,7 @@ export const ListBoxRoot = defineComponent({
           tabindex: focusedKey.value == null ? 0 : -1,
           "aria-label": ariaValue(props, attrs, "aria-label", "ariaLabel"),
           "aria-labelledby": ariaValue(props, attrs, "aria-labelledby", "ariaLabelledby"),
-          id: host?.listId,
+          id: listId.value,
           "aria-multiselectable": selectionMode.value === "multiple" ? "true" : undefined,
           ref: bindTypeaheadCapture,
           onKeydown,
@@ -1166,7 +1183,11 @@ export const ListBoxItem = defineComponent({
           },
           role: "option",
           tabindex: isFilteredOut ? -1 : isFocused.value ? 0 : -1,
-          id: String(key.value),
+          // Virtual and static rows both render here. The DOM id is
+          // `getItemId`: `${listId}-option-${normalizeKey(key)}`.
+          id: list
+            ? listBoxItemDomId(list.listId.value, key.value)
+            : String(key.value),
           hidden: isFilteredOut || undefined,
           "aria-hidden": isFilteredOut ? "true" : undefined,
           style: itemVirtualStyle(attrs.style, virtualizer, isFilteredOut, layoutOwned),

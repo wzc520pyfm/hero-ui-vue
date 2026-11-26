@@ -1,23 +1,44 @@
 import { mount, flushPromises } from "@vue/test-utils";
 import {
   Fragment,
+  computed,
   createCommentVNode,
   createTextVNode,
   defineComponent,
   h,
   markRaw,
   nextTick,
+  provide,
   ref,
 } from "vue";
 import { describe, expect, it, vi } from "vitest";
 import { EmptyState } from "../empty-state";
 import { Header } from "../header";
 import { I18nProvider } from "../i18n";
-import { listFilterContextKey } from "../selection/host";
+import type { Key } from "../selection/keys";
+import { listBoxHostContextKey, listFilterContextKey } from "../selection/host";
 import { ListBox } from "./index";
+import { listBoxItemDomId } from "./item-id";
 
 function optionIds(root: Element) {
   return [...root.querySelectorAll("[data-slot='list-box-item']")].map((el) => el.id);
+}
+
+function listDomId(wrapper: { get: (selector: string) => { attributes: (name: string) => string | undefined } }) {
+  const id = wrapper.get("[data-slot='list-box']").attributes("id");
+  if (!id) throw new Error("ListBox is missing an id");
+  return id;
+}
+
+function optionQuery(
+  wrapper: { get: (selector: string) => { attributes: (name: string) => string | undefined } },
+  key: string,
+) {
+  return `#${CSS.escape(listBoxItemDomId(listDomId(wrapper), key))}`;
+}
+
+function optionDomIds(root: Element, keys: readonly string[]) {
+  return keys.map((key) => listBoxItemDomId(root.id, key));
 }
 
 function pointerClick(el: Element) {
@@ -394,32 +415,32 @@ describe("ListBox", () => {
       }),
       { attachTo: document.body },
     );
-    expect(wrapper.get("#peach").attributes("aria-disabled")).toBe("true");
-    expect(wrapper.get("#papaya").attributes("aria-disabled")).toBe("true");
+    expect(wrapper.get(optionQuery(wrapper, "peach")).attributes("aria-disabled")).toBe("true");
+    expect(wrapper.get(optionQuery(wrapper, "papaya")).attributes("aria-disabled")).toBe("true");
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
     list.focus();
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
 
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("plum");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "plum"));
 
     press(list, "ArrowUp");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
 
     press(list, "End");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("plum");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "plum"));
 
     press(list, "Home");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
 
     for (const key of ["p", "e", "a"]) press(list, key);
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
     wrapper.unmount();
   });
 
@@ -471,7 +492,7 @@ describe("ListBox", () => {
     expect(focusedId(down)).toBeUndefined();
     press(downList, "ArrowDown");
     await nextTick();
-    expect(focusedId(down)).toBe("pear");
+    expect(focusedId(down)).toBe(listBoxItemDomId(listDomId(down), "pear"));
     down.unmount();
 
     const up = mount(endsDisabled(), { attachTo: document.body });
@@ -479,7 +500,7 @@ describe("ListBox", () => {
     expect(focusedId(up)).toBeUndefined();
     press(upList, "ArrowUp");
     await nextTick();
-    expect(focusedId(up)).toBe("plum");
+    expect(focusedId(up)).toBe(listBoxItemDomId(listDomId(up), "plum"));
     up.unmount();
   });
 
@@ -501,19 +522,19 @@ describe("ListBox", () => {
     const propsList = disabledProps.get("[data-slot='list-box']").element as HTMLElement;
     propsList.focus();
     await nextTick();
-    expect(focusedId(disabledProps)).toBe("pear");
+    expect(focusedId(disabledProps)).toBe(listBoxItemDomId(listDomId(disabledProps), "pear"));
     press(propsList, "ArrowUp");
     await nextTick();
-    expect(focusedId(disabledProps)).toBe("pear");
+    expect(focusedId(disabledProps)).toBe(listBoxItemDomId(listDomId(disabledProps), "pear"));
     press(propsList, "End");
     await nextTick();
-    expect(focusedId(disabledProps)).toBe("plum");
+    expect(focusedId(disabledProps)).toBe(listBoxItemDomId(listDomId(disabledProps), "plum"));
     press(propsList, "ArrowDown");
     await nextTick();
-    expect(focusedId(disabledProps)).toBe("plum");
+    expect(focusedId(disabledProps)).toBe(listBoxItemDomId(listDomId(disabledProps), "plum"));
     press(propsList, "ArrowUp");
     await nextTick();
-    expect(focusedId(disabledProps)).toBe("pear");
+    expect(focusedId(disabledProps)).toBe(listBoxItemDomId(listDomId(disabledProps), "pear"));
     disabledProps.unmount();
 
     const disabledKeys = mount(fruitList({ disabledKeys: ["apple", "latte"] }), {
@@ -563,14 +584,14 @@ describe("ListBox", () => {
     press(downList, "ArrowDown");
     press(downList, "ArrowDown");
     await nextTick();
-    expect(focusedId(down)).toBe("pear");
+    expect(focusedId(down)).toBe(listBoxItemDomId(listDomId(down), "pear"));
     blocked.value = ["banana", "pear", "plum"];
     await nextTick();
-    expect(down.get("#pear").attributes("aria-disabled")).toBe("true");
-    expect(focusedId(down)).toBe("pear");
+    expect(down.get(optionQuery(down, "pear")).attributes("aria-disabled")).toBe("true");
+    expect(focusedId(down)).toBe(listBoxItemDomId(listDomId(down), "pear"));
     press(downList, "ArrowDown");
     await nextTick();
-    expect(focusedId(down)).toBe("quince");
+    expect(focusedId(down)).toBe(listBoxItemDomId(listDomId(down), "quince"));
     down.unmount();
 
     blocked.value = [];
@@ -582,12 +603,12 @@ describe("ListBox", () => {
     press(upList, "ArrowDown");
     press(upList, "ArrowDown");
     await nextTick();
-    expect(focusedId(up)).toBe("pear");
+    expect(focusedId(up)).toBe(listBoxItemDomId(listDomId(up), "pear"));
     blocked.value = ["banana", "pear", "plum"];
     await nextTick();
     press(upList, "ArrowUp");
     await nextTick();
-    expect(focusedId(up)).toBe("berry");
+    expect(focusedId(up)).toBe(listBoxItemDomId(listDomId(up), "berry"));
     up.unmount();
 
     blocked.value = [];
@@ -595,22 +616,22 @@ describe("ListBox", () => {
     const endsList = ends.get("[data-slot='list-box']").element as HTMLElement;
     endsList.focus();
     await nextTick();
-    expect(focusedId(ends)).toBe("apple");
+    expect(focusedId(ends)).toBe(listBoxItemDomId(listDomId(ends), "apple"));
     blocked.value = ["apple"];
     await nextTick();
     press(endsList, "ArrowUp");
     await nextTick();
-    expect(focusedId(ends)).toBe("apple");
+    expect(focusedId(ends)).toBe(listBoxItemDomId(listDomId(ends), "apple"));
     blocked.value = [];
     await nextTick();
     press(endsList, "End");
     await nextTick();
-    expect(focusedId(ends)).toBe("quince");
+    expect(focusedId(ends)).toBe(listBoxItemDomId(listDomId(ends), "quince"));
     blocked.value = ["quince"];
     await nextTick();
     press(endsList, "ArrowDown");
     await nextTick();
-    expect(focusedId(ends)).toBe("quince");
+    expect(focusedId(ends)).toBe(listBoxItemDomId(listDomId(ends), "quince"));
     ends.unmount();
   });
 
@@ -634,13 +655,13 @@ describe("ListBox", () => {
     await nextTick();
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
     pearDisabled.value = true;
     await nextTick();
-    expect(wrapper.get("#pear").attributes("aria-disabled")).toBe("true");
+    expect(wrapper.get(optionQuery(wrapper, "pear")).attributes("aria-disabled")).toBe("true");
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("plum");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "plum"));
     wrapper.unmount();
   });
 
@@ -666,18 +687,18 @@ describe("ListBox", () => {
     await nextTick();
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
     showPear.value = false;
     await nextTick();
     // useFocusedKeyReset walks the previous collection forward.
-    expect(focusedId(wrapper)).toBe("plum");
-    expect(document.activeElement).toBe(wrapper.get("#plum").element);
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "plum"));
+    expect(document.activeElement).toBe(wrapper.get(optionQuery(wrapper, "plum")).element);
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("plum");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "plum"));
     press(list, "ArrowUp");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("apple");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "apple"));
     wrapper.unmount();
   });
 
@@ -703,10 +724,10 @@ describe("ListBox", () => {
     await nextTick();
     press(list, "End");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("quince");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "quince"));
     showQuince.value = false;
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
     wrapper.unmount();
   });
 
@@ -733,10 +754,10 @@ describe("ListBox", () => {
     await nextTick();
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
     showPear.value = false;
     await nextTick();
-    expect(focusedId(wrapper)).toBe("quince");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "quince"));
     wrapper.unmount();
 
     const showLast = ref(true);
@@ -757,7 +778,7 @@ describe("ListBox", () => {
     const clearedList = cleared.get("[data-slot='list-box']").element as HTMLElement;
     clearedList.focus();
     await nextTick();
-    expect(focusedId(cleared)).toBe("pear");
+    expect(focusedId(cleared)).toBe(listBoxItemDomId(listDomId(cleared), "pear"));
     showLast.value = false;
     await nextTick();
     expect(focusedId(cleared)).toBeUndefined();
@@ -795,10 +816,10 @@ describe("ListBox", () => {
     await nextTick();
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
     showPear.value = false;
     await nextTick();
-    expect(focusedId(wrapper)).toBe("plum");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "plum"));
     wrapper.unmount();
   });
 
@@ -826,11 +847,11 @@ describe("ListBox", () => {
     await nextTick();
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
     outside.focus();
     showPear.value = false;
     await nextTick();
-    expect(focusedId(wrapper)).toBe("plum");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "plum"));
     expect(document.activeElement).toBe(outside);
     outside.remove();
     wrapper.unmount();
@@ -855,7 +876,7 @@ describe("ListBox", () => {
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
     list.focus();
     await nextTick();
-    expect(document.activeElement).toBe(wrapper.get("#pear").element);
+    expect(document.activeElement).toBe(wrapper.get(optionQuery(wrapper, "pear")).element);
     showPear.value = false;
     await nextTick();
     expect(focusedId(wrapper)).toBeUndefined();
@@ -886,7 +907,7 @@ describe("ListBox", () => {
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
     list.focus();
     await nextTick();
-    expect(document.activeElement).toBe(wrapper.get("#pear").element);
+    expect(document.activeElement).toBe(wrapper.get(optionQuery(wrapper, "pear")).element);
     showPear.value = false;
     await nextTick();
     expect(wrapper.find("[data-slot='list-box-item']").exists()).toBe(false);
@@ -918,17 +939,17 @@ describe("ListBox", () => {
     await nextTick();
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
     generation.value = "after";
     await nextTick();
-    expect(wrapper.find("#pear").exists()).toBe(false);
-    expect(wrapper.find("#plum").exists()).toBe(true);
+    expect(wrapper.find(optionQuery(wrapper, "pear")).exists()).toBe(false);
+    expect(wrapper.find(optionQuery(wrapper, "plum")).exists()).toBe(true);
     expect(focusedId(wrapper)).toBeUndefined();
     expect(document.activeElement).toBe(list);
     pressActive("ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("plum");
-    expect(document.activeElement).toBe(wrapper.get("#plum").element);
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "plum"));
+    expect(document.activeElement).toBe(wrapper.get(optionQuery(wrapper, "plum")).element);
     wrapper.unmount();
   });
 
@@ -953,7 +974,7 @@ describe("ListBox", () => {
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
     list.focus();
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
     outside.focus();
     showPear.value = false;
     await nextTick();
@@ -994,15 +1015,15 @@ describe("ListBox", () => {
     await nextTick();
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
-    expect(wrapper.get("#plum").attributes("hidden")).toBe("");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
+    expect(wrapper.get(optionQuery(wrapper, "plum")).attributes("hidden")).toBe("");
     // Plum is newly visible, but the previous filtered collection is apple, pear, quince.
     // Walking forward from pear lands on quince.
     allowed.value = new Set(["plum", "quince"]);
     await nextTick();
-    expect(wrapper.get("#pear").attributes("hidden")).toBe("");
-    expect(wrapper.get("#plum").attributes("hidden")).toBeUndefined();
-    expect(focusedId(wrapper)).toBe("quince");
+    expect(wrapper.get(optionQuery(wrapper, "pear")).attributes("hidden")).toBe("");
+    expect(wrapper.get(optionQuery(wrapper, "plum")).attributes("hidden")).toBeUndefined();
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "quince"));
     wrapper.unmount();
   });
 
@@ -1065,7 +1086,7 @@ describe("ListBox", () => {
     await nextTick();
     for (const key of ["n", "e", "w", " "]) press(list, key);
     await nextTick();
-    const york = wrapper.get("#york");
+    const york = wrapper.get(optionQuery(wrapper, "york"));
     expect(york.attributes("data-focused")).toBe("true");
     expect(york.attributes("aria-selected")).toBe("false");
     wrapper.unmount();
@@ -1086,7 +1107,7 @@ describe("ListBox", () => {
     await nextTick();
     press(other, " ");
     await nextTick();
-    expect(selecting.get("#york").attributes("aria-selected")).toBe("true");
+    expect(selecting.get(optionQuery(selecting, "york")).attributes("aria-selected")).toBe("true");
     selecting.unmount();
   });
 
@@ -1098,12 +1119,12 @@ describe("ListBox", () => {
       const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
       list.focus();
       await nextTick();
-      expect(document.activeElement).toBe(wrapper.get("#newyork").element);
+      expect(document.activeElement).toBe(wrapper.get(optionQuery(wrapper, "newyork")).element);
       for (const key of ["n", "e", "w"]) press(list, key);
       await nextTick();
-      expect(focusedId(wrapper)).toBe("newyork");
+      expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "newyork"));
 
-      const option = wrapper.get("#newyork").element as HTMLElement;
+      const option = wrapper.get(optionQuery(wrapper, "newyork")).element as HTMLElement;
       const optionKeys: string[] = [];
       option.addEventListener("keydown", (event) => {
         optionKeys.push((event as KeyboardEvent).key);
@@ -1115,11 +1136,11 @@ describe("ListBox", () => {
       expect(space.defaultPrevented).toBe(true);
       expect(optionKeys).not.toContain(" ");
       expect(seen).not.toContain(" ");
-      expect(wrapper.get("#newyork").attributes("aria-selected")).toBe("false");
-      expect(focusedId(wrapper)).toBe("newyork");
+      expect(wrapper.get(optionQuery(wrapper, "newyork")).attributes("aria-selected")).toBe("false");
+      expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "newyork"));
       press(list, "y");
       await nextTick();
-      expect(focusedId(wrapper)).toBe("newyork");
+      expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "newyork"));
       wrapper.unmount();
 
       const later = mount(placeList(), { attachTo: document.body });
@@ -1128,12 +1149,12 @@ describe("ListBox", () => {
       await nextTick();
       for (const key of ["n", "e", "w", " "]) press(laterList, key);
       await nextTick();
-      expect(focusedId(later)).toBe("newyork");
-      expect(later.get("#newyork").attributes("aria-selected")).toBe("false");
+      expect(focusedId(later)).toBe(listBoxItemDomId(listDomId(later), "newyork"));
+      expect(later.get(optionQuery(later, "newyork")).attributes("aria-selected")).toBe("false");
       vi.advanceTimersByTime(1000);
       press(laterList, "y");
       await nextTick();
-      expect(focusedId(later)).toBe("york");
+      expect(focusedId(later)).toBe(listBoxItemDomId(listDomId(later), "york"));
       later.unmount();
     } finally {
       vi.useRealTimers();
@@ -1171,18 +1192,18 @@ describe("ListBox", () => {
     await nextTick();
     expect(hit.defaultPrevented).toBe(true);
     expect(seen).toEqual([]);
-    expect(focusedId(wrapper)).toBe("york");
-    expect(wrapper.get("#york").attributes("aria-selected")).toBe("false");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "york"));
+    expect(wrapper.get(optionQuery(wrapper, "york")).attributes("aria-selected")).toBe("false");
     const space = pressActive(" ");
     await nextTick();
     expect(space.defaultPrevented).toBe(true);
-    expect(wrapper.get("#york").attributes("aria-selected")).toBe("false");
-    expect(focusedId(wrapper)).toBe("york");
+    expect(wrapper.get(optionQuery(wrapper, "york")).attributes("aria-selected")).toBe("false");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "york"));
     const miss = pressActive("z");
     await nextTick();
     expect(miss.defaultPrevented).toBe(false);
     expect(seen).toEqual(["z"]);
-    expect(focusedId(wrapper)).toBe("york");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "york"));
     wrapper.unmount();
   });
 
@@ -1206,7 +1227,7 @@ describe("ListBox", () => {
     await nextTick();
     press(swedishList, "a");
     await nextTick();
-    expect(focusedId(swedish)).toBe("apple");
+    expect(focusedId(swedish)).toBe(listBoxItemDomId(listDomId(swedish), "apple"));
     swedish.unmount();
 
     const english = mount(
@@ -1228,7 +1249,7 @@ describe("ListBox", () => {
     await nextTick();
     press(englishList, "a");
     await nextTick();
-    expect(focusedId(english)).toBe("ae");
+    expect(focusedId(english)).toBe(listBoxItemDomId(listDomId(english), "ae"));
     english.unmount();
   });
 
@@ -1279,7 +1300,7 @@ describe("ListBox", () => {
       });
       for (const key of ["c", "a", "f", "e"]) press(list, key);
       await nextTick();
-      expect(focusedId(first)).toBe("cafe");
+      expect(focusedId(first)).toBe(listBoxItemDomId(listDomId(first), "cafe"));
       expect(forLocale(firstLocale)).toHaveLength(1);
 
       const second = mount(words(() => firstLocale), { attachTo: document.body });
@@ -1288,7 +1309,7 @@ describe("ListBox", () => {
       await nextTick();
       press(secondList, "a");
       await nextTick();
-      expect(focusedId(second)).toBe("apple");
+      expect(focusedId(second)).toBe(listBoxItemDomId(listDomId(second), "apple"));
       expect(forLocale(firstLocale)).toHaveLength(1);
       first.unmount();
       second.unmount();
@@ -1303,7 +1324,7 @@ describe("ListBox", () => {
       await nextTick();
       for (const key of ["c", "a"]) press(switchedList, key);
       await nextTick();
-      expect(focusedId(switched)).toBe("cafe");
+      expect(focusedId(switched)).toBe(listBoxItemDomId(listDomId(switched), "cafe"));
       expect(forLocale(nextLocale)).toHaveLength(1);
       expect(forLocale(nextLocale)[0]?.options).toEqual({
         usage: "search",
@@ -1323,10 +1344,10 @@ describe("ListBox", () => {
     await nextTick();
     press(list, "z");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("apple");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "apple"));
     press(list, "y");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("labeled");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "labeled"));
     wrapper.unmount();
 
     const plain = mount(searchTextList(), { attachTo: document.body });
@@ -1335,7 +1356,7 @@ describe("ListBox", () => {
     await nextTick();
     press(plainList, "p");
     await nextTick();
-    expect(focusedId(plain)).toBe("blank");
+    expect(focusedId(plain)).toBe(listBoxItemDomId(listDomId(plain), "blank"));
     plain.unmount();
 
     const named = mount(searchTextList(), { attachTo: document.body });
@@ -1344,10 +1365,10 @@ describe("ListBox", () => {
     await nextTick();
     press(namedList, "m");
     await nextTick();
-    expect(focusedId(named)).toBe("named");
+    expect(focusedId(named)).toBe(listBoxItemDomId(listDomId(named), "named"));
     press(namedList, "z");
     await nextTick();
-    expect(focusedId(named)).toBe("named");
+    expect(focusedId(named)).toBe(listBoxItemDomId(listDomId(named), "named"));
     named.unmount();
 
     const vnode = mount(searchTextList(), { attachTo: document.body });
@@ -1356,7 +1377,7 @@ describe("ListBox", () => {
     await nextTick();
     for (const key of ["a", "p", "r"]) press(vnodeList, key);
     await nextTick();
-    expect(focusedId(vnode)).toBe("vnode");
+    expect(focusedId(vnode)).toBe(listBoxItemDomId(listDomId(vnode), "vnode"));
     vnode.unmount();
   });
 
@@ -1369,18 +1390,24 @@ describe("ListBox", () => {
       press(list, key);
       await nextTick();
       const id = focusedId(wrapper);
+      const listId = list.id;
       wrapper.unmount();
-      return id;
+      return { id, listId };
     }
 
-    expect(await search("a")).toBe("apple");
-    expect(await search("b")).toBe("berry");
-    expect(await search("z")).toBe("comment");
-    expect(await search("y")).toBe("other");
-    expect(await search("m")).toBe("other");
-    expect(await search("h")).toBe("pear");
-    expect(await search("q")).toBe("quince");
-    expect(await search("u")).toBe("umbrella");
+    for (const [key, itemKey] of [
+      ["a", "apple"],
+      ["b", "berry"],
+      ["z", "comment"],
+      ["y", "other"],
+      ["m", "other"],
+      ["h", "pear"],
+      ["q", "quince"],
+      ["u", "umbrella"],
+    ] as const) {
+      const found = await search(key);
+      expect(found.id).toBe(listBoxItemDomId(found.listId, itemKey));
+    }
   });
 
   it("tabs to the first enabled row and shift-tabs to the last", async () => {
@@ -1389,9 +1416,9 @@ describe("ListBox", () => {
     (forward.get("#before").element as HTMLElement).focus();
     forwardList.focus();
     await nextTick();
-    expect(focusedId(forward)).toBe("pear");
-    expect(document.activeElement).toBe(forward.get("#pear").element);
-    expect(forward.get("#pear").attributes("aria-selected")).toBe("false");
+    expect(focusedId(forward)).toBe(listBoxItemDomId(listDomId(forward), "pear"));
+    expect(document.activeElement).toBe(forward.get(optionQuery(forward, "pear")).element);
+    expect(forward.get(optionQuery(forward, "pear")).attributes("aria-selected")).toBe("false");
     forward.unmount();
 
     const backward = mount(boundsList(), { attachTo: document.body });
@@ -1399,10 +1426,10 @@ describe("ListBox", () => {
     (backward.get("#after").element as HTMLElement).focus();
     backwardList.focus();
     await nextTick();
-    expect(focusedId(backward)).toBe("plum");
-    expect(document.activeElement).toBe(backward.get("#plum").element);
-    expect(backward.get("#quince").attributes("aria-disabled")).toBe("true");
-    expect(backward.get("#papaya").attributes("aria-disabled")).toBe("true");
+    expect(focusedId(backward)).toBe(listBoxItemDomId(listDomId(backward), "plum"));
+    expect(document.activeElement).toBe(backward.get(optionQuery(backward, "plum")).element);
+    expect(backward.get(optionQuery(backward, "quince")).attributes("aria-disabled")).toBe("true");
+    expect(backward.get(optionQuery(backward, "papaya")).attributes("aria-disabled")).toBe("true");
     backward.unmount();
   });
 
@@ -1412,10 +1439,10 @@ describe("ListBox", () => {
     (single.get("#before").element as HTMLElement).focus();
     singleList.focus();
     await nextTick();
-    expect(focusedId(single)).toBe("plum");
-    expect(document.activeElement).toBe(single.get("#plum").element);
-    expect(single.get("#pear").attributes("aria-selected")).toBe("false");
-    expect(single.get("#plum").attributes("aria-selected")).toBe("true");
+    expect(focusedId(single)).toBe(listBoxItemDomId(listDomId(single), "plum"));
+    expect(document.activeElement).toBe(single.get(optionQuery(single, "plum")).element);
+    expect(single.get(optionQuery(single, "pear")).attributes("aria-selected")).toBe("false");
+    expect(single.get(optionQuery(single, "plum")).attributes("aria-selected")).toBe("true");
     single.unmount();
 
     const multi = mount(boundsList({ defaultSelectedKeys: ["plum", "pear"] }), {
@@ -1425,8 +1452,8 @@ describe("ListBox", () => {
     (multi.get("#after").element as HTMLElement).focus();
     multiList.focus();
     await nextTick();
-    expect(focusedId(multi)).toBe("plum");
-    expect(document.activeElement).toBe(multi.get("#plum").element);
+    expect(focusedId(multi)).toBe(listBoxItemDomId(listDomId(multi), "plum"));
+    expect(document.activeElement).toBe(multi.get(optionQuery(multi, "plum")).element);
     multi.unmount();
 
     const all = mount(
@@ -1452,20 +1479,20 @@ describe("ListBox", () => {
     (all.get("#before").element as HTMLElement).focus();
     allList.focus();
     await nextTick();
-    expect(focusedId(all)).toBe("b");
+    expect(focusedId(all)).toBe(listBoxItemDomId(listDomId(all), "b"));
     all.unmount();
   });
 
   it("selects the pressed row when the list takes focus during the press", async () => {
     const wrapper = mount(boundsList({ selectionMode: "multiple" }), { attachTo: document.body });
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
-    const plum = wrapper.get("#plum").element as HTMLElement;
+    const plum = wrapper.get(optionQuery(wrapper, "plum")).element as HTMLElement;
     plum.dispatchEvent(pointerDown());
     list.focus();
     plum.dispatchEvent(pointerUp());
     await nextTick();
     expect(plum.getAttribute("aria-selected")).toBe("true");
-    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "pear")).attributes("aria-selected")).toBe("false");
     expect(document.activeElement).toBe(plum);
     wrapper.unmount();
   });
@@ -1476,7 +1503,7 @@ describe("ListBox", () => {
     (wrapper.get("#before").element as HTMLElement).focus();
     list.focus();
     await nextTick();
-    const pear = wrapper.get("#pear").element as HTMLElement;
+    const pear = wrapper.get(optionQuery(wrapper, "pear")).element as HTMLElement;
     expect(document.activeElement).toBe(pear);
     pear.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
     pear.dispatchEvent(new KeyboardEvent("keyup", { key: " ", bubbles: true }));
@@ -1484,8 +1511,8 @@ describe("ListBox", () => {
     expect(pear.getAttribute("aria-selected")).toBe("true");
     pear.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
     await nextTick();
-    expect(focusedId(wrapper)).toBe("plum");
-    expect(document.activeElement).toBe(wrapper.get("#plum").element);
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "plum"));
+    expect(document.activeElement).toBe(wrapper.get(optionQuery(wrapper, "plum")).element);
     wrapper.unmount();
   });
 
@@ -1519,10 +1546,10 @@ describe("ListBox", () => {
       { attachTo: document.body },
     );
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
-    const apple = wrapper.get("#apple");
+    const apple = wrapper.get(optionQuery(wrapper, "apple"));
     list.focus();
     await nextTick();
-    expect(focusedId(wrapper)).toBe("apple");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "apple"));
     expect(apple.attributes("aria-selected")).toBe("true");
 
     press(list, " ");
@@ -1544,12 +1571,12 @@ describe("ListBox", () => {
 
     press(list, "ArrowDown");
     await nextTick();
-    expect(focusedId(wrapper)).toBe("pear");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "pear"));
     press(list, " ");
     await nextTick();
     expect(actions).toEqual(["pear"]);
     expect(selections).toEqual([["apple", "pear"]]);
-    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("true");
+    expect(wrapper.get(optionQuery(wrapper, "pear")).attributes("aria-selected")).toBe("true");
     wrapper.unmount();
   });
 
@@ -1577,17 +1604,17 @@ describe("ListBox", () => {
       { attachTo: document.body },
     );
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
-    const apple = wrapper.get("#apple").element as HTMLElement;
+    const apple = wrapper.get(optionQuery(wrapper, "apple")).element as HTMLElement;
     apple.dispatchEvent(new FocusEvent("focus", { bubbles: false }));
     await nextTick();
-    expect(focusedId(wrapper)).toBe("apple");
+    expect(focusedId(wrapper)).toBe(listBoxItemDomId(listDomId(wrapper), "apple"));
     press(list, " ");
     press(list, "Enter");
     pointerClick(apple);
     await nextTick();
     expect(actions).toEqual([]);
-    expect(wrapper.get("#apple").attributes("aria-selected")).toBe("false");
-    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "apple")).attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "pear")).attributes("aria-selected")).toBe("false");
     wrapper.unmount();
 
     const kept = mount(
@@ -1601,8 +1628,8 @@ describe("ListBox", () => {
         },
       }),
     );
-    expect(kept.get("#apple").attributes("aria-selected")).toBe("true");
-    expect(kept.get("#apple").attributes("data-selected")).toBe("true");
+    expect(kept.get(optionQuery(kept, "apple")).attributes("aria-selected")).toBe("true");
+    expect(kept.get(optionQuery(kept, "apple")).attributes("data-selected")).toBe("true");
     kept.unmount();
   });
 
@@ -1634,28 +1661,28 @@ describe("ListBox", () => {
       }),
       { attachTo: document.body },
     );
-    expect(wrapper.get("#apple").attributes("aria-selected")).toBe("false");
-    expect(wrapper.get("#apple").attributes("data-selected")).toBeUndefined();
-    expect(wrapper.get("#papaya").attributes("aria-selected")).toBe("false");
-    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("true");
-    expect(wrapper.get("#plum").attributes("data-selected")).toBe("true");
+    expect(wrapper.get(optionQuery(wrapper, "apple")).attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "apple")).attributes("data-selected")).toBeUndefined();
+    expect(wrapper.get(optionQuery(wrapper, "papaya")).attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "pear")).attributes("aria-selected")).toBe("true");
+    expect(wrapper.get(optionQuery(wrapper, "plum")).attributes("data-selected")).toBe("true");
 
-    pointerClick(wrapper.get("#plum").element);
+    pointerClick(wrapper.get(optionQuery(wrapper, "plum")).element);
     await nextTick();
     expect(keys.value).toEqual(new Set(["pear"]));
-    expect(wrapper.get("#apple").attributes("aria-selected")).toBe("false");
-    expect(wrapper.get("#papaya").attributes("aria-selected")).toBe("false");
-    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("true");
-    expect(wrapper.get("#plum").attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "apple")).attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "papaya")).attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "pear")).attributes("aria-selected")).toBe("true");
+    expect(wrapper.get(optionQuery(wrapper, "plum")).attributes("aria-selected")).toBe("false");
 
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
     list.dispatchEvent(new KeyboardEvent("keydown", { key: "a", ctrlKey: true, bubbles: true }));
     await nextTick();
     expect(keys.value).toBe("all");
-    expect(wrapper.get("#apple").attributes("aria-selected")).toBe("false");
-    expect(wrapper.get("#papaya").attributes("aria-selected")).toBe("false");
-    expect(wrapper.get("#pear").attributes("aria-selected")).toBe("true");
-    expect(wrapper.get("#plum").attributes("aria-selected")).toBe("true");
+    expect(wrapper.get(optionQuery(wrapper, "apple")).attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "papaya")).attributes("aria-selected")).toBe("false");
+    expect(wrapper.get(optionQuery(wrapper, "pear")).attributes("aria-selected")).toBe("true");
+    expect(wrapper.get(optionQuery(wrapper, "plum")).attributes("aria-selected")).toBe("true");
     wrapper.unmount();
   });
 
@@ -1684,16 +1711,16 @@ describe("ListBox", () => {
     const lists = wrapper.findAll("[data-slot='list-box']");
     const first = optionIds(lists[0].element);
     const second = optionIds(lists[1].element);
-    expect(first).toEqual(["react-aria-1", "kept", "react-aria-2"]);
-    expect(second).toEqual(["react-aria-1"]);
+    expect(first).toEqual(optionDomIds(lists[0].element, ["react-aria-1", "kept", "react-aria-2"]));
+    expect(second).toEqual(optionDomIds(lists[1].element, ["react-aria-1"]));
 
     pointerClick(lists[0].element.querySelectorAll("[data-slot='list-box-item']")[0]);
     await nextTick();
     tick.value += 1;
     await nextTick();
     const again = wrapper.findAll("[data-slot='list-box']");
-    expect(optionIds(again[0].element)).toEqual(["react-aria-1", "kept", "react-aria-2"]);
-    expect(optionIds(again[1].element)).toEqual(["react-aria-1"]);
+    expect(optionIds(again[0].element)).toEqual(optionDomIds(again[0].element, ["react-aria-1", "kept", "react-aria-2"]));
+    expect(optionIds(again[1].element)).toEqual(optionDomIds(again[1].element, ["react-aria-1"]));
     expect(again[0].element.querySelector("[data-slot='list-box-item']")?.getAttribute("aria-selected")).toBe(
       "true",
     );
@@ -1745,15 +1772,81 @@ describe("ListBox", () => {
       { attachTo: document.body },
     );
     const lists = wrapper.findAll("[data-slot='list-box']");
-    expect(optionIds(lists[0].element)).toEqual(["from-key", "only-id", "0", "0", "react-aria-1", "kept"]);
-    expect(optionIds(lists[1].element)).toEqual(["root-key", "root-only", "react-aria-1"]);
+    expect(optionIds(lists[0].element)).toEqual(optionDomIds(lists[0].element, ["from-key", "only-id", "0", "0", "react-aria-1", "kept"]));
+    expect(optionIds(lists[1].element)).toEqual(optionDomIds(lists[1].element, ["root-key", "root-only", "react-aria-1"]));
 
     tick.value += 1;
     await nextTick();
     const again = wrapper.findAll("[data-slot='list-box']");
-    expect(optionIds(again[0].element)).toEqual(["from-key", "only-id", "0", "0", "react-aria-1", "kept"]);
-    expect(optionIds(again[1].element)).toEqual(["root-key", "root-only", "react-aria-1"]);
+    expect(optionIds(again[0].element)).toEqual(optionDomIds(again[0].element, ["from-key", "only-id", "0", "0", "react-aria-1", "kept"]));
+    expect(optionIds(again[1].element)).toEqual(optionDomIds(again[1].element, ["root-key", "root-only", "react-aria-1"]));
     wrapper.unmount();
+  });
+
+  it("builds option ids from the list id and strips whitespace in the key", () => {
+    const hosted = mount(
+      defineComponent({
+        setup() {
+          provide(listBoxHostContextKey, {
+            selectionMode: computed(() => "single" as const),
+            selectedKeys: computed(() => new Set<Key>()),
+            disabledKeys: computed(() => new Set<Key>()),
+            setSelectedKeys: () => {},
+            onItemChosen: () => {},
+            rememberItem: () => {},
+            listId: "host-list",
+          });
+          return () =>
+            h(ListBox, { id: "ignored", "aria-label": "Hosted" }, () => [
+              h(ListBox.Item, { id: "new york" }, () => "New York"),
+              h(ListBox.Item, { id: 12 }, () => "Twelve"),
+            ]);
+        },
+      }),
+    );
+    expect(hosted.get("[data-slot='list-box']").attributes("id")).toBe("host-list");
+    expect(hosted.get(optionQuery(hosted, "new york")).attributes("id")).toBe("host-list-option-newyork");
+    expect(hosted.get(optionQuery(hosted, "12")).attributes("id")).toBe("host-list-option-12");
+    hosted.unmount();
+
+    const explicit = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { id: "fruits", "aria-label": "Fruit" }, () => [
+              h(ListBox.Item, { id: "pear" }, () => "Pear"),
+            ]);
+        },
+      }),
+    );
+    expect(explicit.get("[data-slot='list-box']").attributes("id")).toBe("fruits");
+    expect(explicit.get("[data-slot='list-box-item']").attributes("id")).toBe("fruits-option-pear");
+    explicit.unmount();
+
+    const generated = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h("div", [
+              h(ListBox, { "aria-label": "One" }, () => [
+                h(ListBox.Item, { id: "pear" }, () => "Pear"),
+              ]),
+              h(ListBox, { "aria-label": "Two" }, () => [
+                h(ListBox.Item, { id: "pear" }, () => "Pear"),
+              ]),
+            ]);
+        },
+      }),
+    );
+    const lists = generated.findAll("[data-slot='list-box']");
+    const firstId = lists[0].attributes("id");
+    const secondId = lists[1].attributes("id");
+    expect(firstId).toBeTruthy();
+    expect(secondId).toBeTruthy();
+    expect(firstId).not.toBe(secondId);
+    expect(lists[0].find("[role='option']").attributes("id")).toBe(`${firstId}-option-pear`);
+    expect(lists[1].find("[role='option']").attributes("id")).toBe(`${secondId}-option-pear`);
+    generated.unmount();
   });
 });
 

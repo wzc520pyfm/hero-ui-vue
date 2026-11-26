@@ -29,6 +29,12 @@ export type ListBoxContext = {
   focusedKey: Ref<Key | null>;
   isFocusVisible: Ref<boolean>;
   variant: ComputedRef<ListBoxVariant | undefined>;
+  /**
+   * List root id. Host pickers pass their list id. Otherwise this is
+   * `useId(props.id)`: an explicit id, or a generated one.
+   * Option DOM ids are `${listId}-option-${normalizeKey(key)}`.
+   */
+  listId: ComputedRef<string>;
   isSelected: (key: Key) => boolean;
   isItemDisabled: (key: Key) => boolean;
   select: (key: Key) => void;

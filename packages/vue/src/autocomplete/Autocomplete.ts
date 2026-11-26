@@ -37,7 +37,7 @@ import {
   listBoxHostContextKey,
   listFilterContextKey,
 } from "../selection/host";
-import { defaultContains } from "../selection/use-filter";
+import { useFilter } from "../selection/use-filter";
 import { surfaceContextKey, type SurfaceContext } from "../surface";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
@@ -631,7 +631,8 @@ export const AutocompleteFilter = defineComponent({
         emit("inputChange", value);
       },
     });
-    const filterFn = computed(() => props.filter ?? defaultContains);
+    const { contains } = useFilter({ sensitivity: "base" });
+    const filterFn = computed(() => props.filter ?? contains);
     provide(listFilterContextKey, {
       isVisible: (textValue: string) => filterFn.value(textValue, input.current.value),
     });

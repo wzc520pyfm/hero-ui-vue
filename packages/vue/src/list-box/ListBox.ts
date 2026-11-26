@@ -326,8 +326,14 @@ export const ListBoxRoot = defineComponent({
         ctx.focusItem(delta < 0 ? enabled[0].key : enabled[enabled.length - 1].key);
         return;
       }
+      // Nothing is focused yet. `useSelectableCollection` sends ArrowDown to
+      // `getFirstKey()` and ArrowUp to `getLastKey()`. `shouldFocusWrap` stays
+      // at the React Aria default (false) and is not a ListBox prop.
+      if (focusedKey.value == null) {
+        focusInitialArrow(delta);
+        return;
+      }
       const current = enabled.findIndex((item) => item.key === focusedKey.value);
-      // No focused row yet. ArrowDown starts at the first enabled row.
       if (current < 0) {
         ctx.focusItem(enabled[0].key);
         return;
@@ -559,6 +565,27 @@ export const ListBoxRoot = defineComponent({
     }
 
     /**
+     * First arrow while `focusedKey` is still null.
+     * ArrowDown lands on `getFirstKey()`; ArrowUp lands on `getLastKey()`.
+     * Virtual lists walk the catalog, then mount the target via `persistedKeys`.
+     */
+    function focusInitialArrow(delta: number) {
+      const enabled = entryItems();
+      if (enabled.length === 0) return;
+      const target = (delta < 0 ? enabled[enabled.length - 1] : enabled[0]).key;
+      ctx.focusItem(target);
+      const mounted = items.find((item) => item.key === target);
+      if (mounted?.el) {
+        revealFocusedRow();
+        return;
+      }
+      void nextTick(() => {
+        ctx.focusItem(target);
+        revealFocusedRow();
+      });
+    }
+
+    /**
      * `SelectionManager.firstSelectedKey` / `lastSelectedKey`.
      * A selection of `"all"` has no single key (`getFirstKey` is the fallback).
      * Filtered rows are not in the React Aria collection, so they are skipped.
@@ -614,6 +641,12 @@ export const ListBoxRoot = defineComponent({
       const catalog = catalogEnabled();
       const current = catalog.findIndex((item) => item.key === focusedKey.value);
       if (current < 0) {
+        // No focused key yet. Do not treat index -1 as the top edge: ArrowUp
+        // is `getLastKey()` on the catalog, not a scroll nudge.
+        if (focusedKey.value == null) {
+          focusInitialArrow(delta);
+          return;
+        }
         if (!nudgeVirtual(delta)) {
           moveFocus(delta);
           revealFocusedRow();

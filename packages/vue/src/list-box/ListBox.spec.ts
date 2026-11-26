@@ -438,6 +438,37 @@ describe("ListBox", () => {
     wrapper.unmount();
   });
 
+  it("moves an unfocused list to the first enabled row on ArrowDown and the last on ArrowUp", async () => {
+    const endsDisabled = () =>
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit" }, () => [
+              h(ListBox.Item, { id: "apple", textValue: "Apple", isDisabled: true }, () => "Apple"),
+              h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+              h(ListBox.Item, { id: "plum", textValue: "Plum" }, () => "Plum"),
+              h(ListBox.Item, { id: "quince", textValue: "Quince", isDisabled: true }, () => "Quince"),
+            ]);
+        },
+      });
+
+    const down = mount(endsDisabled(), { attachTo: document.body });
+    const downList = down.get("[data-slot='list-box']").element as HTMLElement;
+    expect(focusedId(down)).toBeUndefined();
+    press(downList, "ArrowDown");
+    await nextTick();
+    expect(focusedId(down)).toBe("pear");
+    down.unmount();
+
+    const up = mount(endsDisabled(), { attachTo: document.body });
+    const upList = up.get("[data-slot='list-box']").element as HTMLElement;
+    expect(focusedId(up)).toBeUndefined();
+    press(upList, "ArrowUp");
+    await nextTick();
+    expect(focusedId(up)).toBe("plum");
+    up.unmount();
+  });
+
   it("does not wrap arrows past leading or trailing disabled rows", async () => {
     const disabledProps = mount(
       defineComponent({

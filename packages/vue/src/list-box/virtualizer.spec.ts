@@ -185,6 +185,26 @@ describe("ListLayout virtualization", () => {
     wrapper.unmount();
   });
 
+  it("sends an unfocused arrow to the first or last catalog row", async () => {
+    const down = mount(collectionList(), { attachTo: document.body });
+    await nextTick();
+    const downList = down.get("[data-slot='list-box']").element as HTMLElement;
+    expect(focusedRow(down)).toBeUndefined();
+    downList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+    await nextTick();
+    expect(focusedRow(down)?.text()).toBe("User 1");
+    down.unmount();
+
+    const up = mount(collectionList(), { attachTo: document.body });
+    await nextTick();
+    const upList = up.get("[data-slot='list-box']").element as HTMLElement;
+    expect(itemNames(up)).not.toContain("User 200");
+    upList.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+    await nextTick();
+    expect(focusedRow(up)?.text()).toBe("User 200");
+    up.unmount();
+  });
+
   it("sizes section headers and load-more rows from ListLayout options", async () => {
     const wrapper = mount(
       defineComponent({

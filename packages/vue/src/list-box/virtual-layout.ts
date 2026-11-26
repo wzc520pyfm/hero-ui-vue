@@ -640,10 +640,11 @@ function stampItemId(vnode: VNode, id: Key): VNode {
  * Search text for a collection row, including rows the virtual window does not mount.
  * React Aria `Document.setProps` (`packages/react-aria/src/collections/Document.ts`) sets
  * `textValue || (typeof props.children === 'string' ? props.children : '') || aria-label`.
- * Only that single string counts. A comment, Fragment, element, or second text node
- * makes `children` not a string, so it contributes nothing and `aria-label` is next.
- * Vue templates represent the string as one text vnode, often in a one-item array.
- * React omits null and boolean children before that check, so those holes do not count.
+ * Only that single string counts. A Fragment, element, or second text node makes
+ * `children` not a string, so it contributes nothing and `aria-label` is next.
+ * JSX comments are compiled away and never appear in `props.children`, so a Vue
+ * comment vnode is ignored. One remaining string or text vnode is still the search text.
+ * Vue templates represent that string as one text vnode, often in a one-item array.
  */
 export function collectionSearchText(children: unknown, props: Record<string, unknown>): string {
   if (typeof props.textValue === "string" && props.textValue) return props.textValue;
@@ -668,7 +669,7 @@ function singleStringChild(input: unknown): string | null {
     let sole: unknown;
     let count = 0;
     for (const part of input) {
-      if (part == null || typeof part === "boolean") continue;
+      if (part == null || typeof part === "boolean" || isCommentNode(part)) continue;
       count += 1;
       if (count > 1) return null;
       sole = part;
@@ -678,12 +679,17 @@ function singleStringChild(input: unknown): string | null {
   if (typeof input === "string") return input;
   if (input == null || typeof input !== "object") return null;
   const record = input as { type?: unknown; children?: unknown; default?: unknown };
+  if (record.type === Comment) return null;
   if (record.type === Text) {
     return typeof record.children === "string" ? record.children : null;
   }
   if (record.type != null) return null;
   if (typeof record.default === "function") return singleStringChild(record.default());
   return null;
+}
+
+function isCommentNode(value: unknown): boolean {
+  return typeof value === "object" && value !== null && (value as { type?: unknown }).type === Comment;
 }
 
 function plainStyle(style: unknown): Record<string, unknown> | null {

@@ -1291,10 +1291,10 @@ describe("ListBox", () => {
 
     expect(await search("a")).toBe("apple");
     expect(await search("b")).toBe("berry");
-    expect(await search("z")).toBe("other");
+    expect(await search("z")).toBe("comment");
     expect(await search("y")).toBe("other");
     expect(await search("m")).toBe("other");
-    expect(await search("p")).toBe("pear");
+    expect(await search("h")).toBe("pear");
     expect(await search("q")).toBe("quince");
     expect(await search("u")).toBe("umbrella");
   });

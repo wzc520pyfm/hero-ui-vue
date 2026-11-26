@@ -108,7 +108,11 @@ export function buildVirtualList(input: VirtualListInput): {
     return `react-aria-${generatedItemId}`;
   };
 
-  const walk = (source: unknown, section: number) => {
+  // Root Collection context: `(ctx?.dependencies || []).concat(props.dependencies)`.
+  // A missing prop is `[undefined]`; `[]` is an empty list. Nested collections concat onto this.
+  const rootDependencies = dependencyList(undefined, input.dependencies);
+
+  const walk = (source: unknown, section: number, dependencies: readonly unknown[]) => {
     for (const vnode of asVNodes(source)) {
       if (vnode.type === input.parts.section) {
         const record: SectionRec = {
@@ -119,12 +123,12 @@ export function buildVirtualList(input: VirtualListInput): {
         };
         const sectionIndex = sections.length;
         sections.push(record);
-        walk(callSlot(vnode.children), sectionIndex);
+        walk(callSlot(vnode.children), sectionIndex, dependencies);
         record.end = entries.length;
         continue;
       }
       if (vnode.type === input.parts.collection) {
-        addCollection(vnode, section);
+        addCollection(vnode, section, dependencies);
         continue;
       }
       if (vnode.type === input.parts.header) {
@@ -173,8 +177,9 @@ export function buildVirtualList(input: VirtualListInput): {
     });
   };
 
-  const addCollection = (vnode: VNode, section: number) => {
-    const cache = collectionMetaCache(input, vnode, collectionCursor);
+  const addCollection = (vnode: VNode, section: number, parentDependencies: readonly unknown[]) => {
+    const dependencies = dependencyList(parentDependencies, readDependencies(vnode.props));
+    const cache = collectionMetaCache(input, collectionCursor, dependencies);
     collectionCursor += 1;
     const items = Array.isArray(vnode.props?.items) ? (vnode.props.items as readonly unknown[]) : [];
     if (items.length === 0) return;
@@ -214,7 +219,7 @@ export function buildVirtualList(input: VirtualListInput): {
       return;
     }
     items.forEach((item, index) => {
-      walk(callSlot(vnode.children, { item, index }), section);
+      walk(callSlot(vnode.children, { item, index }), section, dependencies);
     });
   };
 
@@ -229,7 +234,7 @@ export function buildVirtualList(input: VirtualListInput): {
       const metas = cachedItemMetas(
         source,
         (item, index) => firstNode(renderItem({ item, index })),
-        rootMetaCache(input),
+        resolveMetaCache(input.metaCaches?.root, rootDependencies),
       );
       for (let index = 0; index < source.length; index += 1) {
         const item = source[index];
@@ -259,11 +264,11 @@ export function buildVirtualList(input: VirtualListInput): {
       }
     } else {
       input.items.forEach((item, index) => {
-        walk(input.renderItem?.({ item, index }), -1);
+        walk(input.renderItem?.({ item, index }), -1, rootDependencies);
       });
     }
   } else {
-    walk(input.staticChildren, -1);
+    walk(input.staticChildren, -1, rootDependencies);
   }
   if (input.metaCaches) input.metaCaches.collections.length = collectionCursor;
 
@@ -463,11 +468,10 @@ const EMPTY_ITEM_META: ItemMeta = { key: null, textValue: "", disabled: false, r
 
 /**
  * Per-list cache of item metas.
- * `useCachedChildren` stores the rendered element on the item object
- * (`WeakMap` keyed by the item when it is an object or function), inside the
- * collection hook. Replacing the `items` array does not drop hits for the
- * same item objects. `dependencies` replaces the map, matching that hook's
- * `useMemo` deps. Primitives are not cached.
+ * `useCachedChildren` stores the rendered element in a `WeakMap` keyed by the
+ * item when `isWeakKey` is true (object, function, or symbol). Replacing the
+ * `items` array does not drop hits for the same items. `dependencies` replaces
+ * the map, matching that hook's `useMemo` deps. Primitives are not cached.
  */
 interface MetaCacheSlot {
   deps: readonly unknown[];
@@ -497,28 +501,25 @@ function cachedItemMetas(
       metas[index] = itemMeta(render(item, index), item);
       continue;
     }
-    const hit = cache.get(item);
+    // ES2022 `WeakMap` types take `object` only. Runtime keys include symbols,
+    // matching RAC `isWeakKey`. Registered symbols still throw, as `WeakMap` does.
+    const hit = cache.get(item as object);
     if (hit) {
       metas[index] = hit;
       continue;
     }
     const meta = itemMeta(render(item, index), item);
-    cache.set(item, meta);
+    cache.set(item as object, meta);
     metas[index] = meta;
   }
   return metas;
 }
 
-function rootMetaCache(input: VirtualListInput): WeakMap<object, ItemMeta> {
-  return resolveMetaCache(input.metaCaches?.root, dependencyList(undefined, input.dependencies));
-}
-
 function collectionMetaCache(
   input: VirtualListInput,
-  vnode: VNode,
   cursor: number,
+  dependencies: readonly unknown[],
 ): WeakMap<object, ItemMeta> {
-  const deps = dependencyList(input.dependencies, readDependencies(vnode.props));
   const caches = input.metaCaches;
   if (!caches) return new WeakMap();
   let slot = caches.collections[cursor];
@@ -526,7 +527,7 @@ function collectionMetaCache(
     slot = { deps: EMPTY_DEPS, map: new WeakMap() };
     caches.collections[cursor] = slot;
   }
-  return resolveMetaCache(slot, deps);
+  return resolveMetaCache(slot, dependencies);
 }
 
 function resolveMetaCache(
@@ -543,7 +544,9 @@ function resolveMetaCache(
 
 /**
  * `Collection` does `(ctx?.dependencies || []).concat(props.dependencies)`.
- * A missing prop is one stable `undefined` entry (`concat(undefined)`).
+ * A missing prop is one `undefined` entry (`concat(undefined)`). `[]` adds nothing.
+ * `parent` is the parent collection's resolved list, not the raw prop: a root
+ * prop that goes from omitted (`[undefined]`) to `[]` changes every nested list.
  */
 function dependencyList(
   parent: readonly unknown[] | undefined,
@@ -567,10 +570,17 @@ function sameDependencies(left: readonly unknown[], right: readonly unknown[]): 
   return true;
 }
 
-function isCacheKey(value: unknown): value is object {
-  if (value === null) return false;
-  const type = typeof value;
-  return type === "object" || type === "function";
+/** RAC `isWeakKey`: objects, functions, and symbols. Primitives and null are not cached. */
+function isCacheKey(value: unknown): value is object | symbol {
+  switch (typeof value) {
+    case "object":
+      return value !== null;
+    case "function":
+    case "symbol":
+      return true;
+    default:
+      return false;
+  }
 }
 
 function firstNode(source: unknown): VNode | null {

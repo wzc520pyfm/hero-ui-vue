@@ -6,6 +6,10 @@ import { Header } from "../header";
 import { I18nProvider } from "../i18n";
 import { ListBox } from "./index";
 
+function optionIds(root: Element) {
+  return [...root.querySelectorAll("[data-slot='list-box-item']")].map((el) => el.id);
+}
+
 function pointerClick(el: Element) {
   el.dispatchEvent(
     new PointerEvent("pointerdown", {
@@ -1067,6 +1071,103 @@ describe("ListBox", () => {
     expect(wrapper.get("#papaya").attributes("aria-selected")).toBe("false");
     expect(wrapper.get("#pear").attributes("aria-selected")).toBe("true");
     expect(wrapper.get("#plum").attributes("aria-selected")).toBe("true");
+    wrapper.unmount();
+  });
+
+  it("gives static items per-list react-aria ids that survive a parent re-render", async () => {
+    const tick = ref(0);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => {
+            tick.value;
+            return h("div", [
+              h(ListBox, { "aria-label": "First" }, () => [
+                h(ListBox.Item, { textValue: "One" }, () => "One"),
+                h(ListBox.Item, { id: "kept", textValue: "Two" }, () => "Two"),
+                h(ListBox.Item, { key: "vue-only", textValue: "Three" }, () => "Three"),
+              ]),
+              h(ListBox, { "aria-label": "Second" }, () => [
+                h(ListBox.Item, { textValue: "Other" }, () => "Other"),
+              ]),
+            ]);
+          };
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const lists = wrapper.findAll("[data-slot='list-box']");
+    const first = optionIds(lists[0].element);
+    const second = optionIds(lists[1].element);
+    expect(first).toEqual(["react-aria-1", "kept", "react-aria-2"]);
+    expect(second).toEqual(["react-aria-1"]);
+
+    pointerClick(lists[0].element.querySelectorAll("[data-slot='list-box-item']")[0]);
+    await nextTick();
+    tick.value += 1;
+    await nextTick();
+    const again = wrapper.findAll("[data-slot='list-box']");
+    expect(optionIds(again[0].element)).toEqual(["react-aria-1", "kept", "react-aria-2"]);
+    expect(optionIds(again[1].element)).toEqual(["react-aria-1"]);
+    expect(again[0].element.querySelector("[data-slot='list-box-item']")?.getAttribute("aria-selected")).toBe(
+      "true",
+    );
+    wrapper.unmount();
+  });
+
+  it("stamps collection ids from the item key, then the item id, then react-aria-N", async () => {
+    const tick = ref(0);
+    const rows = [
+      { key: "from-key", id: "from-id", name: "Alpha" },
+      { id: "only-id", name: "Beta" },
+      { key: 0, id: "not-zero", name: "ZeroKey" },
+      { id: 0, name: "Zero" },
+      { name: "Gamma" },
+      { key: "ignored", id: "also-ignored", name: "Kept" },
+    ];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => {
+            tick.value;
+            return h("div", [
+              h(ListBox, { "aria-label": "Collection" }, () =>
+                h(ListBox.Collection, { items: rows }, ({ item }: { item: (typeof rows)[number] }) =>
+                  h(
+                    ListBox.Item,
+                    item.name === "Kept" ? { id: "kept", textValue: item.name } : { textValue: item.name },
+                    () => item.name,
+                  ),
+                ),
+              ),
+              h(
+                ListBox,
+                {
+                  "aria-label": "Items",
+                  items: [
+                    { key: "root-key", id: "root-id", name: "Root" },
+                    { id: "root-only", name: "Only" },
+                    { name: "Plain" },
+                  ],
+                },
+                ({ item }: { item: { key?: string; id?: string; name: string } }) =>
+                  h(ListBox.Item, { textValue: item.name }, () => item.name),
+              ),
+            ]);
+          };
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const lists = wrapper.findAll("[data-slot='list-box']");
+    expect(optionIds(lists[0].element)).toEqual(["from-key", "only-id", "0", "0", "react-aria-1", "kept"]);
+    expect(optionIds(lists[1].element)).toEqual(["root-key", "root-only", "react-aria-1"]);
+
+    tick.value += 1;
+    await nextTick();
+    const again = wrapper.findAll("[data-slot='list-box']");
+    expect(optionIds(again[0].element)).toEqual(["from-key", "only-id", "0", "0", "react-aria-1", "kept"]);
+    expect(optionIds(again[1].element)).toEqual(["root-key", "root-only", "react-aria-1"]);
     wrapper.unmount();
   });
 });

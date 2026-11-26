@@ -519,6 +519,13 @@ export const ListBoxRoot = defineComponent({
     function assignResetFocus(key: Key | null) {
       if (key == null) {
         focusedKey.value = null;
+        // `useSelectableCollection` (react-aria 3.53.1): when the collection is
+        // still focused and `focusedKey` becomes null, `focusSafely(ref.current)`
+        // returns DOM focus to the list root via `focus({ preventScroll: true })`.
+        if (focusInside && rootEl?.isConnected) {
+          rootEl.focus({ preventScroll: true });
+          return;
+        }
         const active = document.activeElement;
         if (!(rootEl && active instanceof Node && rootEl.contains(active))) focusInside = false;
         return;
@@ -1007,8 +1014,13 @@ export const ListBoxRoot = defineComponent({
           ref: bindTypeaheadCapture,
           onKeydown,
           onFocusin: (event: FocusEvent) => {
+            const alreadyInside = focusInside;
             focusInside = true;
             isFocusVisible.value = (event.target as HTMLElement).matches?.(":focus-visible") ?? false;
+            // `useSelectableCollection` `onFocus` returns when the collection is
+            // already focused, so focus returning to the list root does not
+            // jump to the first or last item.
+            if (alreadyInside) return;
             if (focusedKey.value != null) return;
             const key = entryKey(focusComesFromAfter(event));
             if (key != null) focusSearchedKey(key);

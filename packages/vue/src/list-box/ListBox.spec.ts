@@ -827,6 +827,134 @@ describe("ListBox", () => {
     wrapper.unmount();
   });
 
+  it("returns DOM focus to the list when the focused key is removed and nothing enabled remains", async () => {
+    const showPear = ref(true);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit", disabledKeys: ["apple"] }, () => [
+              h(ListBox.Item, { id: "apple", textValue: "Apple" }, () => "Apple"),
+              showPear.value
+                ? h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear")
+                : null,
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    expect(document.activeElement).toBe(wrapper.get("#pear").element);
+    showPear.value = false;
+    await nextTick();
+    expect(focusedId(wrapper)).toBeUndefined();
+    expect(document.activeElement).toBe(list);
+    expect(list.tabIndex).toBe(0);
+    pressActive("ArrowDown");
+    await nextTick();
+    expect(focusedId(wrapper)).toBeUndefined();
+    expect(document.activeElement).toBe(list);
+    wrapper.unmount();
+  });
+
+  it("returns DOM focus to the list when the last item is removed", async () => {
+    const showPear = ref(true);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit" }, () => [
+              showPear.value
+                ? h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear")
+                : null,
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    expect(document.activeElement).toBe(wrapper.get("#pear").element);
+    showPear.value = false;
+    await nextTick();
+    expect(wrapper.find("[data-slot='list-box-item']").exists()).toBe(false);
+    expect(document.activeElement).toBe(list);
+    expect(list.tabIndex).toBe(0);
+    wrapper.unmount();
+  });
+
+  it("focuses the list root instead of an item that was not in the previous collection", async () => {
+    const generation = ref<"before" | "after">("before");
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit" }, () =>
+              generation.value === "before"
+                ? [
+                    h(ListBox.Item, { id: "apple", textValue: "Apple" }, () => "Apple"),
+                    h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+                  ]
+                : [h(ListBox.Item, { id: "plum", textValue: "Plum" }, () => "Plum")],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    press(list, "ArrowDown");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("pear");
+    generation.value = "after";
+    await nextTick();
+    expect(wrapper.find("#pear").exists()).toBe(false);
+    expect(wrapper.find("#plum").exists()).toBe(true);
+    expect(focusedId(wrapper)).toBeUndefined();
+    expect(document.activeElement).toBe(list);
+    pressActive("ArrowDown");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("plum");
+    expect(document.activeElement).toBe(wrapper.get("#plum").element);
+    wrapper.unmount();
+  });
+
+  it("does not move DOM focus to the list when it is blurred and no enabled key remains", async () => {
+    const showPear = ref(true);
+    const outside = document.createElement("button");
+    document.body.appendChild(outside);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit", disabledKeys: ["apple"] }, () => [
+              h(ListBox.Item, { id: "apple", textValue: "Apple" }, () => "Apple"),
+              showPear.value
+                ? h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear")
+                : null,
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("pear");
+    outside.focus();
+    showPear.value = false;
+    await nextTick();
+    expect(focusedId(wrapper)).toBeUndefined();
+    expect(document.activeElement).toBe(outside);
+    expect(list.tabIndex).toBe(0);
+    outside.remove();
+    wrapper.unmount();
+  });
+
   it("resets focus inside the previous filtered collection when the focused key is filtered out", async () => {
     const allowed = ref(new Set(["apple", "pear", "quince"]));
     const wrapper = mount(

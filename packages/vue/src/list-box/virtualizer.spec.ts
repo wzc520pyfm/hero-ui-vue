@@ -96,6 +96,36 @@ function groupedList(prefixes: string[]) {
   });
 }
 
+function groupedListWithSectionLoader(prefixes: string[]) {
+  const group = (prefix: string) =>
+    Array.from({ length: 10 }, (_, index) => ({ id: `${prefix}${index}`, name: `${prefix}${index}` }));
+  return defineComponent({
+    setup() {
+      return () =>
+        h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50, headingHeight: 30 } },
+          () =>
+            h(
+              ListBox,
+              { "aria-label": "Grouped", style: { height: "200px", overflow: "auto" } },
+              () =>
+                prefixes.map((prefix) =>
+                  h(ListBox.Section, () => [
+                    h(Header, () => prefix),
+                    h(ListBox.Collection, { items: group(prefix) }, {
+                      default: ({ item }: { item: { id: string; name: string } }) =>
+                        h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                    }),
+                    ...(prefix === "A" ? [h(ListBox.LoadMoreItem, { isLoading: true })] : []),
+                  ]),
+                ),
+            ),
+        );
+    },
+  });
+}
+
 describe("ListLayout virtualization", () => {
   it("mounts only a window of Collection items", async () => {
     const wrapper = mount(collectionList());
@@ -352,6 +382,45 @@ describe("ListLayout virtualization", () => {
     expect(headerNames(wrapper)).toContain("B");
     expect(itemNames(wrapper)).not.toContain("A0");
     expect(itemNames(wrapper)).not.toContain("A9");
+    wrapper.unmount();
+  });
+
+  it("unmounts a section loader after its section leaves the window", async () => {
+    const wrapper = mount(groupedListWithSectionLoader(["A", "B", "C"]), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    expect(headerNames(wrapper)).toContain("A");
+    expect(document.querySelectorAll("[data-slot='list-box-load-more']").length).toBe(1);
+
+    // Section A (header + 10 rows + loader) ends above the overscanned window.
+    list.scrollTop = 900;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+
+    expect(headerNames(wrapper)).not.toContain("A");
+    expect(headerNames(wrapper)).toContain("B");
+    expect(itemNames(wrapper)).not.toContain("A0");
+    expect(document.querySelectorAll("[data-slot='list-box-load-more']").length).toBe(0);
+    wrapper.unmount();
+  });
+
+  it("keeps a section loader while a row in that section is persisted", async () => {
+    const wrapper = mount(groupedListWithSectionLoader(["A", "B"]), { attachTo: document.body });
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    const first = wrapper
+      .findAll("[data-slot='list-box-item']")
+      .find((item) => item.text() === "A0");
+    (first?.element as HTMLElement).focus();
+    await nextTick();
+
+    list.scrollTop = 900;
+    list.dispatchEvent(new Event("scroll"));
+    await nextTick();
+
+    expect(headerNames(wrapper)).toContain("A");
+    expect(itemNames(wrapper)).toContain("A0");
+    expect(document.querySelectorAll("[data-slot='list-box-load-more']").length).toBe(1);
     wrapper.unmount();
   });
 

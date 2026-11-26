@@ -8,6 +8,7 @@ import {
   nextTick,
   onBeforeUnmount,
   onMounted,
+  onUpdated,
   provide,
   ref,
   useAttrs,
@@ -224,6 +225,15 @@ export const ListBoxRoot = defineComponent({
     const focusedKey = ref<Key | null>(null);
     const isFocusVisible = ref(false);
     /**
+     * Bumps when a row mounts or unmounts. `items` itself is not reactive.
+     * `useFocusedKeyReset` reruns when the collection object changes.
+     */
+    const collectionEpoch = ref(0);
+    /** True while DOM focus is inside this list, including a row removed underneath it. */
+    let focusInside = false;
+    /** Previous filtered collection, in item order. Null until the first observation. */
+    let cachedVisibleKeys: Key[] | null = null;
+    /**
      * React Aria `useTypeSelect` waits 1s before clearing the buffer.
      * `useCollator({ usage: "search", sensitivity: "base" })` takes its locale
      * from `useLocale()` (I18nProvider, then the runtime default).
@@ -312,9 +322,11 @@ export const ListBoxRoot = defineComponent({
       },
       registerItem(item: ListBoxItemRecord) {
         items.push(item);
+        collectionEpoch.value += 1;
         return () => {
           const index = items.indexOf(item);
           if (index >= 0) items.splice(index, 1);
+          collectionEpoch.value += 1;
         };
       },
       items: () => items,
@@ -447,6 +459,103 @@ export const ListBoxRoot = defineComponent({
       if (virtualizer?.isListLayout.value && virtualCatalog.length > 0) return virtualCatalog;
       return items;
     }
+
+    /**
+     * Keys in the filtered collection `UNSTABLE_useFilteredListState` builds.
+     * A filtered-out row stays mounted here, but it is not in that collection.
+     */
+    function visibleCollectionKeys(): Key[] {
+      const keys: Key[] = [];
+      for (const item of collectionOrder()) {
+        if (!isKeyboardVisible(item)) continue;
+        keys.push(item.key);
+      }
+      return keys;
+    }
+
+    /**
+     * `SelectionManager.isDisabled` with the default `disabledBehavior` of `"all"`.
+     * Disabled rows stay in the collection. The reset skips them; it does not
+     * clear a focused key that is still present.
+     */
+    function collectionNodeDisabled(key: Key): boolean {
+      if (ctx.isItemDisabled(key)) return true;
+      const mounted = items.find((item) => item.key === key);
+      if (mounted) return mounted.propDisabled;
+      return virtualCatalog.some((item) => item.key === key && item.disabled);
+    }
+
+    function sameKeys(left: readonly Key[], right: readonly Key[]): boolean {
+      if (left.length !== right.length) return false;
+      for (let index = 0; index < left.length; index += 1) {
+        if (left[index] !== right[index]) return false;
+      }
+      return true;
+    }
+
+    /**
+     * `useFocusedKeyReset`: walk the previous collection forward from the
+     * missing key, then backward, and keep the first remaining enabled item.
+     */
+    function nextFocusedKeyAfterRemoval(
+      previous: readonly Key[],
+      next: readonly Key[],
+      focused: Key,
+    ): Key | null {
+      const start = previous.indexOf(focused);
+      if (start < 0) return null;
+      const available = new Set(next);
+      for (let index = start + 1; index < previous.length; index += 1) {
+        const key = previous[index];
+        if (key != null && available.has(key) && !collectionNodeDisabled(key)) return key;
+      }
+      for (let index = start - 1; index >= 0; index -= 1) {
+        const key = previous[index];
+        if (key != null && available.has(key) && !collectionNodeDisabled(key)) return key;
+      }
+      return null;
+    }
+
+    function assignResetFocus(key: Key | null) {
+      if (key == null) {
+        focusedKey.value = null;
+        const active = document.activeElement;
+        if (!(rootEl && active instanceof Node && rootEl.contains(active))) focusInside = false;
+        return;
+      }
+      if (!focusInside) {
+        focusedKey.value = key;
+        return;
+      }
+      ctx.focusItem(key);
+      // A virtual row mounts on the next render, once `persistedKeys` includes it.
+      if (!items.find((item) => item.key === key)?.el) {
+        void nextTick(() => {
+          if (focusedKey.value === key) ctx.focusItem(key);
+        });
+      }
+    }
+
+    function applyFocusedKeyReset() {
+      const next = visibleCollectionKeys();
+      const previous = cachedVisibleKeys;
+      const unchanged = previous != null && sameKeys(previous, next);
+      cachedVisibleKeys = next;
+      if (previous == null || unchanged) return;
+      const focused = focusedKey.value;
+      if (focused == null || next.includes(focused)) return;
+      assignResetFocus(nextFocusedKeyAfterRemoval(previous, next, focused));
+    }
+
+    watch(
+      () => {
+        collectionEpoch.value;
+        return visibleCollectionKeys().join("\u0000");
+      },
+      () => applyFocusedKeyReset(),
+      { flush: "post" },
+    );
+    onUpdated(applyFocusedKeyReset);
 
     function mountedText(key: Key): string {
       return items.find((item) => item.key === key)?.textValue ?? "";
@@ -898,10 +1007,20 @@ export const ListBoxRoot = defineComponent({
           ref: bindTypeaheadCapture,
           onKeydown,
           onFocusin: (event: FocusEvent) => {
+            focusInside = true;
             isFocusVisible.value = (event.target as HTMLElement).matches?.(":focus-visible") ?? false;
             if (focusedKey.value != null) return;
             const key = entryKey(focusComesFromAfter(event));
             if (key != null) focusSearchedKey(key);
+          },
+          onFocusout: (event: FocusEvent) => {
+            const next = event.relatedTarget;
+            if (next instanceof Node && rootEl?.contains(next)) return;
+            const target = event.target;
+            // Removing the focused row fires focusout with a disconnected target.
+            // Keep the flag so the reset can move DOM focus to the replacement.
+            if (target instanceof HTMLElement && !target.isConnected && rootEl?.isConnected) return;
+            focusInside = false;
           },
         },
         () => [children, empty],

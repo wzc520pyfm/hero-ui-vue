@@ -528,6 +528,147 @@ describe("ListBox", () => {
     disabledKeys.unmount();
   });
 
+  it("steps from a focused row that is no longer enabled instead of jumping to the first", async () => {
+    const blocked = ref<string[]>([]);
+    const rows = () =>
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit", disabledKeys: blocked.value }, () => [
+              h(ListBox.Item, { id: "apple", textValue: "Apple" }, () => "Apple"),
+              h(ListBox.Item, { id: "berry", textValue: "Berry" }, () => "Berry"),
+              h(ListBox.Item, { id: "banana", textValue: "Banana" }, () => "Banana"),
+              h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+              h(ListBox.Item, { id: "plum", textValue: "Plum" }, () => "Plum"),
+              h(ListBox.Item, { id: "quince", textValue: "Quince" }, () => "Quince"),
+            ]);
+        },
+      });
+
+    const down = mount(rows(), { attachTo: document.body });
+    const downList = down.get("[data-slot='list-box']").element as HTMLElement;
+    downList.focus();
+    await nextTick();
+    press(downList, "ArrowDown");
+    press(downList, "ArrowDown");
+    press(downList, "ArrowDown");
+    await nextTick();
+    expect(focusedId(down)).toBe("pear");
+    blocked.value = ["banana", "pear", "plum"];
+    await nextTick();
+    expect(down.get("#pear").attributes("aria-disabled")).toBe("true");
+    expect(focusedId(down)).toBe("pear");
+    press(downList, "ArrowDown");
+    await nextTick();
+    expect(focusedId(down)).toBe("quince");
+    down.unmount();
+
+    blocked.value = [];
+    const up = mount(rows(), { attachTo: document.body });
+    const upList = up.get("[data-slot='list-box']").element as HTMLElement;
+    upList.focus();
+    await nextTick();
+    press(upList, "ArrowDown");
+    press(upList, "ArrowDown");
+    press(upList, "ArrowDown");
+    await nextTick();
+    expect(focusedId(up)).toBe("pear");
+    blocked.value = ["banana", "pear", "plum"];
+    await nextTick();
+    press(upList, "ArrowUp");
+    await nextTick();
+    expect(focusedId(up)).toBe("berry");
+    up.unmount();
+
+    blocked.value = [];
+    const ends = mount(rows(), { attachTo: document.body });
+    const endsList = ends.get("[data-slot='list-box']").element as HTMLElement;
+    endsList.focus();
+    await nextTick();
+    expect(focusedId(ends)).toBe("apple");
+    blocked.value = ["apple"];
+    await nextTick();
+    press(endsList, "ArrowUp");
+    await nextTick();
+    expect(focusedId(ends)).toBe("apple");
+    blocked.value = [];
+    await nextTick();
+    press(endsList, "End");
+    await nextTick();
+    expect(focusedId(ends)).toBe("quince");
+    blocked.value = ["quince"];
+    await nextTick();
+    press(endsList, "ArrowDown");
+    await nextTick();
+    expect(focusedId(ends)).toBe("quince");
+    ends.unmount();
+  });
+
+  it("steps from a row whose isDisabled prop turns on after it is focused", async () => {
+    const pearDisabled = ref(false);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit" }, () => [
+              h(ListBox.Item, { id: "apple", textValue: "Apple" }, () => "Apple"),
+              h(ListBox.Item, { id: "pear", textValue: "Pear", isDisabled: pearDisabled.value }, () => "Pear"),
+              h(ListBox.Item, { id: "plum", textValue: "Plum" }, () => "Plum"),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    press(list, "ArrowDown");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("pear");
+    pearDisabled.value = true;
+    await nextTick();
+    expect(wrapper.get("#pear").attributes("aria-disabled")).toBe("true");
+    press(list, "ArrowDown");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("plum");
+    wrapper.unmount();
+  });
+
+  it("does not move when the focused key is no longer in the collection", async () => {
+    const showPear = ref(true);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit" }, () => [
+              h(ListBox.Item, { id: "apple", textValue: "Apple" }, () => "Apple"),
+              showPear.value
+                ? h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear")
+                : null,
+              h(ListBox.Item, { id: "plum", textValue: "Plum" }, () => "Plum"),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    press(list, "ArrowDown");
+    await nextTick();
+    expect(focusedId(wrapper)).toBe("pear");
+    showPear.value = false;
+    await nextTick();
+    expect(focusedId(wrapper)).toBeUndefined();
+    press(list, "ArrowDown");
+    await nextTick();
+    expect(focusedId(wrapper)).toBeUndefined();
+    press(list, "ArrowUp");
+    await nextTick();
+    expect(focusedId(wrapper)).toBeUndefined();
+    wrapper.unmount();
+  });
+
   it("matches typeahead with base search sensitivity", async () => {
     const wrapper = mount(fruitList(), { attachTo: document.body });
     const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;

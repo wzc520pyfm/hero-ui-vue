@@ -640,8 +640,10 @@ function stampItemId(vnode: VNode, id: Key): VNode {
  * Search text for a collection row, including rows the virtual window does not mount.
  * React Aria `Document.setProps` (`packages/react-aria/src/collections/Document.ts`) sets
  * `textValue || (typeof props.children === 'string' ? props.children : '') || aria-label`.
- * Element and component children do not contribute. Vue templates represent plain text
- * as text vnodes (often a one-item array), so those count as string children.
+ * Only that single string counts. A comment, Fragment, element, or second text node
+ * makes `children` not a string, so it contributes nothing and `aria-label` is next.
+ * Vue templates represent the string as one text vnode, often in a one-item array.
+ * React omits null and boolean children before that check, so those holes do not count.
  */
 export function collectionSearchText(children: unknown, props: Record<string, unknown>): string {
   if (typeof props.textValue === "string" && props.textValue) return props.textValue;
@@ -656,31 +658,31 @@ function catalogText(vnode: VNode, props: Record<string, unknown>): string {
 }
 
 function plainSlotText(children: unknown): string {
-  const text = readPlainSlot(children);
-  return text ?? "";
+  return singleStringChild(children) ?? "";
 }
 
-/** `null` means the slot contains an element or component, so children are not plain text. */
-function readPlainSlot(input: unknown): string | null {
-  if (input == null || typeof input === "boolean") return "";
-  if (typeof input === "string") return input;
-  if (typeof input === "number") return null;
-  if (typeof input === "function") return readPlainSlot((input as () => unknown)());
+/** The one string `typeof props.children === "string"` would see, or `null`. */
+function singleStringChild(input: unknown): string | null {
+  if (typeof input === "function") return singleStringChild((input as () => unknown)());
   if (Array.isArray(input)) {
-    let text = "";
+    let sole: unknown;
+    let count = 0;
     for (const part of input) {
-      const piece = readPlainSlot(part);
-      if (piece == null) return null;
-      text += piece;
+      if (part == null || typeof part === "boolean") continue;
+      count += 1;
+      if (count > 1) return null;
+      sole = part;
     }
-    return text;
+    return count === 1 ? singleStringChild(sole) : null;
   }
-  if (typeof input !== "object") return null;
+  if (typeof input === "string") return input;
+  if (input == null || typeof input !== "object") return null;
   const record = input as { type?: unknown; children?: unknown; default?: unknown };
-  if (record.type === Comment) return "";
-  if (record.type === Text || record.type === Fragment) return readPlainSlot(record.children);
+  if (record.type === Text) {
+    return typeof record.children === "string" ? record.children : null;
+  }
   if (record.type != null) return null;
-  if (typeof record.default === "function") return readPlainSlot(record.default());
+  if (typeof record.default === "function") return singleStringChild(record.default());
   return null;
 }
 

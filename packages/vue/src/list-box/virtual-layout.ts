@@ -301,7 +301,11 @@ export function buildVirtualList(input: VirtualListInput): {
   const visible = (index: number) => {
     const entry = entries[index];
     if (!entry) return false;
-    if (entry.kind === "loader") return true;
+    // ListLayout.isVisible treats a loader as visible, but the virtualizer only
+    // walks children of a visible parent section. A section-owned loader is
+    // therefore gated by its section; a root-level loader stays persisted
+    // off-screen. Like headers, it remains mounted while the section is active.
+    if (entry.kind === "loader") return entry.section < 0 || activeSections.has(entry.section);
     // ListLayout.isVisible: persisted keys stay in the DOM outside the rect.
     if (entry.itemKey != null && persisted?.has(entry.itemKey)) return true;
     // Headers under a visible section stay mounted after they leave the window.

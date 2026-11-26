@@ -595,6 +595,52 @@ describe("ListLayout virtualization", () => {
     up.unmount();
   });
 
+  it("resets a virtual list onto the next enabled catalog row when the focused key is removed", async () => {
+    const showFirst = ref(true);
+    const rows = Array.from({ length: 21 }, (_, index) => ({ id: `a${index}`, name: `A${index}` }));
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+              () =>
+                h(
+                  ListBox,
+                  { "aria-label": "Rows", style: { height: "200px", overflow: "auto" } },
+                  () =>
+                    h(ListBox.Collection, { items: showFirst.value ? rows : rows.slice(1) }, {
+                      default: ({ item }: { item: (typeof rows)[number] }) =>
+                        h(
+                          ListBox.Item,
+                          {
+                            id: item.id,
+                            textValue: item.name,
+                            isDisabled: item.id !== "a0" && item.id !== "a16",
+                          },
+                          () => item.name,
+                        ),
+                    }),
+                ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    list.focus();
+    await nextTick();
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("a0");
+    expect(wrapper.find("#a16").exists()).toBe(false);
+    showFirst.value = false;
+    await nextTick();
+    await nextTick();
+    expect(focusedRow(wrapper)?.attributes("id")).toBe("a16");
+    wrapper.unmount();
+  });
+
   it("does not select an unmounted isDisabled row from the list keyboard", async () => {
     const actions: string[] = [];
     const rows = [

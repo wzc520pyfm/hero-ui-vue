@@ -15,6 +15,7 @@ import {
   useId,
   watch,
   type PropType,
+  type VNode,
 } from "vue";
 import {
   BehaviorElement,
@@ -62,7 +63,7 @@ import {
   type ListBoxItemVariant,
   type ListBoxVariant,
 } from "./context";
-import { listBoxItemDomId } from "./item-id";
+import { createCollectionNodeIdAllocator, listBoxItemDomId } from "./item-id";
 
 export type { ListBoxVariants, ListBoxVariant, ListBoxItemVariant, Key, Selection, SelectionMode };
 
@@ -171,6 +172,86 @@ function ariaValue(
     if (typeof value === "string") return value;
   }
   return undefined;
+}
+
+type CollectionIdAllocator = ReturnType<typeof createCollectionNodeIdAllocator>;
+
+function callSlotChildren(source: unknown, props?: unknown): unknown {
+  if (typeof source === "function") return (source as (slotProps?: unknown) => unknown)(props);
+  if (Array.isArray(source)) return source;
+  if (source && typeof source === "object") {
+    const slots = source as { default?: unknown };
+    if (typeof slots.default === "function") {
+      return (slots.default as (slotProps?: unknown) => unknown)(props);
+    }
+  }
+  return null;
+}
+
+/**
+ * Post-order walk that stamps generated collection ids (`react-aria-N`) onto vnodes,
+ * children before parents, matching `Document.setProps` (`id ?? react-aria-${++nodeId}`).
+ * An explicit id wins and never consumes the counter; a keyless node gets the next one.
+ */
+function stampCollectionIds(source: unknown, collectionIds: CollectionIdAllocator, path: string): unknown {
+  if (Array.isArray(source)) {
+    return source.map((child, index) => stampCollectionIds(child, collectionIds, `${path}/${index}`));
+  }
+  if (!isVNode(source)) return source;
+  const type = source.type;
+  if (type === ListBoxCollection) {
+    const items = Array.isArray(source.props?.items)
+      ? (source.props.items as readonly unknown[])
+      : null;
+    if (items) {
+      const out: unknown[] = [];
+      for (let index = 0; index < items.length; index += 1) {
+        const item = items[index];
+        const resolved = callSlotChildren(source.children, { item, index });
+        const withIds = stampCollectionChildren(resolved, item);
+        const stamped = stampCollectionIds(withIds, collectionIds, `${path}/item/${index}`);
+        if (Array.isArray(stamped)) out.push(...stamped);
+        else if (stamped != null) out.push(stamped);
+      }
+      return out;
+    }
+    let call = 0;
+    const stamped = (slotProps?: unknown) => {
+      const resolved = callSlotChildren(source.children, slotProps);
+      const item = (slotProps as { item?: unknown } | undefined)?.item;
+      const withIds = stampCollectionChildren(resolved, item);
+      return stampCollectionIds(withIds, collectionIds, `${path}/item/${call++}`);
+    };
+    const base = (source.children ?? {}) as Record<string, unknown>;
+    const clone: VNode = { ...source, children: { ...base, default: stamped } };
+    return clone;
+  }
+  if (type === ListBoxSection) {
+    const stampedChildren = stampCollectionIds(callSlotChildren(source.children), collectionIds, `${path}/child`);
+    const sectionKey = collectionIds.nextId(source.props?.id, path);
+    const clone: VNode = {
+      ...source,
+      key: sectionKey,
+      props: { ...(source.props ?? {}), id: sectionKey },
+    };
+    if (typeof source.children === "function") clone.children = () => stampedChildren;
+    else if (Array.isArray(source.children)) clone.children = stampedChildren;
+    else if (source.children && typeof source.children === "object") {
+      clone.children = { ...(source.children as Record<string, unknown>), default: () => stampedChildren };
+    }
+    return clone;
+  }
+  if (type === ListBoxLoadMoreItem || type === Header) {
+    const key = collectionIds.nextId(source.props?.id, path);
+    const clone: VNode = { ...source, key, props: { ...(source.props ?? {}), id: key } };
+    return clone;
+  }
+  if (type === ListBoxItem) {
+    const key = collectionIds.nextId(source.props?.id, path);
+    const clone: VNode = { ...source, props: { ...(source.props ?? {}), id: key } };
+    return clone;
+  }
+  return source;
 }
 
 export const ListBoxRoot = defineComponent({
@@ -291,8 +372,9 @@ export const ListBoxRoot = defineComponent({
       return virtualCatalog.some((item) => item.key === key && item.disabled);
     }
 
-    // Document.nodeId starts at 0. `++nodeId` runs only when the item id is missing.
-    let generatedItemId = 0;
+    // Document.nodeId starts at 0 and is shared by every collection node. `++nodeId` runs
+    // only when the node id is missing. One allocator per list stands in for the document.
+    const collectionIds = createCollectionNodeIdAllocator();
 
     const ctx = {
       selectionMode,
@@ -302,10 +384,7 @@ export const ListBoxRoot = defineComponent({
       isFocusVisible,
       variant: computed(() => props.variant),
       listId,
-      allocateItemId: () => {
-        generatedItemId += 1;
-        return `react-aria-${generatedItemId}`;
-      },
+      allocateCollectionId: (explicit?: Key) => collectionIds.nextId(explicit),
       isSelected: (key: Key) => {
         // A selection of `"all"` is every selectable key (`isSelected` → `canSelectItem`).
         if (selectedKeys.value === "all" && rowBlocksSelection(key)) return false;
@@ -1004,6 +1083,7 @@ export const ListBoxRoot = defineComponent({
         virtualCatalog = [];
         children = slots.default?.();
       }
+      children = stampCollectionIds(children, collectionIds, "");
       const empty =
         slots.empty || props.renderEmptyState
           ? h(ListBoxEmpty, () => slots.empty?.() ?? props.renderEmptyState?.())
@@ -1085,7 +1165,7 @@ export const ListBoxItem = defineComponent({
     const virtualizer = inject(tableVirtualizerContextKey, null);
     // Assigned once, when this item instance is created. A later parent
     // re-render keeps it. An explicit id does not consume the counter.
-    const generatedId = isItemKey(props.id) ? null : (list?.allocateItemId() ?? "react-aria-1");
+    const generatedId = isItemKey(props.id) ? null : (list?.allocateCollectionId(props.id) ?? "react-aria-1");
     const key = computed(() => (isItemKey(props.id) ? props.id : generatedId!));
     const el = ref<HTMLElement | null>(null);
     const extractedText = ref(props.textValue || "");
@@ -1247,16 +1327,20 @@ export const ListBoxSection = defineComponent({
   inheritAttrs: false,
   setup(_props, { slots }) {
     const attrs = useAttrs();
-    return () =>
-      h(
+    return () => {
+      const domProps = omitClass(attrs as Record<string, unknown>);
+      // Official strips the generated collection key from the Section DOM id.
+      delete domProps.id;
+      return h(
         "div",
         {
-          ...omitClass(attrs as Record<string, unknown>),
+          ...domProps,
           class: listboxSectionVariants({ class: normalizeClass(attrs.class) }),
           role: "group",
         },
         slots.default?.(),
       );
+    };
   },
 });
 
@@ -1365,6 +1449,7 @@ export const ListBoxLoadMoreItem = defineComponent({
       const passed = omitClass(attrs as Record<string, unknown>);
       delete passed["data-layout-y"];
       delete passed["data-layout-height"];
+      delete passed.id;
       return h(
         "div",
         {

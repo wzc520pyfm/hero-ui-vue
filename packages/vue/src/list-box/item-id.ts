@@ -16,3 +16,24 @@ export function normalizeListKey(key: Key): string {
 export function listBoxItemDomId(listId: string, itemKey: Key): string {
   return `${listId}-option-${normalizeListKey(itemKey)}`;
 }
+
+/**
+ * Stand-in for the shared `Document.nodeId` counter: `id ?? "react-aria-" + (++nodeId)`.
+ * One allocator instance is the list's shared counter, matching `Document.nodeId`.
+ * An explicit id never consumes the counter; a missing id allocates the next one.
+ */
+export function createCollectionNodeIdAllocator() {
+  let nextNodeId = 0;
+  const generatedByPath = new Map<string, Key>();
+  return {
+    nextId(explicit?: Key | null, path?: string): Key {
+      if (explicit != null) return explicit;
+      const cached = path == null ? undefined : generatedByPath.get(path);
+      if (cached != null) return cached;
+      nextNodeId += 1;
+      const key = `react-aria-${nextNodeId}` as Key;
+      if (path != null) generatedByPath.set(path, key);
+      return key;
+    },
+  };
+}

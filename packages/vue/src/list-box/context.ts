@@ -43,10 +43,10 @@ export type ListBoxContext = {
   registerItem: (item: ListBoxItemRecord) => () => void;
   items: () => ListBoxItemRecord[];
   /**
-   * Next `react-aria-N` id for an item that still has no id.
-   * One counter per list, matching `Document.nodeId`.
+   * Next `react-aria-N` collection key for a node that still has no id.
+   * One counter per list, matching `Document.nodeId`. An explicit id does not consume it.
    */
-  allocateItemId: () => string;
+  allocateCollectionId: (explicit?: Key) => Key;
 };
 
 export const listBoxContextKey = Symbol("hero-ui-vue-list-box") as InjectionKey<ListBoxContext>;

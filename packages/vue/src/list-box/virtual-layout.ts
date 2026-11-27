@@ -7,6 +7,9 @@ import {
   resolveListLayoutOptions,
   type ListLayoutOptions,
 } from "../table/list-window";
+import { createCollectionNodeIdAllocator } from "./item-id";
+
+type CollectionIdAllocator = ReturnType<typeof createCollectionNodeIdAllocator>;
 
 export type VirtualListParts = {
   item: object;
@@ -74,6 +77,8 @@ type SectionRec = {
   props: VNode["props"];
   start: number;
   end: number;
+  /** Generated `react-aria-N` collection key, or the explicit section id. */
+  key: Key | null;
 };
 
 /**
@@ -100,13 +105,10 @@ export function buildVirtualList(input: VirtualListInput): {
   const entries: Entry[] = [];
   const sections: SectionRec[] = [];
   let collectionCursor = 0;
-  // Document.setProps uses `id ?? react-aria-${++nodeId}` when the item has no id.
-  // Count keyless ListBox items in walk order so the id stays stable across scroll rebuilds.
-  let generatedItemId = 0;
-  const nextGenerated = (): string => {
-    generatedItemId += 1;
-    return `react-aria-${generatedItemId}`;
-  };
+  // Document.setProps uses `id ?? react-aria-${++nodeId}` when a node has no id. One
+  // allocator per list stands in for the shared document counter; the post-order walk
+  // stamps header/items/loader before their parent section, like official commits.
+  const collectionIds = createCollectionNodeIdAllocator();
 
   // Root Collection context: `(ctx?.dependencies || []).concat(props.dependencies)`.
   // A missing prop is `[undefined]`; `[]` is an empty list. Nested collections concat onto this.
@@ -120,11 +122,14 @@ export function buildVirtualList(input: VirtualListInput): {
           props: vnode.props,
           start: entries.length,
           end: entries.length,
+          key: null,
         };
         const sectionIndex = sections.length;
         sections.push(record);
         walk(callSlot(vnode.children), sectionIndex, dependencies);
         record.end = entries.length;
+        // Post-order: the section key is allocated after its children consumed the counter.
+        record.key = collectionIds.nextId(vnode.props?.id);
         continue;
       }
       if (vnode.type === input.parts.collection) {
@@ -157,7 +162,10 @@ export function buildVirtualList(input: VirtualListInput): {
   ) => {
     const index = entries.length;
     const collectionItem = kind === "item" && vnode.type === input.parts.item;
-    const itemKey = kind === "item" ? itemKeyFor(collectionItem, vnode, meta, nextGenerated) : null;
+    const itemKey =
+      kind === "item"
+        ? itemKeyFor(collectionItem, vnode, meta, collectionIds)
+        : collectionIds.nextId(vnode.props?.id);
     entries.push({
       kind,
       height,
@@ -193,7 +201,7 @@ export function buildVirtualList(input: VirtualListInput): {
       for (let index = 0; index < items.length; index += 1) {
         const item = items[index];
         const meta = metas[index] ?? EMPTY_ITEM_META;
-        const itemKey = meta.rendered ? (meta.key ?? nextGenerated()) : null;
+        const itemKey = meta.rendered ? (meta.key ?? collectionIds.nextId()) : null;
         entries.push({
           kind: "item",
           height: resolved.rowHeight,
@@ -239,7 +247,7 @@ export function buildVirtualList(input: VirtualListInput): {
       for (let index = 0; index < source.length; index += 1) {
         const item = source[index];
         const meta = metas[index] ?? EMPTY_ITEM_META;
-        const itemKey = meta.rendered ? (meta.key ?? nextGenerated()) : null;
+        const itemKey = meta.rendered ? (meta.key ?? collectionIds.nextId()) : null;
         entries.push({
           kind: "item",
           height: resolved.rowHeight,
@@ -455,8 +463,8 @@ function layoutSignal(absoluteY: number, height: number) {
 }
 
 function sectionKey(section: SectionRec, index: number): string | number {
-  const id = section.props && "id" in section.props ? section.props.id : undefined;
-  return id ?? `section-${index}`;
+  const key = section.key ?? (section.props && "id" in section.props ? (section.props.id as Key) : undefined);
+  return (key ?? `section-${index}`) as string | number;
 }
 
 function nodeKey(vnode: VNode, fallback: string | number): string | number {
@@ -622,10 +630,10 @@ function itemKeyFor(
   collectionItem: boolean,
   vnode: VNode,
   meta: ItemMeta,
-  nextGenerated: () => string,
+  collectionIds: CollectionIdAllocator,
 ): Key | null {
   if (meta.key != null) return meta.key;
-  if (collectionItem) return nextGenerated();
+  if (collectionItem) return collectionIds.nextId();
   return isItemKey(vnode.key) ? vnode.key : null;
 }
 

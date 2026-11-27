@@ -1,5 +1,7 @@
-import { computed, defineComponent, h, inject, useAttrs } from "vue";
+import { computed, defineComponent, getCurrentInstance, h, inject, useAttrs, type VNode } from "vue";
+import type { Key } from "../selection/keys";
 import { headerVariants } from "@heroui/styles";
+import { listBoxContextKey } from "../list-box/context";
 import { tableVirtualizerContextKey } from "../table/context";
 import { resolveListLayoutOptions } from "../table/list-window";
 import { normalizeClass, omitClass } from "../utils/class-name";
@@ -9,6 +11,13 @@ export const Header = defineComponent({
   inheritAttrs: false,
   setup(_props, { slots }) {
     const attrs = useAttrs();
+    const list = inject(listBoxContextKey, null);
+    const instance = getCurrentInstance();
+    const collectionKey = computed<Key | null>(() => {
+      const fromVnode = (instance?.vnode as VNode | null)?.key;
+      if (fromVnode != null) return fromVnode;
+      return list?.allocateCollectionId(attrs.id as Key) ?? attrs.id;
+    });
     const virtualizer = inject(tableVirtualizerContextKey, null);
     const className = computed(() =>
       headerVariants({ class: normalizeClass(attrs.class) }),
@@ -23,6 +32,7 @@ export const Header = defineComponent({
       const passed = omitClass(attrs as Record<string, unknown>);
       delete passed["data-layout-y"];
       delete passed["data-layout-height"];
+      delete passed.id;
       return h(
         "header",
         {

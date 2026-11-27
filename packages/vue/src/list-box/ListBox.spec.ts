@@ -262,6 +262,82 @@ describe("ListBox", () => {
     wrapper.unmount();
   });
 
+  it("numbers a keyless Collection item before its wrapping section like the official CollectionBuilder", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "One" }, () =>
+              h(ListBox.Section, () => [
+                h(
+                  ListBox.Collection,
+                  { items: [{ name: "Only" }] },
+                  ({ item }: { item: { name: string } }) =>
+                    h(ListBox.Item, { textValue: item.name }, () => item.name),
+                ),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const listId = listDomId(wrapper);
+    expect(wrapper.get(optionQuery(wrapper, "react-aria-1")).attributes("id")).toBe(
+      listBoxItemDomId(listId, "react-aria-1"),
+    );
+    expect(wrapper.findAllComponents({ name: "HeroListBoxSection" }).map((c) => componentVNodeKey(c))).toContain(
+      "react-aria-2",
+    );
+    expect(wrapper.get(".list-box-section").attributes("id")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("gives unique official ids to keyless Collection items after a Header and before the section and loader", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit" }, () => [
+              h(ListBox.Section, () => [
+                h(Header, () => "Citrus"),
+                h(
+                  ListBox.Collection,
+                  { items: [{ name: "Orange" }, { name: "Lemon" }] },
+                  ({ item }: { item: { name: string } }) =>
+                    h(ListBox.Item, { textValue: item.name }, () => item.name),
+                ),
+              ]),
+              h(ListBox.LoadMoreItem, { isLoading: true }, () => "Loading"),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const listId = listDomId(wrapper);
+    // Official: Header 1, Orange 2, Lemon 3, Section 4, loader 5. Each instance is unique.
+    expect(wrapper.get(optionQuery(wrapper, "react-aria-2")).text()).toBe("Orange");
+    expect(wrapper.get(optionQuery(wrapper, "react-aria-3")).text()).toBe("Lemon");
+    const optionIds = wrapper.findAll("[data-slot='list-box-item']").map((item) => item.attributes("id"));
+    expect(optionIds).toEqual([
+      listBoxItemDomId(listId, "react-aria-2"),
+      listBoxItemDomId(listId, "react-aria-3"),
+    ]);
+    expect(new Set(optionIds).size).toBe(2);
+    expect(wrapper.findAllComponents({ name: "HeroHeader" }).map((c) => componentVNodeKey(c))).toContain(
+      "react-aria-1",
+    );
+    expect(wrapper.findAllComponents({ name: "HeroListBoxSection" }).map((c) => componentVNodeKey(c))).toContain(
+      "react-aria-4",
+    );
+    expect(
+      wrapper.findAllComponents({ name: "HeroListBoxLoadMoreItem" }).map((c) => componentVNodeKey(c)),
+    ).toContain("react-aria-5");
+    expect(wrapper.get(".list-box-section").attributes("id")).toBeUndefined();
+    wrapper.unmount();
+  });
+
   it("keeps explicit item and section ids off the shared nodeId counter", async () => {
     const wrapper = mount(
       defineComponent({

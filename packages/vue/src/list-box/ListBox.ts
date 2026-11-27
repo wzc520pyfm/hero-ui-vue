@@ -200,11 +200,27 @@ function stampCollectionIds(source: unknown, collectionIds: CollectionIdAllocato
   if (!isVNode(source)) return source;
   const type = source.type;
   if (type === ListBoxCollection) {
+    const items = Array.isArray(source.props?.items)
+      ? (source.props.items as readonly unknown[])
+      : null;
+    if (items) {
+      const out: unknown[] = [];
+      for (let index = 0; index < items.length; index += 1) {
+        const item = items[index];
+        const resolved = callSlotChildren(source.children, { item, index });
+        const withIds = stampCollectionChildren(resolved, item);
+        const stamped = stampCollectionIds(withIds, collectionIds, `${path}/item/${index}`);
+        if (Array.isArray(stamped)) out.push(...stamped);
+        else if (stamped != null) out.push(stamped);
+      }
+      return out;
+    }
+    let call = 0;
     const stamped = (slotProps?: unknown) => {
       const resolved = callSlotChildren(source.children, slotProps);
       const item = (slotProps as { item?: unknown } | undefined)?.item;
       const withIds = stampCollectionChildren(resolved, item);
-      return stampCollectionIds(withIds, collectionIds, `${path}/item`);
+      return stampCollectionIds(withIds, collectionIds, `${path}/item/${call++}`);
     };
     const base = (source.children ?? {}) as Record<string, unknown>;
     const clone: VNode = { ...source, children: { ...base, default: stamped } };

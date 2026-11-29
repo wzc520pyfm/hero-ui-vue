@@ -1174,7 +1174,7 @@ export const ListBoxItem = defineComponent({
      * Official `ListBoxItemProps.value`: the object this item represents.
      * Dynamic collections set it automatically via `stampCollectionChildren`.
      */
-    value: { type: Object as PropType<unknown>, default: undefined },
+    value: { default: undefined },
     textValue: { type: String, default: undefined },
     isDisabled: { type: Boolean, default: false },
     variant: { type: String as PropType<ListBoxItemVariant>, default: undefined },

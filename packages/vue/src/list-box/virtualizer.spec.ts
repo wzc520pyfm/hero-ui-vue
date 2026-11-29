@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { computed, defineComponent, h, nextTick, provide, ref } from "vue";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Header } from "../header";
 import { listBoxHostContextKey } from "../selection/host";
 import type { Key } from "../selection/keys";
@@ -765,6 +765,105 @@ describe("ListLayout virtualization", () => {
     await nextTick();
     expect(focusedRow(up)?.attributes("id")).toBe(listBoxItemDomId(listDomId(up), "berry"));
     up.unmount();
+  });
+
+  it("does not produce Invalid prop warnings for non-object ListBoxItem value props", async () => {
+    const { spyOn } = vi;
+    const originalWarn = console.warn;
+    const warnings: string[] = [];
+
+    console.warn = ((...args: unknown[]) => {
+      warnings.push(String(args[0]));
+      if (originalWarn) originalWarn.apply(console, args);
+    }) as typeof console.warn;
+
+    try {
+      // Test with string values
+      const stringRows = ["apple", "banana", "cherry"];
+      const stringWrapper = mount(
+        defineComponent({
+          setup() {
+            return () =>
+              h(
+                ListBox,
+                {
+                  "aria-label": "String Values",
+                  items: stringRows,
+                  style: { height: "100px", overflow: "auto" },
+                },
+                {
+                  default: ({ item }: { item: string }) =>
+                    h(ListBox.Item, { textValue: item }, () => item),
+                },
+              );
+          },
+        }),
+        { attachTo: document.body },
+      );
+      await nextTick();
+
+      // Test with number values
+      const numberRows = [1, 2, 3, 4, 5];
+      const numberWrapper = mount(
+        defineComponent({
+          setup() {
+            return () =>
+              h(
+                ListBox,
+                {
+                  "aria-label": "Number Values",
+                  items: numberRows,
+                  style: { height: "100px", overflow: "auto" },
+                },
+                {
+                  default: ({ item }: { item: number }) =>
+                    h(ListBox.Item, { textValue: String(item) }, () => String(item)),
+                },
+              );
+          },
+        }),
+        { attachTo: document.body },
+      );
+      await nextTick();
+
+      // Test with Symbol values
+      const symbolRows = [Symbol("a"), Symbol("b")];
+      const symbolWrapper = mount(
+        defineComponent({
+          setup() {
+            return () =>
+              h(
+                ListBox,
+                {
+                  "aria-label": "Symbol Values",
+                  items: symbolRows,
+                  style: { height: "100px", overflow: "auto" },
+                },
+                {
+                  default: ({ item }: { item: symbol }) =>
+                    h(ListBox.Item, { textValue: String(item) }, () => String(item)),
+                },
+              );
+          },
+        }),
+        { attachTo: document.body },
+      );
+      await nextTick();
+
+      // Check that no Invalid prop warnings for "value" prop appeared
+      const valueWarnings = warnings.filter(
+        (w) => w.includes('Invalid prop: type check failed for prop "value"'),
+      );
+
+      expect(valueWarnings).toHaveLength(0);
+      // Also confirm that no "Expected Object" type check failure occurred
+      const expectedObjectWarnings = warnings.filter(
+        (w) => w.includes("Expected Object"),
+      );
+      expect(expectedObjectWarnings).toHaveLength(0);
+    } finally {
+      console.warn = originalWarn;
+    }
   });
 
   it("resets a virtual list onto the next enabled catalog row when the focused key is removed", async () => {

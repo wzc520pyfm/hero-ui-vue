@@ -7,7 +7,7 @@ export type ListBoxHostContext = {
   disabledKeys: ComputedRef<Set<Key>>;
   setSelectedKeys: (value: Selection) => void;
   onItemChosen: (key: Key) => void;
-  rememberItem: (item: { key: Key; textValue: string }) => void;
+  rememberItem: (item: { key: Key; textValue: string; value?: unknown }) => void;
   listId: string;
 };
 

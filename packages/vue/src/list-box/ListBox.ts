@@ -100,17 +100,21 @@ function dataItemKey(item: unknown): Key | null {
 
 /**
  * Stamp a collection row the way `useCachedChildren({ addIdAndValue: true })` does.
- * An explicit rendered id is kept. Otherwise the data key wins over the data id.
- * When both are missing, the id stays unset and the item draws `react-aria-N`.
+ * `value: item` is always applied, including rows with an explicit id and rows
+ * with no inferable id. An explicit rendered id is kept; otherwise the data key
+ * wins over the data id. When both are missing, the id stays unset and the item
+ * draws `react-aria-N`.
  */
 function stampCollectionChildren(source: unknown, item: unknown): unknown {
   if (Array.isArray(source)) return source.map((child) => stampCollectionChildren(child, item));
   if (!isVNode(source)) return source;
   const props = (source.props ?? {}) as Record<string, unknown>;
-  if (isItemKey(props.id)) return source;
-  const id = dataItemKey(item);
-  if (id == null) return source;
-  return cloneVNode(source, { id });
+  const stamp: Record<string, unknown> = { value: item };
+  if (!isItemKey(props.id)) {
+    const id = dataItemKey(item);
+    if (id != null) stamp.id = id;
+  }
+  return cloneVNode(source, stamp);
 }
 
 function listSpacer(height: number) {
@@ -1166,6 +1170,11 @@ export const ListBoxItem = defineComponent({
   inheritAttrs: false,
   props: {
     id: { type: [String, Number] as PropType<Key>, default: undefined },
+    /**
+     * Official `ListBoxItemProps.value`: the object this item represents.
+     * Dynamic collections set it automatically via `stampCollectionChildren`.
+     */
+    value: { default: undefined },
     textValue: { type: String, default: undefined },
     isDisabled: { type: Boolean, default: false },
     variant: { type: String as PropType<ListBoxItemVariant>, default: undefined },
@@ -1200,6 +1209,9 @@ export const ListBoxItem = defineComponent({
       get textValue() {
         return textValue.value;
       },
+      get value() {
+        return props.value;
+      },
       get disabled() {
         return isDisabled.value;
       },
@@ -1214,7 +1226,7 @@ export const ListBoxItem = defineComponent({
     const filter = inject(listFilterContextKey, null);
     const unregister = list?.registerItem(record);
     onBeforeUnmount(() => unregister?.());
-    if (host) host.rememberItem({ key: key, textValue: textValue.value });
+    if (host) host.rememberItem({ key: key, textValue: textValue.value, value: props.value });
 
     const { isPressed, pressProps } = usePress({
       isDisabled,
@@ -1260,7 +1272,7 @@ export const ListBoxItem = defineComponent({
         "aria-label": attrs["aria-label"],
         ariaLabel: attrs.ariaLabel,
       });
-      host?.rememberItem({ key: key, textValue: textValue.value });
+      host?.rememberItem({ key: key, textValue: textValue.value, value: props.value });
       const isFilteredOut = Boolean(
         filter && !filter.isVisible(textValue.value, key),
       );

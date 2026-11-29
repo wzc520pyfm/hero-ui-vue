@@ -116,6 +116,7 @@ export const SelectRoot = defineComponent({
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
     const itemText = new Map<Key, string>();
+    const itemValue = new Map<Key, unknown>();
     const itemTextVersion = ref(0);
     const triggerDisabled = ref(false);
     let clearButtonCount = 0;
@@ -169,7 +170,11 @@ export const SelectRoot = defineComponent({
     const selectedItems = computed<SelectItemInfo[]>(() => {
       itemTextVersion.value;
       const keys = selectedKeys.value === "all" ? [...itemText.keys()] : [...selectedKeys.value];
-      return keys.map((key) => ({ key, textValue: itemText.get(key) ?? String(key) }));
+      return keys.map((key) => ({
+        key,
+        textValue: itemText.get(key) ?? String(key),
+        value: itemValue.get(key),
+      }));
     });
 
     const host: SelectHostContext = {
@@ -179,8 +184,9 @@ export const SelectRoot = defineComponent({
       setSelectedKeys,
       onItemChosen,
       rememberItem: (item) => {
-        if (itemText.get(item.key) === item.textValue) return;
+        if (itemText.get(item.key) === item.textValue && itemValue.get(item.key) === item.value) return;
         itemText.set(item.key, item.textValue);
+        itemValue.set(item.key, item.value);
         itemTextVersion.value += 1;
       },
       selectedItems,
@@ -367,10 +373,14 @@ export const SelectValue = defineComponent({
         ? host.placeholder.value
         : items.map((item) => item.textValue).join(", ");
       const selectedText = isPlaceholder ? "" : defaultChildren;
+      // Official SelectValue: render props expose source objects (`T | null`),
+      // while `state.selectedItems` stays the collection nodes.
+      const selectedValues = items.map((item) => item.value ?? null);
       const renderProps = {
         defaultChildren,
         isPlaceholder,
-        selectedItems: items,
+        selectedItems: selectedValues,
+        selectedItem: selectedValues[0] ?? null,
         selectedText,
         state: { selectedItems: items },
       };

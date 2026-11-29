@@ -187,6 +187,7 @@ export const ComboBoxRoot = defineComponent({
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
     const itemText = new Map<Key, string>();
+    const itemValue = new Map<Key, unknown>();
     const itemCount = ref(0);
     const itemTextVersion = ref(0);
     const listId = `combo-list-${Math.random().toString(36).slice(2, 9)}`;
@@ -372,7 +373,11 @@ export const ComboBoxRoot = defineComponent({
     const selectedItems = computed(() => {
       itemTextVersion.value;
       const keys = selectedKeys.value === "all" ? [...itemText.keys()] : [...selectedKeys.value];
-      return keys.map((key) => ({ key, textValue: itemText.get(key) ?? String(key) }));
+      return keys.map((key) => ({
+        key,
+        textValue: itemText.get(key) ?? String(key),
+        value: itemValue.get(key),
+      }));
     });
     const { contains } = useFilter({ sensitivity: "base" });
     const filterFn = computed(() => props.defaultFilter ?? contains);
@@ -427,8 +432,9 @@ export const ComboBoxRoot = defineComponent({
       rememberItem: (item) => {
         const known = itemText.get(item.key);
         if (known === undefined) itemCount.value += 1;
-        if (known === item.textValue) return;
+        if (known === item.textValue && itemValue.get(item.key) === item.value) return;
         itemText.set(item.key, item.textValue);
+        itemValue.set(item.key, item.value);
         itemTextVersion.value += 1;
       },
       listId,
@@ -580,7 +586,8 @@ export const ComboBoxValue = defineComponent({
         slots.default?.({
           defaultChildren,
           isPlaceholder,
-          selectedItems: items,
+          // Official ComboBoxValue: source objects (`T | null`), not nodes.
+          selectedItems: items.map((item) => item.value ?? null),
           inputValue: host.inputValue.value,
         }) ?? defaultChildren,
       );

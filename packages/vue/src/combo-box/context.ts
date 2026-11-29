@@ -18,7 +18,7 @@ export type ComboBoxHostContext = {
   isInvalid: ComputedRef<boolean>;
   isRequired: ComputedRef<boolean>;
   inputValue: ComputedRef<string>;
-  selectedItems: ComputedRef<{ key: Key; textValue: string }[]>;
+  selectedItems: ComputedRef<{ key: Key; textValue: string; value?: unknown }[]>;
   setInputGroupEl: (el: HTMLElement | null) => void;
 };
 

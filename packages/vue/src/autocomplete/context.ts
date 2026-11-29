@@ -4,7 +4,7 @@ import type { Key, Selection, SelectionMode } from "../selection/keys";
 import type { SelectValue } from "../select/context";
 
 export type AutocompleteValue = SelectValue;
-export type AutocompleteItemInfo = { key: Key; textValue: string };
+export type AutocompleteItemInfo = { key: Key; textValue: string; value?: unknown };
 export type AutocompleteSlots = ReturnType<typeof autocompleteVariants>;
 
 export type AutocompleteHostContext = {

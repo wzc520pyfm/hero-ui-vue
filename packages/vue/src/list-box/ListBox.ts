@@ -3,6 +3,7 @@ import {
   computed,
   defineComponent,
   h,
+  getCurrentInstance,
   inject,
   isVNode,
   nextTick,
@@ -63,7 +64,11 @@ import {
   type ListBoxItemVariant,
   type ListBoxVariant,
 } from "./context";
-import { createCollectionNodeIdAllocator, listBoxItemDomId } from "./item-id";
+import {
+  assertImmutableCollectionId,
+  createCollectionNodeIdAllocator,
+  listBoxItemDomId,
+} from "./item-id";
 
 export type { ListBoxVariants, ListBoxVariant, ListBoxItemVariant, Key, Selection, SelectionMode };
 
@@ -188,6 +193,17 @@ function callSlotChildren(source: unknown, props?: unknown): unknown {
   return null;
 }
 
+/** Keep the first collection key at a path as both the id and (for branch nodes) vnode key. */
+function stampCollectionNodeId(
+  source: VNode,
+  collectionIds: CollectionIdAllocator,
+  path: string,
+): { key: Key; id: Key } {
+  const explicit = source.props?.id;
+  const key = collectionIds.nodeKey(explicit, path);
+  return { key, id: isItemKey(explicit) ? explicit : key };
+}
+
 /**
  * Post-order walk that stamps generated collection ids (`react-aria-N`) onto vnodes,
  * children before parents, matching `Document.setProps` (`id ?? react-aria-${++nodeId}`).
@@ -228,11 +244,11 @@ function stampCollectionIds(source: unknown, collectionIds: CollectionIdAllocato
   }
   if (type === ListBoxSection) {
     const stampedChildren = stampCollectionIds(callSlotChildren(source.children), collectionIds, `${path}/child`);
-    const sectionKey = collectionIds.nextId(source.props?.id, path);
+    const { key: sectionKey, id } = stampCollectionNodeId(source, collectionIds, path);
     const clone: VNode = {
       ...source,
       key: sectionKey,
-      props: { ...(source.props ?? {}), id: sectionKey },
+      props: { ...(source.props ?? {}), id },
     };
     if (typeof source.children === "function") clone.children = () => stampedChildren;
     else if (Array.isArray(source.children)) clone.children = stampedChildren;
@@ -242,13 +258,13 @@ function stampCollectionIds(source: unknown, collectionIds: CollectionIdAllocato
     return clone;
   }
   if (type === ListBoxLoadMoreItem || type === Header) {
-    const key = collectionIds.nextId(source.props?.id, path);
-    const clone: VNode = { ...source, key, props: { ...(source.props ?? {}), id: key } };
+    const { key, id } = stampCollectionNodeId(source, collectionIds, path);
+    const clone: VNode = { ...source, key, props: { ...(source.props ?? {}), id } };
     return clone;
   }
   if (type === ListBoxItem) {
-    const key = collectionIds.nextId(source.props?.id, path);
-    const clone: VNode = { ...source, props: { ...(source.props ?? {}), id: key } };
+    const { id } = stampCollectionNodeId(source, collectionIds, path);
+    const clone: VNode = { ...source, props: { ...(source.props ?? {}), id } };
     return clone;
   }
   return source;
@@ -1165,19 +1181,22 @@ export const ListBoxItem = defineComponent({
     const virtualizer = inject(tableVirtualizerContextKey, null);
     // Assigned once, when this item instance is created. A later parent
     // re-render keeps it. An explicit id does not consume the counter.
-    const generatedId = isItemKey(props.id) ? null : (list?.allocateCollectionId(props.id) ?? "react-aria-1");
-    const key = computed(() => (isItemKey(props.id) ? props.id : generatedId!));
+    const generatedId = isItemKey(props.id) ? null : (list?.allocateCollectionId() ?? "react-aria-1");
+    // Assigned once on this component instance, like Document.setProps. A later
+    // non-null id that differs from the assigned key throws, even when Vue
+    // position-reuses this instance on an unkeyed list that shrank.
+    let key: Key = props.id ?? generatedId!;
     const el = ref<HTMLElement | null>(null);
     const extractedText = ref(props.textValue || "");
     const textValue = computed(() => extractedText.value);
     const isDisabled = computed(
-      () => props.isDisabled || Boolean(list?.isItemDisabled(key.value)),
+      () => props.isDisabled || Boolean(list?.isItemDisabled(key)),
     );
-    const isSelected = computed(() => Boolean(list?.isSelected(key.value)));
-    const isFocused = computed(() => list?.focusedKey.value === key.value);
+    const isSelected = computed(() => Boolean(list?.isSelected(key)));
+    const isFocused = computed(() => list?.focusedKey.value === key);
 
     const record: ListBoxItemRecord = {
-      key: key.value,
+      key: key,
       get textValue() {
         return textValue.value;
       },
@@ -1195,19 +1214,19 @@ export const ListBoxItem = defineComponent({
     const filter = inject(listFilterContextKey, null);
     const unregister = list?.registerItem(record);
     onBeforeUnmount(() => unregister?.());
-    if (host) host.rememberItem({ key: key.value, textValue: textValue.value });
+    if (host) host.rememberItem({ key: key, textValue: textValue.value });
 
     const { isPressed, pressProps } = usePress({
       isDisabled,
       onPressStart: () => {
         // A pointer on a row focuses the listbox (the row is not tabbable yet).
         // Claim this key before that focusin so tab-in does not jump to getFirstKey.
-        if (list && list.focusedKey.value == null) list.focusedKey.value = key.value;
+        if (list && list.focusedKey.value == null) list.focusedKey.value = key;
       },
       onPress: () => {
-        list?.focusItem(key.value);
-        list?.select(key.value);
-        list?.action(key.value);
+        list?.focusItem(key);
+        list?.select(key);
+        list?.action(key);
       },
     });
     const { isHovered, hoverProps } = useHover({ isDisabled });
@@ -1227,15 +1246,23 @@ export const ListBoxItem = defineComponent({
     });
 
     return () => {
-      record.key = key.value;
+      // Official `Document.setProps`: a collection node's key is assigned once.
+      // A later non-null id that differs from the already-assigned key throws,
+      // including when Vue position-reuses this instance on a shorter unkeyed
+      // list. There is no replaced-node adopt branch.
+      if (props.id != null && props.id !== key) {
+        throw new Error("Cannot change the id of an item");
+      }
+      assertImmutableCollectionId(key, props.id);
+      record.key = key;
       extractedText.value = collectionSearchText(props.textValue ? undefined : slots.default?.(), {
         textValue: props.textValue,
         "aria-label": attrs["aria-label"],
         ariaLabel: attrs.ariaLabel,
       });
-      host?.rememberItem({ key: key.value, textValue: textValue.value });
+      host?.rememberItem({ key: key, textValue: textValue.value });
       const isFilteredOut = Boolean(
-        filter && !filter.isVisible(textValue.value, key.value),
+        filter && !filter.isVisible(textValue.value, key),
       );
       const layoutOwned = attrs["data-layout-y"] != null;
       const slotsMap = listboxItemVariants({
@@ -1266,8 +1293,8 @@ export const ListBoxItem = defineComponent({
           // Virtual and static rows both render here. The DOM id is
           // `getItemId`: `${listId}-option-${normalizeKey(key)}`.
           id: list
-            ? listBoxItemDomId(list.listId.value, key.value)
-            : String(key.value),
+            ? listBoxItemDomId(list.listId.value, key)
+            : String(key),
           hidden: isFilteredOut || undefined,
           "aria-hidden": isFilteredOut ? "true" : undefined,
           style: itemVirtualStyle(attrs.style, virtualizer, isFilteredOut, layoutOwned),
@@ -1283,7 +1310,7 @@ export const ListBoxItem = defineComponent({
             hovered: isHovered.value,
             focusVisible: isFocusVisible.value || (isFocused.value && list?.isFocusVisible.value),
           }),
-          onFocus: () => list?.focusItem(key.value),
+          onFocus: () => list?.focusItem(key),
         },
         () => slots.default?.(renderProps) ?? slots.default?.(),
       );
@@ -1325,9 +1352,20 @@ export const ListBoxItemIndicator = defineComponent({
 export const ListBoxSection = defineComponent({
   name: "HeroListBoxSection",
   inheritAttrs: false,
-  setup(_props, { slots }) {
+  props: {
+    id: { type: [String, Number] as PropType<Key>, default: undefined },
+  },
+  setup(props, { slots }) {
     const attrs = useAttrs();
+    const list = inject(listBoxContextKey, null);
+    const vnodeKey = getCurrentInstance()?.vnode.key;
+    const key = isItemKey(props.id)
+      ? props.id
+      : isItemKey(vnodeKey)
+        ? vnodeKey
+        : (list?.allocateCollectionId() ?? "react-aria-1");
     return () => {
+      assertImmutableCollectionId(key, props.id);
       const domProps = omitClass(attrs as Record<string, unknown>);
       // Official strips the generated collection key from the Section DOM id.
       delete domProps.id;
@@ -1395,6 +1433,7 @@ export const ListBoxLoadMoreItem = defineComponent({
   name: "HeroListBoxLoadMoreItem",
   inheritAttrs: false,
   props: {
+    id: { type: [String, Number] as PropType<Key>, default: undefined },
     isLoading: { type: Boolean, default: false },
     scrollOffset: { type: Number, default: 0 },
   },
@@ -1438,7 +1477,15 @@ export const ListBoxLoadMoreItem = defineComponent({
     );
 
     const virtualizer = inject(tableVirtualizerContextKey, null);
+    const list = inject(listBoxContextKey, null);
+    const vnodeKey = getCurrentInstance()?.vnode.key;
+    const key = isItemKey(props.id)
+      ? props.id
+      : isItemKey(vnodeKey)
+        ? vnodeKey
+        : (list?.allocateCollectionId() ?? "react-aria-1");
     return () => {
+      assertImmutableCollectionId(key, props.id);
       const layoutOwned = attrs["data-layout-y"] != null;
       const loaderHeight =
         !layoutOwned && virtualizer?.isListLayout.value

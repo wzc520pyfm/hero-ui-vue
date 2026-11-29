@@ -216,12 +216,26 @@ export function buildVirtualList(input: VirtualListInput): {
         (item, index) => firstNode(callSlot(vnode.children, { item, index })),
         cache,
       );
+      const prevSlotKeys = input.metaCaches?.slotKeys.get(collectionCursor) ?? [];
+      const currentKeys = new Set<Key>();
+      for (const meta of metas) if (meta?.key != null) currentKeys.add(meta.key);
+      const nextSlotKeys: Key[] = [];
       for (let index = 0; index < items.length; index += 1) {
         const item = items[index];
         const meta = metas[index] ?? EMPTY_ITEM_META;
+        const prev = prevSlotKeys[index];
         const itemKey = meta.rendered
-          ? stableNodeKey(item, meta.key, nodeKeys, () => collectionIds.nextId())
+          ? stableItemNodeKey(
+              item,
+              meta.key,
+              nodeKeys,
+              prev != null && !currentKeys.has(prev) && items.length < prevSlotKeys.length
+                ? prev
+                : undefined,
+              () => collectionIds.nextId(),
+            )
           : null;
+        if (itemKey != null) nextSlotKeys[index] = itemKey;
         entries.push({
           kind: "item",
           height: resolved.rowHeight,
@@ -244,6 +258,7 @@ export function buildVirtualList(input: VirtualListInput): {
           },
         });
       }
+      input.metaCaches?.slotKeys.set(collectionCursor, nextSlotKeys);
       return;
     }
     items.forEach((item, index) => {
@@ -264,12 +279,26 @@ export function buildVirtualList(input: VirtualListInput): {
         (item, index) => firstNode(renderItem({ item, index })),
         resolveMetaCache(input.metaCaches?.root, rootDependencies),
       );
+      const prevSlotKeys = input.metaCaches?.slotKeys.get(-1) ?? [];
+      const currentKeys = new Set<Key>();
+      for (const meta of metas) if (meta?.key != null) currentKeys.add(meta.key);
+      const nextSlotKeys: Key[] = [];
       for (let index = 0; index < source.length; index += 1) {
         const item = source[index];
         const meta = metas[index] ?? EMPTY_ITEM_META;
+        const prev = prevSlotKeys[index];
         const itemKey = meta.rendered
-          ? stableNodeKey(item, meta.key, nodeKeys, () => collectionIds.nextId())
+          ? stableItemNodeKey(
+              item,
+              meta.key,
+              nodeKeys,
+              prev != null && !currentKeys.has(prev) && source.length < prevSlotKeys.length
+                ? prev
+                : undefined,
+              () => collectionIds.nextId(),
+            )
           : null;
+        if (itemKey != null) nextSlotKeys[index] = itemKey;
         entries.push({
           kind: "item",
           height: resolved.rowHeight,
@@ -292,6 +321,7 @@ export function buildVirtualList(input: VirtualListInput): {
           },
         });
       }
+      input.metaCaches?.slotKeys.set(-1, nextSlotKeys);
     } else {
       input.items.forEach((item, index) => {
         walk(input.renderItem?.({ item, index }), -1, rootDependencies);
@@ -508,6 +538,26 @@ function stableNodeKey(
   return key;
 }
 
+/**
+ * Like `stableNodeKey`, but for data-driven virtual items.
+ * When a new item object appears at a position that previously had a key,
+ * keep that previous key so Vue reuses the component instance. That lets the
+ * item guard throw on an official immutable-id change instead of remounting.
+ */
+function stableItemNodeKey(
+  identity: unknown,
+  explicit: Key | null,
+  cache: Map<unknown, Key>,
+  previousSlotKey: Key | undefined,
+  allocate: () => Key,
+): Key {
+  const cached = cache.get(identity);
+  if (cached != null) return cached;
+  const key = previousSlotKey ?? explicit ?? allocate();
+  cache.set(identity, key);
+  return key;
+}
+
 const EMPTY_ITEM_META: ItemMeta = { key: null, textValue: "", disabled: false, rendered: false };
 
 /**
@@ -527,12 +577,23 @@ export interface ItemMetaCache {
   collections: MetaCacheSlot[];
   /** Stable collection keys by node identity, preserved across rebuilds. */
   nodeKeys: Map<unknown, Key>;
+  /**
+   * Previous item keys by collection slot (root items-prop uses index -1).
+   * Lets a position-reused replacement keep the same Vue key so the item
+   * guard can throw on a changed collection id, instead of remounting.
+   */
+  slotKeys: Map<number, Key[]>;
 }
 
 const EMPTY_DEPS: readonly unknown[] = [];
 
 export function createItemMetaCache(): ItemMetaCache {
-  return { root: { deps: EMPTY_DEPS, map: new WeakMap() }, collections: [], nodeKeys: new Map() };
+  return {
+    root: { deps: EMPTY_DEPS, map: new WeakMap() },
+    collections: [],
+    nodeKeys: new Map(),
+    slotKeys: new Map(),
+  };
 }
 
 function cachedItemMetas(

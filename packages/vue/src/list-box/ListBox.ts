@@ -270,37 +270,6 @@ function stampCollectionIds(source: unknown, collectionIds: CollectionIdAllocato
   return source;
 }
 
-/**
- * Collection keys of the item nodes in a rendered children tree, in order.
- * Branch nodes (Section / Header / LoadMoreItem) keep their own instance guard.
- */
-function collectItemKeys(children: unknown): Key[] {
-  const keys: Key[] = [];
-  const walk = (source: unknown): void => {
-    if (Array.isArray(source)) {
-      for (const child of source) walk(child);
-      return;
-    }
-    if (!isVNode(source)) return;
-    const type = source.type;
-    if (type === ListBoxItem) {
-      const id = (source.props ?? {})?.id;
-      if (isItemKey(id)) keys.push(id);
-      return;
-    }
-    if (type === ListBoxSection || type === ListBoxLoadMoreItem || type === Header) return;
-    const childrenOf = source.children;
-    if (Array.isArray(childrenOf)) {
-      walk(childrenOf);
-    } else if (childrenOf && typeof childrenOf === "object") {
-      const defaultSlot = (childrenOf as { default?: unknown }).default;
-      if (typeof defaultSlot === "function") walk((defaultSlot as () => unknown)());
-    }
-  };
-  walk(children);
-  return keys;
-}
-
 export const ListBoxRoot = defineComponent({
   name: "HeroListBox",
   inheritAttrs: false,
@@ -422,14 +391,6 @@ export const ListBoxRoot = defineComponent({
     // Document.nodeId starts at 0 and is shared by every collection node. `++nodeId` runs
     // only when the node id is missing. One allocator per list stands in for the document.
     const collectionIds = createCollectionNodeIdAllocator();
-    /**
-     * Collection keys of the item nodes rendered by this list's latest render,
-     * in item order, plus the keys whose node was replaced because the previous
-     * owner was removed. The item guard reads them to tell a replaced collection
-     * node (adopt the new id) from an id mutation on a live instance (throw).
-     */
-    let previousRenderedKeys: readonly Key[] | null = null;
-    let replacedNodes = new Set<Key>();
 
     const ctx = {
       selectionMode,
@@ -483,36 +444,7 @@ export const ListBoxRoot = defineComponent({
         };
       },
       items: () => items,
-      replacedNodeKeys: () => replacedNodes,
     };
-
-    /**
-     * Track the item keys rendered by this list and which of them were replaced
-     * (the previous owner was removed, so the row now at that position is a new
-     * collection node). Must run during render, before patched children re-render.
-     */
-    function trackRenderedKeys(children: unknown): void {
-      const current = collectItemKeys(children);
-      const replaced = new Set<Key>();
-      const previous = previousRenderedKeys;
-      if (previous != null) {
-        const limit = Math.min(previous.length, current.length);
-        for (let index = 0; index < limit; index += 1) {
-          const previousKey = previous[index];
-          const currentKey = current[index];
-          // A rendered collection that got shorter dropped rows: the node that
-          // occupied this position is gone and the row now there is a new node.
-          if (previousKey !== currentKey && previous.length > current.length) {
-            replaced.add(previousKey);
-          }
-        }
-        for (let index = limit; index < previous.length; index += 1) {
-          replaced.add(previous[index]);
-        }
-      }
-      replacedNodes = replaced;
-      previousRenderedKeys = current;
-    }
 
     function toggleFromAll(key: Key): Selection {
       // `SelectionManager.toggleSelection` materializes `"all"` with
@@ -1168,7 +1100,6 @@ export const ListBoxRoot = defineComponent({
         children = slots.default?.();
       }
       children = stampCollectionIds(children, collectionIds, "");
-      trackRenderedKeys(children);
       const empty =
         slots.empty || props.renderEmptyState
           ? h(ListBoxEmpty, () => slots.empty?.() ?? props.renderEmptyState?.())
@@ -1251,9 +1182,9 @@ export const ListBoxItem = defineComponent({
     // Assigned once, when this item instance is created. A later parent
     // re-render keeps it. An explicit id does not consume the counter.
     const generatedId = isItemKey(props.id) ? null : (list?.allocateCollectionId() ?? "react-aria-1");
-    // Assigned once on this component instance, like Document.setProps. A
-    // replaced collection node adopts the id of the new node; an id change on
-    // this live instance throws.
+    // Assigned once on this component instance, like Document.setProps. A later
+    // non-null id that differs from the assigned key throws, even when Vue
+    // position-reuses this instance on an unkeyed list that shrank.
     let key: Key = props.id ?? generatedId!;
     const el = ref<HTMLElement | null>(null);
     const extractedText = ref(props.textValue || "");
@@ -1315,15 +1246,12 @@ export const ListBoxItem = defineComponent({
     });
 
     return () => {
+      // Official `Document.setProps`: a collection node's key is assigned once.
+      // A later non-null id that differs from the already-assigned key throws,
+      // including when Vue position-reuses this instance on a shorter unkeyed
+      // list. There is no replaced-node adopt branch.
       if (props.id != null && props.id !== key) {
-        // Official `Document.setProps`: a collection node's key is assigned once.
-        // A node whose owner was removed (the collection replaced it) adopts the
-        // new node's id; an id change on the live instance throws instead.
-        if (list && list.replacedNodeKeys().has(key)) {
-          key = props.id;
-        } else {
-          throw new Error("Cannot change the id of an item");
-        }
+        throw new Error("Cannot change the id of an item");
       }
       assertImmutableCollectionId(key, props.id);
       record.key = key;

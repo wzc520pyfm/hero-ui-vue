@@ -542,6 +542,33 @@ describe("ListBox", () => {
     wrapper.unmount();
   });
 
+  it("throws when an unkeyed shorter replacement changes the item id", async () => {
+    // Official `Document.setProps` assigns a collection key once. An unkeyed
+    // list that shrinks lets Vue position-reuse the surviving ListBoxItem
+    // instance, and that instance must still throw on the new id.
+    const items = ref<any[]>([
+      h(ListBox.Item, { id: "a", textValue: "Apple" }, () => "Apple"),
+      h(ListBox.Item, { id: "b", textValue: "Pear" }, () => "Pear"),
+    ]);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => h(ListBox, { "aria-label": "Fruit" }, () => items.value);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const before = wrapper.findComponent({ name: "HeroListBoxItem" });
+    expect(before.exists()).toBe(true);
+
+    items.value = [h(ListBox.Item, { id: "c", textValue: "Plum" }, () => "Plum")];
+    await expect(nextTick()).rejects.toThrow("Cannot change the id of an item");
+    // The original instance stays mounted; the throw is not hidden by a remount.
+    expect(wrapper.findComponent({ name: "HeroListBoxItem" }).vm).toBe(before.vm);
+    wrapper.unmount();
+  });
+
   it("renders collection items and an empty state when the collection is empty", () => {
     const filled = mount(
       defineComponent({
@@ -1291,10 +1318,12 @@ describe("ListBox", () => {
             h(ListBox, { "aria-label": "Fruit" }, () =>
               generation.value === "before"
                 ? [
-                    h(ListBox.Item, { id: "apple", textValue: "Apple" }, () => "Apple"),
-                    h(ListBox.Item, { id: "pear", textValue: "Pear" }, () => "Pear"),
+                    h(ListBox.Item, { key: "apple", id: "apple", textValue: "Apple" }, () => "Apple"),
+                    h(ListBox.Item, { key: "pear", id: "pear", textValue: "Pear" }, () => "Pear"),
                   ]
-                : [h(ListBox.Item, { id: "plum", textValue: "Plum" }, () => "Plum")],
+                : [
+                    h(ListBox.Item, { key: "plum", id: "plum", textValue: "Plum" }, () => "Plum"),
+                  ],
             );
         },
       }),

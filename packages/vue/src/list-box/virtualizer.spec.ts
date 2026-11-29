@@ -1846,6 +1846,43 @@ describe("ListLayout virtualization", () => {
     wrapper.unmount();
   });
 
+  it("throws when an unkeyed shorter virtual replacement changes the item id", async () => {
+    // Official `Document.setProps` assigns a collection key once. An unkeyed
+    // collection that shrinks lets Vue position-reuse the surviving
+    // ListBoxItem instance, and that instance must still throw on the new id.
+    type Row = { id: string; name: string };
+    const rows = ref<Row[]>([
+      { id: "a", name: "Apple" },
+      { id: "b", name: "Pear" },
+    ]);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Virtualizer, { layout: ListLayout, layoutOptions: { rowHeight: 50 } }, () =>
+              h(
+                ListBox,
+                { "aria-label": "Rows", style: { height: "200px", overflow: "auto" } },
+                () =>
+                  h(ListBox.Collection, { items: rows.value }, ({ item }: { item: Row }) =>
+                    h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                  ),
+              ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const before = wrapper.findComponent({ name: "HeroListBoxItem" });
+    expect(before.exists()).toBe(true);
+
+    rows.value = [{ id: "c", name: "Plum" }];
+    await expect(nextTick()).rejects.toThrow("Cannot change the id of an item");
+    expect(wrapper.findComponent({ name: "HeroListBoxItem" }).vm).toBe(before.vm);
+    wrapper.unmount();
+  });
+
   it("throws on a different id for the same virtual Section, Header, and LoadMoreItem instance", async () => {
     const names = ["HeroListBoxSection", "HeroHeader", "HeroListBoxLoadMoreItem"];
     for (const name of names) {

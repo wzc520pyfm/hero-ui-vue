@@ -10,6 +10,7 @@ import {
   nextTick,
   provide,
   ref,
+  type Ref,
 } from "vue";
 import { describe, expect, it, vi } from "vitest";
 import { EmptyState } from "../empty-state";
@@ -381,6 +382,163 @@ describe("ListBox", () => {
     expect(
       wrapper.findAllComponents({ name: "HeroListBoxSection" }).map((c) => componentVNodeKey(c)),
     ).toContain("fruits");
+    wrapper.unmount();
+  });
+
+  it("assigns an item collection key once and throws when the same instance gets a different id", async () => {
+    const id = ref<string | undefined>("a");
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Fruit" }, () => [
+              h(ListBox.Item, { id: id.value, textValue: "Apple" }, () => "Apple"),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const listId = listDomId(wrapper);
+    const before = wrapper.findComponent({ name: "HeroListBoxItem" });
+    expect(before.exists()).toBe(true);
+    expect(wrapper.get(optionQuery(wrapper, "a")).attributes("id")).toBe(
+      listBoxItemDomId(listId, "a"),
+    );
+
+    // An unchanged id never throws and keeps the same Vue instance.
+    id.value = "a";
+    await nextTick();
+    expect(wrapper.findComponent({ name: "HeroListBoxItem" }).vm).toBe(before.vm);
+
+    // Omitting the id keeps the original collection key on this instance.
+    id.value = undefined;
+    await nextTick();
+    expect(wrapper.findComponent({ name: "HeroListBoxItem" }).vm).toBe(before.vm);
+    expect(wrapper.get(optionQuery(wrapper, "a")).attributes("id")).toBe(
+      listBoxItemDomId(listId, "a"),
+    );
+
+    // A different non-null id on the same instance mirrors Document.setProps.
+    id.value = "b";
+    await expect(nextTick()).rejects.toThrow("Cannot change the id of an item");
+    expect(wrapper.findComponent({ name: "HeroListBoxItem" }).vm).toBe(before.vm);
+    wrapper.unmount();
+  });
+
+  it("throws on a different id for the same static Section, Header, and LoadMoreItem instance", async () => {
+    const cases = [
+      {
+        name: "HeroListBoxSection",
+        node: (id: Ref<string>) =>
+          h(ListBox.Section, { id: id.value }, () => [
+            h(ListBox.Item, { id: "kid", textValue: "Kid" }, () => "Kid"),
+          ]),
+      },
+      {
+        name: "HeroHeader",
+        node: (id: Ref<string>) => h(Header, { id: id.value }, () => "Citrus"),
+      },
+      {
+        name: "HeroListBoxLoadMoreItem",
+        node: (id: Ref<string>) =>
+          h(ListBox.LoadMoreItem, { id: id.value, isLoading: true }, () => "Loading"),
+      },
+    ];
+    for (const entry of cases) {
+      const id = ref("initial");
+      const wrapper = mount(
+        defineComponent({
+          setup() {
+            return () => h(ListBox, { "aria-label": "Fruit" }, () => [entry.node(id)]);
+          },
+        }),
+      );
+      await nextTick();
+      const before = wrapper.findComponent({ name: entry.name });
+      expect(componentVNodeKey(before)).toBe("initial");
+
+      id.value = "changed";
+      await expect(nextTick()).rejects.toThrow("Cannot change the id of an item");
+      // The old collection node is still mounted: no remount to escape the throw.
+      expect(wrapper.findComponent({ name: entry.name }).vm).toBe(before.vm);
+      expect(componentVNodeKey(wrapper.findComponent({ name: entry.name }))).toBe("initial");
+      wrapper.unmount();
+    }
+  });
+
+  it("keeps a static Section, Header, and LoadMoreItem key when its id is omitted", async () => {
+    const cases = [
+      {
+        name: "HeroListBoxSection",
+        node: (id: Ref<string | undefined>) =>
+          h(ListBox.Section, { id: id.value }, () => [
+            h(ListBox.Item, { id: "kid", textValue: "Kid" }, () => "Kid"),
+          ]),
+      },
+      {
+        name: "HeroHeader",
+        node: (id: Ref<string | undefined>) => h(Header, { id: id.value }, () => "Citrus"),
+      },
+      {
+        name: "HeroListBoxLoadMoreItem",
+        node: (id: Ref<string | undefined>) =>
+          h(ListBox.LoadMoreItem, { id: id.value, isLoading: true }, () => "Loading"),
+      },
+    ];
+    for (const entry of cases) {
+      const id = ref<string | undefined>("initial");
+      const wrapper = mount(
+        defineComponent({
+          setup() {
+            return () => h(ListBox, { "aria-label": "Fruit" }, () => [entry.node(id)]);
+          },
+        }),
+      );
+      await nextTick();
+      const before = wrapper.findComponent({ name: entry.name });
+      id.value = undefined;
+      await nextTick();
+      const after = wrapper.findComponent({ name: entry.name });
+      expect(after.vm).toBe(before.vm);
+      expect(componentVNodeKey(after)).toBe("initial");
+      wrapper.unmount();
+    }
+  });
+
+  it("lets a new item reuse the collection key of an item removed in the same render", async () => {
+    type Row = { key: number; id: string };
+    const rows = ref<Row[]>([
+      { key: 1, id: "a" },
+      { key: 2, id: "b" },
+    ]);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ListBox, { "aria-label": "Rows" }, () =>
+              h(ListBox.Collection, { items: rows.value }, ({ item }: { item: Row }) =>
+                h(ListBox.Item, { key: item.key, id: item.id, textValue: item.id }, () => item.id),
+              ),
+            );
+        },
+      }),
+    );
+    await nextTick();
+    const root = () => wrapper.get("[data-slot='list-box']").element as HTMLElement;
+    expect(optionIds(root())).toEqual(optionDomIds(root(), ["a", "b"]));
+
+    rows.value = [
+      { key: 1, id: "a" },
+      { key: 3, id: "c" },
+      { key: 4, id: "b" },
+    ];
+    await nextTick();
+    expect(optionIds(root())).toEqual(optionDomIds(root(), ["a", "c", "b"]));
+
+    rows.value = [{ key: 5, id: "a" }];
+    await nextTick();
+    expect(optionIds(root())).toEqual(optionDomIds(root(), ["a"]));
     wrapper.unmount();
   });
 

@@ -1767,6 +1767,131 @@ describe("ListLayout virtualization", () => {
     expect(focusedRow(wrapper)?.attributes("id")).toBe(listBoxItemDomId(listDomId(wrapper), "zebra"));
     wrapper.unmount();
   });
+
+  it("throws when the same virtual item instance changes its collection id", async () => {
+    const id = ref("a");
+    const rows = [{ name: "Alpha" }];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Virtualizer, { layout: ListLayout, layoutOptions: { rowHeight: 50 } }, () =>
+              h(
+                ListBox,
+                { "aria-label": "Rows", style: { height: "200px", overflow: "auto" } },
+                () =>
+                  h(ListBox.Collection, { items: rows }, ({ item }: { item: { name: string } }) =>
+                    h(ListBox.Item, { id: id.value, textValue: item.name }, () => item.name),
+                  ),
+              ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const before = wrapper.findComponent({ name: "HeroListBoxItem" });
+    expect(before.exists()).toBe(true);
+    expect(wrapper.get(optionQuery(wrapper, "a")).attributes("id")).toBe(
+      listBoxItemDomId(listDomId(wrapper), "a"),
+    );
+
+    id.value = "b";
+    await expect(nextTick()).rejects.toThrow("Cannot change the id of an item");
+    expect(wrapper.findComponent({ name: "HeroListBoxItem" }).vm).toBe(before.vm);
+    wrapper.unmount();
+  });
+
+  it("allows a new virtual item to reuse a collection key after its owner is removed", async () => {
+    type Row = { key: number; id: string };
+    const rows = ref<Row[]>([
+      { key: 1, id: "a" },
+      { key: 2, id: "b" },
+    ]);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Virtualizer, { layout: ListLayout, layoutOptions: { rowHeight: 50 } }, () =>
+              h(
+                ListBox,
+                { "aria-label": "Rows", style: { height: "200px", overflow: "auto" } },
+                () =>
+                  h(ListBox.Collection, { items: rows.value }, ({ item }: { item: Row }) =>
+                    h(ListBox.Item, { key: item.key, id: item.id, textValue: item.id }, () => item.id),
+                  ),
+              ),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    expect(itemNames(wrapper)).toEqual(["a", "b"]);
+
+    rows.value = [
+      { key: 1, id: "a" },
+      { key: 3, id: "c" },
+      { key: 4, id: "b" },
+    ];
+    await nextTick();
+    expect(itemNames(wrapper)).toEqual(["a", "c", "b"]);
+
+    rows.value = [{ key: 5, id: "a" }];
+    await nextTick();
+    expect(itemNames(wrapper)).toEqual(["a"]);
+    expect(wrapper.get(optionQuery(wrapper, "a")).attributes("id")).toBe(
+      listBoxItemDomId(listDomId(wrapper), "a"),
+    );
+    wrapper.unmount();
+  });
+
+  it("throws on a different id for the same virtual Section, Header, and LoadMoreItem instance", async () => {
+    const names = ["HeroListBoxSection", "HeroHeader", "HeroListBoxLoadMoreItem"];
+    for (const name of names) {
+      const id = ref("initial");
+      const node = () => {
+        if (name === "HeroListBoxSection") {
+          return h(ListBox.Section, { id: id.value }, () => [
+            h(ListBox.Item, { id: "kid", textValue: "Kid" }, () => "Kid"),
+          ]);
+        }
+        if (name === "HeroHeader") return h(Header, { id: id.value }, () => "Citrus");
+        return h(ListBox.LoadMoreItem, { id: id.value, isLoading: true }, () => "Loading");
+      };
+      const wrapper = mount(
+        defineComponent({
+          setup() {
+            return () =>
+              h(
+                Virtualizer,
+                {
+                  layout: ListLayout,
+                  layoutOptions: { rowHeight: 50, headingHeight: 48, loaderHeight: 50 },
+                },
+                () =>
+                  h(
+                    ListBox,
+                    { "aria-label": "Rows", style: { height: "400px", overflow: "auto" } },
+                    () => [node()],
+                  ),
+              );
+          },
+        }),
+        { attachTo: document.body },
+      );
+      await nextTick();
+      const before = wrapper.findComponent({ name });
+      expect(componentVNodeKey(before)).toBe("initial");
+
+      id.value = "changed";
+      await expect(nextTick()).rejects.toThrow("Cannot change the id of an item");
+      expect(wrapper.findComponent({ name }).vm).toBe(before.vm);
+      expect(componentVNodeKey(wrapper.findComponent({ name }))).toBe("initial");
+      wrapper.unmount();
+    }
+  });
+
 });
 
 type TypeaheadRow = { id: string; name: string; disabled?: boolean; plain?: boolean };

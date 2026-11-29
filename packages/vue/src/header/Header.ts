@@ -1,7 +1,17 @@
-import { computed, defineComponent, getCurrentInstance, h, inject, useAttrs, type VNode } from "vue";
+import {
+  computed,
+  defineComponent,
+  getCurrentInstance,
+  h,
+  inject,
+  useAttrs,
+  type PropType,
+  type VNode,
+} from "vue";
 import type { Key } from "../selection/keys";
 import { headerVariants } from "@heroui/styles";
 import { listBoxContextKey } from "../list-box/context";
+import { assertImmutableCollectionId } from "../list-box/item-id";
 import { tableVirtualizerContextKey } from "../table/context";
 import { resolveListLayoutOptions } from "../table/list-window";
 import { normalizeClass, omitClass } from "../utils/class-name";
@@ -9,10 +19,19 @@ import { normalizeClass, omitClass } from "../utils/class-name";
 export const Header = defineComponent({
   name: "HeroHeader",
   inheritAttrs: false,
-  setup(_props, { slots }) {
+  props: {
+    id: { type: [String, Number] as PropType<Key>, default: undefined },
+  },
+  setup(props, { slots }) {
     const attrs = useAttrs();
     const list = inject(listBoxContextKey, null);
     const instance = getCurrentInstance();
+    const vnodeKey = instance?.vnode.key;
+    const key = isItemKey(props.id)
+      ? props.id
+      : isItemKey(vnodeKey)
+        ? vnodeKey
+        : (list?.allocateCollectionId() ?? "react-aria-1");
     const collectionKey = computed<Key | null>(() => {
       const fromVnode = (instance?.vnode as VNode | null)?.key;
       if (fromVnode != null) return fromVnode;
@@ -29,6 +48,7 @@ export const Header = defineComponent({
       return resolveListLayoutOptions(virtualizer.layoutOptions.value).headingHeight;
     });
     return () => {
+      assertImmutableCollectionId(key, props.id);
       const passed = omitClass(attrs as Record<string, unknown>);
       delete passed["data-layout-y"];
       delete passed["data-layout-height"];
@@ -48,3 +68,7 @@ export const Header = defineComponent({
     };
   },
 });
+
+function isItemKey(value: unknown): value is Key {
+  return typeof value === "string" || typeof value === "number";
+}

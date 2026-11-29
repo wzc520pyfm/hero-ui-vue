@@ -43,6 +43,13 @@ export type ListBoxContext = {
   registerItem: (item: ListBoxItemRecord) => () => void;
   items: () => ListBoxItemRecord[];
   /**
+   * Collection keys replaced during the render currently in flight, i.e. the
+   * previous owner was removed and the collection node is new. A new node adopts
+   * the id of the node that took its place; a live instance keeps its key and an
+   * id change on it throws.
+   */
+  replacedNodeKeys: () => ReadonlySet<Key>;
+  /**
    * Next `react-aria-N` collection key for a node that still has no id.
    * One counter per list, matching `Document.nodeId`. An explicit id does not consume it.
    */

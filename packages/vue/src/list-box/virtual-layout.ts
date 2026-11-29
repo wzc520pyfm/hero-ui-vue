@@ -79,6 +79,8 @@ type SectionRec = {
   end: number;
   /** Generated `react-aria-N` collection key, or the explicit section id. */
   key: Key | null;
+  /** First key assigned to this section instance; survives an id change. */
+  stableKey: Key | null;
 };
 
 /**
@@ -109,6 +111,10 @@ export function buildVirtualList(input: VirtualListInput): {
   // allocator per list stands in for the shared document counter; the post-order walk
   // stamps header/items/loader before their parent section, like official commits.
   const collectionIds = createCollectionNodeIdAllocator();
+  // Per-list identity of collection nodes across virtualizer rebuilds. The
+  // component guard throws on id changes; these keys only keep the same Vue
+  // instance mounted so that guard is reached.
+  const nodeKeys = input.metaCaches?.nodeKeys ?? new Map<unknown, Key>();
 
   // Root Collection context: `(ctx?.dependencies || []).concat(props.dependencies)`.
   // A missing prop is `[undefined]`; `[]` is an empty list. Nested collections concat onto this.
@@ -123,6 +129,7 @@ export function buildVirtualList(input: VirtualListInput): {
           start: entries.length,
           end: entries.length,
           key: null,
+          stableKey: null,
         };
         const sectionIndex = sections.length;
         sections.push(record);
@@ -130,6 +137,12 @@ export function buildVirtualList(input: VirtualListInput): {
         record.end = entries.length;
         // Post-order: the section key is allocated after its children consumed the counter.
         record.key = collectionIds.nextId(vnode.props?.id);
+        record.stableKey = stableNodeKey(
+          vnode.key ?? `section:${sectionIndex}`,
+          record.key,
+          nodeKeys,
+          () => record.key!,
+        );
         continue;
       }
       if (vnode.type === input.parts.collection) {
@@ -162,10 +175,15 @@ export function buildVirtualList(input: VirtualListInput): {
   ) => {
     const index = entries.length;
     const collectionItem = kind === "item" && vnode.type === input.parts.item;
-    const itemKey =
+    const collectionKey =
       kind === "item"
         ? itemKeyFor(collectionItem, vnode, meta, collectionIds)
         : collectionIds.nextId(vnode.props?.id);
+    const identity = vnode.key ?? `${kind}:${section}:${index}`;
+    const itemKey =
+      collectionKey == null
+        ? null
+        : stableNodeKey(identity, collectionKey, nodeKeys, () => collectionKey);
     entries.push({
       kind,
       height,
@@ -201,7 +219,9 @@ export function buildVirtualList(input: VirtualListInput): {
       for (let index = 0; index < items.length; index += 1) {
         const item = items[index];
         const meta = metas[index] ?? EMPTY_ITEM_META;
-        const itemKey = meta.rendered ? (meta.key ?? collectionIds.nextId()) : null;
+        const itemKey = meta.rendered
+          ? stableNodeKey(item, meta.key, nodeKeys, () => collectionIds.nextId())
+          : null;
         entries.push({
           kind: "item",
           height: resolved.rowHeight,
@@ -247,7 +267,9 @@ export function buildVirtualList(input: VirtualListInput): {
       for (let index = 0; index < source.length; index += 1) {
         const item = source[index];
         const meta = metas[index] ?? EMPTY_ITEM_META;
-        const itemKey = meta.rendered ? (meta.key ?? collectionIds.nextId()) : null;
+        const itemKey = meta.rendered
+          ? stableNodeKey(item, meta.key, nodeKeys, () => collectionIds.nextId())
+          : null;
         entries.push({
           kind: "item",
           height: resolved.rowHeight,
@@ -388,7 +410,7 @@ function renderSection(
   absoluteY: number,
 ): VNode {
   const props = { ...(section.props ?? {}) };
-  const key = sectionKey(section, index);
+  const key = section.stableKey ?? sectionKey(section, index);
   return h(
     "div",
     {
@@ -410,7 +432,7 @@ function renderLeaf(
   absoluteY: number,
 ): VNode {
   const props = { ...(vnode.props ?? {}) };
-  const nodeKey = vnode.key ?? props.id ?? key;
+  const nodeKey = key;
   return h(
     "div",
     {
@@ -472,6 +494,20 @@ function nodeKey(vnode: VNode, fallback: string | number): string | number {
   return vnode.key ?? (isItemKey(id) ? id : undefined) ?? fallback;
 }
 
+/** Assign a collection key once per node identity; an id change keeps the old key. */
+function stableNodeKey(
+  identity: unknown,
+  explicit: Key | null,
+  cache: Map<unknown, Key>,
+  allocate: () => Key,
+): Key {
+  const cached = cache.get(identity);
+  if (cached != null) return cached;
+  const key = explicit ?? allocate();
+  cache.set(identity, key);
+  return key;
+}
+
 const EMPTY_ITEM_META: ItemMeta = { key: null, textValue: "", disabled: false, rendered: false };
 
 /**
@@ -489,12 +525,14 @@ interface MetaCacheSlot {
 export interface ItemMetaCache {
   root: MetaCacheSlot;
   collections: MetaCacheSlot[];
+  /** Stable collection keys by node identity, preserved across rebuilds. */
+  nodeKeys: Map<unknown, Key>;
 }
 
 const EMPTY_DEPS: readonly unknown[] = [];
 
 export function createItemMetaCache(): ItemMetaCache {
-  return { root: { deps: EMPTY_DEPS, map: new WeakMap() }, collections: [] };
+  return { root: { deps: EMPTY_DEPS, map: new WeakMap() }, collections: [], nodeKeys: new Map() };
 }
 
 function cachedItemMetas(

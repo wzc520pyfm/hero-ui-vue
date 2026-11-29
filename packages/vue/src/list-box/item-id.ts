@@ -24,16 +24,37 @@ export function listBoxItemDomId(listId: string, itemKey: Key): string {
  */
 export function createCollectionNodeIdAllocator() {
   let nextNodeId = 0;
-  const generatedByPath = new Map<string, Key>();
+  const keysByPath = new Map<string, Key>();
   return {
     nextId(explicit?: Key | null, path?: string): Key {
       if (explicit != null) return explicit;
-      const cached = path == null ? undefined : generatedByPath.get(path);
+      const cached = path == null ? undefined : keysByPath.get(path);
       if (cached != null) return cached;
       nextNodeId += 1;
       const key = `react-aria-${nextNodeId}` as Key;
-      if (path != null) generatedByPath.set(path, key);
+      if (path != null) keysByPath.set(path, key);
+      return key;
+    },
+    /**
+     * The first key at a path also becomes that node's vnode key for Section,
+     * Header, and LoadMoreItem. Keeping the vnode key stable is what keeps the
+     * component instance alive, so a later id change reaches its own guard
+     * instead of remounting a fresh node. The throw itself is instance based
+     * (`assertImmutableCollectionId`), never path based.
+     */
+    nodeKey(explicit?: Key | null, path?: string): Key {
+      const cached = path == null ? undefined : keysByPath.get(path);
+      if (cached != null) return cached;
+      const key = explicit != null ? explicit : `react-aria-${++nextNodeId}`;
+      if (path != null) keysByPath.set(path, key);
       return key;
     },
   };
+}
+
+/** React Aria `Document.setProps`: a node's collection key is assigned once. */
+export function assertImmutableCollectionId(key: Key, id: unknown): void {
+  if (id != null && id !== key) {
+    throw new Error("Cannot change the id of an item");
+  }
 }

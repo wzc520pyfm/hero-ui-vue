@@ -248,7 +248,7 @@ export function buildVirtualList(input: VirtualListInput): {
             const node = rendered[0];
             if (!node) return null;
             return renderLeaf(
-              itemKey != null ? stampItemId(node, itemKey) : node,
+              stampCollectionValue(node, item, itemKey),
               top,
               resolved.rowHeight,
               itemKey ?? `item-${index}`,
@@ -311,7 +311,7 @@ export function buildVirtualList(input: VirtualListInput): {
             const node = rendered[0];
             if (!node) return null;
             return renderLeaf(
-              itemKey != null ? stampItemId(node, itemKey) : node,
+              stampCollectionValue(node, item, itemKey),
               top,
               resolved.rowHeight,
               itemKey ?? `item-${index}`,
@@ -741,6 +741,18 @@ function stampItemId(vnode: VNode, id: Key): VNode {
   const props = (vnode.props ?? {}) as Record<string, unknown>;
   if (isItemKey(props.id)) return vnode;
   return { ...vnode, props: { ...props, id } };
+}
+
+/**
+ * Mirrors `cloneElement(rendered, addIdAndValue ? {key, id, value: item} : {key})`.
+ * `value: item` is always stamped on data-driven rows, even when the rendered
+ * node has an explicit id and even when no collection id can be inferred.
+ */
+function stampCollectionValue(vnode: VNode, item: unknown, id?: Key | null): VNode {
+  const props = (vnode.props ?? {}) as Record<string, unknown>;
+  const next: Record<string, unknown> = { ...props, value: item };
+  if (id != null && !isItemKey(props.id)) next.id = id;
+  return { ...vnode, props: next };
 }
 
 /**

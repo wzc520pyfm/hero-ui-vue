@@ -7,6 +7,8 @@ export type SelectValue = Key | Key[] | null;
 export type SelectItemInfo = {
   key: Key;
   textValue: string;
+  /** Official collection node `value`: the source item, when one was stamped. */
+  value?: unknown;
 };
 
 export type SelectSlots = ReturnType<typeof selectVariants>;

@@ -1,7 +1,9 @@
 import { mount } from "@vue/test-utils";
-import { defineComponent, h, nextTick, ref } from "vue";
+import { computed, defineComponent, h, nextTick, provide, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { Header } from "../header";
+import { listBoxHostContextKey } from "../selection/host";
+import type { Key } from "../selection/keys";
 import { ListLayout, Virtualizer } from "../table";
 import { ListBox } from "./index";
 import { listBoxItemDomId } from "./item-id";
@@ -1927,6 +1929,114 @@ describe("ListLayout virtualization", () => {
       expect(componentVNodeKey(wrapper.findComponent({ name }))).toBe("initial");
       wrapper.unmount();
     }
+  });
+
+  function rememberHost() {
+    const remembered = new Map<Key, unknown>();
+    const host = {
+      selectionMode: computed(() => "single" as const),
+      selectedKeys: computed(() => new Set<Key>()),
+      disabledKeys: computed(() => new Set<Key>()),
+      setSelectedKeys: () => {},
+      onItemChosen: () => {},
+      rememberItem: (item: { key: Key; textValue: string; value?: unknown }) => {
+        remembered.set(item.key, item.value);
+      },
+      listId: "host-list",
+    };
+    return { host, remembered };
+  }
+
+  it("stamps the source item as value on virtual Collection materialize paths", async () => {
+    const { host, remembered } = rememberHost();
+    const rows = [
+      { key: "from-key", name: "From key" },
+      { id: "explicit-id", name: "Explicit id" },
+      { name: "No id" },
+    ];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          provide(listBoxHostContextKey, host);
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 40 } },
+              () =>
+                h(
+                  ListBox,
+                  {
+                    "aria-label": "Virtual",
+                    style: { height: "160px", overflow: "auto" },
+                  },
+                  () =>
+                    h(
+                      ListBox.Collection,
+                      { items: rows },
+                      ({ item }: { item: (typeof rows)[number] }) =>
+                        h(
+                          ListBox.Item,
+                          {
+                            ...("id" in item ? { id: item.id } : {}),
+                            textValue: item.name,
+                          },
+                          () => item.name,
+                        ),
+                    ),
+                ),
+            );
+        },
+      }),
+    );
+    await nextTick();
+    expect(remembered.get("from-key")).toBe(rows[0]);
+    expect(remembered.get("explicit-id")).toBe(rows[1]);
+    expect(remembered.get("react-aria-1")).toBe(rows[2]);
+    wrapper.unmount();
+  });
+
+  it("stamps the source item as value on virtual root items materialize paths", async () => {
+    const { host, remembered } = rememberHost();
+    const rows = [
+      { key: "root-key", name: "Root key" },
+      { id: "root-id", name: "Root id" },
+      { name: "Root plain" },
+    ];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          provide(listBoxHostContextKey, host);
+          return () =>
+            h(
+              Virtualizer,
+              { layout: ListLayout, layoutOptions: { rowHeight: 40 } },
+              () =>
+                h(
+                  ListBox,
+                  {
+                    "aria-label": "Virtual",
+                    items: rows,
+                    style: { height: "160px", overflow: "auto" },
+                  },
+                  ({ item }: { item: (typeof rows)[number] }) =>
+                    h(
+                      ListBox.Item,
+                      {
+                        ...("id" in item ? { id: item.id } : {}),
+                        textValue: item.name,
+                      },
+                      () => item.name,
+                    ),
+                ),
+            );
+        },
+      }),
+    );
+    await nextTick();
+    expect(remembered.get("root-key")).toBe(rows[0]);
+    expect(remembered.get("root-id")).toBe(rows[1]);
+    expect(remembered.get("react-aria-1")).toBe(rows[2]);
+    wrapper.unmount();
   });
 
 });

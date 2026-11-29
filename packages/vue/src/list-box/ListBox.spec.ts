@@ -2243,6 +2243,118 @@ describe("ListBox", () => {
     expect(lists[1].find("[role='option']").attributes("id")).toBe(`${secondId}-option-pear`);
     generated.unmount();
   });
+
+  type RememberedItem = { key: Key; textValue: string; value?: unknown };
+
+  function rememberHost() {
+    const remembered = new Map<Key, RememberedItem>();
+    const host = {
+      selectionMode: computed(() => "single" as const),
+      selectedKeys: computed(() => new Set<Key>()),
+      disabledKeys: computed(() => new Set<Key>()),
+      setSelectedKeys: () => {},
+      onItemChosen: () => {},
+      rememberItem: (item: RememberedItem) => {
+        remembered.set(item.key, item);
+      },
+      listId: "host-list",
+    };
+    return { host, remembered };
+  }
+
+  it("lifts an item value prop onto the collection record without a DOM attribute", () => {
+    const { host, remembered } = rememberHost();
+    const pear = { name: "Pear", kind: "fruit" };
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          provide(listBoxHostContextKey, host);
+          return () =>
+            h(ListBox, { "aria-label": "Fruit" }, () =>
+              h(ListBox.Item, { id: "pear", value: pear }, () => "Pear"),
+            );
+        },
+      }),
+    );
+    expect(remembered.get("pear")?.value).toBe(pear);
+    expect(remembered.get("pear")?.textValue).toBe("Pear");
+    const option = wrapper.get("[data-slot='list-box-item']");
+    expect(option.attributes("value")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("stamps the source item as value on dynamic Collection rows with and without an id", () => {
+    const { host, remembered } = rememberHost();
+    const rows = [
+      { key: "from-key", name: "From key" },
+      { id: "explicit-id", name: "Explicit id" },
+      { name: "No id" },
+    ];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          provide(listBoxHostContextKey, host);
+          return () =>
+            h(ListBox, { "aria-label": "Fruit" }, () =>
+              h(
+                ListBox.Collection,
+                { items: rows },
+                ({ item }: { item: (typeof rows)[number] }) =>
+                  h(
+                    ListBox.Item,
+                    {
+                      ...("id" in item ? { id: item.id } : {}),
+                      textValue: item.name,
+                    },
+                    () => item.name,
+                  ),
+              ),
+            );
+        },
+      }),
+    );
+    expect(remembered.get("from-key")?.value).toBe(rows[0]);
+    expect(remembered.get("explicit-id")?.value).toBe(rows[1]);
+    expect(remembered.get("react-aria-1")?.value).toBe(rows[2]);
+    for (const option of wrapper.findAll("[data-slot='list-box-item']")) {
+      expect(option.attributes("value")).toBeUndefined();
+    }
+    wrapper.unmount();
+  });
+
+  it("stamps the source item as value on root items rows with and without an id", () => {
+    const { host, remembered } = rememberHost();
+    const rows = [
+      { key: "root-key", name: "Root key" },
+      { id: "root-id", name: "Root id" },
+      { name: "Root plain" },
+    ];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          provide(listBoxHostContextKey, host);
+          return () =>
+            h(
+              ListBox,
+              { "aria-label": "Fruit", items: rows },
+              ({ item }: { item: (typeof rows)[number] }) =>
+                h(
+                  ListBox.Item,
+                  {
+                    ...("id" in item ? { id: item.id } : {}),
+                    textValue: item.name,
+                  },
+                  () => item.name,
+                ),
+            );
+        },
+      }),
+    );
+    expect(remembered.get("root-key")?.value).toBe(rows[0]);
+    expect(remembered.get("root-id")?.value).toBe(rows[1]);
+    expect(remembered.get("react-aria-1")?.value).toBe(rows[2]);
+    wrapper.unmount();
+  });
 });
 
 function pointerDown() {

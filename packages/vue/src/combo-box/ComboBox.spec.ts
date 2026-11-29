@@ -488,4 +488,92 @@ describe("ComboBox", () => {
     expect(submitted).toEqual([1]);
     wrapper.unmount();
   });
+
+  type ComboBoxValueSlot = {
+    defaultChildren: string | number;
+    isPlaceholder: boolean;
+    selectedItems: unknown[];
+    inputValue: string;
+  };
+
+  it("exposes the source item from a dynamic collection through ComboBox.Value render props", async () => {
+    const cat = { id: "cat", name: "Cat" };
+    let slot: ComboBoxValueSlot | undefined;
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ComboBox, { defaultValue: "cat" }, () => [
+              h(ComboBox.InputGroup, () => [
+                h(Input, { "aria-label": "Animal" }),
+                h(ComboBox.Value, null, (props: ComboBoxValueSlot) => {
+                  slot = props;
+                  return props.defaultChildren;
+                }),
+              ]),
+              h(ComboBox.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () =>
+                  h(
+                    ListBox.Collection,
+                    { items: [cat] },
+                    ({ item }: { item: typeof cat }) =>
+                      h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                  ),
+                ),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    expect(slot?.selectedItems).toEqual([cat]);
+    expect("selectedItem" in (slot ?? {})).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("maps an explicit static value and yields null for a static item without a value", async () => {
+    const cat = { label: "Cat" };
+    const captured: ComboBoxValueSlot[] = [];
+    const mountWith = (itemProps: Record<string, unknown>) =>
+      mount(
+        defineComponent({
+          setup() {
+            return () =>
+              h(ComboBox, { defaultValue: "cat" }, () => [
+                h(ComboBox.InputGroup, () => [
+                  h(Input, { "aria-label": "Animal" }),
+                  h(ComboBox.Value, null, (props: ComboBoxValueSlot) => {
+                    captured.push(props);
+                    return props.defaultChildren;
+                  }),
+                ]),
+                h(ComboBox.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () =>
+                    h(ListBox.Item, itemProps, () => "Cat"),
+                  ),
+                ),
+              ]);
+          },
+        }),
+        { attachTo: document.body },
+      );
+
+    const explicit = mountWith({ id: "cat", value: cat });
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    expect(captured[captured.length - 1]?.selectedItems).toEqual([cat]);
+    explicit.unmount();
+
+    captured.length = 0;
+    const plain = mountWith({ id: "cat" });
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    expect(captured[captured.length - 1]?.selectedItems).toEqual([null]);
+    plain.unmount();
+  });
 });

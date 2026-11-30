@@ -1,4 +1,4 @@
-import type { ComputedRef, InjectionKey } from "vue";
+import type { ComputedRef, InjectionKey, Ref } from "vue";
 import type { comboBoxVariants } from "@heroui/styles";
 import type { ComboBoxVariant } from "./ComboBox";
 import type { Key } from "../selection/keys";
@@ -20,6 +20,9 @@ export type ComboBoxHostContext = {
   inputValue: ComputedRef<string>;
   selectedItems: ComputedRef<{ key: Key; textValue: string; value?: unknown }[]>;
   setInputGroupEl: (el: HTMLElement | null) => void;
+  /** Stable id for ComboBox.Value, wired to the input aria-describedby when present. */
+  valueId: string;
+  isValuePresent: Ref<boolean>;
 };
 
 export const comboBoxHostContextKey: InjectionKey<ComboBoxHostContext> = Symbol(

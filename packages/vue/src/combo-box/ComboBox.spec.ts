@@ -1,6 +1,7 @@
 import { mount, flushPromises } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
+import { Description } from "../description";
 import { FieldError } from "../field-error";
 import { Form } from "../form";
 import { Input } from "../input";
@@ -363,7 +364,7 @@ describe("ComboBox", () => {
     );
     await nextTick();
     await flushPromises();
-    expect(wrapper.get("[data-slot='combo-box-value']").text()).toBe("Cat, Dog");
+    expect(wrapper.get("[data-slot='combo-box-value']").text()).toBe("Cat and Dog");
     expect(document.querySelector("[data-slot='combo-box-popover']")).toBeNull();
     wrapper.unmount();
   });
@@ -493,7 +494,11 @@ describe("ComboBox", () => {
     defaultChildren: string | number;
     isPlaceholder: boolean;
     selectedItems: unknown[];
-    inputValue: string;
+    selectedText: string;
+    state: {
+      selectedItems: { key: string | number; textValue: string; value?: unknown }[];
+      selectedItem?: { key: string | number; textValue: string; value?: unknown };
+    };
   };
 
   it("exposes the source item from a dynamic collection through ComboBox.Value render props", async () => {
@@ -531,6 +536,10 @@ describe("ComboBox", () => {
     await nextTick();
     expect(slot?.selectedItems).toEqual([cat]);
     expect("selectedItem" in (slot ?? {})).toBe(false);
+    expect("inputValue" in (slot ?? {})).toBe(false);
+    expect(slot?.selectedText).toBe("Cat");
+    expect(slot?.state.selectedItems).toEqual([{ key: "cat", textValue: "Cat", value: cat }]);
+    expect(slot?.state.selectedItem).toEqual({ key: "cat", textValue: "Cat", value: cat });
     wrapper.unmount();
   });
 
@@ -575,5 +584,125 @@ describe("ComboBox", () => {
     await nextTick();
     expect(captured[captured.length - 1]?.selectedItems).toEqual([null]);
     plain.unmount();
+  });
+
+  it("formats three selected English items with a list formatter", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ComboBox, { selectionMode: "multiple", defaultValue: ["cat", "dog", "kangaroo"] }, () => [
+              h(ComboBox.InputGroup, () => [h(Input, { "aria-label": "Animal" }), h(ComboBox.Value)]),
+              h(ComboBox.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [
+                  h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                  h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                  h(ListBox.Item, { id: "kangaroo", textValue: "Kangaroo" }, () => "Kangaroo"),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='combo-box-value']").text()).toBe("Cat, Dog, and Kangaroo");
+    wrapper.unmount();
+  });
+
+  it("treats placeholder as no selected items only, even when selected text is empty", async () => {
+    let slot: ComboBoxValueSlot | undefined;
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ComboBox, { defaultValue: "cat" }, () => [
+              h(ComboBox.InputGroup, () => [
+                h(Input, { "aria-label": "Animal" }),
+                h(ComboBox.Value, { placeholder: "Pick one" }, (props: ComboBoxValueSlot) => {
+                  slot = props;
+                  return props.defaultChildren;
+                }),
+              ]),
+              h(ComboBox.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [
+                  h(ListBox.Item, { id: "cat", textValue: "" }, () => ""),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    const value = wrapper.get("[data-slot='combo-box-value']");
+    expect(slot?.isPlaceholder).toBe(false);
+    expect(slot?.selectedText).toBe("");
+    expect(value.attributes("data-placeholder")).toBeUndefined();
+    expect(value.text()).toBe("Pick one");
+    wrapper.unmount();
+  });
+
+  it("adds the value id to input aria-describedby only when ComboBox.Value is rendered", async () => {
+    const withValue = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ComboBox, {}, () => [
+              h(Label, () => "Animal"),
+              h(ComboBox.InputGroup, () => [h(Input), h(ComboBox.Value), h(ComboBox.Trigger)]),
+              h(Description, () => "Choose an animal"),
+              h(FieldError),
+              h(ComboBox.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [h(ListBox.Item, { id: "cat" }, () => "Cat")]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    const valueEl = withValue.get("[data-slot='combo-box-value']");
+    const input = withValue.get("input:not([type='hidden'])");
+    const valueId = valueEl.attributes("id");
+    expect(valueId).toBeTruthy();
+    expect(input.attributes("aria-describedby")?.split(/\s+/)).toContain(valueId);
+    const descriptionId = withValue.get("[data-slot='description']").attributes("id");
+    expect(descriptionId).toBeTruthy();
+    expect(input.attributes("aria-describedby")?.split(/\s+/)).toContain(descriptionId);
+    withValue.unmount();
+
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const withoutValue = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(ComboBox, {}, () => [
+              h(Label, () => "Animal"),
+              h(ComboBox.InputGroup, () => [h(Input), h(ComboBox.Trigger)]),
+              h(Description, () => "Choose an animal"),
+              h(ComboBox.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [h(ListBox.Item, { id: "cat" }, () => "Cat")]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    const inputWithout = withoutValue.get("input:not([type='hidden'])");
+    const describedBy = inputWithout.attributes("aria-describedby");
+    const descriptionIdWithout = withoutValue.get("[data-slot='description']").attributes("id");
+    expect(descriptionIdWithout).toBeTruthy();
+    expect(describedBy?.split(/\s+/)).toContain(descriptionIdWithout);
+    expect(document.querySelector("[data-slot='combo-box-value']")).toBeNull();
+    // No value element rendered, so only the description id should be present.
+    expect(describedBy?.split(/\s+/).filter(Boolean)).toEqual([descriptionIdWithout]);
+    withoutValue.unmount();
   });
 });

@@ -331,4 +331,98 @@ describe("Autocomplete", () => {
     expect(document.querySelector("[data-slot='autocomplete-popover']")).toBeNull();
     wrapper.unmount();
   });
+
+  type AutocompleteValueSlot = {
+    defaultChildren: string | number;
+    isPlaceholder: boolean;
+    selectedItem: unknown;
+    selectedItems: unknown[];
+    selectedText: string;
+    state: { selectedItems: { key: string | number; textValue: string; value?: unknown }[] };
+  };
+
+  it("exposes the source item from a dynamic collection through Autocomplete.Value render props", async () => {
+    const cat = { id: "cat", name: "Cat" };
+    let slot: AutocompleteValueSlot | undefined;
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultValue: "cat" }, () => [
+              h(Autocomplete.Trigger, () =>
+                h(Autocomplete.Value, null, (props: AutocompleteValueSlot) => {
+                  slot = props;
+                  return props.defaultChildren;
+                }),
+              ),
+              h(Autocomplete.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () =>
+                  h(
+                    ListBox.Collection,
+                    { items: [cat] },
+                    ({ item }: { item: typeof cat }) =>
+                      h(ListBox.Item, { id: item.id, textValue: item.name }, () => item.name),
+                  ),
+                ),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    expect(slot?.selectedItem).toBe(cat);
+    expect(slot?.selectedItems).toEqual([cat]);
+    expect(slot?.state.selectedItems[0]?.key).toBe("cat");
+    expect(slot?.state.selectedItems[0]?.value).toBe(cat);
+    wrapper.unmount();
+  });
+
+  it("maps an explicit static value and yields null for a static item without a value", async () => {
+    const cat = { label: "Cat" };
+    const captured: AutocompleteValueSlot[] = [];
+    const mountWith = (itemProps: Record<string, unknown>) =>
+      mount(
+        defineComponent({
+          setup() {
+            return () =>
+              h(Autocomplete, { defaultValue: "cat" }, () => [
+                h(Autocomplete.Trigger, () =>
+                  h(Autocomplete.Value, null, (props: AutocompleteValueSlot) => {
+                    captured.push(props);
+                    return props.defaultChildren;
+                  }),
+                ),
+                h(Autocomplete.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () =>
+                    h(ListBox.Item, itemProps, () => "Cat"),
+                  ),
+                ),
+              ]);
+          },
+        }),
+        { attachTo: document.body },
+      );
+
+    const explicit = mountWith({ id: "cat", value: cat });
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    const explicitSlot = captured[captured.length - 1];
+    expect(explicitSlot?.selectedItem).toBe(cat);
+    expect(explicitSlot?.selectedItems).toEqual([cat]);
+    explicit.unmount();
+
+    captured.length = 0;
+    const plain = mountWith({ id: "cat" });
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    const plainSlot = captured[captured.length - 1];
+    expect(plainSlot?.selectedItem).toBeNull();
+    expect(plainSlot?.selectedItems).toEqual([null]);
+    plain.unmount();
+  });
 });

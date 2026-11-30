@@ -1,41 +1,15 @@
 import { computed, ref } from "vue";
+import { getInteractionModality } from "@hero-ui-vue/behavior";
 
 /**
- * Track whether focus is inside a container. `isFocusVisible` follows the last
- * known input modality: keyboard vs pointer, matching useFocusVisible.
+ * Track whether focus is inside a container. `isFocusVisible` follows the
+ * shared interaction modality from `useFocusVisible` / `getInteractionModality`.
  */
-let modality: "pointer" | "keyboard" | "virtual" = "virtual";
-let listeners = 0;
-
-function onPointerDown() {
-  modality = "pointer";
-}
-function onKeyDown(event: KeyboardEvent) {
-  if (event.metaKey || event.altKey || event.ctrlKey) return;
-  modality = "keyboard";
-}
-
-function addListeners() {
-  if (typeof window === "undefined") return;
-  listeners += 1;
-  if (listeners > 1) return;
-  window.addEventListener("pointerdown", onPointerDown, true);
-  window.addEventListener("keydown", onKeyDown, true);
-}
-
-function removeListeners() {
-  if (typeof window === "undefined") return;
-  listeners = Math.max(0, listeners - 1);
-  if (listeners > 0) return;
-  window.removeEventListener("pointerdown", onPointerDown, true);
-  window.removeEventListener("keydown", onKeyDown, true);
-}
-
 export function useFocusWithin() {
   const isFocusWithin = ref(false);
-  const isFocusVisible = computed(() => isFocusWithin.value && modality !== "pointer");
-
-  addListeners();
+  const isFocusVisible = computed(
+    () => isFocusWithin.value && getInteractionModality() !== "pointer",
+  );
 
   const focusWithinProps = {
     onFocusin: (_event: FocusEvent) => {
@@ -53,6 +27,7 @@ export function useFocusWithin() {
     isFocusWithin,
     isFocusVisible,
     focusWithinProps,
-    dispose: removeListeners,
+    // Modality listeners are process-wide; they also drive `focusSafely`.
+    dispose() {},
   };
 }

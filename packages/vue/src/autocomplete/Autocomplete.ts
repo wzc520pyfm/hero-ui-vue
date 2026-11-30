@@ -13,6 +13,7 @@ import {
 } from "vue";
 import {
   BehaviorElement,
+  focusSafely,
   toHeroDataAttrs,
   useFocusVisible,
   useHover,
@@ -578,7 +579,7 @@ export const AutocompletePopover = defineComponent({
         if (!open) return;
         requestAnimationFrame(() => {
           const list = floating.value?.querySelector<HTMLElement>("[data-slot='list-box']");
-          list?.focus();
+          if (list) focusSafely(list);
         });
       },
     );

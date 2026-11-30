@@ -16,6 +16,7 @@ import {
 } from "vue";
 import {
   BehaviorElement,
+  focusSafely,
   toHeroDataAttrs,
   useFocusVisible,
   useHover,
@@ -700,7 +701,7 @@ export const TableContent = defineComponent({
           ),
         );
         const target = nextCells[Math.min(Math.max(nextCellIndex, 0), nextCells.length - 1)] ?? nextRow;
-        target.focus();
+        focusSafely(target);
       };
       if (event.key === "ArrowDown" && rowIndex < rowEls.length - 1) {
         event.preventDefault();
@@ -713,10 +714,12 @@ export const TableContent = defineComponent({
         const movingEnd = event.key === "ArrowRight" ? !rtl : rtl;
         if (movingEnd && cellIndex < cells.length - 1) {
           event.preventDefault();
-          cells[cellIndex + 1]?.focus();
+          const next = cells[cellIndex + 1];
+          if (next) focusSafely(next);
         } else if (!movingEnd && cellIndex > 0) {
           event.preventDefault();
-          cells[cellIndex - 1]?.focus();
+          const previous = cells[cellIndex - 1];
+          if (previous) focusSafely(previous);
         }
       }
     }

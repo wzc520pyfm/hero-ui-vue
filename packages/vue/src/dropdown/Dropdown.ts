@@ -19,6 +19,7 @@ import {
 } from "vue";
 import {
   BehaviorElement,
+  focusSafely,
   toHeroDataAttrs,
   useFocusVisible,
   useHover,
@@ -340,7 +341,8 @@ export const DropdownPopover = defineComponent({
       (open) => {
         if (!open) return;
         requestAnimationFrame(() => {
-          floating.value?.querySelector<HTMLElement>("[data-slot='dropdown-menu']")?.focus();
+          const menu = floating.value?.querySelector<HTMLElement>("[data-slot='dropdown-menu']");
+          if (menu) focusSafely(menu);
         });
       },
     );
@@ -442,7 +444,8 @@ export const DropdownMenu = defineComponent({
       },
       focusItem(key: Key) {
         focusedKey.value = key;
-        items.find((item) => item.key === key)?.el?.focus();
+        const item = items.find((entry) => entry.key === key)?.el;
+        if (item) focusSafely(item);
       },
       registerItem(item) {
         items.push(item);

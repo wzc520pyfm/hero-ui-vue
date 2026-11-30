@@ -20,6 +20,7 @@ import {
 } from "vue";
 import {
   BehaviorElement,
+  focusSafely,
   toHeroDataAttrs,
   useFocusVisible,
   useHover,
@@ -436,7 +437,7 @@ export const ListBoxRoot = defineComponent({
       focusItem(key: Key) {
         focusedKey.value = key;
         const item = items.find((entry) => entry.key === key);
-        item?.el?.focus();
+        if (item?.el) focusSafely(item.el);
       },
       registerItem(item: ListBoxItemRecord) {
         items.push(item);
@@ -639,9 +640,9 @@ export const ListBoxRoot = defineComponent({
         focusedKey.value = null;
         // `useSelectableCollection` (react-aria 3.53.1): when the collection is
         // still focused and `focusedKey` becomes null, `focusSafely(ref.current)`
-        // returns DOM focus to the list root via `focus({ preventScroll: true })`.
-        if (focusInside && rootEl?.isConnected) {
-          rootEl.focus({ preventScroll: true });
+        // returns DOM focus to the list root.
+        if (focusInside && rootEl) {
+          focusSafely(rootEl);
           return;
         }
         const active = document.activeElement;

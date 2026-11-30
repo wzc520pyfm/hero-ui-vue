@@ -1805,6 +1805,66 @@ describe("ListBox", () => {
     }
   });
 
+  it("does not use null or boolean holes as collection search text", async () => {
+    async function search(key: string) {
+      const seen = new Map<string, string>();
+      const wrapper = mount(holeSearchList(), {
+        attachTo: document.body,
+        global: {
+          provide: {
+            [listFilterContextKey as symbol]: {
+              isVisible: (text: string, itemKey: string) => {
+                seen.set(String(itemKey), text);
+                return true;
+              },
+            },
+          },
+        },
+      });
+      const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+      list.focus();
+      await nextTick();
+      press(list, key);
+      await nextTick();
+      const id = focusedId(wrapper);
+      const listId = list.id;
+      const rendered = wrapper.get(optionQuery(wrapper, "null-hole")).text();
+      const numberText = wrapper.get(optionQuery(wrapper, "number")).text();
+      wrapper.unmount();
+      return { id, listId, seen, rendered, numberText };
+    }
+
+    const apple = await search("a");
+    expect(apple.rendered).toBe("Apple");
+    expect(apple.seen.get("null-hole")).toBe("");
+    expect(apple.seen.get("false-hole")).toBe("");
+    expect(apple.seen.get("true-hole")).toBe("");
+    expect(apple.seen.get("null-label")).toBe("Yak");
+    expect(apple.seen.get("false-label")).toBe("Pear");
+    expect(apple.seen.get("true-label")).toBe("Quince");
+    expect(apple.seen.get("number")).toBe("");
+    expect(apple.numberText).toBe("123");
+    expect(apple.seen.get("number-label")).toBe("Umbrella");
+    expect(apple.seen.get("lone")).toBe("Apple");
+    expect(apple.seen.get("text")).toBe("Berry");
+    expect(apple.seen.get("comment")).toBe("Zebra");
+    expect(apple.seen.get("digits")).toBe("123");
+    expect(apple.id).toBe(listBoxItemDomId(apple.listId, "lone"));
+
+    for (const [key, itemKey] of [
+      ["y", "null-label"],
+      ["p", "false-label"],
+      ["q", "true-label"],
+      ["u", "number-label"],
+      ["b", "text"],
+      ["z", "comment"],
+      ["1", "digits"],
+    ] as const) {
+      const found = await search(key);
+      expect(found.id).toBe(listBoxItemDomId(found.listId, itemKey));
+    }
+  });
+
   it("tabs to the first enabled row and shift-tabs to the last", async () => {
     const forward = mount(boundsList(), { attachTo: document.body });
     const forwardList = forward.get("[data-slot='list-box']").element as HTMLElement;
@@ -2426,6 +2486,32 @@ function pressActive(key: string) {
     target.dispatchEvent(new KeyboardEvent("keyup", { key, bubbles: true, cancelable: true }));
   }
   return event;
+}
+
+function holeSearchList() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(ListBox, { "aria-label": "Words" }, () => [
+          h(ListBox.Item, { id: "other" }, () => "Other"),
+          h(ListBox.Item, { id: "null-hole" }, () => [null, "Apple"]),
+          h(ListBox.Item, { id: "false-hole" }, () => [false, "Apple"]),
+          h(ListBox.Item, { id: "true-hole" }, () => [true, "Apple"]),
+          h(ListBox.Item, { id: "null-label", "aria-label": "Yak" }, () => [null, "Apple"]),
+          h(ListBox.Item, { id: "false-label", "aria-label": "Pear" }, () => [false, "Apple"]),
+          h(ListBox.Item, { id: "true-label", "aria-label": "Quince" }, () => [true, "Apple"]),
+          h(ListBox.Item, { id: "number" }, () => 123),
+          h(ListBox.Item, { id: "number-label", "aria-label": "Umbrella" }, () => 123),
+          h(ListBox.Item, { id: "lone" }, () => "Apple"),
+          h(ListBox.Item, { id: "text" }, () => [createTextVNode("Berry")]),
+          h(ListBox.Item, { id: "comment" }, () => [
+            createCommentVNode("note"),
+            createTextVNode("Zebra"),
+          ]),
+          h(ListBox.Item, { id: "digits" }, () => [createTextVNode("123")]),
+        ]);
+    },
+  });
 }
 
 function singleStringSearchList() {

@@ -1166,6 +1166,21 @@ export const ListBoxRoot = defineComponent({
   },
 });
 
+/**
+ * Children `Document.setProps` would see. `vnode.children` is the raw slot or
+ * the raw child array. `slots.default()` normalizes null, boolean, and number first.
+ */
+function rawSlotChildren(children: unknown, normalized: (() => unknown) | undefined): unknown {
+  if (Array.isArray(children) || typeof children === "string" || typeof children === "number") {
+    return children;
+  }
+  if (children && typeof children === "object") {
+    const raw = (children as { default?: unknown }).default;
+    if (typeof raw === "function") return children;
+  }
+  return normalized?.();
+}
+
 export const ListBoxItem = defineComponent({
   name: "HeroListBoxItem",
   inheritAttrs: false,
@@ -1187,6 +1202,7 @@ export const ListBoxItem = defineComponent({
   },
   setup(props, { slots }) {
     const attrs = useAttrs();
+    const instance = getCurrentInstance();
     const list = inject(listBoxContextKey, null);
     const virtualizer = inject(tableVirtualizerContextKey, null);
     // Assigned once, when this item instance is created. A later parent
@@ -1268,11 +1284,16 @@ export const ListBoxItem = defineComponent({
       }
       assertImmutableCollectionId(key, props.id);
       record.key = key;
-      extractedText.value = collectionSearchText(props.textValue ? undefined : slots.default?.(), {
-        textValue: props.textValue,
-        "aria-label": attrs["aria-label"],
-        ariaLabel: attrs.ariaLabel,
-      });
+      // `slots.default()` turns null/boolean into comment vnodes and numbers into
+      // text vnodes. The raw slot on the vnode is what Document.setProps checks.
+      extractedText.value = collectionSearchText(
+        props.textValue ? undefined : rawSlotChildren(instance?.vnode.children, slots.default),
+        {
+          textValue: props.textValue,
+          "aria-label": attrs["aria-label"],
+          ariaLabel: attrs.ariaLabel,
+        },
+      );
       host?.rememberItem({ key: key, textValue: textValue.value, value: props.value });
       const isFilteredOut = Boolean(
         filter && !filter.isVisible(textValue.value, key),

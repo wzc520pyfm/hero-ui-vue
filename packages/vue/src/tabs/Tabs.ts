@@ -13,6 +13,7 @@ import {
 } from "vue";
 import {
   BehaviorElement,
+  focusSafely,
   toHeroDataAttrs,
   useFocusVisible,
   useHover,
@@ -246,7 +247,7 @@ export const TabsList = defineComponent({
       const next = keys[wrapped];
       ctx.select(next);
       const el = document.getElementById(ctx.triggerId(next));
-      el?.focus();
+      if (el) focusSafely(el);
     }
 
     const listProps = () => ({

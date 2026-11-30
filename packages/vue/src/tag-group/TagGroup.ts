@@ -9,6 +9,7 @@ import {
   useAttrs,
   type PropType,
 } from "vue";
+import { focusSafely } from "@hero-ui-vue/behavior";
 import { tagGroupVariants } from "@heroui/styles";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import {
@@ -143,7 +144,8 @@ export const TagGroupRoot = defineComponent({
       focusedKey,
       focusTag(key: Key) {
         focusedKey.value = key;
-        tags.find((tag) => tag.key === key)?.el?.focus();
+        const tag = tags.find((entry) => entry.key === key)?.el;
+        if (tag) focusSafely(tag);
       },
     };
 

@@ -1,7 +1,8 @@
 export { toHeroDataAttrs } from "./attributes";
 export { usePress } from "./composables/usePress";
 export { useHover } from "./composables/useHover";
-export { useFocusVisible } from "./composables/useFocusVisible";
+export { useFocusVisible, getInteractionModality, setInteractionModality } from "./composables/useFocusVisible";
+export { focusSafely } from "./focus/focusSafely";
 export { useSelectable } from "./composables/useSelectable";
 export { usePresenceState } from "./composables/usePresenceState";
 export { useInvalid } from "./composables/useInvalid";

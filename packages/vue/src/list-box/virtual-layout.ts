@@ -759,11 +759,15 @@ function stampCollectionValue(vnode: VNode, item: unknown, id?: Key | null): VNo
  * Search text for a collection row, including rows the virtual window does not mount.
  * React Aria `Document.setProps` (`packages/react-aria/src/collections/Document.ts`) sets
  * `textValue || (typeof props.children === 'string' ? props.children : '') || aria-label`.
- * Only that single string counts. A Fragment, element, or second text node makes
- * `children` not a string, so it contributes nothing and `aria-label` is next.
- * JSX comments are compiled away and never appear in `props.children`, so a Vue
- * comment vnode is ignored. One remaining string or text vnode is still the search text.
- * Vue templates represent that string as one text vnode, often in a one-item array.
+ * Only that single string counts. A Fragment, element, second text node, number, or an
+ * array that still contains a null or boolean hole is not a string, so it contributes
+ * nothing and `aria-label` is next. Official does not strip those holes first.
+ * JSX comments are compiled away, so a Vue comment vnode is ignored. One remaining
+ * string or text vnode is still the search text. Vue templates represent that string
+ * as one text vnode, often in a one-item array.
+ * Pass the raw slot (`vnode.children`). `slots.default()` turns null and boolean into
+ * comment vnodes and a number into a text vnode, which is not what the `typeof` check
+ * sees. A template `{{ 123 }}` is compiled to a text vnode `"123"`, same as `{{ "123" }}`.
  */
 export function collectionSearchText(children: unknown, props: Record<string, unknown>): string {
   if (typeof props.textValue === "string" && props.textValue) return props.textValue;
@@ -788,7 +792,9 @@ function singleStringChild(input: unknown): string | null {
     let sole: unknown;
     let count = 0;
     for (const part of input) {
-      if (part == null || typeof part === "boolean" || isCommentNode(part)) continue;
+      // Comment vnodes stand in for JSX comments React compiles away.
+      // null and boolean stay, so `[null, "Apple"]` is not one string child.
+      if (isCommentNode(part)) continue;
       count += 1;
       if (count > 1) return null;
       sole = part;

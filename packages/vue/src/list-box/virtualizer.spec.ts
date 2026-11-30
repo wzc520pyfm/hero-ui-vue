@@ -1,8 +1,17 @@
 import { mount } from "@vue/test-utils";
-import { computed, defineComponent, h, nextTick, provide, ref } from "vue";
+import {
+  computed,
+  createCommentVNode,
+  createTextVNode,
+  defineComponent,
+  h,
+  nextTick,
+  provide,
+  ref,
+} from "vue";
 import { describe, expect, it, vi } from "vitest";
 import { Header } from "../header";
-import { listBoxHostContextKey } from "../selection/host";
+import { listBoxHostContextKey, listFilterContextKey } from "../selection/host";
 import type { Key } from "../selection/keys";
 import { ListLayout, Virtualizer } from "../table";
 import { ListBox } from "./index";
@@ -1403,6 +1412,67 @@ describe("ListLayout virtualization", () => {
     plain.unmount();
   });
 
+  it("typeahead treats null and boolean holes as non-plain catalog text", async () => {
+    async function search(key: string) {
+      const seen = new Map<string, string>();
+      const wrapper = mount(holeCatalog(), {
+        attachTo: document.body,
+        global: {
+          provide: {
+            [listFilterContextKey as symbol]: {
+              isVisible: (text: string, itemKey: Key) => {
+                seen.set(String(itemKey), text);
+                return true;
+              },
+            },
+          },
+        },
+      });
+      await nextTick();
+      const list = wrapper.get("[data-slot='list-box']").element as HTMLElement;
+      expect(wrapper.find(optionQuery(wrapper, "null-hole")).exists()).toBe(false);
+      expect(wrapper.find(optionQuery(wrapper, "lone")).exists()).toBe(false);
+      expect(wrapper.find(optionQuery(wrapper, "number")).exists()).toBe(false);
+      list.focus();
+      await nextTick();
+      list.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true }));
+      await nextTick();
+      await nextTick();
+      const id = focusedRow(wrapper)?.attributes("id");
+      const listId = list.id;
+      wrapper.unmount();
+      return { id, listId, seen };
+    }
+
+    const apple = await search("a");
+    expect(apple.seen.get("null-hole")).toBe("");
+    expect(apple.seen.get("false-hole")).toBe("");
+    expect(apple.seen.get("true-hole")).toBe("");
+    expect(apple.seen.get("null-label")).toBe("Yak");
+    expect(apple.seen.get("false-label")).toBe("Pear");
+    expect(apple.seen.get("true-label")).toBe("Quince");
+    expect(apple.seen.get("number")).toBe("");
+    expect(apple.seen.get("number-label")).toBe("Umbrella");
+    expect(apple.seen.get("lone")).toBe("Apple");
+    expect(apple.seen.get("text")).toBe("Berry");
+    expect(apple.seen.get("comment")).toBe("Zebra");
+    expect(apple.seen.get("digits")).toBe("123");
+    expect(apple.id).toBe(listBoxItemDomId(apple.listId, "lone"));
+
+    for (const [key, itemKey] of [
+      ["y", "null-label"],
+      ["p", "false-label"],
+      ["q", "true-label"],
+      ["u", "number-label"],
+      ["b", "text"],
+      ["z", "comment"],
+      ["1", "digits"],
+    ] as const) {
+      const found = await search(key);
+      expect(found.id).toBe(listBoxItemDomId(found.listId, itemKey));
+    }
+  });
+
   it("tabs to the first enabled catalog row and shift-tabs to the last", async () => {
     const forward = mount(edgeCatalog(), { attachTo: document.body });
     await nextTick();
@@ -2211,6 +2281,95 @@ function edgeCatalog(extra: Record<string, unknown> = {}) {
           ),
           h("button", { id: "after", type: "button" }, () => "After"),
         ]);
+    },
+  });
+}
+
+type HoleMode =
+  | "value"
+  | "null"
+  | "false"
+  | "true"
+  | "label"
+  | "false-label"
+  | "true-label"
+  | "plain"
+  | "text"
+  | "comment"
+  | "number"
+  | "number-label"
+  | "digits";
+
+type HoleRow = { id: string; name: string; mode: HoleMode };
+
+function holeRows(): HoleRow[] {
+  return [
+    ...Array.from({ length: 36 }, (_, index) => ({
+      id: `n${index}`,
+      name: `Name ${index}`,
+      mode: "value" as const,
+    })),
+    { id: "null-hole", name: "Apple", mode: "null" },
+    { id: "false-hole", name: "Apple", mode: "false" },
+    { id: "true-hole", name: "Apple", mode: "true" },
+    { id: "null-label", name: "Yak", mode: "label" },
+    { id: "false-label", name: "Pear", mode: "false-label" },
+    { id: "true-label", name: "Quince", mode: "true-label" },
+    { id: "number", name: "123", mode: "number" },
+    { id: "number-label", name: "Umbrella", mode: "number-label" },
+    { id: "lone", name: "Apple", mode: "plain" },
+    { id: "text", name: "Berry", mode: "text" },
+    { id: "comment", name: "Zebra", mode: "comment" },
+    { id: "digits", name: "123", mode: "digits" },
+  ];
+}
+
+function holeItem(item: HoleRow) {
+  if (item.mode === "value" || item.mode === "plain") {
+    const props = item.mode === "value" ? { id: item.id, textValue: item.name } : { id: item.id };
+    return h(ListBox.Item, props, () => item.name);
+  }
+  if (item.mode === "null") return h(ListBox.Item, { id: item.id }, () => [null, item.name]);
+  if (item.mode === "false") return h(ListBox.Item, { id: item.id }, () => [false, item.name]);
+  if (item.mode === "true") return h(ListBox.Item, { id: item.id }, () => [true, item.name]);
+  if (item.mode === "label" || item.mode === "false-label" || item.mode === "true-label") {
+    const hole = item.mode === "label" ? null : item.mode === "false-label" ? false : true;
+    return h(ListBox.Item, { id: item.id, "aria-label": item.name }, () => [hole, "Apple"]);
+  }
+  if (item.mode === "number") return h(ListBox.Item, { id: item.id }, () => 123);
+  if (item.mode === "number-label") {
+    return h(ListBox.Item, { id: item.id, "aria-label": item.name }, () => 123);
+  }
+  if (item.mode === "text") {
+    return h(ListBox.Item, { id: item.id }, () => [createTextVNode(item.name)]);
+  }
+  if (item.mode === "comment") {
+    return h(ListBox.Item, { id: item.id }, () => [
+      createCommentVNode("note"),
+      createTextVNode(item.name),
+    ]);
+  }
+  return h(ListBox.Item, { id: item.id }, () => [createTextVNode(item.name)]);
+}
+
+function holeCatalog() {
+  const rows = holeRows();
+  return defineComponent({
+    setup() {
+      return () =>
+        h(
+          Virtualizer,
+          { layout: ListLayout, layoutOptions: { rowHeight: 50 } },
+          () =>
+            h(
+              ListBox,
+              { "aria-label": "Rows", style: { height: "200px", overflow: "auto" } },
+              () =>
+                h(ListBox.Collection, { items: rows }, {
+                  default: ({ item }: { item: HoleRow }) => holeItem(item),
+                }),
+            ),
+        );
     },
   });
 }

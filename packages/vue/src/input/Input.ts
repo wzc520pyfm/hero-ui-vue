@@ -326,7 +326,13 @@ export const Input = defineComponent({
         autofocus: autoFocus.value || undefined,
         "aria-invalid": isInvalid.value ? "true" : undefined,
         "aria-required": isRequired.value ? "true" : undefined,
-        "aria-describedby": field?.describedBy.value,
+        "aria-describedby":
+          [
+            comboBoxHost?.isValuePresent.value ? comboBoxHost.valueId : undefined,
+            field?.describedBy.value,
+          ]
+            .filter(Boolean)
+            .join(" ") || undefined,
         "aria-labelledby": field?.labelledBy.value,
         role: collectionInput?.listId ? "combobox" : undefined,
         "aria-expanded": collectionInput?.isOpen ? String(collectionInput.isOpen.value) : undefined,

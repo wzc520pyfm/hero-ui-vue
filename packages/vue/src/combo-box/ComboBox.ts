@@ -3,12 +3,14 @@ import {
   defineComponent,
   h,
   inject,
+  onBeforeUnmount,
+  onMounted,
   provide,
   ref,
   Teleport,
   useAttrs,
+  useId,
   watch,
-  onBeforeUnmount,
   type PropType,
 } from "vue";
 import {
@@ -45,6 +47,7 @@ import {
   listFilterContextKey,
 } from "../selection/host";
 import { type Key, type Selection, type SelectionMode, toKeySet } from "../selection/keys";
+import { useListFormatter } from "../i18n/use-list-formatter";
 import { useFilter } from "../selection/use-filter";
 import { surfaceContextKey, type SurfaceContext } from "../surface";
 import { normalizeClass, omitClass } from "../utils/class-name";
@@ -191,6 +194,8 @@ export const ComboBoxRoot = defineComponent({
     const itemCount = ref(0);
     const itemTextVersion = ref(0);
     const listId = `combo-list-${Math.random().toString(36).slice(2, 9)}`;
+    const valueId = useId();
+    const isValuePresent = ref(false);
     const inputGroupEl = ref<HTMLElement | null>(null);
     const slotsMap = computed(() => comboBoxVariants({ fullWidth: props.fullWidth }));
     const defaultSelection =
@@ -501,6 +506,8 @@ export const ComboBoxRoot = defineComponent({
       setInputGroupEl: (el) => {
         inputGroupEl.value = el;
       },
+      valueId,
+      isValuePresent,
     };
     provide(comboBoxHostContextKey, host);
     return () => {
@@ -569,16 +576,25 @@ export const ComboBoxValue = defineComponent({
   setup(props, { slots }) {
     const attrs = useAttrs();
     const host = useComboHost();
+    const formatter = useListFormatter();
+    onMounted(() => {
+      host.isValuePresent.value = true;
+    });
+    onBeforeUnmount(() => {
+      host.isValuePresent.value = false;
+    });
     return () => {
       const items = host.selectedItems.value;
       const isPlaceholder = items.length === 0;
-      const defaultChildren = isPlaceholder
-        ? (props.placeholder ?? "")
-        : items.map((item) => item.textValue).join(", ");
+      const selectedText = formatter.value.format(
+        items.map((item) => item.textValue || "").filter((value) => value !== ""),
+      );
+      const defaultChildren = selectedText || props.placeholder || "";
       return h(
-        "span",
+        "div",
         {
           ...omitClass(attrs as Record<string, unknown>),
+          id: host.valueId,
           class: host.slots.value.value({ class: normalizeClass(attrs.class) }),
           "data-slot": "combo-box-value",
           "data-placeholder": isPlaceholder ? "true" : undefined,
@@ -588,7 +604,11 @@ export const ComboBoxValue = defineComponent({
           isPlaceholder,
           // Official ComboBoxValue: source objects (`T | null`), not nodes.
           selectedItems: items.map((item) => item.value ?? null),
-          inputValue: host.inputValue.value,
+          selectedText,
+          state: {
+            selectedItems: items,
+            selectedItem: items[0],
+          },
         }) ?? defaultChildren,
       );
     };

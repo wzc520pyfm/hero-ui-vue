@@ -102,7 +102,7 @@ export { Description } from "./description";
 export { ErrorMessage } from "./error-message";
 
 export { FieldError } from "./field-error";
-export type { ValidationResult } from "./field-error";
+export type { FieldErrorSlotProps, ValidationResult } from "./field-error";
 
 export { Fieldset, FieldsetActions, FieldsetGroup, FieldsetLegend, FieldsetRoot } from "./fieldset";
 

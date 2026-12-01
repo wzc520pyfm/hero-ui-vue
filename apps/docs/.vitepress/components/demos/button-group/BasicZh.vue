@@ -71,14 +71,10 @@ import {
             复刻
             <Chip color="accent" size="sm" variant="soft">24</Chip>
           </Button>
-          <Dropdown>
-            <Dropdown.Trigger>
-              <Button is-icon-only aria-label="更多复刻选项">
-                <ButtonGroup.Separator />
-                <ChevronDown />
-              </Button>
-            </Dropdown.Trigger>
-          </Dropdown>
+          <Button is-icon-only aria-label="更多复刻选项">
+            <ButtonGroup.Separator />
+            <ChevronDown />
+          </Button>
         </ButtonGroup>
         <ButtonGroup variant="tertiary">
           <Button is-icon-only aria-label="显示二维码">
@@ -114,14 +110,10 @@ import {
             <Pin />
             已置顶
           </Button>
-          <Dropdown>
-            <Dropdown.Trigger>
-              <Button is-icon-only aria-label="更多置顶选项">
-                <ButtonGroup.Separator />
-                <ChevronDown />
-              </Button>
-            </Dropdown.Trigger>
-          </Dropdown>
+          <Button is-icon-only aria-label="更多置顶选项">
+            <ButtonGroup.Separator />
+            <ChevronDown />
+          </Button>
         </ButtonGroup>
       </div>
     </div>

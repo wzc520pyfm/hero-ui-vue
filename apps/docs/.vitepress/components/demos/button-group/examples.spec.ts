@@ -66,12 +66,16 @@ describe("Button Group docs examples", () => {
     const paths = english.findAll("svg path").map((path) => path.attributes("d") ?? "");
     expect(paths.some((d) => d.includes("M3.504"))).toBe(true);
     expect(english.findAll("svg").some((svg) => svg.classes().includes("size-3.5"))).toBe(true);
-    const fork = english.findAll("[data-slot='button-group']")[1];
-    expect(fork.findAll(".button--tertiary")).toHaveLength(1);
-    // The menu button is nested in Dropdown, so it keeps the Button default variant.
-    const menuButton = english.get("button[aria-label='More fork options']");
-    expect(menuButton.classes()).toContain("button--primary");
-    expect(menuButton.classes()).not.toContain("button--tertiary");
+    const groups = english.findAll("[data-slot='button-group']");
+    const forkChevron = english.get("button[aria-label='More fork options']");
+    const pinChevron = english.get("button[aria-label='More pin options']");
+    expect(groups[1].findAll(".button--tertiary")).toHaveLength(2);
+    expect(groups[5].findAll(".button--tertiary")).toHaveLength(2);
+    expect(forkChevron.classes()).toContain("button--tertiary");
+    expect(pinChevron.classes()).toContain("button--tertiary");
+    expect(forkChevron.attributes("aria-haspopup")).toBeUndefined();
+    expect(pinChevron.attributes("aria-haspopup")).toBeUndefined();
+    expect(english.get("button[aria-label='More options']").attributes("aria-haspopup")).toBe("menu");
 
     const chinese = mount(BasicZh);
     expect(chinese.text()).toContain("合并拉取请求");
@@ -79,8 +83,14 @@ describe("Button Group docs examples", () => {
     expect(chinese.text()).toContain("扫码支付");
     expect(chinese.text()).toContain("上一页");
     expect(chinese.text()).toContain("照片");
-    expect(chinese.get("button[aria-label='更多选项']").exists()).toBe(true);
-    expect(chinese.get("button[aria-label='点踩']").exists()).toBe(true);
+    const forkZh = chinese.get("button[aria-label='更多复刻选项']");
+    const pinZh = chinese.get("button[aria-label='更多置顶选项']");
+    expect(forkZh.classes()).toContain("button--tertiary");
+    expect(pinZh.classes()).toContain("button--tertiary");
+    expect(forkZh.attributes("aria-haspopup")).toBeUndefined();
+    expect(pinZh.attributes("aria-haspopup")).toBeUndefined();
+    expect(chinese.get("button[aria-label='更多选项']").attributes("aria-haspopup")).toBe("menu");
+    expect(chinese.get("button[aria-label='点踩']").classes()).toContain("button--tertiary");
   });
 
   it("keeps the official merge menu copy", () => {

@@ -78,14 +78,10 @@ import {
             Fork
             <Chip color="accent" size="sm" variant="soft">24</Chip>
           </Button>
-          <Dropdown>
-            <Dropdown.Trigger>
-              <Button is-icon-only aria-label="More fork options">
-                <ButtonGroup.Separator />
-                <ChevronDown />
-              </Button>
-            </Dropdown.Trigger>
-          </Dropdown>
+          <Button is-icon-only aria-label="More fork options">
+            <ButtonGroup.Separator />
+            <ChevronDown />
+          </Button>
         </ButtonGroup>
         <ButtonGroup variant="tertiary">
           <Button is-icon-only aria-label="Show QR code">
@@ -121,14 +117,10 @@ import {
             <Pin />
             Pinned
           </Button>
-          <Dropdown>
-            <Dropdown.Trigger>
-              <Button is-icon-only aria-label="More pin options">
-                <ButtonGroup.Separator />
-                <ChevronDown />
-              </Button>
-            </Dropdown.Trigger>
-          </Dropdown>
+          <Button is-icon-only aria-label="More pin options">
+            <ButtonGroup.Separator />
+            <ChevronDown />
+          </Button>
         </ButtonGroup>
       </div>
     </div>

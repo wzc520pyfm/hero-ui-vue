@@ -52,11 +52,11 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The CloseButton component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/close-button.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.close-button` - Base component styles
 
-#### Variant Classes
+#### Variant Classes [!toc]
 
 - `.close-button--default` - Default variant
 

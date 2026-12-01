@@ -11,11 +11,33 @@ description: Provides supplementary text for form fields and other components
 
 ### With Form Fields
 
-<Demo name="description/WithFormFields" />
+```vue
+<template>
+  <div class="flex flex-col gap-1">
+    <Label for="password">Password</Label>
+    <Input id="password" type="password" aria-describedby="password-description" />
+    <Description id="password-description">
+      Must be at least 8 characters with one uppercase letter
+    </Description>
+  </div>
+</template>
+```
 
 ### Integration with TextField
 
-<Demo name="description/WithTextField" />
+```vue
+<script setup lang="ts">
+import { TextField, Label, Input, Description } from "@hero-ui-vue/vue";
+</script>
+
+<template>
+  <TextField type="email">
+    <Label>Email</Label>
+    <Input placeholder="Enter your email" />
+    <Description>We'll never share your email</Description>
+  </TextField>
+</template>
+```
 
 When using the [TextField](./text-field) component, accessibility attributes are automatically applied to the label and description.
 
@@ -58,8 +80,8 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | Official React | Hero UI Vue |
 | --- | --- |
 | `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
+| `elementType` | `elementType` or `as` (default `span`) |
+| `children` | default slot |
 | `render` | `as` when implemented; extra DOM attrs allowed |
 
 ## API Reference

@@ -2,16 +2,23 @@ import {
   computed,
   defineComponent,
   h,
+  inject,
   onBeforeUnmount,
+  onMounted,
+  onUpdated,
   provide,
   ref,
   Teleport,
   useAttrs,
+  useId,
   watch,
+  type ComputedRef,
+  type InjectionKey,
   type PropType,
 } from "vue";
 import {
   BehaviorElement,
+  focusSafely,
   toHeroDataAttrs,
   useFocusVisible,
   useHover,
@@ -31,6 +38,27 @@ import {
   type OverlayPlacement,
   type UseOverlayStateReturn,
 } from "../overlay";
+import { usePopoverFocusRestore } from "../overlay/popover-focus-restore";
+
+/**
+ * `useDialog` publishes this id on `Popover.Heading` and points
+ * `aria-labelledby` at it. An `aria-label` clears it, matching `titleId`.
+ */
+const popoverDialogTitleIdKey: InjectionKey<ComputedRef<string | undefined>> = Symbol(
+  "heroPopoverDialogTitleId",
+);
+
+/**
+ * Shadow-safe `node.contains(activeElement)`, as in React Aria `isFocusWithin`.
+ * Compare the root to `ownerDocument` instead of `instanceof Document`: happy-dom's
+ * document object does not pass that check.
+ */
+function isFocusWithin(node: HTMLElement): boolean {
+  const root = node.getRootNode();
+  if (root !== node.ownerDocument && !("host" in root)) return false;
+  const active = (root as Document | ShadowRoot).activeElement;
+  return active != null && node.contains(active);
+}
 
 const slotsMap = popoverVariants();
 
@@ -142,6 +170,9 @@ export const PopoverContent = defineComponent({
     provideOverlayContent();
     const floating = ref<HTMLElement | null>(null);
     const { present, phase, bind } = useExitHold(controller.isOpen);
+    // RAC Overlay `restoreFocus`. Escape only closes. Restore runs when the
+    // popover unmounts, on the next frame, and only if focus is still on body.
+    usePopoverFocusRestore(controller.triggerEl, present);
     watch(
       () => floating.value,
       (el) => bind(el),
@@ -210,17 +241,52 @@ export const PopoverDialog = defineComponent({
   inheritAttrs: false,
   setup(_props, { slots }) {
     const attrs = useAttrs();
-    return () =>
-      h(
+    const titleId = useId();
+    const providedTitleId = computed(() => (attrs["aria-label"] ? undefined : titleId));
+    provide(popoverDialogTitleIdKey, providedTitleId);
+    // `useSlotId` yields the id first, then drops it when no heading rendered it.
+    const resolvedTitleId = ref<string | undefined>(titleId);
+    const el = ref<HTMLElement | null>(null);
+
+    function resolveTitleSlot() {
+      if (attrs["aria-label"]) {
+        resolvedTitleId.value = undefined;
+        return;
+      }
+      resolvedTitleId.value = document.getElementById(titleId) ? titleId : undefined;
+    }
+
+    // `useDialog` focuses the dialog on mount unless a child is already focused.
+    function focusDialog() {
+      const node = el.value;
+      if (!node || isFocusWithin(node)) return;
+      focusSafely(node);
+    }
+
+    onMounted(() => {
+      resolveTitleSlot();
+      focusDialog();
+    });
+    onUpdated(resolveTitleSlot);
+
+    return () => {
+      const explicitLabelledBy = attrs["aria-labelledby"] as string | undefined;
+      const labelledBy =
+        explicitLabelledBy ?? (attrs["aria-label"] ? undefined : resolvedTitleId.value);
+      return h(
         "div",
         {
           ...omitClass(attrs as Record<string, unknown>),
+          ref: el,
           class: slotsMap.dialog({ class: normalizeClass(attrs.class) }),
           "data-slot": "popover-dialog",
           role: "dialog",
+          tabindex: -1,
+          "aria-labelledby": labelledBy,
         },
         slots.default?.(),
       );
+    };
   },
 });
 
@@ -229,11 +295,13 @@ export const PopoverHeading = defineComponent({
   inheritAttrs: false,
   setup(_props, { slots }) {
     const attrs = useAttrs();
+    const titleId = inject(popoverDialogTitleIdKey, undefined);
     return () =>
       h(
         "h2",
         {
           ...omitClass(attrs as Record<string, unknown>),
+          id: (attrs.id as string | undefined) ?? titleId?.value,
           class: slotsMap.heading({ class: normalizeClass(attrs.class) }),
           "data-slot": "popover-heading",
         },

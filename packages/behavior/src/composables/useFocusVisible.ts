@@ -103,6 +103,25 @@ function handleWindowBlur() {
   hasBlurredWindowRecently = true;
 }
 
+/** Owner document of an `invalid` event target on the default window. */
+function eventOwnerDocument(target: EventTarget | null): Document {
+  if (typeof window !== "undefined" && target === window) return window.document;
+  if (target instanceof Document) return target;
+  if (target instanceof Node && target.ownerDocument) return target.ownerDocument;
+  return document;
+}
+
+function handleInvalidEvent(event: Event) {
+  const startingActiveElement = eventOwnerDocument(event.target).activeElement;
+  queueMicrotask(() => {
+    // A forms library may move focus to the first invalid field after the
+    // form becomes invalid. Keyboard modality makes the focus ring visible.
+    if (eventOwnerDocument(event.target).activeElement !== startingActiveElement) {
+      setInteractionModality("keyboard");
+    }
+  });
+}
+
 function setupGlobalFocusEvents() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   if (hasSetupGlobalListeners.has(window)) return;
@@ -119,25 +138,67 @@ function setupGlobalFocusEvents() {
     },
   });
 
-  // Window capture sees events dispatched on `window` (unit tests) and events
-  // that start on an element, before the element's own listeners.
-  window.addEventListener("keydown", handleKeyboardEvent, true);
-  window.addEventListener("keyup", handleKeyboardEvent, true);
-  window.addEventListener("click", handleClickEvent, true);
+  // Keyboard, pointer, click, and invalid belong to the owner document.
+  // `invalid` does not bubble, so the document listener is capture-phase.
+  // Focus and blur stay on the window so they run before document listeners.
+  document.addEventListener("keydown", handleKeyboardEvent, true);
+  document.addEventListener("keyup", handleKeyboardEvent, true);
+  document.addEventListener("click", handleClickEvent, true);
+  document.addEventListener("invalid", handleInvalidEvent, true);
+
   window.addEventListener("focus", handleFocusEvent, true);
   window.addEventListener("blur", handleWindowBlur, false);
 
   if (typeof PointerEvent !== "undefined") {
-    window.addEventListener("pointerdown", handlePointerEvent, true);
-    window.addEventListener("pointermove", handlePointerEvent, true);
-    window.addEventListener("pointerup", handlePointerEvent, true);
+    document.addEventListener("pointerdown", handlePointerEvent, true);
+    document.addEventListener("pointermove", handlePointerEvent, true);
+    document.addEventListener("pointerup", handlePointerEvent, true);
   } else if (typeof process !== "undefined" && process.env.NODE_ENV === "test") {
-    window.addEventListener("mousedown", handlePointerEvent, true);
-    window.addEventListener("mousemove", handlePointerEvent, true);
-    window.addEventListener("mouseup", handlePointerEvent, true);
+    document.addEventListener("mousedown", handlePointerEvent, true);
+    document.addEventListener("mousemove", handlePointerEvent, true);
+    document.addEventListener("mouseup", handlePointerEvent, true);
   }
 
+  window.addEventListener(
+    "beforeunload",
+    () => {
+      tearDownWindowFocusTracking();
+    },
+    { once: true },
+  );
+
   hasSetupGlobalListeners.set(window, { focus });
+}
+
+function tearDownWindowFocusTracking() {
+  const saved = hasSetupGlobalListeners.get(window);
+  if (!saved) return;
+
+  Reflect.defineProperty(window.HTMLElement.prototype, "focus", {
+    configurable: true,
+    writable: true,
+    value: saved.focus,
+  });
+
+  document.removeEventListener("keydown", handleKeyboardEvent, true);
+  document.removeEventListener("keyup", handleKeyboardEvent, true);
+  document.removeEventListener("click", handleClickEvent, true);
+  document.removeEventListener("invalid", handleInvalidEvent, true);
+
+  window.removeEventListener("focus", handleFocusEvent, true);
+  window.removeEventListener("blur", handleWindowBlur, false);
+
+  if (typeof PointerEvent !== "undefined") {
+    document.removeEventListener("pointerdown", handlePointerEvent, true);
+    document.removeEventListener("pointermove", handlePointerEvent, true);
+    document.removeEventListener("pointerup", handlePointerEvent, true);
+  } else if (typeof process !== "undefined" && process.env.NODE_ENV === "test") {
+    document.removeEventListener("mousedown", handlePointerEvent, true);
+    document.removeEventListener("mousemove", handlePointerEvent, true);
+    document.removeEventListener("mouseup", handlePointerEvent, true);
+  }
+
+  hasSetupGlobalListeners.delete(window);
 }
 
 if (typeof document !== "undefined") {

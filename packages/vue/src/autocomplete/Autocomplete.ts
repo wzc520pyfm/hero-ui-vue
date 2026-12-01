@@ -33,6 +33,7 @@ import {
   useOverlayRoot,
   type OverlayPlacement,
 } from "../overlay";
+import { usePopoverEscape, usePopoverFocusRestore } from "../overlay/popover-focus-restore";
 import { type Key, type Selection, type SelectionMode, toKeySet } from "../selection/keys";
 import {
   collectionInputContextKey,
@@ -600,6 +601,7 @@ export const AutocompletePopover = defineComponent({
     provideOverlayContent();
     const floating = ref<HTMLElement | null>(null);
     const { present, phase, bind } = useExitHold(controller.isOpen);
+    usePopoverFocusRestore(controller.triggerEl, present);
     watch(
       () => floating.value,
       (el) => bind(el),
@@ -621,21 +623,11 @@ export const AutocompletePopover = defineComponent({
       if (controller.triggerEl.value?.contains(target)) return;
       controller.close();
     }
-    function onKeydown(event: KeyboardEvent) {
-      if (!controller.isOpen.value) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        controller.close();
-        const trigger = controller.triggerEl.value;
-        if (trigger) focusSafely(trigger);
-      }
-    }
+    usePopoverEscape(controller.isOpen, () => controller.close());
     if (typeof document !== "undefined") {
       document.addEventListener("mousedown", onDocumentPointer, true);
-      document.addEventListener("keydown", onKeydown);
       onBeforeUnmount(() => {
         document.removeEventListener("mousedown", onDocumentPointer, true);
-        document.removeEventListener("keydown", onKeydown);
       });
     }
 

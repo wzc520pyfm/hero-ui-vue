@@ -508,13 +508,76 @@ export const ComboBoxRoot = defineComponent({
       if (controller.isOpen.value) applyOpenAutoFocus(null);
     });
     /**
+     * `useComboBoxState` `selectedKey` is null in multiple mode, so commit
+     * restores `""` unless `allowsCustomValue` keeps the typed text.
+     */
+    function commitItemText(): string {
+      if (props.selectionMode !== "single") return "";
+      const value = current.value;
+      const key = value == null || Array.isArray(value) ? null : value;
+      if (key == null) return "";
+      return itemText.get(key) ?? "";
+    }
+    function selectionIsControlled(): boolean {
+      return (
+        props.modelValue !== undefined || props.value !== undefined || props.selectedKey !== undefined
+      );
+    }
+    function closeMenu() {
+      if (controller.isOpen.value) controller.close();
+    }
+    /**
+     * `commitSelection`. When both the value and the input are controlled,
+     * notify and close without writing the input. Otherwise restore the
+     * selected item's text.
+     */
+    function commitSelection() {
+      const text = commitItemText();
+      if (selectionIsControlled() && props.inputValue !== undefined) {
+        if (props.selectionMode === "multiple" || input.current.value !== text) {
+          emitValue(
+            emit,
+            current.value ?? (props.selectionMode === "multiple" ? [] : null),
+            props.selectionMode,
+          );
+        }
+        closeMenu();
+        return;
+      }
+      if (input.current.value !== text) input.set(text);
+      closeMenu();
+    }
+    /** `commitCustomValue`. Single mode clears the selection and keeps the typed text. */
+    function commitCustomValue() {
+      if (props.selectionMode === "multiple") {
+        closeMenu();
+        return;
+      }
+      set(null);
+      closeMenu();
+    }
+    /**
+     * `commitValue`. `allowsCustomValue` commits the custom text when it
+     * differs from the selected item, and commits the selection when it matches.
+     */
+    function commitValue() {
+      if (props.allowsCustomValue && input.current.value !== commitItemText()) {
+        commitCustomValue();
+        return;
+      }
+      commitSelection();
+    }
+    /**
      * `useComboBox` `onKeyDown` while the field is editable.
      * When the menu is open, collection navigation (arrows / Home / End) runs
      * first and DOM focus stays on the input. ArrowDown then opens with
      * `'first'` and ArrowUp with `'last'` (`shouldPreventDefault: false`).
      * ArrowLeft / ArrowRight clear `focusedKey` without preventing the caret.
-     * Enter selects the active option. Read-only and disabled fields skip this
-     * chain. PageUp / PageDown stay on the listbox port and are not forwarded.
+     * Enter always calls `commit()`. `shouldPreventDefault` is `state.isOpen`:
+     * an open menu commits even when nothing is virtually focused. A focused
+     * option is selected; otherwise `commitValue()` resets the input.
+     * Read-only and disabled fields skip this chain. PageUp / PageDown stay on
+     * the listbox port and are not forwarded.
      */
     function onKeyDown(event: KeyboardEvent) {
       if (props.isDisabled || props.isReadOnly || event.isComposing) return;
@@ -534,11 +597,12 @@ export const ComboBoxRoot = defineComponent({
         }
       }
       if (event.key === "Enter") {
-        // Selecting the active option must not submit the surrounding form.
+        if (menuOpen) event.preventDefault();
         if (menuOpen && focusedNodeId.value) {
-          event.preventDefault();
           forwardKey(event);
+          return;
         }
+        commitValue();
         return;
       }
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {

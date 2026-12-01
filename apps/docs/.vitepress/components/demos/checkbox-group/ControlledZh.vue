@@ -33,9 +33,6 @@ const selected = ref(["coding", "design"]);
           写作
         </Checkbox.Content>
       </Checkbox>
-      <Label class="my-4 text-sm text-muted">
-        已选： 
-        {{ selected.join(", ") || "无" }}
-      </Label>
+      <Label class="my-4 text-sm text-muted">已选：{{ selected.join(", ") || "无" }}</Label>
     </CheckboxGroup>
 </template>

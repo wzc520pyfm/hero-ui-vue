@@ -2,7 +2,7 @@
 import { Button, Checkbox, CheckboxGroup, FieldError, Form, Label } from "@hero-ui-vue/vue";
 </script>
 <template>
-    <Form class="flex flex-col gap-4 px-4" @submit="e => { e.preventDefault(); const formData = new FormData(e.currentTarget); const values = formData.getAll('preferences'); alert(`Selected preferences: ${values.join(', ')}`); }">
+    <Form class="flex flex-col gap-4 px-4" @submit="e => { e.preventDefault(); const formData = new FormData(e.currentTarget); const values = formData.getAll('preferences'); alert(`已选偏好：${values.join(', ')}`); }">
       <CheckboxGroup is-required name="preferences">
         <Label>
           偏好设置

@@ -70,7 +70,7 @@ export default () => (
 
 ### 功能扩展示例
 
-<Demo name="checkbox-group/FeaturesAndAddOns" />
+<Demo name="checkbox-group/FeaturesAndAddOnsZh" />
 
 ### 自定义指示器
 

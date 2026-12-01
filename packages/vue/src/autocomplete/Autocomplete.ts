@@ -626,7 +626,8 @@ export const AutocompletePopover = defineComponent({
       if (event.key === "Escape") {
         event.preventDefault();
         controller.close();
-        controller.triggerEl.value?.focus();
+        const trigger = controller.triggerEl.value;
+        if (trigger) focusSafely(trigger);
       }
     }
     if (typeof document !== "undefined") {

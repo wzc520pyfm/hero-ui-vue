@@ -1,10 +1,20 @@
 <script setup lang="ts">
 import { ToggleButton, ToggleButtonGroup } from "@hero-ui-vue/vue";
+import { Bold, Italic, Strikethrough, Underline } from "./icons";
 </script>
 <template>
-  <ToggleButtonGroup :default-selected-keys="['day']">
-    <ToggleButton id="day">Day</ToggleButton>
-    <ToggleButton id="week">Week</ToggleButton>
-    <ToggleButton id="month">Month</ToggleButton>
+  <ToggleButtonGroup selection-mode="multiple">
+    <ToggleButton is-icon-only aria-label="Bold" id="bold">
+      <Bold />
+    </ToggleButton>
+    <ToggleButton is-icon-only aria-label="Italic" id="italic">
+      <Italic />
+    </ToggleButton>
+    <ToggleButton is-icon-only aria-label="Underline" id="underline">
+      <Underline />
+    </ToggleButton>
+    <ToggleButton is-icon-only aria-label="Strikethrough" id="strikethrough">
+      <Strikethrough />
+    </ToggleButton>
   </ToggleButtonGroup>
 </template>

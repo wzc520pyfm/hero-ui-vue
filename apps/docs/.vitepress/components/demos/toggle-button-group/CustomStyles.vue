@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ToggleButton, ToggleButtonGroup } from "@hero-ui-vue/vue";
-import { Bold, Italic, Underline } from "../../icons";
+import { Bold, Italic, Underline } from "./icons";
 
 const toggleClass =
   "rounded-lg text-muted data-[selected=true]:bg-accent-soft data-[selected=true]:text-accent-soft-foreground";

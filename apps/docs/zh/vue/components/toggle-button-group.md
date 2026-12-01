@@ -5,7 +5,7 @@ description: 将多个 ToggleButton 组合为统一控件，允许用户选择�
 
 ## 用法
 
-<Demo name="toggle-button-group/Basic" />
+<Demo name="toggle-button-group/BasicZh" />
 
 
 ::: info
@@ -31,6 +31,7 @@ description: 将多个 ToggleButton 组合为统一控件，允许用户选择�
 导入 ToggleButtonGroup 组件，并通过点语法访问所有子部分。
 
 ```tsx
+import { ToggleButtonGroup, ToggleButton } from "@hero-ui-vue/vue";
 
 export default () => (
   <ToggleButtonGroup selectionMode="multiple">
@@ -51,48 +52,48 @@ export default () => (
 
 ### 尺寸
 
-<Demo name="toggle-button-group/Sizes" />
+<Demo name="toggle-button-group/SizesZh" />
 
 
 ### 方向
 
-<Demo name="toggle-button-group/Orientation" />
+<Demo name="toggle-button-group/OrientationZh" />
 
 
 ### 宽度充满
 
-<Demo name="toggle-button-group/FullWidth" />
+<Demo name="toggle-button-group/FullWidthZh" />
 
 
 ### 禁用
 
-<Demo name="toggle-button-group/Disabled" />
+<Demo name="toggle-button-group/DisabledZh" />
 
 
 ### 无分隔线
 
 省略按钮中的 `<ToggleButtonGroup.Separator />` 组件即可。
 
-<Demo name="toggle-button-group/WithoutSeparator" />
+<Demo name="toggle-button-group/WithoutSeparatorZh" />
 
 
 ### 分离模式
 
 使用 `isDetached` 让按钮之间留出间隔，而不是彼此连接。
 
-<Demo name="toggle-button-group/Attached" />
+<Demo name="toggle-button-group/AttachedZh" />
 
 
 ### 选择模式
 
 使用 `selectionMode="single"` 实现互斥选择，或使用 `selectionMode="multiple"` 实现独立切换。
 
-<Demo name="toggle-button-group/SelectionMode" />
+<Demo name="toggle-button-group/SelectionModeZh" />
 
 
 ### 受控组件
 
-<Demo name="toggle-button-group/Controlled" />
+<Demo name="toggle-button-group/ControlledZh" />
 
 
 ## 自定义样式
@@ -130,7 +131,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 ToggleButtonGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/toggle-button-group.css)）：
 
-#### 基础与布局类
+#### 基础与布局类 [!toc]
 
 - `.toggle-button-group` - 容器基础样式
 - `.toggle-button-group--horizontal` - 水平方向
@@ -138,7 +139,7 @@ ToggleButtonGroup 组件使用以下 CSS 类（[查看源码样式](https://gith
 - `.toggle-button-group--full-width` - 全宽修饰符
 - `.toggle-button-group__separator` - 按钮之间的分隔线元素
 
-#### 修饰符类
+#### 修饰符类 [!toc]
 
 - `.toggle-button-group--detached` - 分离模式（按钮间有间隔）
 

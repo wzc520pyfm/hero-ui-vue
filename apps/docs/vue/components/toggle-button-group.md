@@ -11,6 +11,7 @@ description: Groups multiple ToggleButtons into a unified control, allowing user
 ## Anatomy
 
 ```tsx
+import { ToggleButtonGroup, ToggleButton } from "@hero-ui-vue/vue";
 
 export default () => (
   <ToggleButtonGroup selectionMode="multiple">
@@ -111,14 +112,14 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The ToggleButtonGroup component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/toggle-button-group.css)):
 
-#### Base & Layout Classes
+#### Base & Layout Classes [!toc]
 - `.toggle-button-group` - Base container styles
 - `.toggle-button-group--horizontal` - Horizontal orientation
 - `.toggle-button-group--vertical` - Vertical orientation
 - `.toggle-button-group--full-width` - Full width modifier
 - `.toggle-button-group__separator` - Separator element between buttons
 
-#### Modifier Classes
+#### Modifier Classes [!toc]
 - `.toggle-button-group--detached` - Detached mode (separated buttons with gaps)
 
 ::: info

@@ -1,27 +1,19 @@
 <script setup lang="ts">
 import { Button } from "@hero-ui-vue/vue";
+import { AppleIcon, GitHubIcon, GoogleIcon } from "./icons";
 </script>
 <template>
-  <div class="flex w-full max-w-xs flex-col gap-3">
+  <div class="flex w-full max-w-xs flex-col gap-3" style="max-width: 20rem">
     <Button class="w-full" variant="tertiary">
-      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z" />
-        <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z" />
-        <path fill="#FBBC05" d="M5.3 14.3A7.2 7.2 0 0 1 4.9 12c0-.8.1-1.6.4-2.3V6.6H1.3A12 12 0 0 0 0 12c0 1.9.5 3.8 1.3 5.4l4-3.1Z" />
-        <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z" />
-      </svg>
+      <GoogleIcon />
       使用 Google 登录
     </Button>
     <Button class="w-full" variant="tertiary">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 .5C5.73.5.75 5.6.75 12.02c0 5.1 3.29 9.43 7.86 10.96.58.11.79-.26.79-.57v-2.1c-3.2.71-3.87-1.4-3.87-1.4-.52-1.36-1.28-1.72-1.28-1.72-1.05-.73.08-.72.08-.72 1.16.08 1.77 1.22 1.77 1.22 1.03 1.8 2.7 1.28 3.36.98.1-.77.4-1.28.73-1.58-2.55-.3-5.23-1.31-5.23-5.83 0-1.29.45-2.34 1.18-3.17-.12-.3-.51-1.5.11-3.12 0 0 .97-.32 3.18 1.21a10.8 10.8 0 015.8 0c2.2-1.53 3.17-1.21 3.17-1.21.63 1.62.24 2.82.12 3.12.74.83 1.18 1.88 1.18 3.17 0 4.53-2.69 5.52-5.25 5.82.41.37.78 1.08.78 2.18v3.23c0 .31.21.69.8.57A11.53 11.53 0 0023.25 12C23.25 5.6 18.27.5 12 .5z" />
-      </svg>
+      <GitHubIcon />
       使用 GitHub 登录
     </Button>
     <Button class="w-full" variant="tertiary">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.3c.7-1 1.2-2 1.5-3.1-3.9-1.5-3.8-5.6-3.8-5.3zM14.7 6.2c.6-.8 1.1-1.9.9-3-1 .1-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.3z" />
-      </svg>
+      <AppleIcon />
       使用 Apple 登录
     </Button>
   </div>

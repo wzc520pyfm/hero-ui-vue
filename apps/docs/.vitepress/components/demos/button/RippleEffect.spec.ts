@@ -2,107 +2,119 @@ import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import RippleEffect from "./RippleEffect.vue";
 
+const rect = {
+  x: 100,
+  y: 80,
+  left: 100,
+  top: 80,
+  right: 240,
+  bottom: 116,
+  width: 140,
+  height: 36,
+  toJSON() {
+    return {};
+  },
+};
+
 function mockRect(el: HTMLElement) {
-  el.getBoundingClientRect = () => ({
-    x: 100,
-    y: 80,
-    left: 100,
-    top: 80,
-    right: 140,
-    bottom: 100,
-    width: 40,
-    height: 20,
-    toJSON() {
-      return {};
-    },
-  });
+  el.getBoundingClientRect = () => rect;
 }
 
-function pressPointer(el: Element, pointerType: "mouse" | "touch", clientX: number, clientY: number) {
-  el.dispatchEvent(new PointerEvent("pointerdown", {
-    bubbles: true,
-    button: 0,
-    pointerId: 1,
-    pointerType,
-    clientX,
-    clientY,
-  }));
-  el.dispatchEvent(new PointerEvent("pointerup", {
-    bubbles: true,
-    button: 0,
-    pointerId: 1,
-    pointerType,
-    clientX,
-    clientY,
-  }));
-}
-
-function pressKey(el: Element, key: string) {
-  el.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
-  el.dispatchEvent(new KeyboardEvent("keyup", { key, bubbles: true, cancelable: true }));
-}
-
-/** diameter is max(width, height) * 2.2; left/top are origin minus half of that. */
-function origin(style: CSSStyleDeclaration) {
-  const diameter = Number.parseFloat(style.width);
-  return {
-    x: Number.parseFloat(style.left) + diameter / 2,
-    y: Number.parseFloat(style.top) + diameter / 2,
-  };
+function pointer(
+  type: string,
+  init: PointerEventInit & { pageX?: number; pageY?: number },
+) {
+  const event = new PointerEvent(type, { bubbles: true, ...init });
+  if (init.pageX !== undefined) Object.defineProperty(event, "pageX", { value: init.pageX });
+  if (init.pageY !== undefined) Object.defineProperty(event, "pageY", { value: init.pageY });
+  return event;
 }
 
 describe("RippleEffect", () => {
   afterEach(() => {
     vi.useRealTimers();
     document.body.innerHTML = "";
+    vi.restoreAllMocks();
   });
 
-  it("places keyboard ripples at the center for Enter and Space", async () => {
+  it("shows the Material hover wash while the pointer is over the button", async () => {
     const wrapper = mount(RippleEffect, { attachTo: document.body });
     const button = wrapper.get("button");
     mockRect(button.element);
-    button.element.focus();
-    pressKey(button.element, "Enter");
-    await wrapper.vm.$nextTick();
-    let ripple = wrapper.get(".hero-ripple");
-    expect(origin(ripple.element.style)).toEqual({ x: 20, y: 10 });
+    mockRect(wrapper.get(".salty-ripple").element);
 
-    pressKey(button.element, " ");
+    button.element.dispatchEvent(pointer("pointerenter", {
+      pointerId: 1,
+      pointerType: "mouse",
+      isPrimary: true,
+    }));
     await wrapper.vm.$nextTick();
-    ripple = wrapper.findAll(".hero-ripple").at(-1)!;
-    expect(origin(ripple.element.style)).toEqual({ x: 20, y: 10 });
+    expect(wrapper.get(".salty-ripple-surface").classes()).toContain("--hover");
+
+    button.element.dispatchEvent(pointer("pointerleave", {
+      pointerId: 1,
+      pointerType: "mouse",
+      isPrimary: true,
+    }));
+    await wrapper.vm.$nextTick();
+    expect(wrapper.get(".salty-ripple-surface").classes()).not.toContain("--hover");
     wrapper.unmount();
   });
 
-  it("places mouse and touch ripples at the pointer", async () => {
+  it("grows the press ripple from the pointer", async () => {
+    const animate = vi.fn(() => ({ cancel() {}, currentTime: 0 }) as unknown as Animation);
+    HTMLElement.prototype.animate = animate;
     const wrapper = mount(RippleEffect, { attachTo: document.body });
     const button = wrapper.get("button");
     mockRect(button.element);
+    mockRect(wrapper.get(".salty-ripple").element);
 
-    pressPointer(button.element, "mouse", 110, 90);
+    button.element.dispatchEvent(pointer("pointerdown", {
+      bubbles: true,
+      button: 0,
+      buttons: 1,
+      pointerId: 1,
+      pointerType: "mouse",
+      isPrimary: true,
+      clientX: 110,
+      clientY: 90,
+      pageX: 110,
+      pageY: 90,
+    }));
     await wrapper.vm.$nextTick();
-    expect(origin(wrapper.get(".hero-ripple").element.style)).toEqual({ x: 10, y: 10 });
 
-    pressPointer(button.element, "touch", 130, 96);
-    await wrapper.vm.$nextTick();
-    const touch = wrapper.findAll(".hero-ripple").at(-1)!;
-    expect(origin(touch.element.style)).toEqual({ x: 30, y: 16 });
+    expect(wrapper.get(".salty-ripple-surface").classes()).toContain("--press");
+    expect(animate).toHaveBeenCalled();
+    const keyframes = animate.mock.calls[0][0] as { transform: string[] };
+    expect(keyframes.transform[0]).toBe("translate(10px, 10px) scale(1)");
+    const options = animate.mock.calls[0][1] as KeyframeAnimationOptions;
+    expect(options.pseudoElement).toBe("::after");
+    expect(options.duration).toBe(150);
     wrapper.unmount();
   });
 
-  it("clears ripple timers on unmount", async () => {
+  it("clears pending touch timers on unmount", async () => {
     vi.useFakeTimers();
     const clear = vi.spyOn(window, "clearTimeout");
     const wrapper = mount(RippleEffect, { attachTo: document.body });
     const button = wrapper.get("button");
     mockRect(button.element);
-    pressPointer(button.element, "mouse", 110, 90);
+    mockRect(wrapper.get(".salty-ripple").element);
+    button.element.dispatchEvent(pointer("pointerdown", {
+      button: 0,
+      buttons: 1,
+      pointerId: 1,
+      pointerType: "touch",
+      isPrimary: true,
+      clientX: 110,
+      clientY: 90,
+      pageX: 110,
+      pageY: 90,
+    }));
     await wrapper.vm.$nextTick();
-    expect(wrapper.find(".hero-ripple").exists()).toBe(true);
     const before = clear.mock.calls.length;
     wrapper.unmount();
     expect(clear.mock.calls.length).toBeGreaterThan(before);
     vi.runAllTimers();
-    clear.mockRestore();
   });
 });

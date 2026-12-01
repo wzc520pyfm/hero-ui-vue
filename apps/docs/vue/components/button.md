@@ -69,7 +69,7 @@ You can extend HeroUI components by wrapping them and adding your own custom var
 
 ### Adding Ripple Effect
 
-The official React demo nests `m3-ripple` (React-specific) inside `Button`. The Vue port implements the same ink ripple with a small Vue component nested in the Button's default slot — press (or keyboard-activate) to see the ripple expand from the press point.
+The Button component supports ripple effects through composition, by nesting a ripple as a child. The official React example uses [m3-ripple](https://github.com/saltyaom/m3-ripple). That package is React-only, so this demo nests an equivalent Vue ripple with the same Material 3 hover wash and press animation.
 
 <Demo name="button/RippleEffect" />
 

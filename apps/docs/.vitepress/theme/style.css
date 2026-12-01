@@ -87,6 +87,15 @@ html, body {
 
 * { box-sizing: border-box; }
 a { color: inherit; text-decoration: none; }
+/* `.button` sets color inside Tailwind's components layer. This unlayered
+   anchor rule would otherwise win and paint Button `as="a"` with the
+   inherited text color instead of --button-fg. */
+a.button,
+a.button:hover,
+a.button:focus-visible {
+  color: var(--button-fg);
+  text-decoration: none;
+}
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;

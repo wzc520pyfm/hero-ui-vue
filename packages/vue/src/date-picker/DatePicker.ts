@@ -1,6 +1,5 @@
 import {
   BehaviorElement,
-  focusSafely,
   toHeroDataAttrs,
   useFocusVisible,
   useHover,
@@ -49,6 +48,7 @@ import type { DateGranularity, DateInputRole, HourCycle, TimeValue } from "../da
 import { useDateFieldState } from "../date-input-group/use-date-field-state";
 import { datePickerBindingKey, type DatePickerBinding } from "./binding";
 import { commitDateTime, placeholderTime, readTimeValue } from "./time-value";
+import { bindCalendarTriggerFocusRestore } from "./trigger-focus-restore";
 
 export type DatePickerSlotState = {
   value: DateValue | null;
@@ -139,10 +139,16 @@ const DatePickerRoot = defineComponent({
     });
     provide(fieldContextKey, field);
 
+    let notifyOpenChange = (next: boolean) => emitOpen(emit, next);
     const controller = createOverlayController({
       isOpen: () => props.isOpen,
       defaultOpen: () => props.defaultOpen,
-      onChange: (value) => emitOpen(emit, value),
+      onChange: (next) => notifyOpenChange(next),
+    });
+    notifyOpenChange = bindCalendarTriggerFocusRestore({
+      isOpen: () => controller.isOpen.value,
+      triggerEl: controller.triggerEl,
+      onOpenChange: (next) => emitOpen(emit, next),
     });
     provideOverlayRoot(controller);
 
@@ -374,8 +380,6 @@ export const DatePickerPopover = defineComponent({
       if (event.key === "Escape") {
         event.preventDefault();
         controller.close();
-        const trigger = controller.triggerEl.value;
-        if (trigger) focusSafely(trigger);
       }
     }
     if (typeof document !== "undefined") {

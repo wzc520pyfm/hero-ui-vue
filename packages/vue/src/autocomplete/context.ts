@@ -1,5 +1,6 @@
 import type { ComputedRef, InjectionKey } from "vue";
 import type { autocompleteVariants } from "@heroui/styles";
+import type { CollectionItemChildren } from "../selection/host";
 import type { Key, Selection, SelectionMode } from "../selection/keys";
 import type { SelectValue } from "../select/context";
 
@@ -13,7 +14,9 @@ export type AutocompleteHostContext = {
   disabledKeys: ComputedRef<Set<Key>>;
   setSelectedKeys: (value: Selection) => void;
   onItemChosen: (key: Key) => void;
-  rememberItem: (item: AutocompleteItemInfo) => void;
+  rememberItem: (item: AutocompleteItemInfo & { children?: CollectionItemChildren }) => void;
+  /** Item slot remembered for official SelectValue default children. Not a render-prop field. */
+  rememberedItemChildren: (key: Key) => CollectionItemChildren | undefined;
   selectedItems: ComputedRef<AutocompleteItemInfo[]>;
   isOpen: ComputedRef<boolean>;
   isDisabled: ComputedRef<boolean>;

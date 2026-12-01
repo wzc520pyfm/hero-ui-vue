@@ -307,20 +307,21 @@ describe("overlay focusSafely restore", () => {
     wrapper.unmount();
   });
 
-  it("restores DatePicker trigger focus on Escape through focusSafely", async () => {
+  it("restores DatePicker trigger focus on the next frame after Escape with raw focus", async () => {
     const wrapper = await openDatePicker();
     const trigger = wrapper.get("[data-slot='date-picker-trigger']").element as HTMLButtonElement;
     const focus = vi.spyOn(trigger, "focus");
 
     escape();
 
-    expect(focus).toHaveBeenCalledTimes(1);
-    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(focus).not.toHaveBeenCalled();
+    await nextFrame();
+    expect(focus.mock.calls).toEqual([[]]);
     expect(document.activeElement).toBe(trigger);
     wrapper.unmount();
   });
 
-  it("does not focus a disconnected DatePicker trigger on Escape", async () => {
+  it("still calls raw focus on a disconnected DatePicker trigger on the next frame after Escape", async () => {
     const wrapper = await openDatePicker();
     const trigger = wrapper.get("[data-slot='date-picker-trigger']").element as HTMLButtonElement;
     const focus = vi.spyOn(trigger, "focus");
@@ -329,23 +330,26 @@ describe("overlay focusSafely restore", () => {
     escape();
 
     expect(focus).not.toHaveBeenCalled();
+    await nextFrame();
+    expect(focus.mock.calls).toEqual([[]]);
     wrapper.unmount();
   });
 
-  it("restores DateRangePicker trigger focus on Escape through the shared DatePicker popover", async () => {
+  it("restores DateRangePicker trigger focus on the next frame after Escape with raw focus", async () => {
     const wrapper = await openDateRangePicker();
     const trigger = wrapper.get("[data-slot='date-range-picker-trigger']").element as HTMLButtonElement;
     const focus = vi.spyOn(trigger, "focus");
 
     escape();
 
-    expect(focus).toHaveBeenCalledTimes(1);
-    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(focus).not.toHaveBeenCalled();
+    await nextFrame();
+    expect(focus.mock.calls).toEqual([[]]);
     expect(document.activeElement).toBe(trigger);
     wrapper.unmount();
   });
 
-  it("does not focus a disconnected DateRangePicker trigger on Escape", async () => {
+  it("still calls raw focus on a disconnected DateRangePicker trigger on the next frame after Escape", async () => {
     const wrapper = await openDateRangePicker();
     const trigger = wrapper.get("[data-slot='date-range-picker-trigger']").element as HTMLButtonElement;
     const focus = vi.spyOn(trigger, "focus");
@@ -354,6 +358,8 @@ describe("overlay focusSafely restore", () => {
     escape();
 
     expect(focus).not.toHaveBeenCalled();
+    await nextFrame();
+    expect(focus.mock.calls).toEqual([[]]);
     wrapper.unmount();
   });
 

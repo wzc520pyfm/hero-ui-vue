@@ -10,6 +10,7 @@ import {
 } from "../date-picker/DatePicker";
 import { datePickerBindingKey, type DatePickerBinding } from "../date-picker/binding";
 import { commitDateTime, placeholderTime, readTimeValue } from "../date-picker/time-value";
+import { bindCalendarTriggerFocusRestore } from "../date-picker/trigger-focus-restore";
 import { dateFieldStateKey } from "../date-input-group/context";
 import { isoString } from "../date-input-group/segments";
 import type { DateGranularity, DateInputRole, HourCycle, TimeValue } from "../date-input-group/types";
@@ -122,10 +123,16 @@ const DateRangePickerRoot = defineComponent({
     });
     provide(fieldContextKey, field);
 
+    let notifyOpenChange = (next: boolean) => emitOpen(emit, next);
     const controller = createOverlayController({
       isOpen: () => props.isOpen,
       defaultOpen: () => props.defaultOpen,
-      onChange: (value) => emitOpen(emit, value),
+      onChange: (next) => notifyOpenChange(next),
+    });
+    notifyOpenChange = bindCalendarTriggerFocusRestore({
+      isOpen: () => controller.isOpen.value,
+      triggerEl: controller.triggerEl,
+      onOpenChange: (next) => emitOpen(emit, next),
     });
     provideOverlayRoot(controller);
 

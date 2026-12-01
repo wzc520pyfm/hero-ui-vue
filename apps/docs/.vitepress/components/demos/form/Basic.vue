@@ -16,18 +16,18 @@ const onSubmit = (e: Event) => {
 </script>
 <template>
     <Form class="flex w-96 flex-col gap-4" @submit="onSubmit">
-      <TextField is-required name="email" :validate="validate1">
+      <TextField is-required name="email" type="email" :validate="validate1">
         <Label>
           Email
         </Label>
-        <Input type="email" placeholder="john@example.com" />
+        <Input placeholder="john@example.com" />
         <FieldError />
       </TextField>
-      <TextField is-required name="password" :validate="validate2">
+      <TextField is-required name="password" type="password" :min-length="8" :validate="validate2">
         <Label>
           Password
         </Label>
-        <Input type="password" :min-length="8" placeholder="Enter your password" />
+        <Input placeholder="Enter your password" />
         <Description>
           Must be at least 8 characters with 1 uppercase and 1 number
         </Description>

@@ -3,6 +3,7 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { ToggleButton } from "./ToggleButton";
 import { ToggleButtonGroup } from "../toggle-button-group";
+import { Toolbar } from "../toolbar";
 
 function pointerClick(el: Element) {
   el.dispatchEvent(
@@ -265,13 +266,20 @@ describe("ToggleButtonGroup", () => {
     });
     const wrapper = mount(Host);
     const root = wrapper.get('[data-slot="toggle-button-group"]');
+    expect(root.attributes("role")).toBe("toolbar");
+    expect(root.attributes("aria-orientation")).toBe("horizontal");
+    expect(root.attributes("data-orientation")).toBe("horizontal");
     expect(root.classes()).toEqual(
       expect.arrayContaining(["toggle-button-group", "toggle-button-group--horizontal"]),
     );
-    expect(wrapper.get('[data-slot="toggle-button-group-separator"]').exists()).toBe(true);
+    expect(wrapper.get('[data-slot="toggle-button-group-separator"]').attributes("aria-hidden")).toBe(
+      "true",
+    );
 
     const buttons = wrapper.findAll("button");
+    expect(buttons[0].attributes("aria-pressed")).toBe("true");
     expect(buttons[0].attributes("data-selected")).toBe("true");
+    expect(buttons[1].attributes("aria-pressed")).toBe("false");
     expect(buttons[1].attributes("data-selected")).toBeUndefined();
 
     pointerClick(buttons[1].element);
@@ -300,16 +308,153 @@ describe("ToggleButtonGroup", () => {
       },
     });
     const wrapper = mount(Host);
+    const root = wrapper.get('[data-slot="toggle-button-group"]');
+    expect(root.attributes("role")).toBe("radiogroup");
     const [left, right] = wrapper.findAll("button");
+    expect(left.attributes("role")).toBe("radio");
+    expect(left.attributes("aria-checked")).toBe("true");
+    expect(left.attributes("aria-pressed")).toBeUndefined();
+    expect(right.attributes("aria-checked")).toBe("false");
     expect(left.attributes("data-selected")).toBe("true");
 
     pointerClick(right.element);
     await nextTick();
+    expect(left.attributes("aria-checked")).toBe("false");
     expect(left.attributes("data-selected")).toBeUndefined();
+    expect(right.attributes("aria-checked")).toBe("true");
     expect(right.attributes("data-selected")).toBe("true");
 
     pointerClick(right.element);
     await nextTick();
-    expect(right.attributes("data-selected")).toBe("true");
+    expect(right.attributes("aria-checked")).toBe("true");
+  });
+
+  it("exposes full-width, vertical, and detached modifiers", () => {
+    const vertical = mount(ToggleButtonGroup, {
+      props: { fullWidth: true, orientation: "vertical", selectionMode: "multiple" },
+      attrs: { "data-testid": "group" },
+      slots: { default: () => h(ToggleButton, { id: "bold" }, () => "Bold") },
+    });
+    expect(vertical.get("[data-testid='group']").classes()).toEqual(
+      expect.arrayContaining([
+        "toggle-button-group--vertical",
+        "toggle-button-group--full-width",
+      ]),
+    );
+    expect(vertical.get("[data-testid='group']").attributes("aria-orientation")).toBe("vertical");
+
+    const detached = mount(ToggleButtonGroup, {
+      props: { isDetached: true, selectionMode: "multiple" },
+      slots: { default: () => h(ToggleButton, { id: "bold" }, () => "Bold") },
+    });
+    expect(detached.get("[data-slot='toggle-button-group']").classes()).toContain(
+      "toggle-button-group--detached",
+    );
+  });
+
+  it("propagates size and disables every button from the group", async () => {
+    const wrapper = mount(
+      defineComponent({
+        components: { ToggleButton, ToggleButtonGroup },
+        setup() {
+          return () =>
+            h(
+              ToggleButtonGroup,
+              { isDisabled: true, selectionMode: "multiple", size: "lg" },
+              () => [
+                h(ToggleButton, { id: "bold" }, () => "Bold"),
+                h(ToggleButton, { id: "italic", isDisabled: false }, () => "Italic"),
+              ],
+            );
+        },
+      }),
+    );
+    const group = wrapper.get("[data-slot='toggle-button-group']");
+    expect(group.attributes("data-disabled")).toBe("true");
+    expect(group.attributes("aria-disabled")).toBe("true");
+    const [bold, italic] = wrapper.findAll("button");
+    expect(bold.classes()).toContain("toggle-button--lg");
+    expect(bold.attributes("disabled")).toBeDefined();
+    expect(italic.attributes("disabled")).toBeDefined();
+    pointerClick(italic.element);
+    await nextTick();
+    expect(wrapper.findAll("button")[1]!.attributes("aria-pressed")).toBe("false");
+  });
+
+  it("keeps a child variant when the group does not provide one", () => {
+    const wrapper = mount(
+      defineComponent({
+        components: { ToggleButton, ToggleButtonGroup },
+        setup() {
+          return () =>
+            h(ToggleButtonGroup, { selectionMode: "multiple" }, () => [
+              h(ToggleButton, { id: "bold", variant: "ghost" }, () => "Bold"),
+              h(ToggleButton, { id: "italic" }, () => "Italic"),
+            ]);
+        },
+      }),
+    );
+    const [ghost, plain] = wrapper.findAll("button");
+    expect(ghost.classes()).toContain("toggle-button--ghost");
+    expect(plain.classes()).toContain("toggle-button--default");
+    expect(plain.classes()).not.toContain("toggle-button--ghost");
+  });
+
+  it("moves focus with arrow keys and does not wrap", async () => {
+    const wrapper = mount(
+      defineComponent({
+        components: { ToggleButton, ToggleButtonGroup },
+        setup() {
+          return () =>
+            h(ToggleButtonGroup, { selectionMode: "multiple", "aria-label": "Format" }, () => [
+              h(ToggleButton, { id: "bold" }, () => "Bold"),
+              h(ToggleButton, { id: "italic" }, () => "Italic"),
+              h(ToggleButton, { id: "underline" }, () => "Underline"),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const buttons = wrapper.findAll("button");
+    (buttons[0]!.element as HTMLButtonElement).focus();
+    buttons[0]!.element.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+    );
+    await nextTick();
+    expect(document.activeElement).toBe(buttons[1]!.element);
+    expect(buttons[1]!.attributes("aria-pressed")).toBe("false");
+
+    (buttons[2]!.element as HTMLButtonElement).focus();
+    buttons[2]!.element.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+    );
+    await nextTick();
+    expect(document.activeElement).toBe(buttons[2]!.element);
+    wrapper.unmount();
+  });
+
+  it("becomes a group without aria-orientation inside a toolbar", async () => {
+    const wrapper = mount(
+      defineComponent({
+        components: { ToggleButton, ToggleButtonGroup, Toolbar },
+        setup() {
+          return () =>
+            h(Toolbar, { "aria-label": "Editor" }, () =>
+              h(ToggleButtonGroup, { selectionMode: "multiple" }, () => [
+                h(ToggleButton, { id: "bold" }, () => "Bold"),
+                h(ToggleButton, { id: "italic" }, () => "Italic"),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    const group = wrapper.get("[data-slot='toggle-button-group']");
+    expect(group.attributes("role")).toBe("group");
+    expect(group.attributes("aria-orientation")).toBeUndefined();
+    expect(group.attributes("data-orientation")).toBe("horizontal");
+    expect(group.classes()).toContain("toggle-button-group--horizontal");
+    wrapper.unmount();
   });
 });

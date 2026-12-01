@@ -7,7 +7,6 @@ export type ToggleButtonGroupSelectionMode = "single" | "multiple";
 
 export type ToggleButtonGroupContext = {
   size?: NonNullable<ToggleButtonVariants["size"]>;
-  variant?: NonNullable<ToggleButtonVariants["variant"]>;
   isDisabled?: boolean;
   selectionMode: ToggleButtonGroupSelectionMode;
   selectedKeys: Set<string>;

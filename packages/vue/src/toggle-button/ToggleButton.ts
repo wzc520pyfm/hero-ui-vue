@@ -86,10 +86,13 @@ export const ToggleButton = defineComponent({
 
     const inherited = computed(() => {
       const fromGroup = inGroup.value ? group?.value : undefined;
+      // react-aria 3.53.1 (Hero UI 3.2.8) disables a group item with
+      // `props.isDisabled || state.isDisabled`, so an explicit false does not
+      // override the group. Variant is not part of the group context.
       return {
-        variant: props.variant ?? fromGroup?.variant ?? "default",
+        variant: props.variant ?? "default",
         size: props.size ?? fromGroup?.size ?? "md",
-        isDisabled: props.isDisabled ?? fromGroup?.isDisabled ?? false,
+        isDisabled: Boolean(props.isDisabled) || Boolean(fromGroup?.isDisabled),
       };
     });
 
@@ -160,9 +163,14 @@ export const ToggleButton = defineComponent({
       isDisabled: inherited.value.isDisabled,
     }));
 
+    const singleSelection = computed(
+      () => inGroup.value && group?.value.selectionMode === "single",
+    );
+
     return () => {
       const state = slotState.value;
       const disabled = inherited.value.isDisabled;
+      const radio = singleSelection.value;
       return h(
         BehaviorElement,
         {
@@ -177,11 +185,13 @@ export const ToggleButton = defineComponent({
           as: "button",
           type: props.type,
           id: props.id,
+          role: radio ? "radio" : undefined,
           class: className.value,
           ...dataAttrs.value,
           disabled: disabled || undefined,
           "aria-disabled": disabled ? "true" : undefined,
-          "aria-pressed": isSelected.value ? "true" : "false",
+          "aria-pressed": radio ? undefined : isSelected.value ? "true" : "false",
+          "aria-checked": radio ? (isSelected.value ? "true" : "false") : undefined,
         },
         () => slots.default?.(state) ?? slots.default?.(),
       );

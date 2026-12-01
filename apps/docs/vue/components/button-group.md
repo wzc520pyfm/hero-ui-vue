@@ -11,6 +11,7 @@ description: Group related buttons together with consistent styling and spacing
 ## Anatomy
 
 ```tsx
+import { ButtonGroup, Button } from "@hero-ui-vue/vue";
 
 export default () => (
   <ButtonGroup>
@@ -102,7 +103,7 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The ButtonGroup component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/button-group.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 - `.button-group` - Base button group container
 - `.button-group--full-width` - Full width modifier
 - `.button-group__separator` - Separator element between buttons

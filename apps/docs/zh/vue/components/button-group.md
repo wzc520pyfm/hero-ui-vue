@@ -5,30 +5,13 @@ description: 将相关按钮组合在一起，保持一致的样式与间距
 
 ## 用法
 
-<Demo name="button-group/Basic" />
+<Demo name="button-group/BasicZh" />
 
-
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/button-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `onPress` | `@press` |
-| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
-| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
-| `onVisibilityChange` | `@visibility-change` |
-| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
-| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
-| `className` | `class` |
-| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
 
 ## 组件结构
 
 ```tsx
+import { ButtonGroup, Button } from "@hero-ui-vue/vue";
 
 export default () => (
   <ButtonGroup>
@@ -51,19 +34,19 @@ export default () => (
 
 ### 变体
 
-<Demo name="button-group/Variants" />
+<Demo name="button-group/VariantsZh" />
 
 
 ### 尺寸
 
-<Demo name="button-group/Sizes" />
+<Demo name="button-group/SizesZh" />
 
 
 ### 方向
 
 使用 `orientation` 属性可水平或垂直排列按钮。
 
-<Demo name="button-group/Orientation" />
+<Demo name="button-group/OrientationZh" />
 
 
 ### 带图标
@@ -73,19 +56,19 @@ export default () => (
 
 ### 宽度充满
 
-<Demo name="button-group/FullWidth" />
+<Demo name="button-group/FullWidthZh" />
 
 
 ### 禁用状态
 
-<Demo name="button-group/Disabled" />
+<Demo name="button-group/DisabledZh" />
 
 
 ### 无分隔线
 
 省略按钮中的 `<ButtonGroup.Separator />` 组件即可。
 
-<Demo name="button-group/WithoutSeparator" />
+<Demo name="button-group/WithoutSeparatorZh" />
 
 
 ## 自定义样式
@@ -120,7 +103,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 ButtonGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/button-group.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 - `.button-group` - 按钮组根容器
 - `.button-group--full-width` - 全宽修饰符
 - `.button-group__separator` - 按钮之间的分隔元素
@@ -132,6 +115,24 @@ ButtonGroup 组件自动为按钮应用圆角：
 - 单个按钮四边全圆角
 
 在每个 Button 内（第一个除外）添加 `<ButtonGroup.Separator />` 以显示分隔线。
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/button-group) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
+| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
+| `className` | `class` |
+| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
 
 ## API 参考
 

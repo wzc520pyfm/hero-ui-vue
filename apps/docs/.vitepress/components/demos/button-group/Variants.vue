@@ -1,13 +1,91 @@
 <script setup lang="ts">
 import { Button, ButtonGroup } from "@hero-ui-vue/vue";
-const variants = ["primary", "secondary", "tertiary", "outline", "ghost", "danger"] as const;
 </script>
 <template>
-  <div class="flex flex-col gap-4">
-    <ButtonGroup v-for="variant in variants" :key="variant" :variant="variant">
-      <Button>One</Button>
-      <Button>Two</Button>
-      <Button>Three</Button>
-    </ButtonGroup>
+  <div class="flex flex-col gap-6">
+    <div class="flex flex-col gap-2">
+      <p class="text-sm text-muted">Primary</p>
+      <ButtonGroup variant="primary">
+        <Button>First</Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Second
+        </Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Third
+        </Button>
+      </ButtonGroup>
+    </div>
+    <div class="flex flex-col gap-2">
+      <p class="text-sm text-muted">Secondary</p>
+      <ButtonGroup variant="secondary">
+        <Button>First</Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Second
+        </Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Third
+        </Button>
+      </ButtonGroup>
+    </div>
+    <div class="flex flex-col gap-2">
+      <p class="text-sm text-muted">Tertiary</p>
+      <ButtonGroup variant="tertiary">
+        <Button>First</Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Second
+        </Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Third
+        </Button>
+      </ButtonGroup>
+    </div>
+    <div class="flex flex-col gap-2">
+      <p class="text-sm text-muted">Outline</p>
+      <ButtonGroup variant="outline">
+        <Button>First</Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Second
+        </Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Third
+        </Button>
+      </ButtonGroup>
+    </div>
+    <div class="flex flex-col gap-2">
+      <p class="text-sm text-muted">Ghost</p>
+      <ButtonGroup variant="ghost">
+        <Button>First</Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Second
+        </Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Third
+        </Button>
+      </ButtonGroup>
+    </div>
+    <div class="flex flex-col gap-2">
+      <p class="text-sm text-muted">Danger</p>
+      <ButtonGroup variant="danger">
+        <Button>First</Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Second
+        </Button>
+        <Button>
+          <ButtonGroup.Separator />
+          Third
+        </Button>
+      </ButtonGroup>
+    </div>
   </div>
 </template>

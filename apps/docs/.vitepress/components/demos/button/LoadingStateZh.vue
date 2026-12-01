@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { Button, Spinner } from "@hero-ui-vue/vue";
-import { Paperclip } from "../../icons";
+import { Paperclip } from "./icons";
 
 const isLoading = ref(false);
 

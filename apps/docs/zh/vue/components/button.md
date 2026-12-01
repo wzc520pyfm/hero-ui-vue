@@ -32,7 +32,7 @@ description: 可点击的按钮组件，支持多种变体与状态
 
 ### 加载中
 
-<Demo name="button/Loading" />
+<Demo name="button/LoadingZh" />
 
 
 ### 加载中（点击触发）
@@ -42,7 +42,7 @@ description: 可点击的按钮组件，支持多种变体与状态
 
 ### 宽度充满
 
-<Demo name="button/FullWidth" />
+<Demo name="button/FullWidthZh" />
 
 
 ### 禁用状态
@@ -69,7 +69,7 @@ description: 可点击的按钮组件，支持多种变体与状态
 
 ### 添加涟漪效果
 
-官方 React 示例在 `Button` 内嵌套 `m3-ripple`（仅限 React）。Vue 移植版用一个小型 Vue 组件实现相同的墨水涟漪，并嵌套在 Button 默认插槽中——按下（或键盘激活）即可看到涟漪从按压点扩散。
+Button 支持通过组合实现涟漪：把涟漪组件作为子节点嵌套进去。官方 React 示例使用 [m3-ripple](https://github.com/saltyaom/m3-ripple)。该包仅支持 React，因此本示例嵌套一个等价的 Vue 涟漪，沿用相同的 Material 3 悬停蒙层与按下动画。
 
 <Demo name="button/RippleEffectZh" />
 

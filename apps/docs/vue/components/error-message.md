@@ -12,35 +12,17 @@ description: A low-level error message component for displaying errors
 ## Anatomy
 
 ```tsx
-import { TextField, Label, Input, Description, ErrorMessage } from "@hero-ui-vue/vue";
+import { TagGroup, Tag, Label, Description, ErrorMessage } from "@hero-ui-vue/vue";
 
-<TextField>
+<TagGroup>
   <Label />
-  <Input />
+  <TagGroup.List>
+    <Tag />
+  </TagGroup.List>
   <Description />
   <ErrorMessage />
-</TextField>
+</TagGroup>
 ```
-
-The official anatomy uses `TagGroup` / `Tag`. Those components are not exported from `@hero-ui-vue/vue` yet, so this page shows the currently implemented Vue composition instead.
-
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/error-message) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| official demo uses `TagGroup` | out of scope; Vue demos use `TextField` |
-| `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` render prop | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
-
-::: warning
-The official `TagGroup` example is out of scope for this batch; the Vue demos use `TextField` instead.
-:::
 
 ## When to Use
 
@@ -91,6 +73,19 @@ The ErrorMessage component uses these CSS classes ([View source styles](https://
 #### Slot Classes [!toc]
 
 - `[slot="errorMessage"]` - ErrorMessage slot styles for React Aria integration
+
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/error-message) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue.
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `className` | `class` |
+| `elementType` | `elementType` or `as` (default `span`) |
+| `children` | default slot |
+| `render` | `as` when implemented; extra DOM attrs allowed |
 
 ## API Reference
 

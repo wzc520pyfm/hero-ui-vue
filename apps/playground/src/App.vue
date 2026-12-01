@@ -172,9 +172,13 @@ async function onUploadPress() {
           <p class="text-xs font-medium tracking-wide text-muted uppercase">Hero UI Vue MVP</p>
           <h1 class="text-lg font-semibold">Playground</h1>
         </div>
-        <Button variant="tertiary" size="sm" @press="toggleTheme">
-          {{ isDark ? "浅色" : "深色" }}
-        </Button>
+        <div class="flex items-center gap-3">
+          <a class="text-sm font-medium text-muted" href="/">首页</a>
+          <a class="text-sm font-medium text-muted" href="/docs/vue/">文档</a>
+          <Button variant="tertiary" size="sm" @press="toggleTheme">
+            {{ isDark ? "浅色" : "深色" }}
+          </Button>
+        </div>
       </div>
     </header>
 

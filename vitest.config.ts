@@ -6,6 +6,6 @@ export default defineConfig({
   test: {
     environment: 'happy-dom',
     globals: false,
-    include: ['packages/**/*.spec.ts', 'apps/docs/**/*.spec.ts'],
+    include: ['packages/**/*.spec.ts', 'apps/docs/**/*.spec.ts', 'apps/playground/**/*.spec.ts'],
   },
 })

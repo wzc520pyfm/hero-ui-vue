@@ -85,4 +85,4 @@ Hero UI v3 不需要 Provider。安装并引入样式后即可使用组件。官
 - [主题](/zh/vue/getting-started/theming) — 设计令牌与自定义主题
 - [暗色模式](/zh/vue/getting-started/dark-mode) — 浅色、深色与跟随系统
 - [浏览组件](/zh/vue/components/button) — Button 及本批组件
-- [演练场](https://hero-ui-vue.vercel.app/) — 在线示例
+- [演练场](https://hero-ui-vue.vercel.app/playground) — 在线示例

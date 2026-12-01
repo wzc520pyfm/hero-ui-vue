@@ -1243,7 +1243,14 @@ export const ListBoxItem = defineComponent({
     const filter = inject(listFilterContextKey, null);
     const unregister = list?.registerItem(record);
     onBeforeUnmount(() => unregister?.());
-    if (host) host.rememberItem({ key: key, textValue: textValue.value, value: props.value });
+    if (host) {
+      host.rememberItem({
+        key: key,
+        textValue: textValue.value,
+        value: props.value,
+        children: slots.default,
+      });
+    }
 
     const { isPressed, pressProps } = usePress({
       isDisabled,
@@ -1294,7 +1301,12 @@ export const ListBoxItem = defineComponent({
           ariaLabel: attrs.ariaLabel,
         },
       );
-      host?.rememberItem({ key: key, textValue: textValue.value, value: props.value });
+      host?.rememberItem({
+        key: key,
+        textValue: textValue.value,
+        value: props.value,
+        children: slots.default,
+      });
       const isFilteredOut = Boolean(
         filter && !filter.isVisible(textValue.value, key),
       );

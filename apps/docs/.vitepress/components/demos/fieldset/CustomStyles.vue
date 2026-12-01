@@ -3,6 +3,7 @@ import {
   Button,
   Description,
   FieldError,
+  FieldGroup,
   Fieldset,
   Form,
   Input,
@@ -46,7 +47,7 @@ function onSubmit(event: Event) {
       <Description class="text-neutral-600 dark:text-neutral-400">
         Update your profile information.
       </Description>
-      <Fieldset.Group>
+      <FieldGroup>
         <TextField is-required name="name" :validate="validateName">
           <Label>Name</Label>
           <Input :class="field" placeholder="John Doe" />
@@ -63,7 +64,7 @@ function onSubmit(event: Event) {
           <Description>Minimum 10 characters</Description>
           <FieldError />
         </TextField>
-      </Fieldset.Group>
+      </FieldGroup>
       <Fieldset.Actions>
         <Button type="submit">
           <FloppyDisk />

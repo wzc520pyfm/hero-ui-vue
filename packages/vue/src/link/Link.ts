@@ -10,6 +10,7 @@ import {
 import { linkVariants } from "@heroui/styles";
 import { ExternalLinkIcon } from "../icons";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { useInheritedDisabled } from "../field";
 import { linkContextKey } from "./context";
 
 function invokeHandler(handler: unknown, event: Event) {
@@ -43,7 +44,7 @@ export const LinkRoot = defineComponent({
     target: { type: String, default: undefined },
     rel: { type: String, default: undefined },
     download: { type: [Boolean, String] as PropType<boolean | string>, default: undefined },
-    isDisabled: { type: Boolean, default: false },
+    isDisabled: { type: Boolean as PropType<boolean | undefined>, default: undefined },
     autoFocus: { type: Boolean, default: false },
     /**
      * Official React `render` maps to the Vue `as` prop. `"a"` renders the
@@ -60,7 +61,7 @@ export const LinkRoot = defineComponent({
   },
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
-    const isDisabled = computed(() => props.isDisabled);
+    const isDisabled = useInheritedDisabled(computed(() => props.isDisabled));
     const variantSlots = computed(() => linkVariants());
     provide(linkContextKey, { slots: variantSlots });
 
@@ -81,7 +82,7 @@ export const LinkRoot = defineComponent({
         hovered: isHovered.value,
         focused: isFocused.value,
         focusVisible: isFocusVisible.value,
-        disabled: props.isDisabled,
+        disabled: isDisabled.value,
       }),
     );
 
@@ -99,12 +100,12 @@ export const LinkRoot = defineComponent({
       delete rawAttrs.href;
 
       const nativeAnchor = isNativeAnchor(props.as);
-      if (props.isDisabled) {
+      if (isDisabled.value) {
         // RouterLink navigates from `to`; a leftover click would too.
         delete rawAttrs.to;
       }
 
-      const tabIndex = props.isDisabled
+      const tabIndex = isDisabled.value
         ? -1
         : callerTabIndex !== undefined
           ? callerTabIndex
@@ -130,7 +131,7 @@ export const LinkRoot = defineComponent({
           },
           onClick: (event: MouseEvent) => {
             pressProps.onClick?.(event);
-            if (props.isDisabled) {
+            if (isDisabled.value) {
               event.preventDefault();
               event.stopPropagation();
               return;
@@ -138,7 +139,7 @@ export const LinkRoot = defineComponent({
             invokeHandler(userClick, event);
           },
           as: props.as,
-          href: props.isDisabled ? undefined : (props.href ?? (attrHref as string | undefined)),
+          href: isDisabled.value ? undefined : (props.href ?? (attrHref as string | undefined)),
           target: props.target,
           rel: props.rel,
           download: props.download === false ? undefined : props.download,
@@ -146,7 +147,7 @@ export const LinkRoot = defineComponent({
           class: className.value,
           ...dataAttrs.value,
           role,
-          "aria-disabled": props.isDisabled ? "true" : undefined,
+          "aria-disabled": isDisabled.value ? "true" : undefined,
           tabindex: tabIndex,
         },
         () => slots.default?.({
@@ -154,7 +155,7 @@ export const LinkRoot = defineComponent({
           isHovered: isHovered.value,
           isFocused: isFocused.value,
           isFocusVisible: isFocusVisible.value,
-          isDisabled: props.isDisabled,
+          isDisabled: isDisabled.value,
         } satisfies LinkSlotState) ?? slots.default?.(),
       );
     };

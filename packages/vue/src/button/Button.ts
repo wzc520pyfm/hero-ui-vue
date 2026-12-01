@@ -16,6 +16,7 @@ import { buttonVariants, type ButtonVariants } from "@heroui/styles";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { BUTTON_GROUP_CHILD, buttonGroupContextKey } from "./context";
 import { tableContentContextKey, tableRowContextKey } from "../table/context";
+import { disabledContextKey } from "../field";
 
 export type ButtonVariant = NonNullable<ButtonVariants["variant"]>;
 export type ButtonSize = NonNullable<ButtonVariants["size"]>;
@@ -97,6 +98,7 @@ export const Button = defineComponent({
     const insideExplicitTrigger = useOverlayExplicitTrigger();
     const tableRow = inject(tableRowContextKey, null);
     const tableContent = inject(tableContentContextKey, null);
+    const fieldsetDisabled = inject(disabledContextKey, null);
     const slotName = computed(
       () => props.slot ?? (attrs.slot as string | undefined),
     );
@@ -125,7 +127,13 @@ export const Button = defineComponent({
         variant: props.variant ?? fromGroup?.variant ?? "primary",
         size: props.size ?? fromGroup?.size ?? "md",
         fullWidth: props.fullWidth ?? fromGroup?.fullWidth ?? false,
-        isDisabled: props.isDisabled ?? fromGroup?.isDisabled ?? false,
+        // Direct props, then ButtonGroup, then Fieldset's disabled context.
+        // Explicit false wins, matching React Aria mergeProps.
+        isDisabled:
+          props.isDisabled ??
+          fromGroup?.isDisabled ??
+          fieldsetDisabled?.isDisabled.value ??
+          false,
       };
     });
 

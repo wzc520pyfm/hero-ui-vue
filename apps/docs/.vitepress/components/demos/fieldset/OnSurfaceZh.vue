@@ -33,11 +33,11 @@ const onSubmit = (e: Event) => {
                 <Input placeholder="John Doe" variant="secondary" />
                 <FieldError />
               </TextField>
-              <TextField is-required name="email">
+              <TextField is-required name="email" type="email">
                 <Label>
                   邮箱
                 </Label>
-                <Input type="email" placeholder="john@example.com" variant="secondary" />
+                <Input placeholder="john@example.com" variant="secondary" />
                 <FieldError />
               </TextField>
               <TextField is-required name="bio" :validate="validate2">

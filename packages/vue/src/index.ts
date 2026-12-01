@@ -104,7 +104,14 @@ export { ErrorMessage } from "./error-message";
 export { FieldError } from "./field-error";
 export type { FieldErrorSlotProps, ValidationResult } from "./field-error";
 
-export { Fieldset, FieldsetActions, FieldsetGroup, FieldsetLegend, FieldsetRoot } from "./fieldset";
+export {
+  FieldGroup,
+  Fieldset,
+  FieldsetActions,
+  FieldsetGroup,
+  FieldsetLegend,
+  FieldsetRoot,
+} from "./fieldset";
 
 export { Form } from "./form";
 export type { ValidationBehavior, ValidationErrors } from "./form";

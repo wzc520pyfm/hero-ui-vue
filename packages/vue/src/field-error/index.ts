@@ -5,6 +5,6 @@ export const FieldError = Object.assign(FieldErrorRoot, {
 });
 
 export { FieldErrorRoot };
-export type { ValidationResult } from "./FieldError";
+export type { FieldErrorSlotProps, ValidationResult } from "./FieldError";
 export { fieldErrorVariants } from "@heroui/styles";
 export type { FieldErrorVariants } from "@heroui/styles";

@@ -13,45 +13,73 @@ FieldError 组件展示表单字段的校验错误消息。当父字段标记为
 
 ### 基础校验
 
-```tsx
-export function Basic() {
-  const [value, setValue] = useState("");
-  const isInvalid = value.length > 0 && value.length < 3;
+```vue
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import { FieldError, Input, Label, TextField } from "@hero-ui-vue/vue";
 
-  return (
-    <TextField className="w-64" isInvalid={isInvalid}>
-      <Label htmlFor="username">Username</Label>
-      <Input
-        id="username"
-        placeholder="Enter username"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-      />
-      <FieldError>Username must be at least 3 characters</FieldError>
-    </TextField>
-  );
-}
+const value = ref("");
+const isInvalid = computed(() => value.value.length > 0 && value.value.length < 3);
+</script>
+
+<template>
+  <TextField v-model="value" class="w-64" :is-invalid="isInvalid">
+    <Label for="username">Username</Label>
+    <Input id="username" placeholder="Enter username" />
+    <FieldError>Username must be at least 3 characters</FieldError>
+  </TextField>
+</template>
 ```
 
 ### 动态错误信息
 
-```tsx
-<TextField isInvalid={errors.length > 0}>
-  <Label>Password</Label>
-  <Input type="password" />
-  <FieldError>
-    {(validation) => validation.validationErrors.join(', ')}
-  </FieldError>
-</TextField>
+```vue
+<template>
+  <TextField :is-invalid="errors.length > 0">
+    <Label>Password</Label>
+    <Input type="password" />
+    <FieldError v-slot="validation">
+      {{ validation.validationErrors.join(", ") }}
+    </FieldError>
+  </TextField>
+</template>
 ```
 
 ### 自定义校验逻辑
 
-<Demo name="field-error/CustomValidationLogic" />
+```vue
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import { FieldError, Input, Label, TextField } from "@hero-ui-vue/vue";
+
+const email = ref("");
+const isInvalid = computed(() => email.value.length > 0 && !email.value.includes("@"));
+</script>
+
+<template>
+  <TextField v-model="email" :is-invalid="isInvalid">
+    <Label>Email</Label>
+    <Input type="email" />
+    <FieldError>Email must include @ symbol</FieldError>
+  </TextField>
+</template>
+```
 
 ### 多条错误信息
 
-<Demo name="field-error/MultipleErrorMessages" />
+```vue
+<template>
+  <TextField :is-invalid="hasErrors">
+    <Label>Username</Label>
+    <Input />
+    <FieldError>
+      <div v-for="(error, i) in errors" :key="i">{{ error }}</div>
+    </FieldError>
+  </TextField>
+</template>
+```
+
+块级子节点（例如 `<div>`）需要 `element-type="div"`。默认宿主是 `<span>`，与 React Aria `FieldError` 一致。
 
 ## 自定义样式
 
@@ -94,10 +122,15 @@ FieldError 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | 官方 React | Hero UI Vue |
 | --- | --- |
 | renders when invalid | 相同；显示时带 `data-visible="true"` |
-| `className` | `class` |
-| `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
-| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
+| `className` | `class`；若为函数则用 `className` |
+| `elementType` | `elementType` 或 `as`（默认 `span`） |
+| `style` 函数 | `renderStyle` |
+| `children` render prop | 默认作用域插槽（`isInvalid`、`validationErrors`、`validationDetails`、`defaultChildren`） |
+| `render` | 组件用 `as`。接收 DOM props 与 ref 的 React `render` 函数未实现 |
+
+`className` 与 `renderStyle` 收到 `FieldErrorSlotProps`。Vue 会丢掉作为 `class` 或 `style` 传入的函数。React Aria 还会向 `className` 函数传入 `defaultClassName`（`react-aria-FieldError`）；Hero UI 用 `field-error` 替换该类，因此 Vue 函数不接收它。React Aria render props 上的空 `data-rac` 属性已省略。
+
+插槽返回 `null` 或 `undefined` 时，回退到 `defaultChildren`（校验错误以空格拼接）。若该项也不存在，则不渲染。
 
 ## API 参考
 
@@ -106,7 +139,10 @@ FieldError 组件使用以下 CSS 类（[查看源码样式](https://github.com/
 | Prop | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | `class` | `string` | - | 附加 CSS 类 |
-| `children` | `slot content / scoped slot (validation: ValidationResult)` | - | 错误消息内容或 render 函数 |
+| `className` | `string \| ((state: FieldErrorSlotProps) => string)` | - | 官方 `className`，包含 render prop 函数 |
+| `elementType` | `string` | `span` | 宿主元素。`as` 是别名，也可以是组件 |
+| `renderStyle` | `(state: FieldErrorSlotProps) => StyleValue` | - | 官方函数形式的 `style` |
+| `children` | `slot content / scoped slot (FieldErrorSlotProps)` | - | 错误消息内容或 render 函数 |
 
 ## 无障碍
 
@@ -116,6 +152,8 @@ FieldError 组件通过以下方式确保无障碍性：
 - 语义化 HTML 支持屏幕阅读器
 - 提供视觉与程序化错误指示
 - 根据校验状态自动管理可见性
+
+宿主是带 `slot="errorMessage"` 的 `<span>`，不会设置 `role="alert"`。消息挂载期间，其 id 会计入字段的 `aria-describedby`。字段有效，或消息为空时，元素会被移除，该 id 也不再出现。[`ErrorMessage`](./error-message) 相反：只要元素挂载着，其 id 就留在 `aria-describedby` 中，包括字段有效时。
 
 ## 相关组件
 

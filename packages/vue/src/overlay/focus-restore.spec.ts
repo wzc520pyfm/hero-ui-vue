@@ -50,6 +50,25 @@ async function nextFrame() {
   });
 }
 
+/** Flush the open rAF that moves focus into the popup before spying on restore. */
+async function flushOpenFocus() {
+  await nextFrame();
+  await nextFrame();
+}
+
+/**
+ * Escape only closes. Restore runs from the popover unmount, after the exit
+ * hold, on the next frame, and only while focus is still on the body.
+ */
+async function finishExit(slot: string) {
+  const popover = document.querySelector(`[data-slot='${slot}']`);
+  expect(popover).not.toBeNull();
+  popover!.dispatchEvent(new Event("animationend"));
+  await nextTick();
+  await flushPromises();
+  await nextFrame();
+}
+
 /**
  * Official `focusSafely` waits out the virtual path on `requestAnimationFrame`
  * (`runAfterTransition`). Capture that callback without freezing Vue's timers.
@@ -211,13 +230,17 @@ describe("overlay focusSafely restore", () => {
     wrapper.unmount();
   });
 
-  it("restores Select trigger focus on Escape through focusSafely", async () => {
+  it("restores Select trigger focus on Escape through focusSafely after unmount", async () => {
     const wrapper = await openSelect();
+    await flushOpenFocus();
     const trigger = wrapper.get("[data-slot='select-trigger']").element as HTMLButtonElement;
     const focus = vi.spyOn(trigger, "focus");
 
     escape();
 
+    expect(focus).not.toHaveBeenCalled();
+    expect(document.activeElement).not.toBe(trigger);
+    await finishExit("select-popover");
     expect(focus).toHaveBeenCalledTimes(1);
     expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     expect(document.activeElement).toBe(trigger);
@@ -226,11 +249,13 @@ describe("overlay focusSafely restore", () => {
 
   it("does not focus a disconnected Select trigger on Escape", async () => {
     const wrapper = await openSelect();
+    await flushOpenFocus();
     const trigger = wrapper.get("[data-slot='select-trigger']").element as HTMLButtonElement;
     const focus = vi.spyOn(trigger, "focus");
     trigger.remove();
 
     escape();
+    await finishExit("select-popover");
 
     expect(focus).not.toHaveBeenCalled();
     wrapper.unmount();
@@ -251,13 +276,17 @@ describe("overlay focusSafely restore", () => {
     wrapper.unmount();
   });
 
-  it("restores Autocomplete trigger focus on Escape through focusSafely", async () => {
+  it("restores Autocomplete trigger focus on Escape through focusSafely after unmount", async () => {
     const wrapper = await openAutocomplete();
-    const trigger = wrapper.get("[data-slot='autocomplete-trigger']").element as HTMLButtonElement;
+    await flushOpenFocus();
+    const trigger = wrapper.get("[data-slot='autocomplete-trigger']").element as HTMLElement;
     const focus = vi.spyOn(trigger, "focus");
 
     escape();
 
+    expect(focus).not.toHaveBeenCalled();
+    expect(document.activeElement).not.toBe(trigger);
+    await finishExit("autocomplete-popover");
     expect(focus).toHaveBeenCalledTimes(1);
     expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     expect(document.activeElement).toBe(trigger);
@@ -279,13 +308,17 @@ describe("overlay focusSafely restore", () => {
     wrapper.unmount();
   });
 
-  it("restores Dropdown trigger focus on Escape through focusSafely", async () => {
+  it("restores Dropdown trigger focus on Escape through focusSafely after unmount", async () => {
     const wrapper = await openDropdown();
+    await flushOpenFocus();
     const trigger = wrapper.get("button").element as HTMLButtonElement;
     const focus = vi.spyOn(trigger, "focus");
 
     escape();
 
+    expect(focus).not.toHaveBeenCalled();
+    expect(document.activeElement).not.toBe(trigger);
+    await finishExit("dropdown-popover");
     expect(focus).toHaveBeenCalledTimes(1);
     expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     expect(document.activeElement).toBe(trigger);
@@ -363,13 +396,17 @@ describe("overlay focusSafely restore", () => {
     wrapper.unmount();
   });
 
-  it("restores ColorPicker trigger focus on Escape through focusSafely", async () => {
+  it("restores ColorPicker trigger focus on Escape through focusSafely after unmount", async () => {
     const wrapper = await openColorPicker();
+    await flushOpenFocus();
     const trigger = wrapper.get("[data-slot='color-picker-trigger']").element as HTMLButtonElement;
     const focus = vi.spyOn(trigger, "focus");
 
     escape();
 
+    expect(focus).not.toHaveBeenCalled();
+    expect(document.activeElement).not.toBe(trigger);
+    await finishExit("color-picker-popover");
     expect(focus).toHaveBeenCalledTimes(1);
     expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     expect(document.activeElement).toBe(trigger);
@@ -378,11 +415,13 @@ describe("overlay focusSafely restore", () => {
 
   it("does not focus a disconnected ColorPicker trigger on Escape", async () => {
     const wrapper = await openColorPicker();
+    await flushOpenFocus();
     const trigger = wrapper.get("[data-slot='color-picker-trigger']").element as HTMLButtonElement;
     const focus = vi.spyOn(trigger, "focus");
     trigger.remove();
 
     escape();
+    await finishExit("color-picker-popover");
 
     expect(focus).not.toHaveBeenCalled();
     wrapper.unmount();

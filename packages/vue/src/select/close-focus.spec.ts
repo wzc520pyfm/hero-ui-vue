@@ -1,5 +1,5 @@
 import { flushPromises, mount } from "@vue/test-utils";
-import { defineComponent, h, nextTick } from "vue";
+import { defineComponent, h, nextTick, ref } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ListBox } from "../list-box";
 import { Select } from "./index";
@@ -7,7 +7,8 @@ import { Select } from "./index";
 /**
  * Official Hero UI 3.2.8 Select popover is a RAC Popover. RAC Overlay wraps it
  * in FocusScope with restoreFocus. Unmount restore runs in requestAnimationFrame
- * and only when document.activeElement is body, via focusSafely. Pointer
+ * and only when document.activeElement is body, via focusSafely. Escape only
+ * closes; it does not focus the trigger in the keydown handler. Pointer
  * selection must focus the trigger without data-focus-visible. ArrowDown+Enter
  * must set data-focus-visible="true".
  */
@@ -180,6 +181,126 @@ describe("Select close focus", () => {
     expect(document.activeElement).not.toBe(trigger);
     wrapper.unmount();
     other.remove();
+  });
+
+  it("does not focus the trigger on Escape until the popover unmounts", async () => {
+    const { wrapper, trigger } = await openSelect();
+    const focus = vi.spyOn(trigger, "focus");
+
+    keydown(document, "Escape");
+    await nextTick();
+
+    expect(document.querySelector("[data-slot='select-popover']")).not.toBeNull();
+    expect(focus).not.toHaveBeenCalled();
+    expect(document.activeElement).not.toBe(trigger);
+
+    finishExit("select-popover");
+    await nextTick();
+    expect(focus).not.toHaveBeenCalled();
+
+    await nextFrame();
+    await nextTick();
+
+    expect(document.querySelector("[data-slot='select-popover']")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+    expect(trigger.getAttribute("data-focus-visible")).toBe("true");
+    expect(focus.mock.calls).toEqual([[{ preventScroll: true }]]);
+    wrapper.unmount();
+  });
+
+  it("does not steal focus on Escape when another control is focused before the restore frame", async () => {
+    const { wrapper, trigger } = await openSelect();
+    const other = document.createElement("button");
+    other.type = "button";
+    other.textContent = "Other";
+    document.body.append(other);
+
+    keydown(document, "Escape");
+    await nextTick();
+    finishExit("select-popover");
+    await nextTick();
+    await flushPromises();
+    other.focus();
+    await nextFrame();
+    await nextTick();
+
+    expect(document.activeElement).toBe(other);
+    expect(document.activeElement).not.toBe(trigger);
+    wrapper.unmount();
+    other.remove();
+  });
+
+  it("restores the element focused when the popover opened, not the trigger", async () => {
+    const open = ref(false);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Select,
+              {
+                isOpen: open.value,
+                "onUpdate:isOpen": (value: boolean) => {
+                  open.value = value;
+                },
+              },
+              () => [
+                h(Select.Trigger, () => [h(Select.Value, () => "State"), h(Select.Indicator)]),
+                h(Select.Popover, () =>
+                  h(ListBox, { "aria-label": "State" }, () => [
+                    h(ListBox.Item, { id: "florida", textValue: "Florida" }, () => "Florida"),
+                  ]),
+                ),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const other = document.createElement("button");
+    other.type = "button";
+    other.textContent = "Keeper";
+    document.body.append(other);
+    other.focus();
+
+    open.value = true;
+    await settleOpen();
+
+    const trigger = wrapper.get("[data-slot='select-trigger']").element as HTMLButtonElement;
+    expect(document.querySelector("[data-slot='list-box']")).not.toBeNull();
+    expect(document.activeElement).not.toBe(other);
+
+    keydown(document, "Escape");
+    await nextTick();
+    finishExit("select-popover");
+    await nextTick();
+    await flushPromises();
+    await nextFrame();
+    await nextTick();
+
+    expect(document.activeElement).toBe(other);
+    expect(document.activeElement).not.toBe(trigger);
+    wrapper.unmount();
+    other.remove();
+  });
+
+  it("restores the trigger when a default-open select closes on Escape", async () => {
+    const wrapper = mount(selectHarness({ defaultOpen: true }), { attachTo: document.body });
+    await settleOpen();
+    const trigger = wrapper.get("[data-slot='select-trigger']").element as HTMLButtonElement;
+    expect(document.querySelector("[data-slot='select-popover']")).not.toBeNull();
+
+    keydown(document, "Escape");
+    await nextTick();
+    finishExit("select-popover");
+    await nextTick();
+    await flushPromises();
+    await nextFrame();
+    await nextTick();
+
+    expect(document.querySelector("[data-slot='select-popover']")).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+    wrapper.unmount();
   });
 
   it("does not close or restore the trigger while multiple selection stays open", async () => {

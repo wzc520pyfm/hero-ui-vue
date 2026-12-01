@@ -37,7 +37,7 @@ import {
   useOverlayRoot,
   type OverlayPlacement,
 } from "../overlay";
-import { usePopoverFocusRestore } from "../overlay/popover-focus-restore";
+import { usePopoverEscape, usePopoverFocusRestore } from "../overlay/popover-focus-restore";
 import { flattenVNodes } from "../utils/vnode";
 import {
   isKeySelected,
@@ -320,21 +320,11 @@ export const DropdownPopover = defineComponent({
       if (controller.triggerEl.value?.contains(target)) return;
       controller.close();
     }
-    function onKeydown(event: KeyboardEvent) {
-      if (!controller.isOpen.value) return;
-      if (event.key === "Escape") {
-        event.preventDefault();
-        controller.close();
-        const trigger = controller.triggerEl.value;
-        if (trigger) focusSafely(trigger);
-      }
-    }
+    usePopoverEscape(controller.isOpen, () => controller.close());
     if (typeof document !== "undefined") {
       document.addEventListener("mousedown", onDocumentPointer, true);
-      document.addEventListener("keydown", onKeydown);
       onBeforeUnmount(() => {
         document.removeEventListener("mousedown", onDocumentPointer, true);
-        document.removeEventListener("keydown", onKeydown);
       });
     }
     const surface = computed<SurfaceContext>(() => ({ variant: "default" }));
@@ -750,6 +740,16 @@ export const DropdownSubmenuTrigger = defineComponent({
     provideOverlayRoot(local);
     const hasSubmenu = computed(() => true);
     provide(dropdownSubmenuContextKey, { hasSubmenu, isOpen: local.isOpen } as never);
+    let hostEl: HTMLElement | null = null;
+    // RAC SubmenuTrigger's triggerRef is the menu item. That item is what
+    // FocusScope restores when it was focused, and the fallback when focus
+    // never left the body.
+    function syncSubmenuTrigger() {
+      const item = hostEl?.querySelector<HTMLElement>("[data-slot='menu-item']");
+      if (item) local.triggerEl.value = item;
+    }
+    onMounted(syncSubmenuTrigger);
+    onUpdated(syncSubmenuTrigger);
     let closeTimer: ReturnType<typeof setTimeout> | undefined;
     function openSoon() {
       clearTimeout(closeTimer);
@@ -765,6 +765,10 @@ export const DropdownSubmenuTrigger = defineComponent({
         {
           ...omitClass(attrs as Record<string, unknown>),
           "data-slot": "dropdown-submenu-trigger",
+          ref: (el: unknown) => {
+            hostEl = el instanceof HTMLElement ? el : null;
+            syncSubmenuTrigger();
+          },
           onMouseenter: openSoon,
           onMouseleave: closeSoon,
           onKeydown: (event: KeyboardEvent) => {

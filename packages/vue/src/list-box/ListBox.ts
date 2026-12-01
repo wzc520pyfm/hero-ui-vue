@@ -313,8 +313,8 @@ export const ListBoxRoot = defineComponent({
     const host = inject(listBoxHostContextKey, null);
     const filter = inject(listFilterContextKey, null);
     /**
-     * Set only inside RAC Autocomplete (`Autocomplete.Filter`). Standalone
-     * lists, Select, and Dropdown leave this null and keep real DOM focus.
+     * Set inside RAC Autocomplete (`Autocomplete.Filter`) and ComboBox.
+     * Standalone lists, Select, and Dropdown leave this null and keep real DOM focus.
      */
     const virtualFocus = inject(virtualFocusContextKey, null);
     /**
@@ -870,19 +870,56 @@ export const ListBoxRoot = defineComponent({
       if (clearKey) focusedKey.value = null;
     }
 
-    /** `react-aria-focus`. `focusStrategy: "first"` is forward typing. */
+    /**
+     * `react-aria-focus`.
+     *
+     * `focusStrategy: "first"` is Autocomplete forward typing
+     * (`shouldVirtualFocusFirst` → `getFirstKey`). `"last"` is ComboBox
+     * ArrowUp (`useComboBox` `open('last')` → listbox `autoFocus: 'last'`).
+     * `preferSelection` is `useSelectableCollection`'s autoFocus pass: a
+     * selectable selected key replaces first/last. Autocomplete does not set it.
+     */
     function onCollectionFocusRequest(event: Event) {
       if (!virtualFocus) return;
       event.stopPropagation();
-      const strategy = (event as CustomEvent<{ focusStrategy?: string }>).detail?.focusStrategy;
+      const detail = (
+        event as CustomEvent<{ focusStrategy?: string; preferSelection?: boolean }>
+      ).detail;
+      const strategy = detail?.focusStrategy;
       focusInside = true;
-      if (strategy !== "first") return;
-      const first = enabledItems()[0];
-      if (!first) {
-        clearAriaVirtualFocus(true);
+      if (strategy !== "first" && strategy !== "last" && !detail?.preferSelection) return;
+      let target: Key | null = null;
+      if (detail?.preferSelection) target = autoFocusSelectedKey();
+      if (target == null && (strategy === "first" || strategy === "last")) {
+        const enabled = enabledItems();
+        const entry = strategy === "last" ? enabled[enabled.length - 1] : enabled[0];
+        target = entry?.key ?? null;
+      }
+      if (target == null) {
+        if (strategy === "first" || strategy === "last") clearAriaVirtualFocus(true);
         return;
       }
-      ctx.focusItem(first.key);
+      ctx.focusItem(target);
+    }
+
+    /**
+     * `useSelectableCollection` autoFocus walks `selectedKeys` and keeps the
+     * first key `canSelectItem` accepts. Filtered-out keys are not in the
+     * collection. Disabled keys are rejected. `"all"` has no single key.
+     */
+    function autoFocusSelectedKey(): Key | null {
+      const selection = selectedKeys.value;
+      if (selection === "all" || selection.size === 0) return null;
+      for (const key of selection) {
+        if (rowBlocksSelection(key)) continue;
+        const order = collectionOrder();
+        const index = order.findIndex((item) => item.key === key);
+        if (index < 0) continue;
+        const text = order[index]?.textValue || mountedText(key);
+        if (filter && !filter.isVisible(text, key)) continue;
+        return key;
+      }
+      return null;
     }
 
     function onCollectionClearFocus(event: Event) {

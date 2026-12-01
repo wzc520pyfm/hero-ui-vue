@@ -70,13 +70,17 @@ export const collectionInputContextKey: InjectionKey<CollectionInputContext> = S
 );
 
 /**
- * RAC Autocomplete `SelectableCollectionContext` + `FieldInputContext` for the
- * wrapped collection. Provided only by `Autocomplete.Filter`. Standalone
- * ListBox, Select, and Dropdown keep real DOM focus.
+ * RAC virtual focus for a collection whose DOM focus stays on an input.
+ * `Autocomplete.Filter` and `ComboBox` provide it. Standalone ListBox, Select,
+ * and Dropdown keep real DOM focus.
  *
  * Official `useSelectableCollection` omits `tabIndex` and skips `focusSafely`
  * when `shouldUseVirtualFocus` is set. Arrow keys stay on the input and
  * `aria-activedescendant` names the active option.
+ *
+ * Autocomplete forwards typing through `onBeforeInput` / `onTextInput` /
+ * `onPointerDown`. ComboBox leaves those as no-ops: `useComboBox` clears the
+ * focused key from the input value instead, and does not clear it on pointer down.
  */
 export type VirtualFocusContext = {
   shouldUseVirtualFocus: true;

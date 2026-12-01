@@ -22,7 +22,11 @@ import { textFieldContextKey } from "../textfield/context";
 import { comboBoxHostContextKey } from "../combo-box/context";
 import { omitClass, resolveUserClass } from "../utils/class-name";
 import { useControllableValue } from "../field";
-import { collectionInputContextKey, isHiddenCollection } from "../selection/host";
+import {
+  collectionInputContextKey,
+  isHiddenCollection,
+  virtualFocusContextKey,
+} from "../selection/host";
 
 export type InputVariant = NonNullable<InputVariants["variant"]>;
 
@@ -166,6 +170,7 @@ export const Input = defineComponent({
     const textField = inject(textFieldContextKey, null);
     const comboBoxHost = inject(comboBoxHostContextKey, null);
     const collectionInput = inject(collectionInputContextKey, null);
+    const virtualFocus = inject(virtualFocusContextKey, null);
     const isDisabled = useInheritedDisabled(
       computed(() => props.disabled ?? field?.isDisabled.value),
     );
@@ -282,13 +287,44 @@ export const Input = defineComponent({
     }
 
     function onKeydown(event: KeyboardEvent) {
-      if (collectionInput?.listId && !isDisabled.value && !isReadOnly.value) {
+      if (virtualFocus) {
+        // ComboBox `useComboBox` keyboard chain. DOM focus stays on this input.
+        virtualFocus.onKeyDown(event);
+      } else if (collectionInput?.listId && !isDisabled.value && !isReadOnly.value) {
         if (event.key === "ArrowDown" || event.key === "ArrowUp") {
           collectionInput.open?.("manual");
         }
       }
       const native = attrs.onKeydown as ((event: KeyboardEvent) => void) | undefined;
       native?.(event);
+    }
+
+    /**
+     * `useComboBox` `onTouchEnd`. A second touchend within 500ms is the iOS
+     * VoiceOver double fire: ignore it and keep DOM focus on the input. A
+     * touch at the exact center is the iPad virtual click that toggles the menu.
+     */
+    let lastTouchEnd = 0;
+    function onTouchEnd(event: TouchEvent) {
+      if (!collectionInput?.listId || isDisabled.value || isReadOnly.value) return;
+      if (event.timeStamp - lastTouchEnd < 500) {
+        event.preventDefault();
+        elRef.value?.focus();
+        return;
+      }
+      const target = event.target instanceof Element ? event.target : elRef.value;
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const touch = event.changedTouches?.[0];
+      if (!touch) return;
+      const centerX = Math.ceil(rect.left + 0.5 * rect.width);
+      const centerY = Math.ceil(rect.top + 0.5 * rect.height);
+      if (touch.clientX === centerX && touch.clientY === centerY) {
+        event.preventDefault();
+        elRef.value?.focus();
+        collectionInput.toggle?.("manual");
+        lastTouchEnd = event.timeStamp;
+      }
     }
 
     expose({
@@ -313,7 +349,11 @@ export const Input = defineComponent({
         style: style.value as StyleValue | undefined,
         value: value.value,
         placeholder: props.placeholder,
-        autocomplete: props.autoComplete,
+        // `useComboBox` forces these on the text input. The ComboBox `autoComplete`
+        // prop stays on the hidden form input.
+        autocomplete: collectionInput?.listId ? "off" : props.autoComplete,
+        autocorrect: collectionInput?.listId ? "off" : undefined,
+        spellcheck: collectionInput?.listId ? "false" : undefined,
         maxlength: maxLength.value,
         minlength: minLength.value,
         pattern: pattern.value,
@@ -336,11 +376,22 @@ export const Input = defineComponent({
         "aria-labelledby": field?.labelledBy.value,
         role: collectionInput?.listId ? "combobox" : undefined,
         "aria-expanded": collectionInput?.isOpen ? String(collectionInput.isOpen.value) : undefined,
-        "aria-controls": collectionInput?.listId,
+        // `aria-controls` is set only while the menu is open. `aria-activedescendant`
+        // names the virtually focused option (`getItemId`) and is omitted when
+        // the menu is closed or nothing is focused.
+        "aria-controls":
+          collectionInput?.listId && collectionInput.isOpen?.value
+            ? collectionInput.listId
+            : undefined,
         "aria-autocomplete": collectionInput?.listId ? "list" : undefined,
+        "aria-activedescendant":
+          collectionInput?.isOpen?.value && virtualFocus?.focusedNodeId.value
+            ? virtualFocus.focusedNodeId.value
+            : undefined,
         ...dataAttrs.value,
         onInput,
         onKeydown,
+        onTouchend: onTouchEnd,
         onFocus: (event: FocusEvent) => {
           collectionInput?.onFocus?.();
           const native = attrs.onFocus as ((event: FocusEvent) => void) | undefined;

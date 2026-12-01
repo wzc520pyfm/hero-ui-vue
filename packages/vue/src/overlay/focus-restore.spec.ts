@@ -151,14 +151,19 @@ describe("overlay focusSafely restore", () => {
     await nextTick();
     await flushPromises();
 
+    const frames = captureAnimationFrames();
     const focus = vi.spyOn(outside, "focus");
     active.value = false;
     await nextTick();
     await flushPromises();
 
+    expect(focus).not.toHaveBeenCalled();
+    frames.flush();
+
     expect(focus).toHaveBeenCalledTimes(1);
     expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     expect(document.activeElement).toBe(outside);
+    frames.restore();
     wrapper.unmount();
   });
 
@@ -181,6 +186,8 @@ describe("overlay focusSafely restore", () => {
 
     expect(focus).not.toHaveBeenCalled();
     frames.flush();
+    expect(focus).not.toHaveBeenCalled();
+    frames.flush();
     expect(focus).toHaveBeenCalledTimes(1);
     expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     expect(document.activeElement).toBe(outside);
@@ -199,13 +206,111 @@ describe("overlay focusSafely restore", () => {
     await flushPromises();
 
     const focus = vi.spyOn(outside, "focus");
+    const restored: Event[] = [];
+    outside.addEventListener("react-aria-focus-scope-restore", (event) => {
+      restored.push(event);
+    });
     outside.remove();
     active.value = false;
     await nextTick();
     await flushPromises();
+    await nextFrame();
 
     expect(focus).not.toHaveBeenCalled();
+    expect(restored).toEqual([]);
     wrapper.unmount();
+  });
+
+  it("does not steal focus when another element is already focused", async () => {
+    setInteractionModality("keyboard");
+    const active = ref(false);
+    const wrapper = mount(trapHarness(active), { attachTo: document.body });
+    const outside = document.getElementById("trap-outside") as HTMLButtonElement;
+    outside.focus();
+    active.value = true;
+    await nextTick();
+    await flushPromises();
+
+    const other = document.createElement("button");
+    other.id = "trap-other";
+    document.body.append(other);
+    other.focus();
+    const frames = captureAnimationFrames();
+    const focus = vi.spyOn(outside, "focus");
+    active.value = false;
+    await nextTick();
+    await flushPromises();
+    frames.flush();
+
+    expect(focus).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(other);
+    frames.restore();
+    wrapper.unmount();
+  });
+
+  it("does not restore on the frame when focus has left the body", async () => {
+    setInteractionModality("keyboard");
+    const active = ref(false);
+    const wrapper = mount(trapHarness(active), { attachTo: document.body });
+    const outside = document.getElementById("trap-outside") as HTMLButtonElement;
+    outside.focus();
+    active.value = true;
+    await nextTick();
+    await flushPromises();
+
+    const frames = captureAnimationFrames();
+    const focus = vi.spyOn(outside, "focus");
+    active.value = false;
+    await nextTick();
+    await flushPromises();
+    expect(focus).not.toHaveBeenCalled();
+    const other = document.createElement("button");
+    document.body.append(other);
+    other.focus();
+    frames.flush();
+
+    expect(focus).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(other);
+    frames.restore();
+    wrapper.unmount();
+  });
+
+  it("does not restore when react-aria-focus-scope-restore is canceled", async () => {
+    setInteractionModality("keyboard");
+    const active = ref(false);
+    const wrapper = mount(trapHarness(active), { attachTo: document.body });
+    const outside = document.getElementById("trap-outside") as HTMLButtonElement;
+    outside.focus();
+    active.value = true;
+    await nextTick();
+    await flushPromises();
+
+    const seen: Event[] = [];
+    const onRestore = (event: Event) => {
+      seen.push(event);
+      event.preventDefault();
+    };
+    document.body.addEventListener("react-aria-focus-scope-restore", onRestore);
+    const frames = captureAnimationFrames();
+    const focus = vi.spyOn(outside, "focus");
+    try {
+      active.value = false;
+      await nextTick();
+      await flushPromises();
+      expect(seen).toEqual([]);
+      frames.flush();
+
+      expect(seen).toHaveLength(1);
+      expect(seen[0]?.bubbles).toBe(true);
+      expect(seen[0]?.cancelable).toBe(true);
+      expect(seen[0]?.target).toBe(outside);
+      expect(focus).not.toHaveBeenCalled();
+      expect(document.activeElement).toBe(document.body);
+    } finally {
+      document.body.removeEventListener("react-aria-focus-scope-restore", onRestore);
+      frames.restore();
+      wrapper.unmount();
+    }
   });
 
   it("keeps Tab containment on raw focus so the target can scroll into view", async () => {
@@ -245,6 +350,32 @@ describe("overlay focusSafely restore", () => {
     expect(focus).toHaveBeenCalledWith({ preventScroll: true });
     expect(document.activeElement).toBe(trigger);
     wrapper.unmount();
+  });
+
+  it("does not restore Select focus when react-aria-focus-scope-restore is canceled", async () => {
+    const wrapper = await openSelect();
+    await flushOpenFocus();
+    const trigger = wrapper.get("[data-slot='select-trigger']").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+    const seen: Event[] = [];
+    const onRestore = (event: Event) => {
+      seen.push(event);
+      event.preventDefault();
+    };
+    trigger.addEventListener("react-aria-focus-scope-restore", onRestore);
+    try {
+      escape();
+      await finishExit("select-popover");
+
+      expect(seen).toHaveLength(1);
+      expect(seen[0]?.bubbles).toBe(true);
+      expect(seen[0]?.cancelable).toBe(true);
+      expect(focus).not.toHaveBeenCalled();
+      expect(document.activeElement).not.toBe(trigger);
+    } finally {
+      trigger.removeEventListener("react-aria-focus-scope-restore", onRestore);
+      wrapper.unmount();
+    }
   });
 
   it("does not focus a disconnected Select trigger on Escape", async () => {

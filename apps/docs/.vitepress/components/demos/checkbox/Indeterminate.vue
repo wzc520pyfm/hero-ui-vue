@@ -4,9 +4,14 @@ import { Checkbox, Description } from "@hero-ui-vue/vue";
 
 const isIndeterminate = ref(true);
 const isSelected = ref(false);
+
+function onChange(selected: boolean) {
+  isSelected.value = selected;
+  isIndeterminate.value = false;
+}
 </script>
 <template>
-    <Checkbox v-model:is-selected="isSelected" id="select-all" :is-indeterminate="isIndeterminate">
+    <Checkbox id="select-all" :is-indeterminate="isIndeterminate" :is-selected="isSelected" @change="onChange">
       <Checkbox.Content>
         <Checkbox.Control>
           <Checkbox.Indicator />

@@ -4,7 +4,7 @@ import { Button, Checkbox } from "@hero-ui-vue/vue";
 const handleSubmit = (e: Event) => {
   e.preventDefault();
   const formData = new FormData(e.target as HTMLFormElement);
-  alert(`Form submitted with:\n${Array.from(formData.entries()).map(([key, value]) => `${key}: ${value}`).join("\n")}`);
+  alert(`表单提交数据：\n${Array.from(formData.entries()).map(([key, value]) => `${key}: ${value}`).join("\n")}`);
 };
 </script>
 <template>

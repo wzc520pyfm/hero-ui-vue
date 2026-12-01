@@ -1,5 +1,5 @@
 import { onBeforeUnmount, watch, type Ref } from "vue";
-import { focusSafely } from "@hero-ui-vue/behavior";
+import { restoreFocusToElement } from "./focus-trap";
 
 /**
  * RAC Overlay wraps Select, Dropdown, Autocomplete, and ColorPicker popovers in
@@ -7,7 +7,9 @@ import { focusSafely } from "@hero-ui-vue/behavior";
  * The scope records `nodeToRestore` when it mounts (the element that was
  * focused, which a real press has already moved to the trigger) and restores
  * it from the unmount cleanup: `requestAnimationFrame`, then
- * `focusSafely` only when `document.activeElement` is still the body.
+ * `restoreFocusToElement` only when `document.activeElement` is still the body.
+ * That dispatches cancelable bubbling `react-aria-focus-scope-restore` and
+ * calls `focusSafely` only if the event is not canceled.
  *
  * Happy-dom does not focus a button on press. When nothing else is focused,
  * the trigger is that same node official recorded. A different focused element
@@ -60,7 +62,7 @@ export function usePopoverFocusRestore(
         view.requestAnimationFrame(() => {
           if (!target.isConnected) return;
           if (ownerDocument.activeElement !== ownerDocument.body) return;
-          focusSafely(target);
+          restoreFocusToElement(target);
         });
       });
     },

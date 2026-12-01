@@ -4,6 +4,9 @@ import { defineComponent, h, nextTick, ref, type Ref } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Autocomplete } from "../autocomplete";
 import { Button } from "../button";
+import { ColorPicker } from "../color-picker";
+import { DatePicker } from "../date-picker";
+import { DateRangePicker } from "../date-range-picker";
 import { Dropdown } from "../dropdown";
 import { ListBox } from "../list-box";
 import { SearchField } from "../search-field";
@@ -303,6 +306,81 @@ describe("overlay focusSafely restore", () => {
     expect(callsFor(focus, menu)).toEqual([[{ preventScroll: true }]]);
     wrapper.unmount();
   });
+
+  it("restores DatePicker trigger focus on Escape through focusSafely", async () => {
+    const wrapper = await openDatePicker();
+    const trigger = wrapper.get("[data-slot='date-picker-trigger']").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+
+    escape();
+
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(trigger);
+    wrapper.unmount();
+  });
+
+  it("does not focus a disconnected DatePicker trigger on Escape", async () => {
+    const wrapper = await openDatePicker();
+    const trigger = wrapper.get("[data-slot='date-picker-trigger']").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+    trigger.remove();
+
+    escape();
+
+    expect(focus).not.toHaveBeenCalled();
+    wrapper.unmount();
+  });
+
+  it("restores DateRangePicker trigger focus on Escape through the shared DatePicker popover", async () => {
+    const wrapper = await openDateRangePicker();
+    const trigger = wrapper.get("[data-slot='date-range-picker-trigger']").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+
+    escape();
+
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(trigger);
+    wrapper.unmount();
+  });
+
+  it("does not focus a disconnected DateRangePicker trigger on Escape", async () => {
+    const wrapper = await openDateRangePicker();
+    const trigger = wrapper.get("[data-slot='date-range-picker-trigger']").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+    trigger.remove();
+
+    escape();
+
+    expect(focus).not.toHaveBeenCalled();
+    wrapper.unmount();
+  });
+
+  it("restores ColorPicker trigger focus on Escape through focusSafely", async () => {
+    const wrapper = await openColorPicker();
+    const trigger = wrapper.get("[data-slot='color-picker-trigger']").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+
+    escape();
+
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(trigger);
+    wrapper.unmount();
+  });
+
+  it("does not focus a disconnected ColorPicker trigger on Escape", async () => {
+    const wrapper = await openColorPicker();
+    const trigger = wrapper.get("[data-slot='color-picker-trigger']").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+    trigger.remove();
+
+    escape();
+
+    expect(focus).not.toHaveBeenCalled();
+    wrapper.unmount();
+  });
 });
 
 function trapHarness(active: Ref<boolean>) {
@@ -404,5 +482,68 @@ async function openDropdown() {
   await nextTick();
   await flushPromises();
   expect(document.querySelector("[data-slot='dropdown-popover']")).not.toBeNull();
+  return wrapper;
+}
+
+function datePickerHarness() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(DatePicker, { locale: "en-US" }, () => [
+          h(DatePicker.Trigger, () => "Open"),
+          h(DatePicker.Popover, () => h("div", "Calendar")),
+        ]);
+    },
+  });
+}
+
+function dateRangePickerHarness() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(DateRangePicker, { locale: "en-US" }, () => [
+          h(DateRangePicker.Trigger, () => "Open"),
+          h(DateRangePicker.Popover, () => h("div", "Calendar")),
+        ]);
+    },
+  });
+}
+
+function colorPickerHarness() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(ColorPicker, () => [
+          h(ColorPicker.Trigger, () => "Color"),
+          h(ColorPicker.Popover, () => h("div", "Picker")),
+        ]);
+    },
+  });
+}
+
+async function openDatePicker() {
+  const wrapper = mount(datePickerHarness(), { attachTo: document.body });
+  pointerClick(wrapper.get("[data-slot='date-picker-trigger']").element);
+  await nextTick();
+  await flushPromises();
+  expect(document.querySelector("[data-slot='date-picker-popover']")).not.toBeNull();
+  return wrapper;
+}
+
+async function openDateRangePicker() {
+  const wrapper = mount(dateRangePickerHarness(), { attachTo: document.body });
+  pointerClick(wrapper.get("[data-slot='date-range-picker-trigger']").element);
+  await nextTick();
+  await flushPromises();
+  expect(document.querySelector("[data-slot='date-range-picker-popover']")).not.toBeNull();
+  return wrapper;
+}
+
+async function openColorPicker() {
+  const wrapper = mount(colorPickerHarness(), { attachTo: document.body });
+  pointerClick(wrapper.get("[data-slot='color-picker-trigger']").element);
+  await nextTick();
+  await flushPromises();
+  expect(document.querySelector("[data-slot='color-picker-popover']")).not.toBeNull();
   return wrapper;
 }

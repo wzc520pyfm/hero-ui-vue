@@ -79,6 +79,83 @@ describe("Checkbox", () => {
     expect(value.value).toEqual(["a", "b"]);
   });
 
+  it("emits the post-toggle boolean from a checkbox inside a controlled group", async () => {
+    const value = ref<string[]>([]);
+    const changes: boolean[] = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              CheckboxGroup,
+              {
+                modelValue: value.value,
+                "onUpdate:modelValue": (next: string[]) => {
+                  value.value = next;
+                },
+              },
+              () =>
+                h(
+                  Checkbox,
+                  {
+                    value: "b",
+                    onChange: (next: boolean) => {
+                      changes.push(next);
+                    },
+                  },
+                  () => h(Checkbox.Content, () => "B"),
+                ),
+            );
+        },
+      }),
+    );
+
+    const content = wrapper.get("[data-slot='checkbox-content']");
+    pointerClick(content.element);
+    await nextTick();
+    expect(changes).toEqual([true]);
+    expect(value.value).toEqual(["b"]);
+
+    pointerClick(content.element);
+    await nextTick();
+    expect(changes).toEqual([true, false]);
+    expect(value.value).toEqual([]);
+  });
+
+  it("emits the post-toggle boolean from a checkbox inside an uncontrolled group", async () => {
+    const changes: boolean[] = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(CheckboxGroup, { defaultValue: [] }, () =>
+              h(
+                Checkbox,
+                {
+                  value: "b",
+                  onChange: (next: boolean) => {
+                    changes.push(next);
+                  },
+                },
+                () => h(Checkbox.Content, () => "B"),
+              ),
+            );
+        },
+      }),
+    );
+
+    const content = wrapper.get("[data-slot='checkbox-content']");
+    pointerClick(content.element);
+    await nextTick();
+    expect(changes).toEqual([true]);
+    expect(wrapper.get("[data-slot='checkbox']").attributes("data-selected")).toBe("true");
+
+    pointerClick(content.element);
+    await nextTick();
+    expect(changes).toEqual([true, false]);
+    expect(wrapper.get("[data-slot='checkbox']").attributes("data-selected")).toBeUndefined();
+  });
+
   it("keeps the default dash mounted so indeterminate opacity can fade", async () => {
     const isIndeterminate = ref(false);
     const isSelected = ref(false);

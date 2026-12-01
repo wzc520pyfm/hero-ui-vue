@@ -209,8 +209,11 @@ export const CheckboxRoot = defineComponent({
         return;
       }
       if (inGroup.value && group) {
+        // Read membership before toggle. A controlled group keeps the previous
+        // array until the parent writes it back; an uncontrolled group updates
+        // immediately. Either way the child event is the post-toggle boolean.
+        const next = !isSelected.value;
         group.toggle(props.value);
-        const next = group.value.value.includes(props.value);
         emit("update:isSelected", next);
         emit("change", next);
         return;

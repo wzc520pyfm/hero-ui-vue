@@ -666,4 +666,75 @@ describe("Autocomplete", () => {
     expect(slot?.isPlaceholder).toBe(false);
     multiple.unmount();
   });
+
+  /**
+   * Official `autocomplete.browser.test.tsx`: keyboard scrolling and selection
+   * while keeping virtual focus on the input. DOM focus stays on the search
+   * field; the listbox is not tabbable; `aria-activedescendant` names an option.
+   */
+  it("supports keyboard scrolling and selection while keeping virtual focus on the input", async () => {
+    const value = ref<string | null>(null);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Autocomplete,
+              {
+                modelValue: value.value,
+                "onUpdate:modelValue": (next: string | null) => {
+                  value.value = next;
+                },
+              },
+              () => [
+                h(Autocomplete.Trigger, () => [h(Autocomplete.Value), h(Autocomplete.Indicator)]),
+                h(Autocomplete.Popover, () =>
+                  h(Autocomplete.Filter, () => [
+                    h(SearchField, { autoFocus: true, "aria-label": "Search" }, () =>
+                      h(SearchField.Group, () => [h(SearchField.SearchIcon), h(SearchField.Input)]),
+                    ),
+                    h(ListBox, { "aria-label": "Animals" }, () => [
+                      h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                      h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                      h(ListBox.Item, { id: "kangaroo", textValue: "Kangaroo" }, () => "Kangaroo"),
+                    ]),
+                  ]),
+                ),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    pointerClick(wrapper.get("[data-slot='autocomplete-trigger']").element);
+    await nextTick();
+    await flushPromises();
+
+    const input = document.querySelector("[data-slot='search-field-input']") as HTMLInputElement;
+    const listbox = document.querySelector("[role='listbox']") as HTMLElement;
+    expect(input).not.toBeNull();
+    expect(listbox).not.toBeNull();
+    expect(document.activeElement).toBe(input);
+    expect(listbox.hasAttribute("tabindex")).toBe(false);
+
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),
+    );
+    await nextTick();
+
+    expect(document.activeElement).toBe(input);
+    const activeId = input.getAttribute("aria-activedescendant");
+    expect(activeId).toBeTruthy();
+    expect(document.getElementById(activeId!)?.getAttribute("role")).toBe("option");
+
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+    );
+    await nextTick();
+    await flushPromises();
+
+    expect(value.value).toBe("cat");
+    expect(wrapper.get("[data-slot='autocomplete']").attributes("data-open")).toBeUndefined();
+    wrapper.unmount();
+  });
 });

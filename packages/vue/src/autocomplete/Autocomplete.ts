@@ -14,7 +14,6 @@ import {
 } from "vue";
 import {
   BehaviorElement,
-  focusSafely,
   toHeroDataAttrs,
   useFocusVisible,
   useHover,
@@ -40,6 +39,7 @@ import {
   hiddenCollectionContextKey,
   listBoxHostContextKey,
   listFilterContextKey,
+  virtualFocusContextKey,
   type CollectionItemChildren,
   type CollectionItemRenderProps,
 } from "../selection/host";
@@ -641,17 +641,6 @@ export const AutocompletePopover = defineComponent({
     // registers its mounted window.
     const collectionTarget = typeof document !== "undefined" ? document.createElement("div") : null;
 
-    watch(
-      () => present.value && controller.isOpen.value,
-      (open) => {
-        if (!open) return;
-        requestAnimationFrame(() => {
-          const list = floating.value?.querySelector<HTMLElement>("[data-slot='list-box']");
-          if (list) focusSafely(list);
-        });
-      },
-    );
-
     return () => {
       if (!present.value) {
         if (!collectionTarget) return null;
@@ -720,6 +709,65 @@ export const AutocompleteFilter = defineComponent({
       setInputValue: (value: string) => input.set(value),
       isDisabled: host.isDisabled,
       isReadOnly: computed(() => false),
+    });
+    // Official RAC Autocomplete (Hero UI Autocomplete.Filter) opts the wrapped
+    // collection into virtual focus. DOM focus stays on the search input.
+    const collectionEl = ref<HTMLElement | null>(null);
+    const focusedNodeId = ref<string | null>(null);
+    function forwardKey(event: KeyboardEvent) {
+      const list = collectionEl.value;
+      if (!list) return;
+      list.dispatchEvent(
+        new KeyboardEvent("keydown", {
+          key: event.key,
+          code: event.code,
+          bubbles: true,
+          cancelable: true,
+          shiftKey: event.shiftKey,
+          altKey: event.altKey,
+          ctrlKey: event.ctrlKey,
+          metaKey: event.metaKey,
+        }),
+      );
+    }
+    /**
+     * `useAutocomplete` `onKeyDown`. Arrow keys move virtual focus in the
+     * collection and must not move the text cursor. Space stays in the input.
+     * Enter selects the active option. Typeahead stays off (`disallowTypeAhead`).
+     */
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.isComposing) return;
+      if (event.key === " " || event.key === "Tab") return;
+      if ((event.key === "a" || event.key === "A") && (event.ctrlKey || event.metaKey)) return;
+      // Shift+Home/End with no active option selects text in the input.
+      if (
+        (event.key === "Home" || event.key === "End") &&
+        !focusedNodeId.value &&
+        event.shiftKey
+      ) {
+        return;
+      }
+      const navigate =
+        event.key === "ArrowDown" ||
+        event.key === "ArrowUp" ||
+        event.key === "Home" ||
+        event.key === "End";
+      if (navigate) {
+        event.preventDefault();
+        forwardKey(event);
+        return;
+      }
+      if (event.key === "Enter" && focusedNodeId.value) {
+        forwardKey(event);
+        event.preventDefault();
+      }
+    }
+    provide(virtualFocusContextKey, {
+      shouldUseVirtualFocus: true,
+      collectionId: host.listId,
+      collectionEl,
+      focusedNodeId,
+      onKeyDown,
     });
     return () =>
       h(

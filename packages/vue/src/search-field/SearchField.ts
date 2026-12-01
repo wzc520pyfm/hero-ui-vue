@@ -9,7 +9,7 @@ import {
   useAttrs,
   type PropType,
 } from "vue";
-import { BehaviorElement, toHeroDataAttrs } from "@hero-ui-vue/behavior";
+import { BehaviorElement, focusSafely, toHeroDataAttrs } from "@hero-ui-vue/behavior";
 import { searchFieldVariants, type SearchFieldVariants } from "@heroui/styles";
 import { CloseButton } from "../close-button";
 import {
@@ -26,7 +26,7 @@ import {
 } from "../field";
 import { SearchIcon } from "../icons";
 import { normalizeClass, omitClass } from "../utils/class-name";
-import { collectionInputContextKey, isHiddenCollection } from "../selection/host";
+import { collectionInputContextKey, isHiddenCollection, virtualFocusContextKey } from "../selection/host";
 import { searchFieldContextKey, type SearchFieldContext } from "./context";
 
 export type SearchFieldVariant = NonNullable<SearchFieldVariants["variant"]>;
@@ -253,14 +253,22 @@ export const SearchFieldInput = defineComponent({
     const attrs = useAttrs();
     const ctx = inject(searchFieldContextKey, null);
     const field = inject(fieldContextKey, null);
+    const virtualFocus = inject(virtualFocusContextKey, null);
     const isDisabled = computed(() => field?.isDisabled.value ?? false);
     const className = computed(() =>
       (ctx?.slots.value ?? searchFieldVariants()).input({ class: normalizeClass(attrs.class) }),
     );
+    let inputEl: HTMLInputElement | null = null;
     function setElement(el: unknown) {
       const node = el && typeof el === "object" && "$el" in el ? (el as { $el: unknown }).$el : el;
-      if (node instanceof HTMLInputElement) field?.registerInputElement(node);
+      inputEl = node instanceof HTMLInputElement ? node : null;
+      if (inputEl) field?.registerInputElement(inputEl);
     }
+    // Official `useFocusable` moves focus on mount when `autoFocus` is set.
+    // Setting the autofocus attribute does not do that by itself.
+    onMounted(() => {
+      if (ctx?.autoFocus.value && inputEl) focusSafely(inputEl);
+    });
     onBeforeUnmount(() => field?.registerInputElement(null));
     return () =>
       h(BehaviorElement, {
@@ -277,15 +285,27 @@ export const SearchFieldInput = defineComponent({
         readonly: field?.isReadOnly.value || undefined,
         required: field?.isRequired.value || undefined,
         autofocus: ctx?.autoFocus.value || undefined,
+        autocomplete: virtualFocus ? "off" : undefined,
+        autocorrect: virtualFocus ? "off" : undefined,
+        spellcheck: virtualFocus ? "false" : undefined,
+        enterkeyhint: virtualFocus ? "go" : undefined,
         "aria-invalid": field?.isInvalid.value ? "true" : undefined,
         "aria-describedby": field?.describedBy.value,
         "aria-labelledby": field?.labelledBy.value,
+        "aria-autocomplete": virtualFocus ? "list" : undefined,
+        "aria-controls": virtualFocus ? virtualFocus.collectionId : undefined,
+        "aria-activedescendant": virtualFocus?.focusedNodeId.value || undefined,
         "data-slot": "search-field-input",
         onInput: (event: Event) => {
           ctx?.setValue((event.target as HTMLInputElement).value);
         },
         onKeydown: (event: KeyboardEvent) => {
-          if (event.key === "Enter") {
+          // FieldInputContext handler runs first so an active option's Enter
+          // selects. SearchField still submits Enter when nothing is active
+          // (`useSearchField` only consumes Enter when `onSubmit` is set;
+          // this emit is that submit, and it yields when virtual focus handled it).
+          virtualFocus?.onKeyDown(event);
+          if (event.key === "Enter" && !event.defaultPrevented) {
             event.preventDefault();
             ctx?.submit();
           }

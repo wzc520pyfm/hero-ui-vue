@@ -16,18 +16,18 @@ const onSubmit = (e: Event) => {
 </script>
 <template>
     <Form class="flex w-96 flex-col gap-4" @submit="onSubmit" data-custom="foo">
-      <TextField is-required name="email" :validate="validate1">
+      <TextField is-required name="email" type="email" :validate="validate1">
         <Label>
           邮箱
         </Label>
-        <Input type="email" placeholder="john@example.com" />
+        <Input placeholder="john@example.com" />
         <FieldError />
       </TextField>
-      <TextField is-required name="password" :validate="validate2">
+      <TextField is-required name="password" type="password" :min-length="8" :validate="validate2">
         <Label>
           密码
         </Label>
-        <Input type="password" :min-length="8" placeholder="输入密码" />
+        <Input placeholder="输入密码" />
         <Description>
           至少 8 个字符，且包含 1 个大写字母和 1 个数字
         </Description>

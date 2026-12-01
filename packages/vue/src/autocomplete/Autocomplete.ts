@@ -4,6 +4,7 @@ import {
   Fragment,
   h,
   inject,
+  nextTick,
   onBeforeUnmount,
   provide,
   ref,
@@ -714,26 +715,46 @@ export const AutocompleteFilter = defineComponent({
     // collection into virtual focus. DOM focus stays on the search input.
     const collectionEl = ref<HTMLElement | null>(null);
     const focusedNodeId = ref<string | null>(null);
-    function forwardKey(event: KeyboardEvent) {
+    let pendingInputType = "";
+    function forwardKey(event: KeyboardEvent): boolean {
       const list = collectionEl.value;
-      if (!list) return;
-      list.dispatchEvent(
-        new KeyboardEvent("keydown", {
-          key: event.key,
-          code: event.code,
-          bubbles: true,
+      if (!list) return false;
+      const forwarded = new KeyboardEvent("keydown", {
+        key: event.key,
+        code: event.code,
+        bubbles: true,
+        cancelable: true,
+        shiftKey: event.shiftKey,
+        altKey: event.altKey,
+        ctrlKey: event.ctrlKey,
+        metaKey: event.metaKey,
+      });
+      list.dispatchEvent(forwarded);
+      return forwarded.defaultPrevented;
+    }
+    function requestCollectionFocus(focusStrategy?: "first") {
+      collectionEl.value?.dispatchEvent(
+        new CustomEvent("react-aria-focus", {
           cancelable: true,
-          shiftKey: event.shiftKey,
-          altKey: event.altKey,
-          ctrlKey: event.ctrlKey,
-          metaKey: event.metaKey,
+          bubbles: true,
+          detail: focusStrategy ? { focusStrategy } : {},
+        }),
+      );
+    }
+    function requestClearFocus(clearFocusKey: boolean) {
+      collectionEl.value?.dispatchEvent(
+        new CustomEvent("react-aria-clear-focus", {
+          cancelable: true,
+          bubbles: true,
+          detail: { clearFocusKey },
         }),
       );
     }
     /**
      * `useAutocomplete` `onKeyDown`. Arrow keys move virtual focus in the
      * collection and must not move the text cursor. Space stays in the input.
-     * Enter selects the active option. Typeahead stays off (`disallowTypeAhead`).
+     * Enter selects the active option. ArrowLeft/ArrowRight clear virtual
+     * focus so the caret can move. Typeahead stays off (`disallowTypeAhead`).
      */
     function onKeyDown(event: KeyboardEvent) {
       if (event.isComposing) return;
@@ -747,6 +768,11 @@ export const AutocompleteFilter = defineComponent({
       ) {
         return;
       }
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        if (!focusedNodeId.value) return;
+        if (!forwardKey(event)) requestClearFocus(false);
+        return;
+      }
       const navigate =
         event.key === "ArrowDown" ||
         event.key === "ArrowUp" ||
@@ -754,6 +780,7 @@ export const AutocompleteFilter = defineComponent({
         event.key === "End";
       if (navigate) {
         event.preventDefault();
+        requestCollectionFocus();
         forwardKey(event);
         return;
       }
@@ -762,12 +789,44 @@ export const AutocompleteFilter = defineComponent({
         event.preventDefault();
       }
     }
+    function onBeforeInput(event: InputEvent) {
+      pendingInputType = event.inputType || "";
+    }
+    /**
+     * `useAutocomplete` `onChange`. `disableAutoFocusFirst` stays at its
+     * default (false): forward typing virtual-focuses the first item after
+     * the collection updates. Backspace, paste, and history clear it.
+     */
+    function onTextInput(inputType: string) {
+      const type = inputType || pendingInputType;
+      pendingInputType = "";
+      if (!type) return;
+      if (
+        type === "insertText" ||
+        type === "insertCompositionText" ||
+        type === "insertFromComposition"
+      ) {
+        void nextTick(() => requestCollectionFocus("first"));
+        return;
+      }
+      if (type.includes("insert") || type.includes("delete") || type.includes("history")) {
+        requestClearFocus(true);
+      }
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (event.button !== 0 || event.pointerType === "touch") return;
+      if (!focusedNodeId.value) return;
+      requestClearFocus(false);
+    }
     provide(virtualFocusContextKey, {
       shouldUseVirtualFocus: true,
       collectionId: host.listId,
       collectionEl,
       focusedNodeId,
       onKeyDown,
+      onBeforeInput,
+      onTextInput,
+      onPointerDown,
     });
     return () =>
       h(

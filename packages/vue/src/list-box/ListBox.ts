@@ -21,6 +21,7 @@ import {
 import {
   BehaviorElement,
   focusSafely,
+  getInteractionModality,
   toHeroDataAttrs,
   useFocusVisible,
   useHover,
@@ -36,6 +37,7 @@ import { Header } from "../header";
 import { useLocale } from "../i18n";
 import { cachedCollator } from "../i18n/use-collator";
 import { listBoxHostContextKey, listFilterContextKey, virtualFocusContextKey } from "../selection/host";
+import { moveAriaVirtualFocus, scrollOptionIntoView } from "../selection/virtual-focus";
 import { tableVirtualizerContextKey } from "../table/context";
 import {
   computeListWindow,
@@ -370,7 +372,7 @@ export const ListBoxRoot = defineComponent({
     let typeaheadTimer: ReturnType<typeof setTimeout> | undefined;
     let rootEl: HTMLElement | null = null;
     onBeforeUnmount(() => {
-      rootEl?.removeEventListener("keydown", onKeydownCapture, true);
+      unbindCollection(rootEl);
       clearTimeout(typeaheadTimer);
       if (virtualFocus && virtualFocus.collectionEl.value === rootEl) {
         virtualFocus.collectionEl.value = null;
@@ -445,10 +447,10 @@ export const ListBoxRoot = defineComponent({
       },
       focusItem(key: Key) {
         focusedKey.value = key;
-        // `useSelectableItem`: virtual focus updates the active descendant and
-        // does not `focusSafely` the option, so DOM focus stays on the input.
+        // `useSelectableItem`: virtual focus updates the active descendant,
+        // scrolls that option into view, and does not `focusSafely` it.
         if (virtualFocus?.shouldUseVirtualFocus) {
-          virtualFocus.focusedNodeId.value = listBoxItemDomId(listId.value, key);
+          publishAriaVirtualFocus(key);
           return;
         }
         const item = items.find((entry) => entry.key === key);
@@ -654,7 +656,9 @@ export const ListBoxRoot = defineComponent({
       if (key == null) {
         focusedKey.value = null;
         if (virtualFocus?.shouldUseVirtualFocus) {
-          virtualFocus.focusedNodeId.value = null;
+          // The focused option left the collection. Drop the stale descendant
+          // instead of leaving it on a hidden row.
+          if (virtualFocus.focusedNodeId.value) clearAriaVirtualFocus(false);
           return;
         }
         // `useSelectableCollection` (react-aria 3.53.1): when the collection is
@@ -670,6 +674,13 @@ export const ListBoxRoot = defineComponent({
       }
       if (!focusInside) {
         focusedKey.value = key;
+        // Virtual focus is not DOM focus, so `focusInside` can still be false
+        // while `aria-activedescendant` names an option. The replacement key
+        // has to become that descendant; writing `focusedKey` alone leaves the
+        // old, now-hidden id in place.
+        if (virtualFocus?.shouldUseVirtualFocus && virtualFocus.focusedNodeId.value) {
+          ctx.focusItem(key);
+        }
         return;
       }
       ctx.focusItem(key);
@@ -823,14 +834,82 @@ export const ListBoxRoot = defineComponent({
       onTypeahead(" ", false);
     }
 
+    let publishingAriaVirtual = false;
+
+    /**
+     * `useSelectableItem` under `shouldUseVirtualFocus`: point
+     * `aria-activedescendant` at the option, dispatch virtual focus/blur, and
+     * scroll it into view. `focusSafely` is not called.
+     */
+    function publishAriaVirtualFocus(key: Key) {
+      if (!virtualFocus) return;
+      virtualFocus.focusedNodeId.value = listBoxItemDomId(listId.value, key);
+      focusInside = true;
+      isFocusVisible.value = getInteractionModality() !== "pointer";
+      if (publishingAriaVirtual) return;
+      const element = items.find((entry) => entry.key === key)?.el ?? null;
+      if (!element) return;
+      publishingAriaVirtual = true;
+      try {
+        moveAriaVirtualFocus(element);
+        if (rootEl) scrollOptionIntoView(rootEl, element);
+        revealFocusedRow();
+      } finally {
+        publishingAriaVirtual = false;
+      }
+    }
+
+    /** `react-aria-clear-focus`. Returns the keyboard ring to the real active element. */
+    function clearAriaVirtualFocus(clearKey: boolean) {
+      if (!virtualFocus) return;
+      focusInside = false;
+      isFocusVisible.value = false;
+      const active = document.activeElement;
+      moveAriaVirtualFocus(active instanceof Element ? active : null);
+      virtualFocus.focusedNodeId.value = null;
+      if (clearKey) focusedKey.value = null;
+    }
+
+    /** `react-aria-focus`. `focusStrategy: "first"` is forward typing. */
+    function onCollectionFocusRequest(event: Event) {
+      if (!virtualFocus) return;
+      event.stopPropagation();
+      const strategy = (event as CustomEvent<{ focusStrategy?: string }>).detail?.focusStrategy;
+      focusInside = true;
+      if (strategy !== "first") return;
+      const first = enabledItems()[0];
+      if (!first) {
+        clearAriaVirtualFocus(true);
+        return;
+      }
+      ctx.focusItem(first.key);
+    }
+
+    function onCollectionClearFocus(event: Event) {
+      if (!virtualFocus) return;
+      event.stopPropagation();
+      const clearKey = Boolean(
+        (event as CustomEvent<{ clearFocusKey?: boolean }>).detail?.clearFocusKey,
+      );
+      clearAriaVirtualFocus(clearKey);
+    }
+
+    function unbindCollection(el: HTMLElement | null) {
+      el?.removeEventListener("keydown", onKeydownCapture, true);
+      el?.removeEventListener("react-aria-focus", onCollectionFocusRequest);
+      el?.removeEventListener("react-aria-clear-focus", onCollectionClearFocus);
+    }
+
     function bindTypeaheadCapture(node: unknown) {
       const next =
         (node as { $el?: HTMLElement } | null)?.$el ??
         (node instanceof HTMLElement ? node : null);
       if (rootEl === next) return;
-      rootEl?.removeEventListener("keydown", onKeydownCapture, true);
+      unbindCollection(rootEl);
       rootEl = next;
       rootEl?.addEventListener("keydown", onKeydownCapture, true);
+      rootEl?.addEventListener("react-aria-focus", onCollectionFocusRequest);
+      rootEl?.addEventListener("react-aria-clear-focus", onCollectionClearFocus);
       if (virtualFocus) virtualFocus.collectionEl.value = rootEl;
     }
 
@@ -1061,6 +1140,18 @@ export const ListBoxRoot = defineComponent({
       ) {
         event.preventDefault();
         emitSelection("all");
+      } else if (virtualFocus?.shouldUseVirtualFocus) {
+        // `disallowTypeAhead`: characters belong to the autocomplete input.
+        // Enter on the collection still selects the active option.
+        if (
+          (event.key === "Enter" || event.key === " ") &&
+          event.target === event.currentTarget &&
+          focusedKey.value != null
+        ) {
+          event.preventDefault();
+          ctx.select(focusedKey.value);
+          ctx.action(focusedKey.value);
+        }
       } else {
         const character = typeaheadCharacter(event);
         if (character) {
@@ -1164,9 +1255,15 @@ export const ListBoxRoot = defineComponent({
           ref: bindTypeaheadCapture,
           onKeydown,
           onFocusin: (event: FocusEvent) => {
-            // Virtual focus never moves DOM focus into the collection. A real
-            // focusin (for example a screen reader) must not retarget an item.
-            if (virtualFocus?.shouldUseVirtualFocus) return;
+            // Virtual focusin marks the collection focused and shows the
+            // keyboard ring. It must not `focusSafely` an item.
+            if (virtualFocus?.shouldUseVirtualFocus) {
+              focusInside = true;
+              if (!event.isTrusted) {
+                isFocusVisible.value = getInteractionModality() !== "pointer";
+              }
+              return;
+            }
             const alreadyInside = focusInside;
             focusInside = true;
             isFocusVisible.value = (event.target as HTMLElement).matches?.(":focus-visible") ?? false;
@@ -1343,9 +1440,20 @@ export const ListBoxItem = defineComponent({
       const slotsMap = listboxItemVariants({
         variant: props.variant ?? list?.variant.value ?? "default",
       });
+      const virtuallyActive = Boolean(
+        virtualFocus &&
+          list &&
+          virtualFocus.focusedNodeId.value === listBoxItemDomId(list.listId.value, key),
+      );
+      const showFocused = virtualFocus
+        ? virtuallyActive || isDomFocused.value
+        : isFocused.value || isDomFocused.value;
+      const showFocusVisible = virtualFocus
+        ? virtuallyActive && (isFocusVisible.value || Boolean(list?.isFocusVisible.value))
+        : isFocusVisible.value || (isFocused.value && Boolean(list?.isFocusVisible.value));
       const renderProps = {
         isSelected: isSelected.value,
-        isFocused: isFocused.value,
+        isFocused: showFocused,
         isDisabled: isDisabled.value,
         isPressed: isPressed.value,
       };
@@ -1388,10 +1496,10 @@ export const ListBoxItem = defineComponent({
             slot: "list-box-item",
             selected: isSelected.value,
             disabled: isDisabled.value,
-            focused: isFocused.value || isDomFocused.value,
+            focused: showFocused,
             pressed: isPressed.value,
             hovered: isHovered.value,
-            focusVisible: isFocusVisible.value || (isFocused.value && list?.isFocusVisible.value),
+            focusVisible: showFocusVisible,
           }),
           onMousedown: virtualFocus?.shouldUseVirtualFocus
             ? (event: MouseEvent) => {
@@ -1399,7 +1507,17 @@ export const ListBoxItem = defineComponent({
                 event.preventDefault();
               }
             : undefined,
-          onFocus: () => list?.focusItem(key),
+          onFocus: (event: FocusEvent) => {
+            // Real DOM focus keeps the previous handler: the collection key owns
+            // `data-focused`, and `useFocusVisible` must not also mark the row
+            // that still holds DOM focus after typeahead moves the key.
+            // Untrusted virtual-focus events are what paint the keyboard ring.
+            if (virtualFocus?.shouldUseVirtualFocus && !event.isTrusted) {
+              focusProps.onFocus(event);
+              return;
+            }
+            list?.focusItem(key);
+          },
         },
         () => slots.default?.(renderProps) ?? slots.default?.(),
       );

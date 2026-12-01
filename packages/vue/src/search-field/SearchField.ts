@@ -296,8 +296,16 @@ export const SearchFieldInput = defineComponent({
         "aria-controls": virtualFocus ? virtualFocus.collectionId : undefined,
         "aria-activedescendant": virtualFocus?.focusedNodeId.value || undefined,
         "data-slot": "search-field-input",
+        onBeforeinput: (event: InputEvent) => {
+          virtualFocus?.onBeforeInput(event);
+        },
         onInput: (event: Event) => {
           ctx?.setValue((event.target as HTMLInputElement).value);
+          const inputType = event instanceof InputEvent ? event.inputType : "";
+          virtualFocus?.onTextInput(inputType);
+        },
+        onPointerdown: (event: PointerEvent) => {
+          virtualFocus?.onPointerDown(event);
         },
         onKeydown: (event: KeyboardEvent) => {
           // FieldInputContext handler runs first so an active option's Enter

@@ -88,6 +88,15 @@ export type VirtualFocusContext = {
   focusedNodeId: Ref<string | null>;
   /** Official FieldInputContext `onKeyDown`. */
   onKeyDown: (event: KeyboardEvent) => void;
+  /** `useAutocomplete` reads `beforeinput.inputType` before the value commits. */
+  onBeforeInput: (event: InputEvent) => void;
+  /**
+   * `useAutocomplete` `onChange`. Forward typing virtual-focuses the first
+   * item. Backspace, paste, and history clear virtual focus.
+   */
+  onTextInput: (inputType: string) => void;
+  /** Pointer down on the input clears virtual focus while an option is active. */
+  onPointerDown: (event: PointerEvent) => void;
 };
 
 export const virtualFocusContextKey: InjectionKey<VirtualFocusContext> = Symbol(

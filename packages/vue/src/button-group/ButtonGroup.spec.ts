@@ -57,4 +57,57 @@ describe("ButtonGroup", () => {
     expect(buttons[2].classes()).toContain("button--primary");
     expect(buttons[2].attributes("data-disabled")).toBeUndefined();
   });
+
+  it("uses the official horizontal modifier unless orientation is set", () => {
+    const wrapper = mount(ButtonGroup, { slots: { default: () => [h(Button, () => "One")] } });
+    expect(wrapper.get('[data-slot="button-group"]').classes()).toContain("button-group--horizontal");
+  });
+
+  it("lets a direct Button override the group's size and variant", () => {
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(ButtonGroup, { size: "sm", variant: "secondary" }, () => [
+            h(Button, { size: "lg", variant: "primary" }, () => "Override"),
+          ]);
+      },
+    });
+    const button = mount(Host).get("button");
+    expect(button.classes()).toContain("button--lg");
+    expect(button.classes()).toContain("button--primary");
+    expect(button.classes()).not.toContain("button--sm");
+    expect(button.classes()).not.toContain("button--secondary");
+  });
+
+  it("emits press from a grouped button", async () => {
+    const presses: string[] = [];
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          h(ButtonGroup, () => [
+            h(Button, { onPress: () => presses.push("save") }, () => "Save"),
+            h(Button, () => "Cancel"),
+          ]);
+      },
+    });
+    const button = mount(Host).get("button");
+    button.element.dispatchEvent(
+      new PointerEvent("pointerdown", {
+        bubbles: true,
+        button: 0,
+        pointerId: 1,
+        pointerType: "mouse",
+      }),
+    );
+    button.element.dispatchEvent(
+      new PointerEvent("pointerup", {
+        bubbles: true,
+        button: 0,
+        pointerId: 1,
+        pointerType: "mouse",
+      }),
+    );
+    await nextTick();
+    expect(presses).toEqual(["save"]);
+  });
 });

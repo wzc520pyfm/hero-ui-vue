@@ -3,8 +3,8 @@ import { Button, ButtonGroup } from "@hero-ui-vue/vue";
 </script>
 <template>
   <ButtonGroup>
-    <Button>One</Button>
-    <Button>Two</Button>
-    <Button>Three</Button>
+    <Button>First</Button>
+    <Button>Second</Button>
+    <Button>Third</Button>
   </ButtonGroup>
 </template>

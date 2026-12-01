@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button, ButtonGroup, Description, Dropdown, Label } from "@hero-ui-vue/vue";
-import { ChevronDown } from "../../icons";
+import { ChevronDown } from "./icons";
 </script>
 <template>
   <ButtonGroup>

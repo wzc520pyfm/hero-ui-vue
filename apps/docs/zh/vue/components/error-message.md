@@ -5,42 +5,24 @@ description: 用于展示错误的底层错误消息组件
 
 ## 用法
 
-<Demo name="error-message/Basic" />
+<Demo name="error-message/BasicZh" />
 
 `ErrorMessage` 是基于 React Aria `Text` 组件、`errorMessage` slot 的底层组件，用于在 **非表单组件**（如 `TagGroup`、`Calendar` 及其他集合类组件）中展示错误消息。
-
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/error-message) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| official demo uses `TagGroup` | 本批未实现 TagGroup；Vue 示例改用 `TextField` |
-| `className` | `class` |
-| `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
-| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
-
-::: warning
-官方示例中的 `TagGroup` 不在本批范围，下方演示改为 `TextField`。
-:::
 
 ## 组件结构
 
 ```tsx
-import { TextField, Label, Input, Description, ErrorMessage } from "@hero-ui-vue/vue";
+import { TagGroup, Tag, Label, Description, ErrorMessage } from "@hero-ui-vue/vue";
 
-<TextField>
+<TagGroup>
   <Label />
-  <Input />
+  <TagGroup.List>
+    <Tag />
+  </TagGroup.List>
   <Description />
   <ErrorMessage />
-</TextField>
+</TagGroup>
 ```
-
-官方结构示例使用 `TagGroup` / `Tag`。这两个组件尚未从 `@hero-ui-vue/vue` 导出，因此这里改为当前已实现的 Vue 写法。
 
 ## 何时使用
 
@@ -91,6 +73,19 @@ ErrorMessage 组件使用以下 CSS 类（[查看源码样式](https://github.co
 #### 插槽类 [!toc]
 
 - `[slot="errorMessage"]` - 用于 React Aria 集成的 ErrorMessage slot 样式
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/error-message) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `className` | `class` |
+| `elementType` | `elementType` 或 `as`（默认 `span`） |
+| `children` | 默认插槽 |
+| `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ## API 参考
 

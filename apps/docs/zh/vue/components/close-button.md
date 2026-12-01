@@ -12,12 +12,12 @@ description: 用于关闭对话框、模态框或 dismiss 内容的按钮组件
 
 ### 交互
 
-<Demo name="close-button/Interactive" />
+<Demo name="close-button/InteractiveZh" />
 
 
 ### 自定义图标
 
-<Demo name="close-button/WithCustomIcon" />
+<Demo name="close-button/WithCustomIconZh" />
 
 
 ## 自定义样式
@@ -52,11 +52,11 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 CloseButton 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/close-button.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
 - `.close-button` - 基础组件样式
 
-#### 变体类
+#### 变体类 [!toc]
 
 - `.close-button--default` - 默认变体
 

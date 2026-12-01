@@ -116,7 +116,10 @@ export const CloseButton = defineComponent({
           "aria-disabled": props.isDisabled ? "true" : undefined,
           "aria-label": ariaLabel,
         },
-        () => slots.default?.(state) ?? slots.default?.() ?? CloseIcon(),
+        () =>
+          slots.default?.(state) ??
+          slots.default?.() ??
+          CloseIcon({ "data-slot": "close-button-icon" }),
       );
     };
   },

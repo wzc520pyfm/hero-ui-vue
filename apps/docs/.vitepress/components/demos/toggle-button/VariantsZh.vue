@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { ToggleButton } from "@hero-ui-vue/vue";
+import { Heart } from "./icons";
 </script>
 <template>
-  <div class="flex flex-wrap gap-3">
-    <ToggleButton>Primary</ToggleButton>
-    <ToggleButton variant="secondary">Secondary</ToggleButton>
-    <ToggleButton variant="tertiary">Tertiary</ToggleButton>
-    <ToggleButton variant="outline">Outline</ToggleButton>
-    <ToggleButton variant="ghost">幽灵</ToggleButton>
+  <div class="flex items-center gap-3">
+    <ToggleButton>
+      <Heart />
+      默认
+    </ToggleButton>
+    <ToggleButton variant="ghost">
+      <Heart />
+      幽灵
+    </ToggleButton>
   </div>
 </template>

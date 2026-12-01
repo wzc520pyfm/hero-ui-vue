@@ -1,6 +1,16 @@
 <script setup lang="ts">
-import { ToggleButton } from "@hero-ui-vue/vue";
+import { ToggleButton, type ToggleButtonSize, type ToggleButtonVariant } from "@hero-ui-vue/vue";
+import { Heart } from "./icons";
+
+defineProps<{
+  variant?: ToggleButtonVariant;
+  size?: ToggleButtonSize;
+  isDisabled?: boolean;
+}>();
 </script>
 <template>
-  <ToggleButton>Toggle</ToggleButton>
+  <ToggleButton v-bind="$props">
+    <Heart />
+    Like
+  </ToggleButton>
 </template>

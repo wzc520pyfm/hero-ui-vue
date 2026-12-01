@@ -5,7 +5,7 @@ description: 用于在开启/关闭或已选中/未选中状态之间切换的�
 
 ## 用法
 
-<Demo name="toggle-button/Basic" />
+<Demo name="toggle-button/BasicZh" />
 
 
 ## 示例
@@ -17,7 +17,7 @@ description: 用于在开启/关闭或已选中/未选中状态之间切换的�
 
 ### 仅图标
 
-<Demo name="toggle-button/IconOnly" />
+<Demo name="toggle-button/IconOnlyZh" />
 
 
 ### 尺寸
@@ -27,7 +27,7 @@ description: 用于在开启/关闭或已选中/未选中状态之间切换的�
 
 ### 禁用
 
-<Demo name="toggle-button/Disabled" />
+<Demo name="toggle-button/DisabledZh" />
 
 
 ### 受控组件
@@ -66,19 +66,19 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 ToggleButton 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/toggle-button.css)）：
 
-#### 基础与尺寸类
+#### 基础与尺寸类 [!toc]
 
 - `.toggle-button` - 切换按钮基础样式
 - `.toggle-button--sm` - 小尺寸变体
 - `.toggle-button--md` - 中尺寸变体（默认）
 - `.toggle-button--lg` - 大尺寸变体
 
-#### 变体类
+#### 变体类 [!toc]
 
 - `.toggle-button--default` - 默认变体（填充背景）
 - `.toggle-button--ghost` - 幽灵变体（透明背景）
 
-#### 修饰符类
+#### 修饰符类 [!toc]
 
 - `.toggle-button--icon-only` - 仅图标切换按钮
 - `.toggle-button--icon-only.toggle-button--sm` - 小尺寸仅图标

@@ -15,8 +15,7 @@ const isSelected = ref(true);
         </Checkbox.Content>
       </Checkbox>
       <p class="text-sm text-muted">
-        状态： 
-        <span class="font-medium">
+        状态：<span class="font-medium">
           <template v-if="isSelected">已勾选</template>
         <template v-else>未勾选</template>
         </span>

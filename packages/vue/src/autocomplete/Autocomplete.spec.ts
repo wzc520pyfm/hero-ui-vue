@@ -1,6 +1,7 @@
 import { mount, flushPromises } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
+import { I18nProvider } from "../i18n";
 import { Input } from "../input";
 import { ListBox } from "../list-box";
 import { SearchField } from "../search-field";
@@ -312,28 +313,30 @@ describe("Autocomplete", () => {
       defineComponent({
         setup() {
           return () =>
-            h(Autocomplete, { selectionMode: "multiple", defaultValue: ["cat", "dog"] }, () => [
-              h(Autocomplete.Trigger, () => [h(Autocomplete.Value)]),
-              h(Autocomplete.Popover, () =>
-                h(ListBox, { "aria-label": "Animals" }, () => [
-                  h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
-                  h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
-                ]),
-              ),
-            ]);
+            h(I18nProvider, { locale: "en" }, () =>
+              h(Autocomplete, { selectionMode: "multiple", defaultValue: ["cat", "dog"] }, () => [
+                h(Autocomplete.Trigger, () => [h(Autocomplete.Value)]),
+                h(Autocomplete.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () => [
+                    h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                    h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                  ]),
+                ),
+              ]),
+            );
         },
       }),
       { attachTo: document.body },
     );
     await nextTick();
     await flushPromises();
-    expect(wrapper.get("[data-slot='autocomplete-value']").text()).toBe("Cat, Dog");
+    expect(wrapper.get("[data-slot='autocomplete-value']").text()).toBe("Cat and Dog");
     expect(document.querySelector("[data-slot='autocomplete-popover']")).toBeNull();
     wrapper.unmount();
   });
 
   type AutocompleteValueSlot = {
-    defaultChildren: string | number;
+    defaultChildren: unknown;
     isPlaceholder: boolean;
     selectedItem: unknown;
     selectedItems: unknown[];
@@ -424,5 +427,243 @@ describe("Autocomplete", () => {
     expect(plainSlot?.selectedItem).toBeNull();
     expect(plainSlot?.selectedItems).toEqual([null]);
     plain.unmount();
+  });
+
+  type ValueItemRenderProps = {
+    isHovered: boolean;
+    isPressed: boolean;
+    isSelected: boolean;
+    isFocused: boolean;
+    isFocusVisible: boolean;
+    isDisabled: boolean;
+    selectionMode: string;
+    selectionBehavior: string;
+  };
+
+  it("uses the placeholder and an empty selectedText when nothing is selected", async () => {
+    let slot: AutocompleteValueSlot | undefined;
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { placeholder: "Choose a pet" }, () => [
+              h(Autocomplete.Trigger, () =>
+                h(Autocomplete.Value, null, (props: AutocompleteValueSlot) => {
+                  slot = props;
+                  return props.defaultChildren;
+                }),
+              ),
+              h(Autocomplete.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () =>
+                  h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                ),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    const value = wrapper.get("[data-slot='autocomplete-value']");
+    expect(value.element.tagName).toBe("SPAN");
+    expect(value.attributes("data-slot")).toBe("autocomplete-value");
+    expect(value.attributes("data-placeholder")).toBe("true");
+    expect(value.text()).toBe("Choose a pet");
+    expect(slot?.isPlaceholder).toBe(true);
+    expect(slot?.selectedText).toBe("");
+    expect(slot?.selectedItem).toBeNull();
+    expect(slot?.selectedItems).toEqual([]);
+    wrapper.unmount();
+  });
+
+  it("default-renders a selected item's children, calling function children with every flag false", async () => {
+    const calls: ValueItemRenderProps[] = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "en" }, () =>
+              h(Autocomplete, { selectionMode: "multiple", defaultValue: ["cat"] }, () => [
+                h(Autocomplete.Trigger, () => h(Autocomplete.Value)),
+                h(Autocomplete.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () =>
+                    h(
+                      ListBox.Item,
+                      { id: "cat", textValue: "Cat" },
+                      (props: ValueItemRenderProps) => {
+                        calls.push(props);
+                        return props.isSelected ? "Cat (selected)" : "Kitty";
+                      },
+                    ),
+                  ),
+                ),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    expect(wrapper.get("[data-slot='autocomplete-value']").text()).toBe("Kitty");
+    pointerClick(wrapper.get("[data-slot='autocomplete-trigger']").element);
+    await nextTick();
+    await flushPromises();
+    const valueCalls = calls.filter((props) => props.selectionBehavior === "toggle");
+    expect(valueCalls.length).toBeGreaterThan(0);
+    expect(valueCalls.at(-1)).toMatchObject({
+      isHovered: false,
+      isPressed: false,
+      isSelected: false,
+      isFocused: false,
+      isFocusVisible: false,
+      isDisabled: false,
+      selectionMode: "single",
+      selectionBehavior: "toggle",
+    });
+    expect(wrapper.get("[data-slot='autocomplete-value']").text()).toBe("Kitty");
+    expect(document.querySelector("[data-slot='list-box-item']")?.textContent).toBe("Cat (selected)");
+    wrapper.unmount();
+  });
+
+  it("default-renders a single selection from the item's element children", async () => {
+    let selectedText = "";
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultValue: "cat" }, () => [
+              h(Autocomplete.Trigger, () =>
+                h(Autocomplete.Value, null, (props: AutocompleteValueSlot) => {
+                  selectedText = props.selectedText;
+                  return props.defaultChildren;
+                }),
+              ),
+              h(Autocomplete.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () =>
+                  h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => h("strong", "Kitty")),
+                ),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    const value = wrapper.get("[data-slot='autocomplete-value']");
+    expect(value.text()).toBe("Kitty");
+    expect(value.find("strong").exists()).toBe(true);
+    expect(selectedText).toBe("Cat");
+    expect(value.attributes("data-placeholder")).toBeUndefined();
+    expect(value.element.tagName).toBe("SPAN");
+    expect(value.attributes("data-slot")).toBe("autocomplete-value");
+    wrapper.unmount();
+  });
+
+  it("interleaves rendered item children with English list literals", async () => {
+    let slot: AutocompleteValueSlot | undefined;
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "en" }, () =>
+              h(Autocomplete, { selectionMode: "multiple", defaultValue: ["cat", "dog"] }, () => [
+                h(Autocomplete.Trigger, () =>
+                  h(Autocomplete.Value, null, (props: AutocompleteValueSlot) => {
+                    slot = props;
+                    return props.defaultChildren;
+                  }),
+                ),
+                h(Autocomplete.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () => [
+                    h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => h("em", "Kitty")),
+                    h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => h("em", "Puppy")),
+                  ]),
+                ),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    const value = wrapper.get("[data-slot='autocomplete-value']");
+    expect(value.element.textContent).toBe("Kitty and Puppy");
+    expect(value.findAll("em").map((node) => node.text())).toEqual(["Kitty", "Puppy"]);
+    expect(slot?.selectedText).toBe("Cat and Dog");
+    expect(slot?.isPlaceholder).toBe(false);
+    expect(value.attributes("data-placeholder")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("keeps empty text values in single and multiple selectedText", async () => {
+    let singleText = "unset";
+    const single = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultValue: "blank" }, () => [
+              h(Autocomplete.Trigger, () =>
+                h(Autocomplete.Value, null, (props: AutocompleteValueSlot) => {
+                  singleText = props.selectedText;
+                  return props.defaultChildren;
+                }),
+              ),
+              h(Autocomplete.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () =>
+                  h(ListBox.Item, { id: "blank", textValue: "" }, () => h("strong", "Shown")),
+                ),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    expect(singleText).toBe("");
+    expect(single.get("[data-slot='autocomplete-value']").text()).toBe("Shown");
+    expect(single.get("[data-slot='autocomplete-value']").attributes("data-placeholder")).toBeUndefined();
+    single.unmount();
+
+    let slot: AutocompleteValueSlot | undefined;
+    const multiple = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "en" }, () =>
+              h(Autocomplete, { selectionMode: "multiple", defaultValue: ["blank", "dog"] }, () => [
+                h(Autocomplete.Trigger, () =>
+                  h(Autocomplete.Value, null, (props: AutocompleteValueSlot) => {
+                    slot = props;
+                    return props.selectedText;
+                  }),
+                ),
+                h(Autocomplete.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () => [
+                    h(ListBox.Item, { id: "blank", textValue: "" }, () => ""),
+                    h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                  ]),
+                ),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    expect(slot?.selectedText).toBe(" and Dog");
+    expect(slot?.selectedText).not.toBe("Dog");
+    expect(slot?.isPlaceholder).toBe(false);
+    multiple.unmount();
   });
 });

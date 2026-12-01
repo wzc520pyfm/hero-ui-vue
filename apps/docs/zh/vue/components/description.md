@@ -11,26 +11,32 @@ description: 为表单字段及其他组件提供补充说明文本
 
 ### 搭配表单字段
 
-```tsx
-<div className="flex flex-col gap-1">
-  <Label htmlFor="password">Password</Label>
-  <Input id="password" type="password" aria-describedby="password-description" />
-  <Description id="password-description">
-    至少 8 个字符，且包含一个大写字母
-  </Description>
-</div>
+```vue
+<template>
+  <div class="flex flex-col gap-1">
+    <Label for="password">Password</Label>
+    <Input id="password" type="password" aria-describedby="password-description" />
+    <Description id="password-description">
+      至少 8 个字符，且包含一个大写字母
+    </Description>
+  </div>
+</template>
 ```
 
 ### 与 TextField 配合
 
-```tsx
-import {TextField, Label, Input, Description} from "@hero-ui-vue/vue";
+```vue
+<script setup lang="ts">
+import { TextField, Label, Input, Description } from "@hero-ui-vue/vue";
+</script>
 
-<TextField type="email">
-  <Label>Email</Label>
-  <Input placeholder="Enter your email" />
-  <Description>We'll never share your email</Description>
-</TextField>
+<template>
+  <TextField type="email">
+    <Label>Email</Label>
+    <Input placeholder="Enter your email" />
+    <Description>We'll never share your email</Description>
+  </TextField>
+</template>
 ```
 
 使用 [TextField](./text-field) 组件时，无障碍属性会自动应用到标签与描述。
@@ -74,8 +80,8 @@ Description 组件使用以下 CSS 类（[查看源码样式](https://github.com
 | 官方 React | Hero UI Vue |
 | --- | --- |
 | `className` | `class` |
-| `htmlFor` | `for` 或 `htmlFor` |
-| `children` render prop | 默认作用域插槽（`#default="{ ... }"`） |
+| `elementType` | `elementType` 或 `as`（默认 `span`） |
+| `children` | 默认插槽 |
 | `render` | 若实现了则用 `as`；额外 DOM 属性可直接写在组件上 |
 
 ## API 参考

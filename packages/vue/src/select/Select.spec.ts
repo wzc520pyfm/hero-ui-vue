@@ -3,6 +3,7 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { FieldError } from "../field-error";
 import { Form } from "../form";
+import { I18nProvider } from "../i18n";
 import { Label } from "../label";
 import { ListBox } from "../list-box";
 import { Select } from "./index";
@@ -114,7 +115,7 @@ describe("Select", () => {
     await flushPromises();
     expect(value.value).toEqual(["cat", "dog"]);
     expect(document.querySelector("[data-slot='select-popover']")).not.toBeNull();
-    expect(wrapper.get("[data-slot='select-value']").text()).toBe("Cat, Dog");
+    expect(wrapper.get("[data-slot='select-value']").text()).toBe("Cat and Dog");
     wrapper.unmount();
   });
 
@@ -276,12 +277,184 @@ describe("Select", () => {
   });
 
   type SelectValueSlot = {
-    defaultChildren: string | number;
+    defaultChildren: unknown;
     isPlaceholder: boolean;
     selectedItem: unknown;
     selectedItems: unknown[];
+    selectedText: string;
     state: { selectedItems: { key: string; textValue: string; value?: unknown }[] };
   };
+
+  type ValueItemRenderProps = {
+    isHovered: boolean;
+    isPressed: boolean;
+    isSelected: boolean;
+    isFocused: boolean;
+    isFocusVisible: boolean;
+    isDisabled: boolean;
+    selectionMode: string;
+    selectionBehavior: string;
+  };
+
+  it("default-renders a selected item's children, calling function children with every flag false", async () => {
+    const calls: ValueItemRenderProps[] = [];
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "en" }, () =>
+              h(Select, { selectionMode: "multiple", defaultValue: ["cat"] }, () => [
+                h(Select.Trigger, () => h(Select.Value)),
+                h(Select.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () =>
+                    h(
+                      ListBox.Item,
+                      { id: "cat", textValue: "Cat" },
+                      (props: ValueItemRenderProps) => {
+                        calls.push(props);
+                        return props.isSelected ? "Cat (selected)" : "Kitty";
+                      },
+                    ),
+                  ),
+                ),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    expect(wrapper.get("[data-slot='select-value']").text()).toBe("Kitty");
+    pointerClick(wrapper.get("[data-slot='select-trigger']").element);
+    await nextTick();
+    await flushPromises();
+    const valueCalls = calls.filter((props) => props.selectionBehavior === "toggle");
+    expect(valueCalls.length).toBeGreaterThan(0);
+    expect(valueCalls.at(-1)).toMatchObject({
+      isHovered: false,
+      isPressed: false,
+      isSelected: false,
+      isFocused: false,
+      isFocusVisible: false,
+      isDisabled: false,
+      selectionMode: "single",
+      selectionBehavior: "toggle",
+    });
+    expect(wrapper.get("[data-slot='select-value']").text()).toBe("Kitty");
+    expect(document.querySelector("[data-slot='list-box-item']")?.textContent).toBe("Cat (selected)");
+    wrapper.unmount();
+  });
+
+  it("default-renders a single selection from the item's element children", async () => {
+    let selectedText = "";
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Select, { defaultValue: "cat" }, () => [
+              h(Select.Trigger, () =>
+                h(Select.Value, null, (props: SelectValueSlot) => {
+                  selectedText = props.selectedText;
+                  return props.defaultChildren;
+                }),
+              ),
+              h(Select.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () =>
+                  h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => h("strong", "Kitty")),
+                ),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    const value = wrapper.get("[data-slot='select-value']");
+    expect(value.text()).toBe("Kitty");
+    expect(value.find("strong").exists()).toBe(true);
+    expect(selectedText).toBe("Cat");
+    expect(value.attributes("data-placeholder")).toBeUndefined();
+    expect(value.element.tagName).toBe("SPAN");
+    expect(value.attributes("data-slot")).toBe("select-value");
+    wrapper.unmount();
+  });
+
+  it("interleaves rendered item children with English list literals", async () => {
+    let slot: SelectValueSlot | undefined;
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "en" }, () =>
+              h(Select, { selectionMode: "multiple", defaultValue: ["cat", "dog"] }, () => [
+                h(Select.Trigger, () =>
+                  h(Select.Value, null, (props: SelectValueSlot) => {
+                    slot = props;
+                    return props.defaultChildren;
+                  }),
+                ),
+                h(Select.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () => [
+                    h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => h("em", "Kitty")),
+                    h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => h("em", "Puppy")),
+                  ]),
+                ),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    const value = wrapper.get("[data-slot='select-value']");
+    expect(value.element.textContent).toBe("Kitty and Puppy");
+    expect(value.findAll("em").map((node) => node.text())).toEqual(["Kitty", "Puppy"]);
+    expect(slot?.selectedText).toBe("Cat and Dog");
+    expect(slot?.isPlaceholder).toBe(false);
+    expect(value.attributes("data-placeholder")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("keeps empty text values in multiple selectedText", async () => {
+    let slot: SelectValueSlot | undefined;
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(I18nProvider, { locale: "en" }, () =>
+              h(Select, { selectionMode: "multiple", defaultValue: ["blank", "dog"] }, () => [
+                h(Select.Trigger, () =>
+                  h(Select.Value, null, (props: SelectValueSlot) => {
+                    slot = props;
+                    return props.selectedText;
+                  }),
+                ),
+                h(Select.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () => [
+                    h(ListBox.Item, { id: "blank", textValue: "" }, () => ""),
+                    h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                  ]),
+                ),
+              ]),
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    expect(slot?.selectedText).toBe(" and Dog");
+    expect(slot?.selectedText).not.toBe("Dog");
+    expect(slot?.isPlaceholder).toBe(false);
+    wrapper.unmount();
+  });
 
   it("exposes the source item from a dynamic collection through Select.Value render props", async () => {
     const cat = { id: "cat", name: "Cat" };

@@ -1,6 +1,7 @@
 import {
   computed,
   defineComponent,
+  Fragment,
   h,
   inject,
   onBeforeUnmount,
@@ -21,6 +22,7 @@ import {
 } from "@hero-ui-vue/behavior";
 import { selectVariants, type SelectVariants } from "@heroui/styles";
 import { useControllableValue, useOptionalField, usePickerField } from "../field";
+import { useListFormatter } from "../i18n/use-list-formatter";
 import { CloseIcon, ChevronDownIcon } from "../icons";
 import {
   createOverlayController,
@@ -31,7 +33,11 @@ import {
   useOverlayRoot,
   type OverlayPlacement,
 } from "../overlay";
-import { listBoxHostContextKey } from "../selection/host";
+import {
+  listBoxHostContextKey,
+  type CollectionItemChildren,
+  type CollectionItemRenderProps,
+} from "../selection/host";
 import { type Key, type Selection, type SelectionMode, toKeySet } from "../selection/keys";
 import { surfaceContextKey, type SurfaceContext } from "../surface";
 import { normalizeClass, omitClass } from "../utils/class-name";
@@ -72,6 +78,26 @@ function emitValue(
 ) {
   emit("update:modelValue", value);
   emit("change", value);
+}
+
+/**
+ * RAC SelectValue calls function children with every flag false and
+ * `selectionMode: "single"` even when the select is multiple.
+ */
+const selectValueItemRenderProps: CollectionItemRenderProps = {
+  isHovered: false,
+  isPressed: false,
+  isSelected: false,
+  isFocused: false,
+  isFocusVisible: false,
+  isDisabled: false,
+  selectionMode: "single",
+  selectionBehavior: "toggle",
+};
+
+function renderSelectItemChildren(children: CollectionItemChildren | undefined) {
+  if (typeof children !== "function") return children;
+  return children(selectValueItemRenderProps);
 }
 
 function emitOpen(
@@ -118,6 +144,7 @@ export const SelectRoot = defineComponent({
     const attrs = useAttrs();
     const itemText = new Map<Key, string>();
     const itemValue = new Map<Key, unknown>();
+    const itemChildren = new Map<Key, CollectionItemChildren | undefined>();
     const itemTextVersion = ref(0);
     const triggerDisabled = ref(false);
     let clearButtonCount = 0;
@@ -185,11 +212,21 @@ export const SelectRoot = defineComponent({
       setSelectedKeys,
       onItemChosen,
       rememberItem: (item) => {
-        if (itemText.get(item.key) === item.textValue && itemValue.get(item.key) === item.value) return;
+        const hasChildren = "children" in item;
+        const nextChildren = hasChildren ? item.children : itemChildren.get(item.key);
+        if (
+          itemText.get(item.key) === item.textValue &&
+          itemValue.get(item.key) === item.value &&
+          itemChildren.get(item.key) === nextChildren
+        ) {
+          return;
+        }
         itemText.set(item.key, item.textValue);
         itemValue.set(item.key, item.value);
+        if (hasChildren) itemChildren.set(item.key, item.children);
         itemTextVersion.value += 1;
       },
+      rememberedItemChildren: (key) => itemChildren.get(key),
       selectedItems,
       isOpen: controller.isOpen,
       isDisabled: computed(() => props.isDisabled),
@@ -367,13 +404,38 @@ export const SelectValue = defineComponent({
   setup(_props, { slots }) {
     const attrs = useAttrs();
     const host = useSelectHost();
+    const formatter = useListFormatter();
     return () => {
       const items = host.selectedItems.value;
       const isPlaceholder = items.length === 0;
-      const defaultChildren = isPlaceholder
-        ? host.placeholder.value
-        : items.map((item) => item.textValue).join(", ");
-      const selectedText = isPlaceholder ? "" : defaultChildren;
+      const selectionMode = host.selectionMode.value;
+      // RAC SelectValue formats every text value, including empty strings.
+      const textValue = items.map((item) => item.textValue);
+      const rendered = items.map((item) =>
+        renderSelectItemChildren(host.rememberedItemChildren(item.key)),
+      );
+      const selectedText =
+        selectionMode === "single" ? (textValue[0] ?? "") : formatter.value.format(textValue);
+      let built: unknown;
+      if (selectionMode === "single") {
+        built = rendered[0];
+      } else {
+        const parts = formatter.value.formatToParts(textValue);
+        if (parts.length === 0) {
+          built = null;
+        } else {
+          let index = 0;
+          built = parts.map((part) => {
+            if (part.type === "element") {
+              const child = rendered[index++];
+              return h(Fragment, { key: index - 1 }, child as never);
+            }
+            return part.value;
+          });
+        }
+      }
+      // Root placeholder already defaults to the en-US `selectPlaceholder` string.
+      const defaultChildren = built ?? host.placeholder.value;
       // Official SelectValue: render props expose source objects (`T | null`),
       // while `state.selectedItems` stays the collection nodes.
       const selectedValues = items.map((item) => item.value ?? null);

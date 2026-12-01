@@ -1,5 +1,6 @@
 import type { ComputedRef, InjectionKey } from "vue";
 import type { selectVariants } from "@heroui/styles";
+import type { CollectionItemChildren } from "../selection/host";
 import type { Key, Selection, SelectionMode } from "../selection/keys";
 
 export type SelectValue = Key | Key[] | null;
@@ -19,7 +20,9 @@ export type SelectHostContext = {
   disabledKeys: ComputedRef<Set<Key>>;
   setSelectedKeys: (value: Selection) => void;
   onItemChosen: (key: Key) => void;
-  rememberItem: (item: SelectItemInfo) => void;
+  rememberItem: (item: SelectItemInfo & { children?: CollectionItemChildren }) => void;
+  /** Item slot remembered for official SelectValue default children. Not a render-prop field. */
+  rememberedItemChildren: (key: Key) => CollectionItemChildren | undefined;
   selectedItems: ComputedRef<SelectItemInfo[]>;
   isOpen: ComputedRef<boolean>;
   isDisabled: ComputedRef<boolean>;

@@ -1,13 +1,39 @@
 import { inject, type ComputedRef, type InjectionKey } from "vue";
 import type { Key, Selection, SelectionMode } from "./keys";
 
+/**
+ * Props RAC `SelectValue` passes when an item's children are a function.
+ * Every interaction flag is false, and `selectionMode` stays `"single"` even
+ * when the select allows multiple selection.
+ */
+export type CollectionItemRenderProps = {
+  isHovered: boolean;
+  isPressed: boolean;
+  isSelected: boolean;
+  isFocused: boolean;
+  isFocusVisible: boolean;
+  isDisabled: boolean;
+  selectionMode: "single";
+  selectionBehavior: "toggle";
+};
+
+export type CollectionItemChildren = (props: CollectionItemRenderProps) => unknown;
+
+export type RememberedCollectionItem = {
+  key: Key;
+  textValue: string;
+  value?: unknown;
+  /** Item slot. Select.Value calls it the way RAC SelectValue calls function children. */
+  children?: CollectionItemChildren;
+};
+
 export type ListBoxHostContext = {
   selectionMode: ComputedRef<SelectionMode>;
   selectedKeys: ComputedRef<Selection>;
   disabledKeys: ComputedRef<Set<Key>>;
   setSelectedKeys: (value: Selection) => void;
   onItemChosen: (key: Key) => void;
-  rememberItem: (item: { key: Key; textValue: string; value?: unknown }) => void;
+  rememberItem: (item: RememberedCollectionItem) => void;
   listId: string;
 };
 

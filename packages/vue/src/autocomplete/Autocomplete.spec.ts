@@ -1094,4 +1094,66 @@ describe("Autocomplete", () => {
     expect(wrapper.get("[data-slot='autocomplete']").attributes("data-open")).toBeUndefined();
     wrapper.unmount();
   });
+
+  it("clears non-empty filter text on the first Escape without closing, then closes on an empty Escape", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultOpen: true }, () => [
+              h(Autocomplete.Trigger, () => [h(Autocomplete.Value), h(Autocomplete.Indicator)]),
+              h(Autocomplete.Popover, () =>
+                h(Autocomplete.Filter, () => [
+                  h(SearchField, { autoFocus: true, "aria-label": "Search" }, () =>
+                    h(SearchField.Input),
+                  ),
+                  h(ListBox, { "aria-label": "Animals" }, () => [
+                    h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                    h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                    h(ListBox.Item, { id: "kangaroo", textValue: "Kangaroo" }, () => "Kangaroo"),
+                  ]),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    const root = wrapper.get("[data-slot='autocomplete']");
+    expect(root.attributes("data-open")).toBe("true");
+    const input = document.querySelector("[data-slot='search-field-input']") as HTMLInputElement;
+    expect(input).not.toBeNull();
+
+    input.value = "kang";
+    input.dispatchEvent(
+      new InputEvent("input", { bubbles: true, inputType: "insertText", data: "kang" }),
+    );
+    await nextTick();
+    expect(input.value).toBe("kang");
+
+    const first = new KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      cancelable: true,
+    });
+    input.dispatchEvent(first);
+    await nextTick();
+    await flushPromises();
+    expect(first.defaultPrevented).toBe(true);
+    expect(input.value).toBe("");
+    expect(root.attributes("data-open")).toBe("true");
+
+    const second = new KeyboardEvent("keydown", {
+      key: "Escape",
+      bubbles: true,
+      cancelable: true,
+    });
+    input.dispatchEvent(second);
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBeUndefined();
+    wrapper.unmount();
+  });
 });

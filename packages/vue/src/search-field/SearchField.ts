@@ -317,6 +317,26 @@ export const SearchFieldInput = defineComponent({
             event.preventDefault();
             ctx?.submit();
           }
+          if (event.key === "Escape") {
+            // Official react-aria 3.53.1 useSearchField contract:
+            // - useKeyboard is disabled when isDisabled || isReadOnly, so no Escape
+            //   shortcut runs, but the user/native onKeyDown still runs.
+            // - If state value is empty AND (no input ref OR input DOM value is empty),
+            //   the Escape should not be consumed (return false: no preventDefault,
+            //   continue propagation so parent overlay/dialog can close).
+            // - Otherwise clear the value, preventDefault, and call onClear once
+            //   (void return => shouldPreventDefault: true).
+            const isDisabledOrReadOnly =
+              isDisabled.value || (field?.isReadOnly.value ?? false);
+            if (!isDisabledOrReadOnly) {
+              const stateEmpty = (ctx?.value.value ?? "") === "";
+              const domEmpty = !inputEl || inputEl.value === "";
+              if (!(stateEmpty && domEmpty)) {
+                ctx?.clear();
+                event.preventDefault();
+              }
+            }
+          }
           const native = attrs.onKeydown as ((event: KeyboardEvent) => void) | undefined;
           native?.(event);
         },

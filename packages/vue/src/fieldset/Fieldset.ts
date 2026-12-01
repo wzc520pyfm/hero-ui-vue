@@ -1,7 +1,7 @@
 import { computed, defineComponent, h, inject, provide, useAttrs, type PropType } from "vue";
 import { BehaviorElement } from "@hero-ui-vue/behavior";
 import { fieldsetVariants } from "@heroui/styles";
-import { disabledContextKey, provideDisabled } from "../field";
+import { provideDisabled } from "../field";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { fieldsetContextKey, type FieldsetContext } from "./context";
 
@@ -23,10 +23,10 @@ export const FieldsetRoot = defineComponent({
     const slotsFn = computed(() => fieldsetVariants());
     provide(fieldsetContextKey, { slots: slotsFn } satisfies FieldsetContext);
 
-    const parentDisabled = inject(disabledContextKey, null);
-    const isDisabled = computed(
-      () => props.disabled || (parentDisabled?.isDisabled.value ?? false),
-    );
+    // Official 3.2.8 sets data-disabled only for `disabled={true}` on this
+    // fieldset. provideDisabled still merges a parent disabled context so
+    // descendants stay disabled, matching an outer React Aria provider.
+    const isDisabled = computed(() => props.disabled === true);
     provideDisabled(isDisabled);
 
     const className = computed(() =>
@@ -42,7 +42,7 @@ export const FieldsetRoot = defineComponent({
           class: className.value,
           "data-slot": "fieldset",
           ...(isDisabled.value ? { "data-disabled": "true" } : {}),
-          disabled: props.as === "fieldset" ? props.disabled || undefined : undefined,
+          disabled: props.as === "fieldset" && isDisabled.value ? true : undefined,
         },
         () => slots.default?.(),
       );
@@ -68,8 +68,10 @@ function createFieldsetPart(
       const attrs = useAttrs();
       const ctx = inject(fieldsetContextKey, null);
       const className = computed(() => {
-        const variantSlots = ctx?.slots.value ?? fieldsetVariants();
-        return variantSlots[slotKey]({ class: normalizeClass(attrs.class) });
+        // Official composeSlotClassName applies the BEM slot only inside Fieldset.
+        const userClass = normalizeClass(attrs.class);
+        const slotFn = ctx?.slots.value[slotKey];
+        return typeof slotFn === "function" ? slotFn({ class: userClass }) : userClass;
       });
 
       return () =>

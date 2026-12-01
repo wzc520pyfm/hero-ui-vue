@@ -35,8 +35,8 @@ export const ButtonGroupRoot = defineComponent({
       default: false,
     },
     isDisabled: {
-      type: Boolean,
-      default: false,
+      type: Boolean as PropType<boolean | undefined>,
+      default: undefined,
     },
   },
   setup(props, { slots }) {

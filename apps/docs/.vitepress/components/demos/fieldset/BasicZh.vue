@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Description, FieldError, Fieldset, Form, Input, Label, TextArea, TextField } from "@hero-ui-vue/vue";
+import { Button, Description, FieldError, FieldGroup, Fieldset, Form, Input, Label, TextArea, TextField } from "@hero-ui-vue/vue";
 import { FloppyDisk } from "../../icons";
 
 const validate1 = value => { if (value.length < 3) { return "姓名至少需要 3 个字符"; } return null; };
@@ -23,7 +23,7 @@ const onSubmit = (e: Event) => {
         <Description>
           更新你的个人资料信息。
         </Description>
-        <Fieldset.Group>
+        <FieldGroup>
           <TextField is-required name="name" :validate="validate1">
             <Label>
               姓名
@@ -31,11 +31,11 @@ const onSubmit = (e: Event) => {
             <Input placeholder="John Doe" />
             <FieldError />
           </TextField>
-          <TextField is-required name="email">
+          <TextField is-required name="email" type="email">
             <Label>
               邮箱
             </Label>
-            <Input type="email" placeholder="john@example.com" />
+            <Input placeholder="john@example.com" />
             <FieldError />
           </TextField>
           <TextField is-required name="bio" :validate="validate2">
@@ -48,7 +48,7 @@ const onSubmit = (e: Event) => {
             </Description>
             <FieldError />
           </TextField>
-        </Fieldset.Group>
+        </FieldGroup>
         <Fieldset.Actions>
           <Button type="submit">
             <FloppyDisk />

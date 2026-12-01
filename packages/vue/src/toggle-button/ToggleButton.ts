@@ -9,6 +9,7 @@ import {
 } from "@hero-ui-vue/behavior";
 import { toggleButtonVariants, type ToggleButtonVariants } from "@heroui/styles";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { disabledContextKey } from "../field";
 import {
   TOGGLE_BUTTON_GROUP_CHILD,
   toggleButtonGroupContextKey,
@@ -79,6 +80,7 @@ export const ToggleButton = defineComponent({
   setup(props, { emit, slots }) {
     const attrs = useAttrs();
     const group = inject(toggleButtonGroupContextKey, null);
+    const fieldsetDisabled = inject(disabledContextKey, null);
     const unmanaged = ref(props.defaultSelected);
 
     const inGroup = computed(() => Boolean(props[TOGGLE_BUTTON_GROUP_CHILD] && group));
@@ -88,11 +90,16 @@ export const ToggleButton = defineComponent({
       const fromGroup = inGroup.value ? group?.value : undefined;
       // react-aria 3.53.1 (Hero UI 3.2.8) disables a group item with
       // `props.isDisabled || state.isDisabled`, so an explicit false does not
-      // override the group. Variant is not part of the group context.
+      // override the group. Fieldset's ToggleButtonContext is merged first:
+      // an omitted isDisabled inherits it, and an explicit false does not.
+      const fromFieldset = props.isDisabled ?? fieldsetDisabled?.isDisabled.value ?? false;
+      const isDisabled = inGroup.value
+        ? Boolean(fromFieldset) || Boolean(fromGroup?.isDisabled)
+        : fromFieldset;
       return {
         variant: props.variant ?? "default",
         size: props.size ?? fromGroup?.size ?? "md",
-        isDisabled: Boolean(props.isDisabled) || Boolean(fromGroup?.isDisabled),
+        isDisabled,
       };
     });
 

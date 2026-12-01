@@ -23,6 +23,7 @@ import {
 } from "../toggle-button/context";
 import { normalizeClass, omitClass } from "../utils/class-name";
 import { isElementRtl } from "../utils/direction";
+import { useInheritedDisabled } from "../field";
 import { useOptionalToolbar } from "../toolbar/context";
 import { markDirectChildren } from "../utils/vnode";
 
@@ -91,8 +92,8 @@ export const ToggleButtonGroupRoot = defineComponent({
       default: false,
     },
     isDisabled: {
-      type: Boolean,
-      default: false,
+      type: Boolean as PropType<boolean | undefined>,
+      default: undefined,
     },
   },
   emits: {
@@ -134,6 +135,7 @@ export const ToggleButtonGroupRoot = defineComponent({
       commit(next);
     }
 
+    const isDisabled = useInheritedDisabled(computed(() => props.isDisabled));
     const toolbar = useOptionalToolbar();
     const orientation = computed<ToggleButtonGroupOrientation>(
       () => props.orientation ?? toolbar?.orientation.value ?? "horizontal",
@@ -148,7 +150,7 @@ export const ToggleButtonGroupRoot = defineComponent({
 
     const context = computed<ToggleButtonGroupContext>(() => ({
       size: props.size,
-      isDisabled: props.isDisabled,
+      isDisabled: isDisabled.value,
       selectionMode: props.selectionMode,
       selectedKeys: selectedKeys.value,
       isSelected: (key) => selectedKeys.value.has(key),
@@ -254,9 +256,9 @@ export const ToggleButtonGroupRoot = defineComponent({
           class: className.value,
           "data-slot": "toggle-button-group",
           "data-orientation": orientation.value,
-          "data-disabled": props.isDisabled || undefined,
+          "data-disabled": isDisabled.value || undefined,
           "aria-orientation": role.value === "group" ? undefined : orientation.value,
-          "aria-disabled": props.isDisabled ? "true" : undefined,
+          "aria-disabled": isDisabled.value ? "true" : undefined,
           onKeydownCapture,
           onFocusCapture,
           onBlurCapture,

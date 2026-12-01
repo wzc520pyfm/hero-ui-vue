@@ -87,9 +87,11 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | Official React | Hero UI Vue |
 | --- | --- |
 | `className` | `class` |
-| `htmlFor` | `for` or `htmlFor` |
-| `children` scoped slot | default scoped slot (`#default="{ ... }"`) |
-| `render` | `as` when implemented; extra DOM attrs allowed |
+| `children` | default slot |
+| `render` | `as` |
+| `disabled` | `disabled` |
+| `FieldGroup` | `FieldGroup` and `Fieldset.Group` |
+| native attributes | fallthrough attributes (`id`, `name`, `form`, `data-*`, events) |
 
 ## API Reference
 
@@ -99,9 +101,8 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 |------|------|---------|-------------|
 | `class` | `string` | - | Tailwind CSS classes applied to the root element. |
 | `default slot` | `slot content` | - | Fieldset content (legend, groups, descriptions, actions). |
-| `disabled` | `boolean` | `false` | Disables every control in the fieldset, including controls that render as a `div` (RadioGroup, CheckboxGroup, Slider). |
-| `as` | `string \| object` | `"fieldset"` | Host element. Vue stand-in for official `render`. |
-| `nativeProps` | `Record<string, unknown>` | Supports native fieldset attributes and events. |
+| `disabled` | `boolean` | `false` | Disables every control in the fieldset. This includes controls that render as a `div` (RadioGroup, CheckboxGroup, Slider, ToggleButtonGroup) and Button, Link, and ToggleButton. |
+| `as` | `string \| object` | `"fieldset"` | Host element. Vue stand-in for official `render`. The native `disabled` attribute is set only when the host is `fieldset`. |
 
 ### Fieldset.Legend
 
@@ -109,8 +110,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 |------|------|---------|-------------|
 | `class` | `string` | - | Tailwind classes for the legend element. |
 | `default slot` | `slot content` | - | Legend content, usually plain text. |
-| `as` | `string \| object` | `"legend"` | Host element. Vue stand-in for official `render`. |
-| `nativeProps` | `Record<string, unknown>` |  - | Native legend attributes. |
+| `as` | `string \| object` | `"legend"` | Host element. Vue stand-in for official `render`. Legend attributes fall through. |
 
 ### Fieldset.Group
 
@@ -118,8 +118,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 |------|------|---------|-------------|
 | `class` | `string` | - | Layout and spacing classes for grouped fields. |
 | `default slot` | `slot content` | - | Form controls to group inside the fieldset. |
-| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render`. |
-| `nativeProps` | `Record<string, unknown>` | - | Native div attributes. |
+| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render`. Also exported as `FieldGroup`. |
 
 ### Fieldset.Actions
 
@@ -127,8 +126,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 |------|------|---------|-------------|
 | `class` | `string` | - | Tailwind classes to align action buttons or text. |
 | `default slot` | `slot content` | - | Action buttons or helper text. |
-| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render`. |
-| `nativeProps` | `Record<string, unknown>` | - | Native div attributes. |
+| `as` | `string \| object` | `"div"` | Host element. Vue stand-in for official `render`. Div attributes fall through. |
 
 ## Related Components
 

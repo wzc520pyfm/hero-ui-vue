@@ -414,11 +414,21 @@ export const SelectValue = defineComponent({
       const rendered = items.map((item) =>
         renderSelectItemChildren(host.rememberedItemChildren(item.key)),
       );
+      // The closed collection is not rendered during SSR (no document to teleport
+      // into), so the item slot is not remembered yet. Use textValue until it is.
+      // A remembered slot that returns null stays null for the single-value path.
+      const contentAt = (index: number) => {
+        const item = items[index];
+        if (!item || typeof host.rememberedItemChildren(item.key) !== "function") {
+          return textValue[index] ?? "";
+        }
+        return rendered[index];
+      };
       const selectedText =
         selectionMode === "single" ? (textValue[0] ?? "") : formatter.value.format(textValue);
       let built: unknown;
       if (selectionMode === "single") {
-        built = rendered[0];
+        built = items.length === 0 ? undefined : contentAt(0);
       } else {
         const parts = formatter.value.formatToParts(textValue);
         if (parts.length === 0) {
@@ -427,8 +437,12 @@ export const SelectValue = defineComponent({
           let index = 0;
           built = parts.map((part) => {
             if (part.type === "element") {
-              const child = rendered[index++];
-              return h(Fragment, { key: index - 1 }, child as never);
+              const child = contentAt(index++);
+              // Fragment children must be an array. A string child is frozen, and
+              // Vue SSR throws when the child list is null.
+              const content =
+                child == null || child === "" ? [] : Array.isArray(child) ? child : [child];
+              return h(Fragment, { key: index - 1 }, content);
             }
             return part.value;
           });

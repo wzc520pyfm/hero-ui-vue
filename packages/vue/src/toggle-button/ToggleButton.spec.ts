@@ -83,6 +83,144 @@ describe("ToggleButton", () => {
     );
   });
 
+  it("exposes data-slot, default BEM classes, and attribute passthrough", () => {
+    const wrapper = mount(ToggleButton, {
+      attrs: { "data-testid": "toggle", class: "rounded-full bg-surface" },
+      slots: { default: "Bold" },
+    });
+    const button = wrapper.get("button");
+    expect(button.attributes("data-slot")).toBe("toggle-button");
+    expect(button.attributes("data-testid")).toBe("toggle");
+    expect(button.attributes("type")).toBe("button");
+    expect(button.attributes("aria-pressed")).toBe("false");
+    expect(button.classes()).toEqual(
+      expect.arrayContaining([
+        "toggle-button",
+        "toggle-button--default",
+        "toggle-button--md",
+        "rounded-full",
+        "bg-surface",
+      ]),
+    );
+    expect(button.classes()).not.toContain("toggle-button--full-width");
+    expect(button.classes()).not.toContain("toggle-button--icon-only");
+  });
+
+  it("exposes hover and press state, and blocks both when disabled", async () => {
+    const wrapper = mount(ToggleButton, { slots: { default: "Bold" } });
+    const el = wrapper.get("button");
+
+    el.element.dispatchEvent(new PointerEvent("pointerenter", { bubbles: true, pointerType: "mouse" }));
+    await nextTick();
+    expect(el.attributes("data-hovered")).toBe("true");
+    el.element.dispatchEvent(new PointerEvent("pointerleave", { bubbles: true, pointerType: "mouse" }));
+    await nextTick();
+    expect(el.attributes("data-hovered")).toBeUndefined();
+
+    el.element.dispatchEvent(
+      new PointerEvent("pointerdown", {
+        bubbles: true,
+        button: 0,
+        pointerId: 1,
+        pointerType: "mouse",
+        clientX: 8,
+        clientY: 8,
+      }),
+    );
+    await nextTick();
+    expect(el.attributes("data-pressed")).toBe("true");
+    el.element.dispatchEvent(
+      new PointerEvent("pointerup", {
+        bubbles: true,
+        button: 0,
+        pointerId: 1,
+        pointerType: "mouse",
+        clientX: 8,
+        clientY: 8,
+      }),
+    );
+    await nextTick();
+    expect(el.attributes("data-pressed")).toBeUndefined();
+
+    const disabled = mount(ToggleButton, {
+      props: { isDisabled: true },
+      slots: { default: "Bold" },
+    });
+    const disabledButton = disabled.get("button");
+    expect(disabledButton.attributes("disabled")).toBeDefined();
+    expect(disabledButton.attributes("data-disabled")).toBe("true");
+    expect(disabledButton.attributes("aria-disabled")).toBe("true");
+    disabledButton.element.dispatchEvent(
+      new PointerEvent("pointerenter", { bubbles: true, pointerType: "mouse" }),
+    );
+    await nextTick();
+    expect(disabledButton.attributes("data-hovered")).toBeUndefined();
+    pointerClick(disabledButton.element);
+    await nextTick();
+    expect(disabled.emitted("change")).toBeUndefined();
+    expect(disabledButton.attributes("aria-pressed")).toBe("false");
+  });
+
+  it("toggles from Enter and Space once each", async () => {
+    const wrapper = mount(ToggleButton, {
+      slots: { default: "Bold" },
+      attachTo: document.body,
+    });
+    const el = wrapper.get("button").element;
+
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    el.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", bubbles: true }));
+    await nextTick();
+    expect(wrapper.get("button").attributes("aria-pressed")).toBe("true");
+    expect(wrapper.emitted("change")).toEqual([[true]]);
+
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+    el.dispatchEvent(new KeyboardEvent("keyup", { key: " ", bubbles: true }));
+    await nextTick();
+    expect(wrapper.get("button").attributes("aria-pressed")).toBe("false");
+    expect(wrapper.emitted("change")).toEqual([[true], [false]]);
+    wrapper.unmount();
+  });
+
+  it("keeps a controlled selection until the parent updates", async () => {
+    const wrapper = mount(ToggleButton, {
+      props: { isSelected: false },
+      slots: { default: "Bold" },
+    });
+    pointerClick(wrapper.get("button").element);
+    await nextTick();
+    expect(wrapper.emitted("change")?.[0]).toEqual([true]);
+    expect(wrapper.emitted("update:isSelected")?.[0]).toEqual([true]);
+    expect(wrapper.get("button").attributes("aria-pressed")).toBe("false");
+    expect(wrapper.get("button").attributes("data-selected")).toBeUndefined();
+
+    await wrapper.setProps({ isSelected: true });
+    expect(wrapper.get("button").attributes("aria-pressed")).toBe("true");
+    expect(wrapper.get("button").attributes("data-selected")).toBe("true");
+  });
+
+  it("updates scoped-slot content from the selected state", async () => {
+    const wrapper = mount(ToggleButton, {
+      slots: {
+        default: (state: { isSelected: boolean }) => (state.isSelected ? "Bold on" : "Bold off"),
+      },
+    });
+    expect(wrapper.get("button").text()).toBe("Bold off");
+    pointerClick(wrapper.get("button").element);
+    await nextTick();
+    expect(wrapper.get("button").text()).toBe("Bold on");
+  });
+
+  it("sets data-focus-visible after a keyboard focus", async () => {
+    const wrapper = mount(ToggleButton, { slots: { default: "Bold" }, attachTo: document.body });
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
+    wrapper.get("button").element.dispatchEvent(new FocusEvent("focus", { bubbles: true }));
+    await nextTick();
+    expect(wrapper.get("button").attributes("data-focused")).toBe("true");
+    expect(wrapper.get("button").attributes("data-focus-visible")).toBe("true");
+    wrapper.unmount();
+  });
+
   it("supports controlled isSelected / defaultSelected and disabled", async () => {
     const Host = defineComponent({
       components: { ToggleButton },

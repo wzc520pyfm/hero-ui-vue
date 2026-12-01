@@ -67,17 +67,17 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The ToggleButton component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/toggle-button.css)):
 
-#### Base & Size Classes
+#### Base & Size Classes [!toc]
 - `.toggle-button` - Base toggle button styles
 - `.toggle-button--sm` - Small size variant
 - `.toggle-button--md` - Medium size variant (default)
 - `.toggle-button--lg` - Large size variant
 
-#### Variant Classes
+#### Variant Classes [!toc]
 - `.toggle-button--default` - Default variant with filled background
 - `.toggle-button--ghost` - Ghost variant with transparent background
 
-#### Modifier Classes
+#### Modifier Classes [!toc]
 - `.toggle-button--icon-only` - Icon-only toggle button
 - `.toggle-button--icon-only.toggle-button--sm` - Small icon-only
 - `.toggle-button--icon-only.toggle-button--lg` - Large icon-only

@@ -33,6 +33,7 @@ import {
   useOverlayRoot,
   type OverlayPlacement,
 } from "../overlay";
+import { usePopoverFocusRestore } from "../overlay/popover-focus-restore";
 import {
   listBoxHostContextKey,
   type CollectionItemChildren,
@@ -569,6 +570,7 @@ export const SelectPopover = defineComponent({
     provideOverlayContent();
     const floating = ref<HTMLElement | null>(null);
     const { present, phase, bind } = useExitHold(controller.isOpen);
+    usePopoverFocusRestore(controller.triggerEl, present);
     watch(
       () => floating.value,
       (el) => bind(el),

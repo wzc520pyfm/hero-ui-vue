@@ -293,7 +293,7 @@ describe("overlay focusSafely restore", () => {
     wrapper.unmount();
   });
 
-  it("still moves open Autocomplete list focus through focusSafely", async () => {
+  it("does not move open Autocomplete focus onto the listbox", async () => {
     setInteractionModality("keyboard");
     const focus = vi.spyOn(HTMLElement.prototype, "focus");
     const wrapper = mount(autocompleteHarness(), { attachTo: document.body });
@@ -304,7 +304,9 @@ describe("overlay focusSafely restore", () => {
 
     const list = document.querySelector("[data-slot='list-box']") as HTMLElement;
     expect(list).not.toBeNull();
-    expect(callsFor(focus, list)).toEqual([[{ preventScroll: true }]]);
+    expect(list.hasAttribute("tabindex")).toBe(false);
+    expect(callsFor(focus, list)).toEqual([]);
+    expect(document.activeElement).not.toBe(list);
     wrapper.unmount();
   });
 

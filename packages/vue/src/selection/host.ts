@@ -1,4 +1,4 @@
-import { inject, type ComputedRef, type InjectionKey } from "vue";
+import { inject, type ComputedRef, type InjectionKey, type Ref } from "vue";
 import type { Key, Selection, SelectionMode } from "./keys";
 
 /**
@@ -67,6 +67,40 @@ export type CollectionInputContext = {
 
 export const collectionInputContextKey: InjectionKey<CollectionInputContext> = Symbol(
   "hero-ui-vue.collection-input",
+);
+
+/**
+ * RAC Autocomplete `SelectableCollectionContext` + `FieldInputContext` for the
+ * wrapped collection. Provided only by `Autocomplete.Filter`. Standalone
+ * ListBox, Select, and Dropdown keep real DOM focus.
+ *
+ * Official `useSelectableCollection` omits `tabIndex` and skips `focusSafely`
+ * when `shouldUseVirtualFocus` is set. Arrow keys stay on the input and
+ * `aria-activedescendant` names the active option.
+ */
+export type VirtualFocusContext = {
+  shouldUseVirtualFocus: true;
+  /** Listbox id. The input's `aria-controls` points here. */
+  collectionId: string;
+  /** Listbox element. Navigation keys are re-dispatched here. */
+  collectionEl: Ref<HTMLElement | null>;
+  /** Option element id for `aria-activedescendant`. Null when nothing is active. */
+  focusedNodeId: Ref<string | null>;
+  /** Official FieldInputContext `onKeyDown`. */
+  onKeyDown: (event: KeyboardEvent) => void;
+  /** `useAutocomplete` reads `beforeinput.inputType` before the value commits. */
+  onBeforeInput: (event: InputEvent) => void;
+  /**
+   * `useAutocomplete` `onChange`. Forward typing virtual-focuses the first
+   * item. Backspace, paste, and history clear virtual focus.
+   */
+  onTextInput: (inputType: string) => void;
+  /** Pointer down on the input clears virtual focus while an option is active. */
+  onPointerDown: (event: PointerEvent) => void;
+};
+
+export const virtualFocusContextKey: InjectionKey<VirtualFocusContext> = Symbol(
+  "hero-ui-vue.virtual-focus",
 );
 
 /**

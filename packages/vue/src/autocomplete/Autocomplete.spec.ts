@@ -1,4 +1,5 @@
 import { mount, flushPromises } from "@vue/test-utils";
+import { setInteractionModality } from "@hero-ui-vue/behavior";
 import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { I18nProvider } from "../i18n";
@@ -665,5 +666,432 @@ describe("Autocomplete", () => {
     expect(slot?.selectedText).not.toBe("Dog");
     expect(slot?.isPlaceholder).toBe(false);
     multiple.unmount();
+  });
+
+  /**
+   * Official `autocomplete.browser.test.tsx`: keyboard scrolling and selection
+   * while keeping virtual focus on the input. DOM focus stays on the search
+   * field; the listbox is not tabbable; `aria-activedescendant` names an option.
+   */
+  it("supports keyboard scrolling and selection while keeping virtual focus on the input", async () => {
+    const value = ref<string | null>(null);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Autocomplete,
+              {
+                modelValue: value.value,
+                "onUpdate:modelValue": (next: string | null) => {
+                  value.value = next;
+                },
+              },
+              () => [
+                h(Autocomplete.Trigger, () => [h(Autocomplete.Value), h(Autocomplete.Indicator)]),
+                h(Autocomplete.Popover, () =>
+                  h(Autocomplete.Filter, () => [
+                    h(SearchField, { autoFocus: true, "aria-label": "Search" }, () =>
+                      h(SearchField.Group, () => [h(SearchField.SearchIcon), h(SearchField.Input)]),
+                    ),
+                    h(ListBox, { "aria-label": "Animals" }, () => [
+                      h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                      h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                      h(ListBox.Item, { id: "kangaroo", textValue: "Kangaroo" }, () => "Kangaroo"),
+                    ]),
+                  ]),
+                ),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    pointerClick(wrapper.get("[data-slot='autocomplete-trigger']").element);
+    await nextTick();
+    await flushPromises();
+
+    const input = document.querySelector("[data-slot='search-field-input']") as HTMLInputElement;
+    const listbox = document.querySelector("[role='listbox']") as HTMLElement;
+    expect(input).not.toBeNull();
+    expect(listbox).not.toBeNull();
+    expect(document.activeElement).toBe(input);
+    expect(listbox.hasAttribute("tabindex")).toBe(false);
+
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),
+    );
+    await nextTick();
+
+    expect(document.activeElement).toBe(input);
+    const activeId = input.getAttribute("aria-activedescendant");
+    const option = activeId ? document.getElementById(activeId) : null;
+    expect(option).not.toBeNull();
+    expect(option?.id).toBe(activeId);
+    expect(option?.getAttribute("role")).toBe("option");
+
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+    );
+    await nextTick();
+    await flushPromises();
+
+    expect(value.value).toBe("cat");
+    expect(wrapper.get("[data-slot='autocomplete']").attributes("data-open")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("scrolls the virtually focused option into view without moving DOM focus", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          const animals = Array.from({ length: 40 }, (_, index) => ({
+            id: `option-${index}`,
+            name: `Animal ${index}`,
+          }));
+          return () =>
+            h(Autocomplete, { defaultOpen: true }, () => [
+              h(Autocomplete.Trigger, () => [h(Autocomplete.Value), h(Autocomplete.Indicator)]),
+              h(Autocomplete.Popover, () =>
+                h(Autocomplete.Filter, () => [
+                  h(SearchField, { autoFocus: true, "aria-label": "Search" }, () =>
+                    h(SearchField.Group, () => [h(SearchField.SearchIcon), h(SearchField.Input)]),
+                  ),
+                  h(
+                    ListBox,
+                    {
+                      "aria-label": "Animals",
+                      // Official browser fixture uses `max-h-24` (96px) so ArrowDown scrolls.
+                      style: { maxHeight: "96px", overflow: "auto" },
+                    },
+                    () =>
+                      animals.map((item) =>
+                        h(ListBox.Item, { id: item.id, textValue: item.name, key: item.id }, () => item.name),
+                      ),
+                  ),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    const input = document.querySelector("[data-slot='search-field-input']") as HTMLInputElement;
+    const listbox = document.querySelector("[role='listbox']") as HTMLElement;
+    // happy-dom does not lay out CSS. Install the metrics a 96px viewport and
+    // 40 rows of 40px would report, then let ArrowDown scroll from those.
+    const rowHeight = 40;
+    const viewport = 96;
+    Object.defineProperty(listbox, "clientHeight", { configurable: true, get: () => viewport });
+    const options = [...listbox.querySelectorAll<HTMLElement>("[role='option']")];
+    options.forEach((option, index) => {
+      Object.defineProperty(option, "offsetHeight", { configurable: true, get: () => rowHeight });
+      Object.defineProperty(option, "offsetTop", { configurable: true, get: () => index * rowHeight });
+    });
+
+    for (let index = 0; index < 15; index += 1) {
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),
+      );
+    }
+    await nextTick();
+
+    expect(document.activeElement).toBe(input);
+    expect(listbox.scrollTop).toBeGreaterThan(0);
+    const activeId = input.getAttribute("aria-activedescendant");
+    const active = activeId ? document.getElementById(activeId) : null;
+    expect(active?.id).toBe(activeId);
+    expect(active?.getAttribute("role")).toBe("option");
+    wrapper.unmount();
+  });
+
+  it("does not select or close on Enter when no option is virtually focused", async () => {
+    const value = ref<string | null>(null);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Autocomplete,
+              {
+                defaultOpen: true,
+                modelValue: value.value,
+                "onUpdate:modelValue": (next: string | null) => {
+                  value.value = next;
+                },
+              },
+              () => [
+                h(Autocomplete.Trigger, () => [h(Autocomplete.Value)]),
+                h(Autocomplete.Popover, () =>
+                  h(Autocomplete.Filter, () => [
+                    h(SearchField, { autoFocus: true, "aria-label": "Search" }, () =>
+                      h(SearchField.Input),
+                    ),
+                    h(ListBox, { "aria-label": "Animals" }, () => [
+                      h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                      h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                    ]),
+                  ]),
+                ),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    const input = document.querySelector("[data-slot='search-field-input']") as HTMLInputElement;
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+    );
+    await nextTick();
+    expect(value.value).toBeNull();
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(wrapper.get("[data-slot='autocomplete']").attributes("data-open")).toBe("true");
+    expect(document.querySelector("[role='listbox']")).not.toBeNull();
+    wrapper.unmount();
+  });
+
+  it("does not move virtual focus for Space, Tab, Ctrl+A, Shift+Home/End, or a composing key", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultOpen: true }, () => [
+              h(Autocomplete.Trigger, () => [h(Autocomplete.Value)]),
+              h(Autocomplete.Popover, () =>
+                h(Autocomplete.Filter, () => [
+                  h(SearchField, { autoFocus: true, "aria-label": "Search" }, () =>
+                    h(SearchField.Input),
+                  ),
+                  h(ListBox, { "aria-label": "Animals" }, () => [
+                    h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                    h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                  ]),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    const input = document.querySelector("[data-slot='search-field-input']") as HTMLInputElement;
+    const keys: KeyboardEventInit[] = [
+      { key: " ", bubbles: true, cancelable: true },
+      { key: "Tab", bubbles: true, cancelable: true },
+      { key: "a", ctrlKey: true, bubbles: true, cancelable: true },
+      { key: "Home", shiftKey: true, bubbles: true, cancelable: true },
+      { key: "End", shiftKey: true, bubbles: true, cancelable: true },
+      { key: "ArrowDown", isComposing: true, bubbles: true, cancelable: true },
+    ];
+    for (const init of keys) {
+      input.dispatchEvent(new KeyboardEvent("keydown", init));
+      await nextTick();
+      expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+      expect(document.activeElement).toBe(input);
+    }
+    wrapper.unmount();
+  });
+
+  it("retargets virtual focus when the visible collection changes, and clears it on backspace, ArrowLeft, and pointer down", async () => {
+    setInteractionModality("keyboard");
+    const query = ref("");
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultOpen: true }, () => [
+              h(Autocomplete.Trigger, () => [h(Autocomplete.Value)]),
+              h(Autocomplete.Popover, () =>
+                h(
+                  Autocomplete.Filter,
+                  {
+                    inputValue: query.value,
+                    "onUpdate:inputValue": (value: string) => {
+                      query.value = value;
+                    },
+                  },
+                  () => [
+                    h(SearchField, { autoFocus: true, "aria-label": "Search" }, () =>
+                      h(SearchField.Input),
+                    ),
+                    h(ListBox, { "aria-label": "Animals" }, () => [
+                      h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                      h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                      h(ListBox.Item, { id: "kangaroo", textValue: "Kangaroo" }, () => "Kangaroo"),
+                    ]),
+                  ],
+                ),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    try {
+      await nextTick();
+      await flushPromises();
+      const input = document.querySelector("[data-slot='search-field-input']") as HTMLInputElement;
+      const field = document.querySelector("[data-slot='search-field']") as HTMLElement;
+      expect(field.getAttribute("data-focus-visible")).toBe("true");
+
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),
+      );
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),
+      );
+      await nextTick();
+      const dog = [...document.querySelectorAll<HTMLElement>("[role='option']")].find((option) =>
+        option.textContent?.includes("Dog"),
+      );
+      expect(dog).toBeTruthy();
+      expect(input.getAttribute("aria-activedescendant")).toBe(dog!.id);
+      expect(dog!.getAttribute("data-focused")).toBe("true");
+      expect(dog!.getAttribute("data-focus-visible")).toBe("true");
+      expect(field.hasAttribute("data-focus-visible")).toBe(false);
+      expect(document.activeElement).toBe(input);
+
+      query.value = "kang";
+      await nextTick();
+      await flushPromises();
+      const kangaroo = [...document.querySelectorAll<HTMLElement>("[role='option']")].find(
+        (option) => option.textContent?.includes("Kangaroo"),
+      );
+      expect(kangaroo).toBeTruthy();
+      expect(kangaroo!.hidden).toBe(false);
+      expect(input.getAttribute("aria-activedescendant")).toBe(kangaroo!.id);
+      expect(dog!.hidden).toBe(true);
+      expect(input.getAttribute("aria-activedescendant")).not.toBe(dog!.id);
+
+      input.dispatchEvent(
+        new InputEvent("beforeinput", {
+          bubbles: true,
+          cancelable: true,
+          inputType: "insertText",
+          data: "c",
+        }),
+      );
+      input.value = "c";
+      input.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: "c" }));
+      await nextTick();
+      await flushPromises();
+      const cat = [...document.querySelectorAll<HTMLElement>("[role='option']")].find((option) =>
+        option.textContent?.includes("Cat"),
+      );
+      expect(cat).toBeTruthy();
+      expect(cat!.hidden).toBe(false);
+      expect(input.getAttribute("aria-activedescendant")).toBe(cat!.id);
+
+      input.dispatchEvent(
+        new InputEvent("beforeinput", {
+          bubbles: true,
+          cancelable: true,
+          inputType: "deleteContentBackward",
+        }),
+      );
+      input.value = "";
+      input.dispatchEvent(
+        new InputEvent("input", { bubbles: true, inputType: "deleteContentBackward" }),
+      );
+      await nextTick();
+      expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+      expect(cat!.getAttribute("data-focus-visible")).not.toBe("true");
+
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),
+      );
+      await nextTick();
+      expect(input.getAttribute("aria-activedescendant")).toBeTruthy();
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true, cancelable: true }),
+      );
+      await nextTick();
+      expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+      expect(document.activeElement).toBe(input);
+      expect(field.getAttribute("data-focus-visible")).toBe("true");
+      expect(
+        [...document.querySelectorAll("[role='option']")].some(
+          (option) => option.getAttribute("data-focus-visible") === "true",
+        ),
+      ).toBe(false);
+
+      input.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),
+      );
+      await nextTick();
+      expect(input.hasAttribute("aria-activedescendant")).toBe(true);
+      input.dispatchEvent(
+        new PointerEvent("pointerdown", {
+          bubbles: true,
+          button: 0,
+          pointerId: 1,
+          pointerType: "mouse",
+        }),
+      );
+      await nextTick();
+      expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+      expect(document.activeElement).toBe(input);
+    } finally {
+      setInteractionModality("pointer");
+      wrapper.unmount();
+    }
+  });
+
+  it("Escape closes without selecting the virtually focused option", async () => {
+    const value = ref<string | null>(null);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Autocomplete,
+              {
+                modelValue: value.value,
+                "onUpdate:modelValue": (next: string | null) => {
+                  value.value = next;
+                },
+              },
+              () => [
+                h(Autocomplete.Trigger, () => [h(Autocomplete.Value), h(Autocomplete.Indicator)]),
+                h(Autocomplete.Popover, () =>
+                  h(Autocomplete.Filter, () => [
+                    h(SearchField, { autoFocus: true, "aria-label": "Search" }, () =>
+                      h(SearchField.Input),
+                    ),
+                    h(ListBox, { "aria-label": "Animals" }, () => [
+                      h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                      h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                    ]),
+                  ]),
+                ),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    pointerClick(wrapper.get("[data-slot='autocomplete-trigger']").element);
+    await nextTick();
+    await flushPromises();
+    const input = document.querySelector("[data-slot='search-field-input']") as HTMLInputElement;
+    input.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true }),
+    );
+    await nextTick();
+    expect(input.hasAttribute("aria-activedescendant")).toBe(true);
+
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
+    );
+    await nextTick();
+    expect(value.value).toBeNull();
+    expect(wrapper.get("[data-slot='autocomplete']").attributes("data-open")).toBeUndefined();
+    wrapper.unmount();
   });
 });

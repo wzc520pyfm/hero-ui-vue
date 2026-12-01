@@ -4,6 +4,7 @@ import {
   Fragment,
   h,
   inject,
+  nextTick,
   onBeforeUnmount,
   provide,
   ref,
@@ -14,7 +15,6 @@ import {
 } from "vue";
 import {
   BehaviorElement,
-  focusSafely,
   toHeroDataAttrs,
   useFocusVisible,
   useHover,
@@ -40,6 +40,7 @@ import {
   hiddenCollectionContextKey,
   listBoxHostContextKey,
   listFilterContextKey,
+  virtualFocusContextKey,
   type CollectionItemChildren,
   type CollectionItemRenderProps,
 } from "../selection/host";
@@ -641,17 +642,6 @@ export const AutocompletePopover = defineComponent({
     // registers its mounted window.
     const collectionTarget = typeof document !== "undefined" ? document.createElement("div") : null;
 
-    watch(
-      () => present.value && controller.isOpen.value,
-      (open) => {
-        if (!open) return;
-        requestAnimationFrame(() => {
-          const list = floating.value?.querySelector<HTMLElement>("[data-slot='list-box']");
-          if (list) focusSafely(list);
-        });
-      },
-    );
-
     return () => {
       if (!present.value) {
         if (!collectionTarget) return null;
@@ -720,6 +710,123 @@ export const AutocompleteFilter = defineComponent({
       setInputValue: (value: string) => input.set(value),
       isDisabled: host.isDisabled,
       isReadOnly: computed(() => false),
+    });
+    // Official RAC Autocomplete (Hero UI Autocomplete.Filter) opts the wrapped
+    // collection into virtual focus. DOM focus stays on the search input.
+    const collectionEl = ref<HTMLElement | null>(null);
+    const focusedNodeId = ref<string | null>(null);
+    let pendingInputType = "";
+    function forwardKey(event: KeyboardEvent): boolean {
+      const list = collectionEl.value;
+      if (!list) return false;
+      const forwarded = new KeyboardEvent("keydown", {
+        key: event.key,
+        code: event.code,
+        bubbles: true,
+        cancelable: true,
+        shiftKey: event.shiftKey,
+        altKey: event.altKey,
+        ctrlKey: event.ctrlKey,
+        metaKey: event.metaKey,
+      });
+      list.dispatchEvent(forwarded);
+      return forwarded.defaultPrevented;
+    }
+    function requestCollectionFocus(focusStrategy?: "first") {
+      collectionEl.value?.dispatchEvent(
+        new CustomEvent("react-aria-focus", {
+          cancelable: true,
+          bubbles: true,
+          detail: focusStrategy ? { focusStrategy } : {},
+        }),
+      );
+    }
+    function requestClearFocus(clearFocusKey: boolean) {
+      collectionEl.value?.dispatchEvent(
+        new CustomEvent("react-aria-clear-focus", {
+          cancelable: true,
+          bubbles: true,
+          detail: { clearFocusKey },
+        }),
+      );
+    }
+    /**
+     * `useAutocomplete` `onKeyDown`. Arrow keys move virtual focus in the
+     * collection and must not move the text cursor. Space stays in the input.
+     * Enter selects the active option. ArrowLeft/ArrowRight clear virtual
+     * focus so the caret can move. Typeahead stays off (`disallowTypeAhead`).
+     */
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.isComposing) return;
+      if (event.key === " " || event.key === "Tab") return;
+      if ((event.key === "a" || event.key === "A") && (event.ctrlKey || event.metaKey)) return;
+      // Shift+Home/End with no active option selects text in the input.
+      if (
+        (event.key === "Home" || event.key === "End") &&
+        !focusedNodeId.value &&
+        event.shiftKey
+      ) {
+        return;
+      }
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        if (!focusedNodeId.value) return;
+        if (!forwardKey(event)) requestClearFocus(false);
+        return;
+      }
+      const navigate =
+        event.key === "ArrowDown" ||
+        event.key === "ArrowUp" ||
+        event.key === "Home" ||
+        event.key === "End";
+      if (navigate) {
+        event.preventDefault();
+        requestCollectionFocus();
+        forwardKey(event);
+        return;
+      }
+      if (event.key === "Enter" && focusedNodeId.value) {
+        forwardKey(event);
+        event.preventDefault();
+      }
+    }
+    function onBeforeInput(event: InputEvent) {
+      pendingInputType = event.inputType || "";
+    }
+    /**
+     * `useAutocomplete` `onChange`. `disableAutoFocusFirst` stays at its
+     * default (false): forward typing virtual-focuses the first item after
+     * the collection updates. Backspace, paste, and history clear it.
+     */
+    function onTextInput(inputType: string) {
+      const type = inputType || pendingInputType;
+      pendingInputType = "";
+      if (!type) return;
+      if (
+        type === "insertText" ||
+        type === "insertCompositionText" ||
+        type === "insertFromComposition"
+      ) {
+        void nextTick(() => requestCollectionFocus("first"));
+        return;
+      }
+      if (type.includes("insert") || type.includes("delete") || type.includes("history")) {
+        requestClearFocus(true);
+      }
+    }
+    function onPointerDown(event: PointerEvent) {
+      if (event.button !== 0 || event.pointerType === "touch") return;
+      if (!focusedNodeId.value) return;
+      requestClearFocus(false);
+    }
+    provide(virtualFocusContextKey, {
+      shouldUseVirtualFocus: true,
+      collectionId: host.listId,
+      collectionEl,
+      focusedNodeId,
+      onKeyDown,
+      onBeforeInput,
+      onTextInput,
+      onPointerDown,
     });
     return () =>
       h(

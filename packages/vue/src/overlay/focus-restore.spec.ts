@@ -1,0 +1,408 @@
+import { mount, flushPromises } from "@vue/test-utils";
+import { setInteractionModality } from "@hero-ui-vue/behavior";
+import { defineComponent, h, nextTick, ref, type Ref } from "vue";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { Autocomplete } from "../autocomplete";
+import { Button } from "../button";
+import { Dropdown } from "../dropdown";
+import { ListBox } from "../list-box";
+import { SearchField } from "../search-field";
+import { Select } from "../select";
+import { useFocusTrap } from "./focus-trap";
+
+function pointerClick(el: Element) {
+  el.dispatchEvent(
+    new PointerEvent("pointerdown", {
+      bubbles: true,
+      button: 0,
+      pointerId: 1,
+      pointerType: "mouse",
+      clientX: 8,
+      clientY: 8,
+    }),
+  );
+  el.dispatchEvent(
+    new PointerEvent("pointerup", {
+      bubbles: true,
+      button: 0,
+      pointerId: 1,
+      pointerType: "mouse",
+      clientX: 8,
+      clientY: 8,
+    }),
+  );
+}
+
+function escape() {
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+}
+
+async function nextFrame() {
+  await new Promise<void>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("requestAnimationFrame did not run")), 1000);
+    requestAnimationFrame(() => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
+}
+
+/**
+ * Official `focusSafely` waits out the virtual path on `requestAnimationFrame`
+ * (`runAfterTransition`). Capture that callback without freezing Vue's timers.
+ */
+function captureAnimationFrames() {
+  const frames: FrameRequestCallback[] = [];
+  const spy = vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+    frames.push(callback);
+    return frames.length;
+  });
+  return {
+    frames,
+    restore: () => spy.mockRestore(),
+    flush() {
+      const pending = frames.splice(0);
+      for (const frame of pending) frame(0);
+    },
+  };
+}
+
+function callsFor(spy: { mock: { calls: unknown[][]; instances: unknown[] } }, element: Element) {
+  return spy.mock.calls.filter((_, index) => spy.mock.instances[index] === element);
+}
+
+describe("overlay focusSafely restore", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+    setInteractionModality("keyboard");
+    document.body.replaceChildren();
+  });
+
+  it("auto-focuses the first tabbable element with preventScroll", async () => {
+    setInteractionModality("keyboard");
+    const active = ref(false);
+    const wrapper = mount(trapHarness(active), { attachTo: document.body });
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+
+    active.value = true;
+    await nextTick();
+    await flushPromises();
+
+    const first = document.getElementById("trap-first") as HTMLButtonElement;
+    expect(callsFor(focus, first)).toEqual([[{ preventScroll: true }]]);
+    expect(document.activeElement).toBe(first);
+    wrapper.unmount();
+  });
+
+  it("defers auto-focus while the modality is virtual, then focuses with preventScroll", async () => {
+    setInteractionModality("virtual");
+    const active = ref(false);
+    const wrapper = mount(trapHarness(active), { attachTo: document.body });
+    const frames = captureAnimationFrames();
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+
+    active.value = true;
+    await nextTick();
+    await flushPromises();
+
+    const first = document.getElementById("trap-first") as HTMLButtonElement;
+    expect(callsFor(focus, first)).toEqual([]);
+    expect(document.activeElement).not.toBe(first);
+
+    frames.flush();
+
+    expect(callsFor(focus, first)).toEqual([[{ preventScroll: true }]]);
+    expect(document.activeElement).toBe(first);
+    frames.restore();
+    wrapper.unmount();
+  });
+
+  it("restores the previously focused element with preventScroll", async () => {
+    setInteractionModality("keyboard");
+    const active = ref(false);
+    const wrapper = mount(trapHarness(active), { attachTo: document.body });
+    const outside = document.getElementById("trap-outside") as HTMLButtonElement;
+    outside.focus();
+
+    active.value = true;
+    await nextTick();
+    await flushPromises();
+
+    const focus = vi.spyOn(outside, "focus");
+    active.value = false;
+    await nextTick();
+    await flushPromises();
+
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(outside);
+    wrapper.unmount();
+  });
+
+  it("defers restore while the modality is virtual, then focuses with preventScroll", async () => {
+    setInteractionModality("keyboard");
+    const active = ref(false);
+    const wrapper = mount(trapHarness(active), { attachTo: document.body });
+    const outside = document.getElementById("trap-outside") as HTMLButtonElement;
+    outside.focus();
+    active.value = true;
+    await nextTick();
+    await flushPromises();
+
+    setInteractionModality("virtual");
+    const frames = captureAnimationFrames();
+    const focus = vi.spyOn(outside, "focus");
+    active.value = false;
+    await nextTick();
+    await flushPromises();
+
+    expect(focus).not.toHaveBeenCalled();
+    frames.flush();
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(outside);
+    frames.restore();
+    wrapper.unmount();
+  });
+
+  it("does not restore focus to an element that disconnected before restore", async () => {
+    setInteractionModality("keyboard");
+    const active = ref(false);
+    const wrapper = mount(trapHarness(active), { attachTo: document.body });
+    const outside = document.getElementById("trap-outside") as HTMLButtonElement;
+    outside.focus();
+    active.value = true;
+    await nextTick();
+    await flushPromises();
+
+    const focus = vi.spyOn(outside, "focus");
+    outside.remove();
+    active.value = false;
+    await nextTick();
+    await flushPromises();
+
+    expect(focus).not.toHaveBeenCalled();
+    wrapper.unmount();
+  });
+
+  it("keeps Tab containment on raw focus so the target can scroll into view", async () => {
+    setInteractionModality("keyboard");
+    const active = ref(false);
+    const wrapper = mount(trapHarness(active), { attachTo: document.body });
+    active.value = true;
+    await nextTick();
+    await flushPromises();
+
+    const first = document.getElementById("trap-first") as HTMLButtonElement;
+    const last = document.getElementById("trap-last") as HTMLButtonElement;
+    first.focus();
+    const focus = vi.spyOn(last, "focus");
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Tab", shiftKey: true, bubbles: true, cancelable: true }),
+    );
+
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(focus.mock.calls[0]).toEqual([]);
+    expect(document.activeElement).toBe(last);
+    wrapper.unmount();
+  });
+
+  it("restores Select trigger focus on Escape through focusSafely", async () => {
+    const wrapper = await openSelect();
+    const trigger = wrapper.get("[data-slot='select-trigger']").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+
+    escape();
+
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(trigger);
+    wrapper.unmount();
+  });
+
+  it("does not focus a disconnected Select trigger on Escape", async () => {
+    const wrapper = await openSelect();
+    const trigger = wrapper.get("[data-slot='select-trigger']").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+    trigger.remove();
+
+    escape();
+
+    expect(focus).not.toHaveBeenCalled();
+    wrapper.unmount();
+  });
+
+  it("still moves open Select list focus through focusSafely", async () => {
+    setInteractionModality("keyboard");
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+    const wrapper = mount(selectHarness(), { attachTo: document.body });
+    pointerClick(wrapper.get("[data-slot='select-trigger']").element);
+    await nextTick();
+    await flushPromises();
+    await nextFrame();
+
+    const list = document.querySelector("[data-slot='list-box']") as HTMLElement;
+    expect(list).not.toBeNull();
+    expect(callsFor(focus, list)).toEqual([[{ preventScroll: true }]]);
+    wrapper.unmount();
+  });
+
+  it("restores Autocomplete trigger focus on Escape through focusSafely", async () => {
+    const wrapper = await openAutocomplete();
+    const trigger = wrapper.get("[data-slot='autocomplete-trigger']").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+
+    escape();
+
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(trigger);
+    wrapper.unmount();
+  });
+
+  it("still moves open Autocomplete list focus through focusSafely", async () => {
+    setInteractionModality("keyboard");
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+    const wrapper = mount(autocompleteHarness(), { attachTo: document.body });
+    pointerClick(wrapper.get("[data-slot='autocomplete-trigger']").element);
+    await nextTick();
+    await flushPromises();
+    await nextFrame();
+
+    const list = document.querySelector("[data-slot='list-box']") as HTMLElement;
+    expect(list).not.toBeNull();
+    expect(callsFor(focus, list)).toEqual([[{ preventScroll: true }]]);
+    wrapper.unmount();
+  });
+
+  it("restores Dropdown trigger focus on Escape through focusSafely", async () => {
+    const wrapper = await openDropdown();
+    const trigger = wrapper.get("button").element as HTMLButtonElement;
+    const focus = vi.spyOn(trigger, "focus");
+
+    escape();
+
+    expect(focus).toHaveBeenCalledTimes(1);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(document.activeElement).toBe(trigger);
+    wrapper.unmount();
+  });
+
+  it("still moves open Dropdown menu focus through focusSafely", async () => {
+    setInteractionModality("keyboard");
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+    const wrapper = mount(dropdownHarness(), { attachTo: document.body });
+    pointerClick(wrapper.get("button").element);
+    await nextTick();
+    await flushPromises();
+    await nextFrame();
+
+    const menu = document.querySelector("[data-slot='dropdown-menu']") as HTMLElement;
+    expect(menu).not.toBeNull();
+    expect(callsFor(focus, menu)).toEqual([[{ preventScroll: true }]]);
+    wrapper.unmount();
+  });
+});
+
+function trapHarness(active: Ref<boolean>) {
+  return defineComponent({
+    setup() {
+      const container = ref<HTMLElement | null>(null);
+      useFocusTrap(container, active);
+      return () =>
+        h("div", [
+          h("button", { id: "trap-outside", type: "button" }, "Outside"),
+          active.value
+            ? h("div", { ref: container, id: "trap-root" }, [
+                h("button", { id: "trap-first", type: "button" }, "First"),
+                h("button", { id: "trap-last", type: "button" }, "Last"),
+              ])
+            : null,
+        ]);
+    },
+  });
+}
+
+function selectHarness() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(Select, () => [
+          h(Select.Trigger, () => [h(Select.Value), h(Select.Indicator)]),
+          h(Select.Popover, () =>
+            h(ListBox, { "aria-label": "Animals" }, () => [
+              h(ListBox.Item, { id: "cat" }, () => "Cat"),
+              h(ListBox.Item, { id: "dog" }, () => "Dog"),
+            ]),
+          ),
+        ]);
+    },
+  });
+}
+
+function autocompleteHarness() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(Autocomplete, () => [
+          h(Autocomplete.Trigger, () => [
+            h(Autocomplete.Value),
+            h(Autocomplete.Indicator),
+          ]),
+          h(Autocomplete.Popover, () =>
+            h(Autocomplete.Filter, () => [
+              h(SearchField, { "aria-label": "Filter" }, () =>
+                h(SearchField.Group, () => [h(SearchField.SearchIcon), h(SearchField.Input)]),
+              ),
+              h(ListBox, { "aria-label": "Animals" }, () => [
+                h(ListBox.Item, { id: "cat" }, () => "Cat"),
+                h(ListBox.Item, { id: "dog" }, () => "Dog"),
+              ]),
+            ]),
+          ),
+        ]);
+    },
+  });
+}
+
+function dropdownHarness() {
+  return defineComponent({
+    setup() {
+      return () =>
+        h(Dropdown, () => [
+          h(Dropdown.Trigger, () => h(Button, () => "Actions")),
+          h(Dropdown.Popover, () =>
+            h(Dropdown.Menu, () => [h(Dropdown.Item, { id: "new" }, () => "New file")]),
+          ),
+        ]);
+    },
+  });
+}
+
+async function openSelect() {
+  const wrapper = mount(selectHarness(), { attachTo: document.body });
+  pointerClick(wrapper.get("[data-slot='select-trigger']").element);
+  await nextTick();
+  await flushPromises();
+  expect(document.querySelector("[data-slot='select-popover']")).not.toBeNull();
+  return wrapper;
+}
+
+async function openAutocomplete() {
+  const wrapper = mount(autocompleteHarness(), { attachTo: document.body });
+  pointerClick(wrapper.get("[data-slot='autocomplete-trigger']").element);
+  await nextTick();
+  await flushPromises();
+  expect(document.querySelector("[data-slot='autocomplete-popover']")).not.toBeNull();
+  return wrapper;
+}
+
+async function openDropdown() {
+  const wrapper = mount(dropdownHarness(), { attachTo: document.body });
+  pointerClick(wrapper.get("button").element);
+  await nextTick();
+  await flushPromises();
+  expect(document.querySelector("[data-slot='dropdown-popover']")).not.toBeNull();
+  return wrapper;
+}

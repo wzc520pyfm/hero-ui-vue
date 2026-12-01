@@ -1,4 +1,5 @@
 import { onBeforeUnmount, watch, type Ref } from "vue";
+import { focusSafely } from "@hero-ui-vue/behavior";
 
 const FOCUSABLE = [
   "a[href]",
@@ -25,6 +26,8 @@ export function useFocusTrap(container: Ref<HTMLElement | null>, active: Ref<boo
     const items = focusable(root);
     if (items.length === 0) {
       event.preventDefault();
+      // Tab containment stays a raw focus. Official containment uses
+      // focusElement(next, true), which scrolls; focusSafely does not.
       root.focus();
       return;
     }
@@ -51,12 +54,16 @@ export function useFocusTrap(container: Ref<HTMLElement | null>, active: Ref<boo
         document.addEventListener("keydown", onKeydown, true);
         const items = focusable(root);
         queueMicrotask(() => {
-          (items[0] ?? root).focus();
+          // Official auto-focus is focusFirstInScope → focusElement() → focusSafely.
+          focusSafely(items[0] ?? root);
         });
       } else if (!isActive && restore) {
         const target = restore;
         restore = null;
-        queueMicrotask(() => target.focus?.());
+        queueMicrotask(() => {
+          // Official restore is restoreFocusToElement → focusElement() → focusSafely.
+          focusSafely(target);
+        });
       }
     },
     { flush: "post" },

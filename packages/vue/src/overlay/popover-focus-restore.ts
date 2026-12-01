@@ -96,8 +96,14 @@ export function usePopoverEscape(isOpen: Ref<boolean>, close: () => void): void 
   function onKeydown(event: KeyboardEvent) {
     if (event.key !== "Escape" || !isOpen.value) return;
     if (openPopovers[openPopovers.length - 1] !== token) return;
-    event.preventDefault();
-    close();
+    // Only consume the Escape if no handler has already preventedDefault.
+    // If SearchField already consumed it (non-empty Escape), do not close the
+    // popover so the Escape does not leak to a parent overlay/dialog.
+    // If SearchField did not consume it (empty Escape), let the popover close.
+    if (!event.defaultPrevented) {
+      event.preventDefault();
+      close();
+    }
   }
 
   document.addEventListener("keydown", onKeydown);

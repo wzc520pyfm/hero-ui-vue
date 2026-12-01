@@ -69,7 +69,7 @@ Wave 16（Input、TextField、Select、Autocomplete、Dropdown）对照的是 li
 ## 架构（类似 shadcn-ui）
 
 ```
-apps/playground          可部署的演示（Vite），站点根路径 /
+apps/playground          可部署的站点（Vite）。`/` 是营销首页，`/playground` 是组件演练场
 apps/docs                中英双语文档站（VitePress），部署在同一 Vercel 项目的 /docs/
 packages/vue             公开组件 API（不把 Reka 类型/props 当成稳定合约）
 packages/behavior        无样式行为层：composables + data-* 约定 + 可替换适配器
@@ -123,7 +123,7 @@ pnpm test
 pnpm dev
 ```
 
-Playground 默认 http://localhost:5173。文档站：
+营销首页默认 http://localhost:5173/ ，演练场 http://localhost:5173/playground 。文档站：
 
 ```bash
 pnpm docs:dev
@@ -141,7 +141,8 @@ pnpm build
 
 两者部署在**同一个**已有 Vercel 项目 `hero-ui-vue`（`prj_YXeaeO8NKbGYNG38nPq3pR0fAOAf`，团队 `wzc520pyfms-projects`）上，没有新开付费方案：
 
-- Playground（站点根路径）：https://hero-ui-vue.vercel.app
+- 营销首页（站点根路径）：https://hero-ui-vue.vercel.app/
+- Playground：https://hero-ui-vue.vercel.app/playground
 - 文档（`/docs/`）：https://hero-ui-vue.vercel.app/docs/ ，英文 `/docs/vue/...`，中文 `/docs/zh/vue/...`
 
 GitHub 仓库保持 **private**。生产域名 `hero-ui-vue.vercel.app` 当前可直接打开，不要收紧其保护。同项目的 `*.vercel.app` 预览别名启用了 Vercel Authentication，需用有权限的 Vercel 账号（wzc520pyfm）登录后访问。不要为了分享演示而把 GitHub 仓库改成 public。文档站要等本 PR 合入 `main` 后才会出现在生产域名上。

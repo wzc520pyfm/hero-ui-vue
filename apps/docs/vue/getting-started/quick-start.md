@@ -85,4 +85,4 @@ Hero UI v3 does not require a provider. Components work after installation and t
 - [Theming](/vue/getting-started/theming) — Tokens and custom themes
 - [Dark Mode](/vue/getting-started/dark-mode) — Light, dark, and system
 - [Browse Components](/vue/components/button) — Button and the rest of this batch
-- [Playground](https://hero-ui-vue.vercel.app/) — Live component gallery
+- [Playground](https://hero-ui-vue.vercel.app/playground) — Live component gallery

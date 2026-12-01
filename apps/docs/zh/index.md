@@ -14,7 +14,7 @@ hero:
       link: /zh/vue/components/button
     - theme: alt
       text: 演练场
-      link: https://hero-ui-vue.vercel.app/
+      link: https://hero-ui-vue.vercel.app/playground
 features:
   - title: 只用官方样式
     details: 组件使用 @heroui/styles（BEM 与 variant 函数），不会另做一套仿制样式包。

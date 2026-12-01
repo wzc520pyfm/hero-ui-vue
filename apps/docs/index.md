@@ -14,7 +14,7 @@ hero:
       link: /vue/components/button
     - theme: alt
       text: Playground
-      link: https://hero-ui-vue.vercel.app/
+      link: https://hero-ui-vue.vercel.app/playground
 features:
   - title: Official styles only
     details: Components use @heroui/styles (BEM and variant functions). There is no lookalike style package.

@@ -401,7 +401,7 @@ export default defineConfig({
         nav: [
           { text: "Getting Started", link: "/vue/getting-started/quick-start" },
           { text: "Components", link: "/vue/components/button" },
-          { text: "Playground", link: "https://hero-ui-vue.vercel.app/" },
+          { text: "Playground", link: "https://hero-ui-vue.vercel.app/playground" },
         ],
         sidebar: enSidebar,
         socialLinks: [
@@ -419,7 +419,7 @@ export default defineConfig({
         nav: [
           { text: "入门", link: "/zh/vue/getting-started/quick-start" },
           { text: "组件", link: "/zh/vue/components/button" },
-          { text: "演练场", link: "https://hero-ui-vue.vercel.app/" },
+          { text: "演练场", link: "https://hero-ui-vue.vercel.app/playground" },
         ],
         sidebar: zhSidebar,
         socialLinks: [

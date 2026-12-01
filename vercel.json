@@ -5,6 +5,8 @@
   "outputDirectory": "apps/playground/dist",
   "cleanUrls": true,
   "rewrites": [
+    { "source": "/playground", "destination": "/playground/index.html" },
+    { "source": "/playground/", "destination": "/playground/index.html" },
     { "source": "/docs", "destination": "/docs/index.html" },
     { "source": "/docs/", "destination": "/docs/index.html" },
     { "source": "/docs/:path*", "destination": "/docs/:path*.html" }

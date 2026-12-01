@@ -705,4 +705,384 @@ describe("ComboBox", () => {
     expect(describedBy?.split(/\s+/).filter(Boolean)).toEqual([descriptionIdWithout]);
     withoutValue.unmount();
   });
+
+  /**
+   * Official `useComboBox` (react-aria 3.53.1): DOM focus stays on the input.
+   * The listbox uses virtual focus. `aria-activedescendant` names the active
+   * option, `aria-controls` is present only while the menu is open, and
+   * arrows / Home / End / Enter are handled from the input.
+   */
+  it("keeps DOM focus on the input and tracks the active option with aria-activedescendant", async () => {
+    const value = ref<string | null>(null);
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              ComboBox,
+              {
+                menuTrigger: "manual",
+                modelValue: value.value,
+                "onUpdate:modelValue": (next: string | null) => {
+                  value.value = next;
+                },
+              },
+              () => [
+                h(ComboBox.InputGroup, () => [h(Input, { "aria-label": "Animal" }), h(ComboBox.Trigger)]),
+                h(ComboBox.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () => [
+                    h(ListBox.Item, { id: "cat" }, () => "Cat"),
+                    h(ListBox.Item, { id: "dog" }, () => "Dog"),
+                    h(ListBox.Item, { id: "kangaroo" }, () => "Kangaroo"),
+                  ]),
+                ),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const input = wrapper.get("input").element as HTMLInputElement;
+    expect(input.getAttribute("role")).toBe("combobox");
+    expect(input.getAttribute("aria-autocomplete")).toBe("list");
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+    expect(input.hasAttribute("aria-controls")).toBe(false);
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(input.getAttribute("autocomplete")).toBe("off");
+    expect(input.getAttribute("autocorrect")).toBe("off");
+    expect(input.getAttribute("spellcheck")).toBe("false");
+
+    input.focus();
+    const down = keydown(input, "ArrowDown");
+    await settle();
+
+    const listbox = document.querySelector("[role='listbox']") as HTMLElement;
+    const options = [...document.querySelectorAll("[role='option']")] as HTMLElement[];
+    expect(document.activeElement).toBe(input);
+    expect(listbox).not.toBeNull();
+    expect(listbox.hasAttribute("tabindex")).toBe(false);
+    expect(options).toHaveLength(3);
+    expect(options.every((option) => !option.hasAttribute("tabindex"))).toBe(true);
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    expect(input.getAttribute("aria-controls")).toBe(listbox.id);
+    expect(input.getAttribute("aria-activedescendant")).toBe(options[0].id);
+    expect(down.defaultPrevented).toBe(false);
+
+    const downAgain = keydown(input, "ArrowDown");
+    await settle();
+    expect(document.activeElement).toBe(input);
+    expect(input.getAttribute("aria-activedescendant")).toBe(options[1].id);
+    expect(downAgain.defaultPrevented).toBe(true);
+
+    keydown(input, "End");
+    await settle();
+    expect(document.activeElement).toBe(input);
+    expect(input.getAttribute("aria-activedescendant")).toBe(options[2].id);
+
+    keydown(input, "Home");
+    await settle();
+    expect(input.getAttribute("aria-activedescendant")).toBe(options[0].id);
+
+    keydown(input, "ArrowDown");
+    await settle();
+    const active = document.getElementById(input.getAttribute("aria-activedescendant") ?? "");
+    const returned: string[] = [];
+    input.addEventListener("focus", () => returned.push("input"));
+    active?.addEventListener("blur", () => returned.push("option"));
+    const left = keydown(input, "ArrowLeft");
+    await settle();
+    expect(left.defaultPrevented).toBe(false);
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(document.activeElement).toBe(input);
+    expect(returned).toContain("input");
+    expect(returned).toContain("option");
+
+    // Focused key was cleared, so the next ArrowDown starts at getFirstKey().
+    keydown(input, "ArrowDown");
+    await settle();
+    expect(input.getAttribute("aria-activedescendant")).toBe(options[0].id);
+    keydown(input, "ArrowDown");
+    await settle();
+    expect(input.getAttribute("aria-activedescendant")).toBe(options[1].id);
+    input.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, pointerType: "mouse" }));
+    await settle();
+    expect(input.getAttribute("aria-activedescendant")).toBe(options[1].id);
+
+    const enter = keydown(input, "Enter");
+    await settle();
+    expect(enter.defaultPrevented).toBe(true);
+    expect(value.value).toBe("dog");
+    expect((input as HTMLInputElement).value).toBe("Dog");
+    expect(document.activeElement).toBe(input);
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+    expect(input.hasAttribute("aria-controls")).toBe(false);
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("opens ArrowDown on the first option and ArrowUp on the last, unless a selected key wins", async () => {
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const up = mountCombo({ menuTrigger: "manual" });
+    const upInput = up.get("input").element as HTMLInputElement;
+    upInput.focus();
+    keydown(upInput, "ArrowUp");
+    await settle();
+    const upList = document.getElementById(upInput.getAttribute("aria-controls") ?? "");
+    const upOptions = [...(upList?.querySelectorAll("[role='option']") ?? [])] as HTMLElement[];
+    expect(document.activeElement).toBe(upInput);
+    expect(upOptions).toHaveLength(3);
+    expect(upInput.getAttribute("aria-activedescendant")).toBe(upOptions[2].id);
+    expect(upOptions[2].textContent).toContain("Kangaroo");
+    up.unmount();
+
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const selected = mountCombo({ menuTrigger: "manual", defaultSelectedKey: "dog" });
+    await settle();
+    const selectedInput = selected.get("input").element as HTMLInputElement;
+    selectedInput.focus();
+    keydown(selectedInput, "ArrowDown");
+    await settle();
+    const selectedList = document.getElementById(selectedInput.getAttribute("aria-controls") ?? "");
+    const selectedOptions = [...(selectedList?.querySelectorAll("[role='option']") ?? [])] as HTMLElement[];
+    const dog = selectedOptions.find((option) => option.textContent?.includes("Dog"));
+    expect(dog).toBeTruthy();
+    expect(selectedInput.getAttribute("aria-activedescendant")).toBe(dog!.id);
+    expect(selectedInput.getAttribute("aria-activedescendant")).not.toBe(selectedOptions[0]?.id);
+    selected.unmount();
+
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const focused = mountCombo({ defaultSelectedKey: "dog" });
+    await settle();
+    const focusedInput = focused.get("input").element as HTMLInputElement;
+    focusedInput.focus();
+    await settle();
+    const focusedList = document.getElementById(focusedInput.getAttribute("aria-controls") ?? "");
+    const focusedDog = [...(focusedList?.querySelectorAll("[role='option']") ?? [])].find((option) =>
+      option.textContent?.includes("Dog"),
+    );
+    expect(document.activeElement).toBe(focusedInput);
+    expect(focusedInput.getAttribute("aria-activedescendant")).toBe(focusedDog?.id);
+    focused.unmount();
+  });
+
+  it("clears virtual focus when the input value changes and ignores Arrow keys while read-only", async () => {
+    const wrapper = mountCombo({ menuTrigger: "input" });
+    const input = wrapper.get("input").element as HTMLInputElement;
+    input.focus();
+    keydown(input, "ArrowDown");
+    await settle();
+    expect(input.hasAttribute("aria-activedescendant")).toBe(true);
+
+    await wrapper.get("input").setValue("ka");
+    await settle();
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(input.getAttribute("aria-expanded")).toBe("true");
+    wrapper.unmount();
+
+    const readOnly = mountCombo({ isReadOnly: true });
+    const readOnlyInput = readOnly.get("input").element as HTMLInputElement;
+    readOnlyInput.focus();
+    keydown(readOnlyInput, "ArrowDown");
+    await settle();
+    expect(readOnly.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    expect(readOnlyInput.hasAttribute("aria-activedescendant")).toBe(false);
+    readOnly.unmount();
+  });
+
+  it("refocuses the input when VoiceOver fires a second touchend within 500ms", async () => {
+    const wrapper = mountCombo({ menuTrigger: "manual" });
+    const input = wrapper.get("input").element as HTMLInputElement;
+    input.getBoundingClientRect = () =>
+      ({
+        x: 10,
+        y: 20,
+        left: 10,
+        top: 20,
+        width: 100,
+        height: 40,
+        right: 110,
+        bottom: 60,
+        toJSON() {
+          return {};
+        },
+      }) as DOMRect;
+    input.focus();
+    const missed = touchEnd(input, 1, 1, 1_000);
+    await settle();
+    expect(missed.defaultPrevented).toBe(false);
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+
+    const first = touchEnd(input, 60, 40, 2_000);
+    await settle();
+    expect(first.defaultPrevented).toBe(true);
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(document.activeElement).toBe(input);
+
+    const second = touchEnd(input, 60, 40, 2_200);
+    await settle();
+    expect(second.defaultPrevented).toBe(true);
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBe("true");
+    expect(document.activeElement).toBe(input);
+    wrapper.unmount();
+  });
+
+  /**
+   * Official `useComboBox.test.js`: "should prevent default on Enter if isOpen".
+   * `open()` is enough. `commit()` still runs when the menu is closed, without
+   * preventDefault.
+   */
+  it("commits on Enter when the menu is open and nothing is virtually focused", async () => {
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const opened = mountCombo();
+    const openedInput = opened.get("input").element as HTMLInputElement;
+    openedInput.focus();
+    await settle();
+    expect(openedInput.getAttribute("aria-expanded")).toBe("true");
+    expect(openedInput.hasAttribute("aria-activedescendant")).toBe(false);
+    const openedEnter = keydown(openedInput, "Enter");
+    await settle();
+    expect(openedEnter.defaultPrevented).toBe(true);
+    expect(opened.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    expect(openedInput.getAttribute("aria-expanded")).toBe("false");
+    expect(openedInput.hasAttribute("aria-controls")).toBe(false);
+    expect(openedInput.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(openedInput.value).toBe("");
+    opened.unmount();
+
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const reset = mountCombo({ menuTrigger: "manual", defaultSelectedKey: "cat" });
+    await settle();
+    const resetInput = reset.get("input").element as HTMLInputElement;
+    expect(resetInput.value).toBe("Cat");
+    resetInput.focus();
+    keydown(resetInput, "ArrowDown");
+    await settle();
+    expect(resetInput.getAttribute("aria-expanded")).toBe("true");
+    expect(resetInput.hasAttribute("aria-activedescendant")).toBe(true);
+    // Typing clears virtual focus. "Ca" still matches Cat, so the menu stays open.
+    await reset.get("input").setValue("Ca");
+    await settle();
+    expect(resetInput.value).toBe("Ca");
+    keydown(resetInput, "ArrowDown");
+    await settle();
+    expect(resetInput.hasAttribute("aria-activedescendant")).toBe(true);
+    keydown(resetInput, "ArrowLeft");
+    await settle();
+    expect(resetInput.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(resetInput.getAttribute("aria-expanded")).toBe("true");
+    const resetEnter = keydown(resetInput, "Enter");
+    await settle();
+    expect(resetEnter.defaultPrevented).toBe(true);
+    expect(resetInput.value).toBe("Cat");
+    expect(reset.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    expect(resetInput.getAttribute("aria-expanded")).toBe("false");
+    expect(resetInput.hasAttribute("aria-controls")).toBe(false);
+    expect(resetInput.hasAttribute("aria-activedescendant")).toBe(false);
+    reset.unmount();
+  });
+
+  it("commits on Enter when the menu is closed without preventing default", async () => {
+    const wrapper = mountCombo({
+      menuTrigger: "manual",
+      defaultSelectedKey: "cat",
+      defaultInputValue: "Catz",
+    });
+    await settle();
+    const input = wrapper.get("input").element as HTMLInputElement;
+    expect(input.value).toBe("Catz");
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+    const enter = keydown(input, "Enter");
+    await settle();
+    expect(enter.defaultPrevented).toBe(false);
+    expect(input.value).toBe("Cat");
+    expect(wrapper.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    expect(input.hasAttribute("aria-controls")).toBe(false);
+    expect(input.hasAttribute("aria-activedescendant")).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("keeps a custom value on Enter and clears the selection when it does not match", async () => {
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const keys: (string | null)[] = [];
+    const custom = mountCombo({
+      allowsCustomValue: true,
+      allowsEmptyCollection: true,
+      menuTrigger: "manual",
+      defaultSelectedKey: "cat",
+      "onUpdate:selectedKey": (key: string | null) => {
+        keys.push(key);
+      },
+    });
+    await settle();
+    const customInput = custom.get("input").element as HTMLInputElement;
+    expect(customInput.value).toBe("Cat");
+    customInput.focus();
+    keydown(customInput, "ArrowDown");
+    await settle();
+    expect(customInput.getAttribute("aria-expanded")).toBe("true");
+    await custom.get("input").setValue("Custom");
+    await settle();
+    expect(customInput.value).toBe("Custom");
+    keydown(customInput, "ArrowLeft");
+    await settle();
+    expect(customInput.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(customInput.getAttribute("aria-expanded")).toBe("true");
+    const customEnter = keydown(customInput, "Enter");
+    await settle();
+    expect(customEnter.defaultPrevented).toBe(true);
+    expect(customInput.value).toBe("Custom");
+    expect(keys).toContain(null);
+    expect(custom.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    expect(customInput.hasAttribute("aria-controls")).toBe(false);
+    expect(customInput.hasAttribute("aria-activedescendant")).toBe(false);
+    custom.unmount();
+
+    document.querySelectorAll("[data-slot='combo-box-popover']").forEach((el) => el.remove());
+    const matched: (string | null)[] = [];
+    const same = mountCombo({
+      allowsCustomValue: true,
+      menuTrigger: "manual",
+      defaultSelectedKey: "cat",
+      "onUpdate:selectedKey": (key: string | null) => {
+        matched.push(key);
+      },
+    });
+    await settle();
+    const sameInput = same.get("input").element as HTMLInputElement;
+    expect(sameInput.value).toBe("Cat");
+    sameInput.focus();
+    keydown(sameInput, "ArrowDown");
+    await settle();
+    keydown(sameInput, "ArrowLeft");
+    await settle();
+    expect(sameInput.hasAttribute("aria-activedescendant")).toBe(false);
+    expect(sameInput.getAttribute("aria-expanded")).toBe("true");
+    const sameEnter = keydown(sameInput, "Enter");
+    await settle();
+    expect(sameEnter.defaultPrevented).toBe(true);
+    expect(sameInput.value).toBe("Cat");
+    expect(matched).not.toContain(null);
+    expect(same.get("[data-slot='combo-box']").attributes("data-open")).toBeUndefined();
+    same.unmount();
+  });
 });
+
+function keydown(target: HTMLElement, key: string, init: KeyboardEventInit = {}): KeyboardEvent {
+  const event = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init });
+  target.dispatchEvent(event);
+  return event;
+}
+
+async function settle() {
+  await nextTick();
+  await flushPromises();
+  await nextTick();
+}
+
+function touchEnd(target: HTMLElement, x: number, y: number, stamp: number): Event {
+  const event = new Event("touchend", { bubbles: true, cancelable: true });
+  Object.defineProperty(event, "timeStamp", { value: stamp });
+  Object.defineProperty(event, "changedTouches", { value: [{ clientX: x, clientY: y }] });
+  target.dispatchEvent(event);
+  return event;
+}

@@ -3,6 +3,7 @@ import {
   defineComponent,
   h,
   inject,
+  nextTick,
   onBeforeUnmount,
   onMounted,
   provide,
@@ -45,6 +46,7 @@ import {
   collectionInputContextKey,
   listBoxHostContextKey,
   listFilterContextKey,
+  virtualFocusContextKey,
 } from "../selection/host";
 import { type Key, type Selection, type SelectionMode, toKeySet } from "../selection/keys";
 import { useListFormatter } from "../i18n/use-list-formatter";
@@ -428,6 +430,206 @@ export const ComboBoxRoot = defineComponent({
       isVisible: (textValue: string) =>
         showAllItems.value || filterFn.value(textValue, input.current.value),
     });
+    // `useComboBox` keeps DOM focus on the input. The listbox is created with
+    // `shouldUseVirtualFocus`, and `aria-activedescendant` names `getItemId`.
+    const collectionEl = ref<HTMLElement | null>(null);
+    const focusedNodeId = ref<string | null>(null);
+    /** ArrowDown opens with `'first'`, ArrowUp with `'last'`. Consumed on open. */
+    let pendingArrowStrategy: "first" | "last" | null = null;
+    function forwardKey(event: KeyboardEvent): boolean {
+      const list = collectionEl.value;
+      if (!list) return false;
+      const forwarded = new KeyboardEvent("keydown", {
+        key: event.key,
+        code: event.code,
+        bubbles: true,
+        cancelable: true,
+        shiftKey: event.shiftKey,
+        altKey: event.altKey,
+        ctrlKey: event.ctrlKey,
+        metaKey: event.metaKey,
+      });
+      list.dispatchEvent(forwarded);
+      return forwarded.defaultPrevented;
+    }
+    function requestCollectionFocus(focusStrategy?: "first" | "last") {
+      collectionEl.value?.dispatchEvent(
+        new CustomEvent("react-aria-focus", {
+          cancelable: true,
+          bubbles: true,
+          detail: {
+            ...(focusStrategy ? { focusStrategy } : {}),
+            // `autoFocus: state.focusStrategy || true` still prefers a selected key.
+            preferSelection: true,
+          },
+        }),
+      );
+    }
+    function clearVirtualFocus() {
+      const list = collectionEl.value;
+      if (!list) {
+        focusedNodeId.value = null;
+        return;
+      }
+      list.dispatchEvent(
+        new CustomEvent("react-aria-clear-focus", {
+          cancelable: true,
+          bubbles: true,
+          detail: { clearFocusKey: true },
+        }),
+      );
+    }
+    /**
+     * Listbox `autoFocus` runs once the open menu's collection is mounted.
+     * Closing teleports that collection off-document, so the strategy cannot
+     * be applied on the keydown that opens the menu.
+     */
+    function applyOpenAutoFocus(strategy: "first" | "last" | null, attempt = 0) {
+      void nextTick(() => {
+        if (!controller.isOpen.value) return;
+        if (!collectionEl.value) {
+          if (attempt < 5) applyOpenAutoFocus(strategy, attempt + 1);
+          return;
+        }
+        requestCollectionFocus(strategy ?? undefined);
+      });
+    }
+    watch(controller.isOpen, (open) => {
+      if (!open) {
+        pendingArrowStrategy = null;
+        clearVirtualFocus();
+        return;
+      }
+      const strategy = pendingArrowStrategy;
+      pendingArrowStrategy = null;
+      applyOpenAutoFocus(strategy);
+    });
+    onMounted(() => {
+      if (controller.isOpen.value) applyOpenAutoFocus(null);
+    });
+    /**
+     * `useComboBoxState` `selectedKey` is null in multiple mode, so commit
+     * restores `""` unless `allowsCustomValue` keeps the typed text.
+     */
+    function commitItemText(): string {
+      if (props.selectionMode !== "single") return "";
+      const value = current.value;
+      const key = value == null || Array.isArray(value) ? null : value;
+      if (key == null) return "";
+      return itemText.get(key) ?? "";
+    }
+    function selectionIsControlled(): boolean {
+      return (
+        props.modelValue !== undefined || props.value !== undefined || props.selectedKey !== undefined
+      );
+    }
+    function closeMenu() {
+      if (controller.isOpen.value) controller.close();
+    }
+    /**
+     * `commitSelection`. When both the value and the input are controlled,
+     * notify and close without writing the input. Otherwise restore the
+     * selected item's text.
+     */
+    function commitSelection() {
+      const text = commitItemText();
+      if (selectionIsControlled() && props.inputValue !== undefined) {
+        if (props.selectionMode === "multiple" || input.current.value !== text) {
+          emitValue(
+            emit,
+            current.value ?? (props.selectionMode === "multiple" ? [] : null),
+            props.selectionMode,
+          );
+        }
+        closeMenu();
+        return;
+      }
+      if (input.current.value !== text) input.set(text);
+      closeMenu();
+    }
+    /** `commitCustomValue`. Single mode clears the selection and keeps the typed text. */
+    function commitCustomValue() {
+      if (props.selectionMode === "multiple") {
+        closeMenu();
+        return;
+      }
+      set(null);
+      closeMenu();
+    }
+    /**
+     * `commitValue`. `allowsCustomValue` commits the custom text when it
+     * differs from the selected item, and commits the selection when it matches.
+     */
+    function commitValue() {
+      if (props.allowsCustomValue && input.current.value !== commitItemText()) {
+        commitCustomValue();
+        return;
+      }
+      commitSelection();
+    }
+    /**
+     * `useComboBox` `onKeyDown` while the field is editable.
+     * When the menu is open, collection navigation (arrows / Home / End) runs
+     * first and DOM focus stays on the input. ArrowDown then opens with
+     * `'first'` and ArrowUp with `'last'` (`shouldPreventDefault: false`).
+     * ArrowLeft / ArrowRight clear `focusedKey` without preventing the caret.
+     * Enter always calls `commit()`. `shouldPreventDefault` is `state.isOpen`:
+     * an open menu commits even when nothing is virtually focused. A focused
+     * option is selected; otherwise `commitValue()` resets the input.
+     * Read-only and disabled fields skip this chain. PageUp / PageDown stay on
+     * the listbox port and are not forwarded.
+     */
+    function onKeyDown(event: KeyboardEvent) {
+      if (props.isDisabled || props.isReadOnly || event.isComposing) return;
+      const menuOpen = controller.isOpen.value;
+      const navigate =
+        event.key === "ArrowDown" ||
+        event.key === "ArrowUp" ||
+        event.key === "Home" ||
+        event.key === "End";
+      if (menuOpen && navigate) {
+        // Shift+Home/End with no focused key selects text in the input.
+        const shiftBoundary =
+          (event.key === "Home" || event.key === "End") && event.shiftKey && !focusedNodeId.value;
+        if (!shiftBoundary) {
+          event.preventDefault();
+          forwardKey(event);
+        }
+      }
+      if (event.key === "Enter") {
+        if (menuOpen) event.preventDefault();
+        if (menuOpen && focusedNodeId.value) {
+          forwardKey(event);
+          return;
+        }
+        commitValue();
+        return;
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        // Already-open menus keep the key `useSelectableCollection` just moved.
+        // `open('first' | 'last')` only chooses the key when the menu was closed.
+        if (!menuOpen) {
+          pendingArrowStrategy = event.key === "ArrowDown" ? "first" : "last";
+          openWithTrigger("manual");
+          if (!controller.isOpen.value) pendingArrowStrategy = null;
+        }
+        return;
+      }
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        // `setFocusedKey(null)`. The caret still moves (`shouldPreventDefault: false`).
+        if (focusedNodeId.value) clearVirtualFocus();
+      }
+    }
+    provide(virtualFocusContextKey, {
+      shouldUseVirtualFocus: true,
+      collectionId: listId,
+      collectionEl,
+      focusedNodeId,
+      onKeyDown,
+      onBeforeInput: () => {},
+      onTextInput: () => {},
+      onPointerDown: () => {},
+    });
     provide(listBoxHostContextKey, {
       selectionMode: computed(() => props.selectionMode),
       selectedKeys,
@@ -447,6 +649,8 @@ export const ComboBoxRoot = defineComponent({
     provide(collectionInputContextKey, {
       inputValue: input.current,
       setInputValue: (value: string) => {
+        // `useComboBoxState` clears `focusedKey` when the input value changes.
+        if (value !== input.current.value) clearVirtualFocus();
         inputEdited.value = true;
         input.set(value);
         // Official: input value changes clear showAllItems and open with trigger "input".

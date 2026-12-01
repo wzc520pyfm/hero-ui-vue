@@ -123,7 +123,11 @@ export const CheckboxRoot = defineComponent({
     const isRequired = computed(() => props.isRequired ?? group?.isRequired.value ?? false);
     const inGroup = computed(() => Boolean(group && props.value != null));
     const validationBehavior = computed<ValidationBehavior>(
-      () => props.validationBehavior ?? form?.validationBehavior.value ?? "native",
+      () =>
+        props.validationBehavior ??
+        group?.validationBehavior.value ??
+        form?.validationBehavior.value ??
+        "native",
     );
     const { current, set } = useControllableValue<boolean>({
       modelValue: () => props.isSelected,
@@ -161,7 +165,8 @@ export const CheckboxRoot = defineComponent({
       isDisabled,
       isRequired,
       isReadOnly,
-      isInvalidProp: computed(() => props.isInvalid ?? group?.isInvalid.value),
+      // Group validation is owned by CheckboxGroup (RAC FieldErrorContext is null on items).
+      isInvalidProp: computed(() => props.isInvalid),
       validationBehavior,
       serverErrors,
       labelAs: computed(() => "span" as const),
@@ -181,6 +186,30 @@ export const CheckboxRoot = defineComponent({
 
     function focusInput() {
       if (inputEl.value) focusSafely(inputEl.value);
+    }
+
+    function syncGroupValidity() {
+      if (!group) return;
+      const itemErrors = runValidate(props.validate, isSelected.value);
+      const input = inputEl.value;
+      let nativeErrors: string[] = [];
+      if (input && validationBehavior.value === "native") {
+        const message = group.nativeErrorMessage.value || itemErrors[0] || "";
+        if (!message) {
+          input.setCustomValidity("");
+          if (!input.validity.valid) {
+            nativeErrors = [input.validationMessage || "Constraints not satisfied"];
+          }
+        } else {
+          input.setCustomValidity(message);
+        }
+      } else if (input) {
+        input.setCustomValidity("");
+      }
+      group.setItemValidation(props.value, {
+        isInvalid: props.isInvalid === true || itemErrors.length > 0 || nativeErrors.length > 0,
+        errors: itemErrors.length ? itemErrors : nativeErrors,
+      });
     }
 
     function applyValidation(commit = false) {
@@ -237,6 +266,31 @@ export const CheckboxRoot = defineComponent({
 
     function onInvalid(event: Event) {
       if (validationBehavior.value !== "native") return;
+      if (group) {
+        const input = event.target as HTMLInputElement;
+        // RAC focuses the first invalid control, then hides the browser tooltip.
+        if (!event.defaultPrevented) {
+          const formEl = input.form;
+          let firstInvalid: Element | null = null;
+          if (formEl) {
+            for (const element of formEl.elements) {
+              if (
+                element instanceof HTMLInputElement &&
+                element.validity &&
+                !element.validity.valid
+              ) {
+                firstInvalid = element;
+                break;
+              }
+            }
+          }
+          if (!formEl || firstInvalid === input) focusInput();
+        }
+        event.preventDefault();
+        group.commitValidation();
+        input.indeterminate = isIndeterminate.value;
+        return;
+      }
       applyValidation(true);
       const input = event.target as HTMLInputElement;
       input.indeterminate = isIndeterminate.value;
@@ -244,12 +298,15 @@ export const CheckboxRoot = defineComponent({
 
     const variant = computed(() => props.variant ?? group?.variant.value);
     const slotsFn = computed(() => checkboxVariants({ variant: variant.value }));
+    const showInvalid = computed(
+      () => validation.value.isInvalid || Boolean(group?.isInvalid.value),
+    );
     const state = computed<CheckboxFieldRenderProps>(() => ({
       isSelected: isSelected.value,
       isIndeterminate: isIndeterminate.value,
       isDisabled: isDisabled.value,
       isReadOnly: isReadOnly.value,
-      isInvalid: validation.value.isInvalid,
+      isInvalid: showInvalid.value,
       isRequired: isRequired.value,
       isPressed: false,
       isHovered: false,
@@ -257,21 +314,25 @@ export const CheckboxRoot = defineComponent({
       isFocusVisible: false,
     }));
     const describedBy = computed(() =>
-      joinIds(field.describedBy.value, attrs["aria-describedby"] as string | undefined),
+      joinIds(
+        field.describedBy.value,
+        group?.describedBy.value,
+        attrs["aria-describedby"] as string | undefined,
+      ),
     );
     const inputProps = computed<Record<string, unknown>>(() => ({
       type: "checkbox",
       id: field.id,
       name: name.value,
       value: props.value,
-      form: attrs.form as string | undefined,
+      form: (attrs.form as string | undefined) ?? group?.form.value,
       checked: isSelected.value,
       indeterminate: isIndeterminate.value,
       disabled: isDisabled.value || undefined,
       required: isRequired.value && validationBehavior.value === "native" ? true : undefined,
       "aria-required":
         isRequired.value && validationBehavior.value === "aria" ? "true" : undefined,
-      "aria-invalid": validation.value.isInvalid ? "true" : undefined,
+      "aria-invalid": showInvalid.value ? "true" : undefined,
       "aria-readonly": isReadOnly.value ? "true" : undefined,
       "aria-label": attrs["aria-label"] as string | undefined,
       "aria-labelledby": attrs["aria-labelledby"] as string | undefined,
@@ -302,9 +363,29 @@ export const CheckboxRoot = defineComponent({
     }, { flush: "post" });
 
     watch(
-      () => [isSelected.value, props.validate, validationBehavior.value] as const,
-      () => applyValidation(false),
+      () =>
+        [
+          isSelected.value,
+          isRequired.value,
+          props.validate,
+          props.isInvalid,
+          validationBehavior.value,
+          group?.nativeErrorMessage.value,
+        ] as const,
+      () => {
+        if (group) syncGroupValidity();
+        else applyValidation(false);
+      },
+      { flush: "post" },
     );
+
+    if (group) {
+      const unregisterFocus = group.registerFocus(() => focusInput());
+      onBeforeUnmount(() => {
+        unregisterFocus();
+        group.setItemValidation(props.value, null);
+      });
+    }
 
     if (!group && props.name) {
       const unregister = form?.registerField(props.name, {
@@ -320,7 +401,8 @@ export const CheckboxRoot = defineComponent({
 
     onMounted(() => {
       if (inputEl.value) inputEl.value.indeterminate = isIndeterminate.value;
-      if (validationBehavior.value === "aria") applyValidation(true);
+      if (group) syncGroupValidity();
+      else if (validationBehavior.value === "aria") applyValidation(true);
       else applyValidation(false);
     });
 
@@ -332,7 +414,7 @@ export const CheckboxRoot = defineComponent({
         slot: "checkbox",
         selected: isSelected.value,
         disabled: isDisabled.value,
-        invalid: validation.value.isInvalid,
+        invalid: showInvalid.value,
       }),
       ...(isIndeterminate.value ? { "data-indeterminate": "true" as const } : {}),
       ...(isReadOnly.value ? { "data-readonly": "true" as const } : {}),

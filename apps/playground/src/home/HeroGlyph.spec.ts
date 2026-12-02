@@ -1,0 +1,54 @@
+import { describe, expect, it } from "vitest";
+import { mount } from "@vue/test-utils";
+import HeroGlyph from "./HeroGlyph.vue";
+import HeroSection from "./HeroSection.vue";
+
+/** Official Vue.js mark paths (outer green chevron, then inner navy chevron). */
+const vueOuter =
+  "M161.096.001l-30.225 52.351L100.647.001H-.005l130.877 226.688L261.749.001z";
+const vueInner =
+  "M161.096.001l-30.225 52.351L100.647.001H52.346l78.526 136.01L209.398.001z";
+
+describe("slogan Vue glyph", () => {
+  it("renders the official two-chevron Vue mark with the gradient fill", () => {
+    const wrapper = mount(HeroGlyph, { props: { name: "vue", fill: "#42b883" } });
+    const paths = wrapper.findAll("path");
+
+    expect(paths).toHaveLength(2);
+    expect(paths[0].attributes("d")).toBe(vueOuter);
+    expect(paths[1].attributes("d")).toBe(vueInner);
+    expect(paths[1].attributes("style")).toContain("#35495e");
+    expect(wrapper.get("svg").attributes("style")).toContain("#42b883");
+    expect(wrapper.html()).toContain('stroke="none"');
+  });
+
+  it("cycles the Vue mark on the first slogan line without dropping the other glyphs", () => {
+    const wrapper = mount(HeroSection);
+    const lines = wrapper.findAll(".hero-slot-line");
+    const first = lines[0].findAll(".hero-slot__layer");
+    const second = lines[1].findAll(".hero-slot__layer");
+
+    expect(first).toHaveLength(8);
+    expect(second).toHaveLength(8);
+    expect(first[0].attributes("data-active")).toBe("true");
+    expect(first[0].html()).toContain('rx="9"');
+    expect(first[1].html()).toContain(vueInner);
+    expect(first[1].html()).toContain("#42b883");
+    expect(first[1].attributes("data-active")).toBe("false");
+    expect(first.map((layer) => layer.html()).join("")).toContain("M12 3v3");
+    expect(second.map((layer) => layer.html()).join("")).not.toContain(vueInner);
+    expect(second.map((layer) => layer.html()).join("")).toContain('width="13"');
+  });
+
+  it("crossfades the Vue mark with the same slot advance as the other tiles", async () => {
+    const wrapper = mount(HeroSection);
+    const line = wrapper.findAll(".hero-slot-line")[0];
+    const layers = () => line.findAll(".hero-slot__layer");
+
+    expect(layers()[1].attributes("data-active")).toBe("false");
+    await line.get("button").trigger("click");
+    expect(layers()[0].attributes("data-active")).toBe("false");
+    expect(layers()[1].attributes("data-active")).toBe("true");
+    expect(layers()[1].html()).toContain(vueInner);
+  });
+});

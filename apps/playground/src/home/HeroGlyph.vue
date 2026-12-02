@@ -40,6 +40,16 @@ const id = `glyph-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
       <circle cx="12" cy="12" r="2.4" />
     </template>
 
+    <template v-else-if="name === 'vue'">
+      <g stroke="none" transform="translate(2 3.34) scale(0.07641)">
+        <path d="M161.096.001l-30.225 52.351L100.647.001H-.005l130.877 226.688L261.749.001z" />
+        <path
+          d="M161.096.001l-30.225 52.351L100.647.001H52.346l78.526 136.01L209.398.001z"
+          style="fill: #35495e"
+        />
+      </g>
+    </template>
+
     <template v-else-if="name === 'bot'">
       <path d="M12 3v3" />
       <circle cx="12" cy="2.5" r="1.5" />

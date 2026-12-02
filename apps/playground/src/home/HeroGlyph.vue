@@ -41,11 +41,18 @@ const id = `glyph-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
     </template>
 
     <template v-else-if="name === 'vue'">
-      <g stroke="none" transform="translate(2 3.34) scale(0.07641)">
-        <path d="M161.096.001l-30.225 52.351L100.647.001H-.005l130.877 226.688L261.749.001z" />
+      <g transform="translate(2 3.34) scale(0.07641)">
+        <path d="M161.096.001l-30.225 52.351L100.647.001H-.005l130.877 226.688L261.749.001z" stroke="none" />
         <path
           d="M161.096.001l-30.225 52.351L100.647.001H52.346l78.526 136.01L209.398.001z"
+          stroke="none"
           style="fill: #35495e"
+        />
+        <!-- 19.631 × scale 0.07641 = 1.5, the same stroke as the other glyphs. -->
+        <path
+          d="M161.096.001l-30.225 52.351L100.647.001H-.005l130.877 226.688L261.749.001z"
+          fill="none"
+          stroke-width="19.631"
         />
       </g>
     </template>

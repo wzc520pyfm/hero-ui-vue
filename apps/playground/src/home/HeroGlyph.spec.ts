@@ -14,12 +14,21 @@ describe("slogan Vue glyph", () => {
     const wrapper = mount(HeroGlyph, { props: { name: "vue", fill: "#42b883" } });
     const paths = wrapper.findAll("path");
 
-    expect(paths).toHaveLength(2);
+    expect(paths).toHaveLength(3);
     expect(paths[0].attributes("d")).toBe(vueOuter);
+    expect(paths[0].attributes("stroke")).toBe("none");
     expect(paths[1].attributes("d")).toBe(vueInner);
+    expect(paths[1].attributes("stroke")).toBe("none");
     expect(paths[1].attributes("style")).toContain("#35495e");
+    expect(paths[2].attributes("d")).toBe(vueOuter);
+    expect(paths[2].attributes("fill")).toBe("none");
+    // 19.631 * group scale 0.07641 = 1.5, the same viewBox stroke as the other glyphs.
+    expect(paths[2].attributes("stroke-width")).toBe("19.631");
+    expect(paths[2].attributes("vector-effect")).toBeUndefined();
+    expect(paths[2].attributes("stroke")).toBeUndefined();
+    expect(wrapper.get("g").attributes("stroke")).toBeUndefined();
+    expect(wrapper.get("svg").attributes("stroke")).toBe("currentColor");
     expect(wrapper.get("svg").attributes("style")).toContain("#42b883");
-    expect(wrapper.html()).toContain('stroke="none"');
   });
 
   it("cycles the Vue mark on the first slogan line without dropping the other glyphs", () => {

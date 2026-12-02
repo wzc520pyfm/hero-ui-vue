@@ -5,6 +5,7 @@ import HeroSlot from "./HeroSlot.vue";
 
 const lineOne = [
   { name: "atom", fill: "#0485f7" },
+  { name: "vue", fill: "#42b883" },
   { name: "bot", fill: "#0485f7" },
   { name: "palette", fill: "var(--warning)" },
   { name: "grid", fill: "#0485f7" },

@@ -106,6 +106,8 @@ describe("marketing homepage", () => {
     expect(html).toContain("hero-slot__layer");
     expect(html).toContain('rx="9"');
     expect(html).toContain('width="13"');
+    expect(html).toContain("#42b883");
+    expect(html).toContain("H52.346l78.526 136.01L209.398.001z");
     expect(html).toContain("mcp-diagram");
     expect(html).not.toMatch(/from ["']\/images\//);
     expect(html).not.toMatch(/from ["']\/img\//);

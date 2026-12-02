@@ -31,7 +31,7 @@ describe("slogan Vue glyph", () => {
     expect(wrapper.get("svg").attributes("style")).toContain("#42b883");
   });
 
-  it("cycles the Vue mark on the first slogan line without dropping the other glyphs", () => {
+  it("shows the Vue mark first, before the atom, without dropping the other glyphs", () => {
     const wrapper = mount(HeroSection);
     const lines = wrapper.findAll(".hero-slot-line");
     const first = lines[0].findAll(".hero-slot__layer");
@@ -40,24 +40,27 @@ describe("slogan Vue glyph", () => {
     expect(first).toHaveLength(8);
     expect(second).toHaveLength(8);
     expect(first[0].attributes("data-active")).toBe("true");
-    expect(first[0].html()).toContain('rx="9"');
-    expect(first[1].html()).toContain(vueInner);
-    expect(first[1].html()).toContain("#42b883");
+    expect(first[0].html()).toContain(vueInner);
+    expect(first[0].html()).toContain("#42b883");
+    expect(first[0].html()).toContain('stroke-width="19.631"');
+    expect(first[1].html()).toContain('rx="9"');
     expect(first[1].attributes("data-active")).toBe("false");
     expect(first.map((layer) => layer.html()).join("")).toContain("M12 3v3");
     expect(second.map((layer) => layer.html()).join("")).not.toContain(vueInner);
     expect(second.map((layer) => layer.html()).join("")).toContain('width="13"');
   });
 
-  it("crossfades the Vue mark with the same slot advance as the other tiles", async () => {
+  it("crossfades from the Vue mark to the atom with the same slot advance", async () => {
     const wrapper = mount(HeroSection);
     const line = wrapper.findAll(".hero-slot-line")[0];
     const layers = () => line.findAll(".hero-slot__layer");
 
+    expect(layers()[0].attributes("data-active")).toBe("true");
+    expect(layers()[0].html()).toContain(vueInner);
     expect(layers()[1].attributes("data-active")).toBe("false");
     await line.get("button").trigger("click");
     expect(layers()[0].attributes("data-active")).toBe("false");
     expect(layers()[1].attributes("data-active")).toBe("true");
-    expect(layers()[1].html()).toContain(vueInner);
+    expect(layers()[1].html()).toContain('rx="9"');
   });
 });

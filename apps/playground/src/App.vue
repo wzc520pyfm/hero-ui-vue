@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
+import { applyTheme, readThemeMode, resolveDark } from "./theme";
 import {
   Accordion,
   Alert,
@@ -85,7 +86,7 @@ import {
   type SortDescriptor,
 } from "@hero-ui-vue/vue";
 
-const isDark = ref(false);
+const isDark = ref(true);
 const pending = ref(false);
 const lastPress = ref("尚未按下");
 const closeCount = ref(0);
@@ -152,9 +153,14 @@ function track(state: ButtonSlotState) {
 const cardVariants = ["default", "secondary", "tertiary", "transparent"] as const;
 
 function toggleTheme() {
-  isDark.value = !isDark.value;
-  document.documentElement.classList.toggle("dark", isDark.value);
+  isDark.value = applyTheme(isDark.value ? "light" : "dark");
 }
+
+onMounted(() => {
+  isDark.value = resolveDark(readThemeMode());
+  document.documentElement.classList.toggle("dark", isDark.value);
+  document.documentElement.setAttribute("data-theme", isDark.value ? "dark" : "light");
+});
 
 async function onUploadPress() {
   pending.value = true;

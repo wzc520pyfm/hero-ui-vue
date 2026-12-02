@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
 import { enterpriseHref, officialLinks, primaryNav, siteRoutes } from "../site-routes";
+import { applyTheme, readThemeMode, resolveDark } from "../theme";
 import CtaLink from "./CtaLink.vue";
 import Wordmark from "./Wordmark.vue";
 
@@ -8,6 +9,15 @@ const scrolled = ref(false);
 const menuOpen = ref(false);
 const openGroup = ref<string | null>(null);
 const stars = ref<string | null>(null);
+const dark = ref(true);
+
+function syncTheme() {
+  dark.value = resolveDark(readThemeMode());
+}
+
+function toggleTheme() {
+  dark.value = applyTheme(dark.value ? "light" : "dark");
+}
 
 function toggleGroup(id: string, event: MouseEvent) {
   // Hover already opens the menu. A pointer click should leave it open;
@@ -38,6 +48,7 @@ function formatStars(count: number) {
 }
 
 onMounted(async () => {
+  syncTheme();
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("pointerdown", onPointerDown);
@@ -102,6 +113,20 @@ onUnmounted(() => {
         </ul>
       </nav>
       <div class="m-header-actions">
+        <button
+          class="m-theme"
+          type="button"
+          :aria-label="dark ? 'Dark theme. Switch to light theme' : 'Light theme. Switch to dark theme'"
+          @click="toggleTheme"
+        >
+          <svg v-if="dark" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A8.5 8.5 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z" />
+          </svg>
+          <svg v-else viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6" />
+          </svg>
+        </button>
         <a
           class="m-github"
           :href="officialLinks.vueRepo"

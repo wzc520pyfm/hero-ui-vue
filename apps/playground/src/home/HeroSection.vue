@@ -1,66 +1,47 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from "vue";
-import { officialLinks, siteRoutes } from "../site-routes";
+import { siteRoutes } from "../site-routes";
 import CtaLink from "./CtaLink.vue";
-import HeroGlyph from "./HeroGlyph.vue";
+import HeroSlot from "./HeroSlot.vue";
 
-const glyphs = [
+const lineOne = [
   { name: "atom", fill: "#0485f7" },
   { name: "bot", fill: "#0485f7" },
-  { name: "palette", fill: "var(--warning, #f5a524)" },
+  { name: "palette", fill: "var(--warning)" },
   { name: "grid", fill: "#0485f7" },
-  { name: "spark", fill: "var(--warning, #f5a524)" },
+  { name: "rocket", fill: "var(--warning)" },
   { name: "mark", fill: "#18181b" },
+  { name: "pen", fill: "var(--warning)" },
 ];
 
-const index = ref(0);
-let timer = 0;
-
-const glyph = computed(() => glyphs[index.value] ?? glyphs[0]);
-
-function next() {
-  index.value = (index.value + 1) % glyphs.length;
-}
-
-onMounted(() => {
-  const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-  if (reduce) return;
-  timer = window.setInterval(next, 2200);
-});
-
-onUnmounted(() => window.clearInterval(timer));
+const lineTwo = [
+  { name: "phone", fill: "#7828c8" },
+  { name: "sparkles", fill: "#7828c8" },
+  { name: "brush", fill: "var(--success)" },
+  { name: "calendar", fill: "var(--success)" },
+  { name: "chat", fill: "#7828c8" },
+  { name: "toggle", fill: "var(--success)" },
+  { name: "chatSpark", fill: "#7828c8" },
+  { name: "sliders", fill: "var(--success)" },
+];
 </script>
 
 <template>
   <section class="m-wrap m-hero" aria-labelledby="hero-heading">
-    <h1 class="m-display m-enter" id="hero-heading" style="--enter-delay: 80ms">
+    <h1 class="m-display" id="hero-heading">
       <span class="sr-only">Never start from scratch again.</span>
-      <span class="m-display-line" aria-hidden="true">
-        <span class="m-slot">
-          Never start
-          <button class="m-slot-tile" type="button" :aria-label="'Cycle hero icon, showing ' + glyph.name" :style="{ '--glyph': glyph.fill, '--glyph-rotation': '-8deg' }" @click="next">
-            <HeroGlyph :name="glyph.name" />
-          </button>
-          from
-        </span>
+      <span class="m-display-line m-enter" aria-hidden="true" style="--enter-delay: 100ms">
+        <HeroSlot before="Never start" after="from" :delay="1200" :rotation="-8" :tiles="lineOne" />
       </span>
-      <span class="m-display-line" aria-hidden="true">
-        <span class="m-slot">
-          scratch
-          <button class="m-slot-tile" type="button" tabindex="-1" aria-hidden="true" :style="{ '--glyph': glyph.fill, '--glyph-rotation': '8deg' }" @click="next">
-            <HeroGlyph :name="glyph.name" />
-          </button>
-          again.
-        </span>
+      <span class="m-display-line m-enter" aria-hidden="true" style="--enter-delay: 200ms">
+        <HeroSlot before="scratch" after="again." :delay="1250" :offset="1600" :rotation="8" :tiles="lineTwo" />
       </span>
     </h1>
-    <p class="m-lede m-enter" style="--enter-delay: 180ms">
-      Free Vue components, premium templates, and AI agents that work inside your product.
+    <p class="m-lede m-enter" style="--enter-delay: 400ms">
+      Free Vue components on official Hero UI styles. One look for the web, with a playground for the whole library.
     </p>
-    <div class="m-hero-actions m-enter" style="--enter-delay: 260ms">
+    <div class="m-hero-actions m-enter" style="--enter-delay: 500ms">
       <CtaLink :href="siteRoutes.components">Browse components</CtaLink>
-      <CtaLink :href="officialLinks.pro" variant="secondary" external>Explore HeroUI Pro</CtaLink>
+      <CtaLink :href="siteRoutes.playground" variant="secondary">Open playground</CtaLink>
     </div>
-    <a class="m-quiet-link" :href="siteRoutes.playground">Open the Vue playground</a>
   </section>
 </template>

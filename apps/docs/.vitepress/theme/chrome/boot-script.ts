@@ -3,7 +3,7 @@ export const appearanceBootScript = `(() => {
   const root = document.documentElement;
   const modes = ["dark", "light", "system"];
   const themes = ["sky", "lavender", "mint", "netflix", "uber", "spotify", "coinbase", "airbnb", "discord", "rabbit"];
-  let mode = "light";
+  let mode = "dark";
   try {
     const stored = localStorage.getItem("vitepress-theme-appearance");
     if (stored && modes.indexOf(stored) !== -1) mode = stored;

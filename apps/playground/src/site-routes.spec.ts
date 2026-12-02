@@ -4,12 +4,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import HomePage from "./home/HomePage.vue";
 import {
-  blogPosts,
   enterpriseHref,
   footerColumns,
   officialLinks,
   primaryNav,
-  proShowcases,
   siteRoutes,
   vueCopyPrompt,
 } from "./site-routes";
@@ -26,20 +24,25 @@ describe("site routes", () => {
     expect(siteRoutes.docsZh.startsWith("/docs/zh/vue/")).toBe(true);
   });
 
-  it("points the open-source surface at this site and commercial CTAs at the official products", () => {
-    const local = [siteRoutes.quickStart, siteRoutes.components, siteRoutes.playground, siteRoutes.docsZh];
-    for (const href of local) expect(href.startsWith("https://heroui.com")).toBe(false);
+  it("points open-source CTAs at this site and leaves Pro, Agents, and HeroSpace out of the nav", () => {
+    const local = [siteRoutes.quickStart, siteRoutes.components, siteRoutes.playground, siteRoutes.docsZh, siteRoutes.vueMcp, siteRoutes.vueSkills];
+    for (const href of local) expect(href.startsWith("http")).toBe(false);
 
-    expect(officialLinks.pro.startsWith("https://heroui.pro")).toBe(true);
-    expect(officialLinks.agents.startsWith("https://heroui.pro")).toBe(true);
-    expect(officialLinks.agentsAccess.startsWith("https://heroui.pro")).toBe(true);
-    expect(officialLinks.heroSpace.startsWith("https://herospace.ai")).toBe(true);
-    expect(officialLinks.heroSpaceAccess.startsWith("https://herospace.ai")).toBe(true);
+    const titles = primaryNav.flatMap((group) => group.items.map((item) => item.title));
+    expect(titles).toContain("HeroUI Vue");
+    expect(titles).not.toContain("HeroUI Pro");
+    expect(titles).not.toContain("HeroUI Agents");
+    expect(titles).not.toContain("HeroSpace");
+    expect(titles).not.toContain("Blog");
+
+    const columns = footerColumns.map((column) => column.title);
+    expect(columns).not.toContain("HeroUI Pro");
+    expect(columns).not.toContain("HeroUI Agents");
+    const agentColumn = footerColumns.find((column) => column.title === "For coding agents");
+    expect(agentColumn?.links.map((link) => link.href)).toEqual([siteRoutes.vueMcp, siteRoutes.vueSkills]);
     expect(enterpriseHref).toBe(officialLinks.enterprise);
     expect(vueCopyPrompt).toContain("Vue 3");
     expect(vueCopyPrompt.toLowerCase()).toContain("do not install @heroui/react");
-    expect(proShowcases.every((item) => item.href.startsWith("https://heroui.pro"))).toBe(true);
-    expect(blogPosts.every((post) => post.href.startsWith("https://heroui.com/blog"))).toBe(true);
   });
 
   it("keeps a playground link in the header and a Vue docs column in the footer", () => {
@@ -59,6 +62,10 @@ describe("site routes", () => {
       rewrites: Array<{ source: string; destination: string }>;
     };
 
+    expect(homeHtml).toContain('class="dark"');
+    expect(homeHtml).toContain('let mode = "dark"');
+    expect(homeHtml).not.toMatch(/from ["']\/img\//);
+    expect(homeHtml).not.toMatch(/from ["']\/images\//);
     expect(homeHtml).toContain("/src/home-main.ts");
     expect(homeHtml).not.toContain("/src/main.ts");
     expect(playgroundHtml).toContain("/src/main.ts");
@@ -81,23 +88,47 @@ describe("marketing homepage", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
   });
 
-  it("renders the official tagline, Vue docs, the playground, and official commercial destinations", () => {
+  it("renders the Vue homepage without commercial, logo, community, testimonial, or blog modules", () => {
     const wrapper = mount(HomePage);
     const text = wrapper.text();
     expect(text).toContain("Never start from scratch again.");
     expect(text).toContain("Hero UI Vue");
+    expect(text).not.toContain("Trusted by teams");
+    expect(text).not.toContain("HeroUI Pro");
+    expect(text).not.toContain("HeroUI Agents");
+    expect(text).not.toContain("HeroSpace");
+    expect(text).not.toContain("Testimonials");
+    expect(text).not.toContain("From the blog");
+    expect(text).not.toContain("Built in the open");
     expect(wrapper.get("h1").text()).not.toContain("Playground");
+
+    const html = wrapper.html();
+    expect(html).toContain("hero-slot__layer");
+    expect(html).toContain('rx="9"');
+    expect(html).toContain('width="13"');
+    expect(html).toContain("mcp-diagram");
+    expect(html).not.toMatch(/from ["']\/images\//);
+    expect(html).not.toMatch(/from ["']\/img\//);
 
     const hrefs = wrapper.findAll("a").map((anchor) => anchor.attributes("href"));
     expect(hrefs).toContain(siteRoutes.playground);
     expect(hrefs).toContain(siteRoutes.components);
     expect(hrefs).toContain(siteRoutes.quickStart);
     expect(hrefs).toContain(siteRoutes.docsZh);
-    expect(hrefs).toContain(officialLinks.pro);
-    expect(hrefs).toContain(officialLinks.agentsAccess);
-    expect(hrefs).toContain(officialLinks.heroSpace);
+    expect(hrefs).toContain(siteRoutes.vueMcp);
+    expect(hrefs).toContain(siteRoutes.vueSkills);
+    expect(hrefs).not.toContain(officialLinks.pro);
+    expect(hrefs).not.toContain(officialLinks.agents);
+    expect(hrefs).not.toContain(officialLinks.agentsAccess);
+    expect(hrefs).not.toContain(officialLinks.heroSpace);
+    expect(hrefs).not.toContain(officialLinks.heroSpaceAccess);
+    expect(hrefs.some((href) => href?.includes("herospace.ai"))).toBe(false);
     const browse = wrapper.findAll("a").filter((anchor) => anchor.text().includes("Browse components"));
     expect(browse.length).toBeGreaterThan(0);
     expect(browse.every((anchor) => anchor.attributes("href") === siteRoutes.components)).toBe(true);
+
+    const close = wrapper.get("#close-heading").element.closest("section");
+    const closeHrefs = [...(close?.querySelectorAll("a") ?? [])].map((anchor) => anchor.getAttribute("href"));
+    expect(closeHrefs).toEqual([siteRoutes.components, siteRoutes.playground]);
   });
 });

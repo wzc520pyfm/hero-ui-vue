@@ -17,7 +17,7 @@ import {
 
 const props = defineProps<{ isZh: boolean }>();
 const copy = computed(() => chromeCopy(props.isZh));
-const mode = ref<ColorMode>("light");
+const mode = ref<ColorMode>("dark");
 const themeId = ref<DesignThemeId>("default");
 const vibrant = ref(false);
 const open = ref(false);

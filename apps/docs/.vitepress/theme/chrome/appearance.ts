@@ -65,9 +65,9 @@ export function resolveDark(mode: ColorMode): boolean {
 export function readColorMode(): ColorMode {
   try {
     const stored = localStorage.getItem(APPEARANCE_KEY);
-    return isColorMode(stored) ? stored : "light";
+    return isColorMode(stored) ? stored : "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 

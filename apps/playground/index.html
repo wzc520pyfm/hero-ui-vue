@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark" style="color-scheme: dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,7 @@
     <script>
       (() => {
         const root = document.documentElement;
-        let mode = "system";
+        let mode = "dark";
         try {
           const stored = localStorage.getItem("heroui-theme");
           if (stored === "dark" || stored === "light" || stored === "system") mode = stored;
@@ -26,6 +26,7 @@
         const dark = mode === "dark" || (mode === "system" && systemDark);
         root.classList.toggle("dark", !!dark);
         root.setAttribute("data-theme", dark ? "dark" : "light");
+        root.style.colorScheme = dark ? "dark" : "light";
       })();
     </script>
   </head>

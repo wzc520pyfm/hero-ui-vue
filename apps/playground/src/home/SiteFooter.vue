@@ -28,8 +28,8 @@ import Wordmark from "./Wordmark.vue";
       </div>
       <div class="m-footer-end">
         <p>
-          © {{ new Date().getFullYear() }} NextUI Inc. HeroUI, Pro, Agents, and HeroSpace are official products.
-          This site is the Vue port, using official @heroui/styles and no React runtime.
+          © {{ new Date().getFullYear() }} NextUI Inc.
+          This site is the Hero UI Vue port, using official @heroui/styles and no React runtime.
         </p>
         <div class="m-badges">
           <a :href="officialLinks.trust" target="_blank" rel="noreferrer noopener">GDPR: in progress</a>

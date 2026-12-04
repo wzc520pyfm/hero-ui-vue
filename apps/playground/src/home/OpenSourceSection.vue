@@ -5,8 +5,10 @@ import { officialLinks, siteRoutes, vueCopyPrompt } from "../site-routes";
 import CtaLink from "./CtaLink.vue";
 
 const copied = ref(false);
-const hue = ref(254);
-const base = ref(65);
+const ACCENT_LIGHTNESS = 0.6204;
+const ACCENT_CHROMA = 0.195;
+const hue = ref(253.83);
+const base = ref(0);
 const font = ref("Inter");
 const radius = ref("M");
 const template = ref("default");
@@ -18,11 +20,13 @@ interface TemplatePreset {
 }
 
 const templatePresets: Record<string, TemplatePreset> = {
-  default: { hue: 254, base: 65 },
-  sky: { hue: 199, base: 90 },
-  lavender: { hue: 258, base: 90 },
-  mint: { hue: 160, base: 84 },
+  default: { hue: 253.83, base: 0 },
+  sky: { hue: 199, base: 0 },
+  lavender: { hue: 258, base: 0 },
+  mint: { hue: 160, base: 0 },
 };
+
+const accentHueStops = Array.from({ length: 13 }, (_, index) => `oklch(${ACCENT_LIGHTNESS} ${ACCENT_CHROMA} ${index * 30})`);
 
 watch(template, (value) => {
   const preset = templatePresets[value] ?? templatePresets.default;
@@ -60,7 +64,15 @@ const mail: MailItem[] = [
 ];
 
 const openMail = computed(() => mail[selectedMail.value] ?? mail[0]);
-const accentColor = computed(() => `hsl(${hue.value} ${base.value}% 52%)`);
+const accentColor = computed(() => `oklch(${ACCENT_LIGHTNESS} ${ACCENT_CHROMA} ${hue.value})`);
+const accentTrack = computed(() => `linear-gradient(to right, ${accentHueStops.join(", ")})`);
+const accentThumbPercent = computed(() => `${(hue.value / 360) * 100}%`);
+const baseChroma = computed(() => (base.value / 100) * 0.02);
+const baseTrack = computed(
+  () => `linear-gradient(to right, oklch(0.7 0 ${hue.value}), oklch(0.7 0.02 ${hue.value}))`,
+);
+const baseThumbColor = computed(() => `oklch(0.7 ${baseChroma.value} ${hue.value})`);
+const baseThumbPercent = computed(() => `${base.value}%`);
 const fontValue = computed(() => {
   if (font.value === "Fraunces") return "Fraunces, serif";
   if (font.value === "DM Sans") return "DM Sans, sans-serif";
@@ -80,8 +92,9 @@ const themeBuilderHref = computed(() => {
   const radiusSlug = (
     { XS: "extra-small", S: "small", M: "medium", L: "large" } as Record<string, string>
   )[radius.value] ?? "medium";
+  const baseParam = base.value === 0 ? "0" : String(Number((base.value / 100).toFixed(3)));
   const params = new URLSearchParams({
-    base: (base.value / 100).toFixed(3),
+    base: baseParam,
     chroma: "0.195",
     fontFamily: fontSlug,
     formRadius: "large",
@@ -250,20 +263,59 @@ async function copyPrompt() {
       <div class="m-os-themebar" role="group" aria-label="Theme">
         <span class="m-os-theme-group">
           <span class="m-os-theme-label" aria-hidden="true">Accent</span>
-          <input
-            class="m-os-slider m-os-slider--hue"
-            type="range"
-            min="0"
-            max="360"
-            step="1"
-            aria-label="Accent"
-            v-model.number="hue"
-            :style="{ '--slider-thumb': accentColor }"
-          />
+          <div data-slot="color-slider" class="color-slider color-slider--accent" data-orientation="horizontal">
+            <div
+              class="color-slider__track"
+              :style="{
+                background: accentTrack,
+                '--track-start-color': 'oklch(0.6204 0.195 0)',
+                '--track-end-color': 'oklch(0.6204 0.195 360)',
+              }"
+            >
+              <div
+                data-slot="color-slider-thumb"
+                class="color-slider__thumb"
+                :style="{ left: accentThumbPercent, backgroundColor: accentColor }"
+              ></div>
+            </div>
+            <input
+              class="color-slider__input"
+              type="range"
+              min="0"
+              max="360"
+              step="0.01"
+              aria-label="Accent"
+              v-model.number="hue"
+            />
+          </div>
         </span>
         <span class="m-os-theme-group m-os-theme-group--base">
           <span class="m-os-theme-label" aria-hidden="true">Base</span>
-          <input class="m-os-slider m-os-slider--chroma" type="range" min="0" max="100" step="1" aria-label="Base" v-model.number="base" />
+          <div data-slot="color-slider" class="color-slider color-slider--base" data-orientation="horizontal">
+            <div
+              class="color-slider__track"
+              :style="{
+                background: baseTrack,
+                '--track-start-color': `oklch(0.7 0 ${hue})`,
+                '--track-end-color': `oklch(0.7 0.02 ${hue})`,
+              }"
+            >
+              <div
+                data-slot="color-slider-thumb"
+                class="color-slider__thumb"
+                :style="{ left: baseThumbPercent, backgroundColor: baseThumbColor }"
+              ></div>
+            </div>
+            <input
+              class="color-slider__input"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              aria-label="Base"
+              v-model.number="base"
+            />
+          </div>
         </span>
         <label class="m-os-select">
           <span class="m-os-select-icon m-os-select-icon--text" aria-hidden="true">Aa</span>

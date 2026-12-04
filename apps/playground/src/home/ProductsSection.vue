@@ -123,6 +123,7 @@ const activeId = computed(() => products[active.value]?.id ?? "open-source");
           v-for="(product, index) in products"
           :key="product.id"
           class="m-product"
+          :class="{ 'agents-scope': product.id === 'agents', 'herospace-scope': product.id === 'herospace' }"
           :data-active="active === index ? 'true' : 'false'"
         >
           <h3 class="m-product-heading">

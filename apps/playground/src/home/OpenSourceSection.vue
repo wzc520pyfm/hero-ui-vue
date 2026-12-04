@@ -1,14 +1,34 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
 import { Avatar, Button, Chip, Separator } from "@hero-ui-vue/vue";
 import { officialLinks, siteRoutes, vueCopyPrompt } from "../site-routes";
 import CtaLink from "./CtaLink.vue";
 
 const copied = ref(false);
-const accent = ref("default");
+const hue = ref(254);
+const base = ref(65);
 const font = ref("Inter");
 const radius = ref("M");
+const template = ref("default");
 const selectedMail = ref(0);
+
+interface TemplatePreset {
+  hue: number;
+  base: number;
+}
+
+const templatePresets: Record<string, TemplatePreset> = {
+  default: { hue: 254, base: 65 },
+  sky: { hue: 199, base: 90 },
+  lavender: { hue: 258, base: 90 },
+  mint: { hue: 160, base: 84 },
+};
+
+watch(template, (value) => {
+  const preset = templatePresets[value] ?? templatePresets.default;
+  hue.value = preset.hue;
+  base.value = preset.base;
+});
 
 const glyphText = `o   %   x   4   <   :   P   /   t   V   >   L   a   (   ,   C   A   ;   d   ,   R   B   >   T   -   b   1   1   V   >   U   V   x   <   b   )   S   #   k   A   $   Q   -   U
 m   S   8   ~   *   V   U   2   ^   u   /   R   ;   T   >   0   _   K   8   P   B   n   G   V   F   t   l   e   ~   e   .   U   l   O   K   q   E   j   Y   :   -   M   A   ?
@@ -40,12 +60,7 @@ const mail: MailItem[] = [
 ];
 
 const openMail = computed(() => mail[selectedMail.value] ?? mail[0]);
-const accentValue = computed(() => {
-  if (accent.value === "sky") return "#0ea5e9";
-  if (accent.value === "lavender") return "#8b5cf6";
-  if (accent.value === "mint") return "#10b981";
-  return "";
-});
+const accentColor = computed(() => `hsl(${hue.value} ${base.value}% 52%)`);
 const fontValue = computed(() => {
   if (font.value === "Fraunces") return "Fraunces, serif";
   if (font.value === "DM Sans") return "DM Sans, sans-serif";
@@ -54,10 +69,28 @@ const fontValue = computed(() => {
   return "Inter, sans-serif";
 });
 const radiusValue = computed(() => {
+  if (radius.value === "–") return "0.5rem";
   if (radius.value === "XS") return "0.35rem";
   if (radius.value === "S") return "0.7rem";
   if (radius.value === "L") return "1.5rem";
   return "1rem";
+});
+const themeBuilderHref = computed(() => {
+  const fontSlug = font.value.toLowerCase().replace(/ /g, "-");
+  const radiusSlug = (
+    { XS: "extra-small", S: "small", M: "medium", L: "large" } as Record<string, string>
+  )[radius.value] ?? "medium";
+  const params = new URLSearchParams({
+    base: (base.value / 100).toFixed(3),
+    chroma: "0.195",
+    fontFamily: fontSlug,
+    formRadius: "large",
+    hue: hue.value.toFixed(2),
+    lightness: "0.6204",
+    radius: radiusSlug,
+    template: "mail",
+  });
+  return `${officialLinks.themes}?${params.toString()}`;
 });
 
 async function copyPrompt() {
@@ -91,7 +124,8 @@ async function copyPrompt() {
       </div>
       <p class="m-section-copy">
         Free components for Vue, styled with official @heroui/styles. Change the theme once and the web components follow.
-        Native remains official HeroUI Native.
+        Native stays on
+        <a :href="officialLinks.nativeDocs" target="_blank" rel="noreferrer noopener">official HeroUI Native</a>.
       </p>
     </div>
 
@@ -106,7 +140,7 @@ async function copyPrompt() {
           :style="{
             '--os-font': fontValue,
             '--os-radius': radiusValue,
-            '--accent': accentValue || undefined,
+            '--accent': accentColor,
           }"
         >
           <div class="m-os-window">
@@ -213,19 +247,46 @@ async function copyPrompt() {
           <p class="m-os-phone-note">Phone layout shown from official HeroUI Native. This Vue port ships web components.</p>
         </div>
       </div>
-    </div>
-
-    <div class="m-os-controls">
-      <label class="m-os-control"><span>Accent</span>
-        <select v-model="accent"><option value="default">Default</option><option value="sky">Sky</option><option value="lavender">Lavender</option><option value="mint">Mint</option></select>
-      </label>
-      <label class="m-os-control"><span>Font</span>
-        <select v-model="font"><option>Inter</option><option>Geist</option><option>DM Sans</option><option>Fraunces</option><option>JetBrains Mono</option></select>
-      </label>
-      <label class="m-os-control"><span>Radius</span>
-        <select v-model="radius"><option>XS</option><option>S</option><option>M</option><option>L</option></select>
-      </label>
-      <CtaLink :href="officialLinks.nativeDocs" variant="tertiary" external class="m-os-native-link">Official Native docs</CtaLink>
+      <div class="m-os-themebar" role="group" aria-label="Theme">
+        <span class="m-os-theme-group">
+          <span class="m-os-theme-label" aria-hidden="true">Accent</span>
+          <input
+            class="m-os-slider m-os-slider--hue"
+            type="range"
+            min="0"
+            max="360"
+            step="1"
+            aria-label="Accent"
+            v-model.number="hue"
+            :style="{ '--slider-thumb': accentColor }"
+          />
+        </span>
+        <span class="m-os-theme-group m-os-theme-group--base">
+          <span class="m-os-theme-label" aria-hidden="true">Base</span>
+          <input class="m-os-slider m-os-slider--chroma" type="range" min="0" max="100" step="1" aria-label="Base" v-model.number="base" />
+        </span>
+        <label class="m-os-select">
+          <span class="m-os-select-icon m-os-select-icon--text" aria-hidden="true">Aa</span>
+          <select v-model="font" aria-label="Font">
+            <option>Inter</option><option>Geist</option><option>DM Sans</option><option>Fraunces</option><option>JetBrains Mono</option>
+          </select>
+        </label>
+        <label class="m-os-select">
+          <svg class="m-os-select-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4.5 3A1.5 1.5 0 0 0 3 4.5v1.75a.75.75 0 0 1-1.5 0V4.5a3 3 0 0 1 3-3h1.75a.75.75 0 0 1 0 1.5zM9 2.25a.75.75 0 0 1 .75-.75h1.75a3 3 0 0 1 3 3v1.75a.75.75 0 0 1-1.5 0V4.5A1.5 1.5 0 0 0 11.5 3H9.75A.75.75 0 0 1 9 2.25M2.25 9a.75.75 0 0 1 .75.75v1.75A1.5 1.5 0 0 0 4.5 13h1.75a.75.75 0 0 1 0 1.5H4.5a3 3 0 0 1-3-3V9.75A.75.75 0 0 1 2.25 9m11.5 0a.75.75 0 0 1 .75.75v1.75a3 3 0 0 1-3 3H9.75a.75.75 0 0 1 0-1.5h1.75a1.5 1.5 0 0 0 1.5-1.5V9.75a.75.75 0 0 1 .75-.75" clip-rule="evenodd"/></svg>
+          <select v-model="radius" aria-label="Radius">
+            <option>–</option><option>XS</option><option>S</option><option>M</option><option>L</option>
+          </select>
+        </label>
+        <label class="m-os-select m-os-select--template">
+          <svg class="m-os-select-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.75a6.25 6.25 0 1 0 0 12.5 6.25 6.25 0 0 0 0-12.5M3.25 8a4.75 4.75 0 0 1 7.75-3.4l-5.4 5.4A4.73 4.73 0 0 1 3.25 8m2.6 3.4 5.4-5.4A4.75 4.75 0 0 1 5.85 11.4" clip-rule="evenodd"/></svg>
+          <select v-model="template" aria-label="Template">
+            <option value="default">Default</option><option value="sky">Sky</option><option value="lavender">Lavender</option><option value="mint">Mint</option>
+          </select>
+        </label>
+        <a class="m-os-builder" :href="themeBuilderHref" target="_blank" rel="noreferrer noopener" aria-label="Open in theme builder">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12.012 10c.431.004.764-.15 1.002-.411.244-.268.486-.762.486-1.589a5.5 5.5 0 1 0-5.17 5.491 4.3 4.3 0 0 1-.106-.89 2.37 2.37 0 0 1 .495-1.48c.386-.493.92-.763 1.448-.914C10.69 10.06 11.303 10 12 10zM8.43 14.01v-.005zM12 11.5c1.66.013 3-1.25 3-3.5a7 7 0 1 0-7 7c2.19 0 2.011-.83 1.827-1.68-.194-.898-.393-1.82 2.173-1.82M9 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0m2 2.75a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-4.75-1a1 1 0 1 1-2 0 1 1 0 0 1 2 0M5.75 11a1 1 0 1 0 0-2 1 1 0 0 0 0 2" clip-rule="evenodd"/></svg>
+        </a>
+      </div>
     </div>
 
     <div class="m-os-prompt">
@@ -237,7 +298,7 @@ async function copyPrompt() {
         </span>
         <span>{{ copied ? "Copied" : "Copy prompt" }}</span>
       </button>
-      <p id="copy-prompt-hint" class="m-chart-note">Paste into Cursor, Claude Code, or Codex to set up Hero UI Vue. The prompt names this Vue port and official @heroui/styles.</p>
+      <p id="copy-prompt-hint" class="m-os-prompt-hint">Paste into Cursor, Claude Code, or Codex to set up HeroUI in your project.</p>
     </div>
 
     <div class="m-hero-actions" style="justify-content: flex-start">

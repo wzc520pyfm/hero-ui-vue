@@ -3,7 +3,8 @@
  *
  * `/` is the marketing homepage. The component gallery lives at `/playground`.
  * Docs stay on the VitePress base `/docs/` (English `/docs/vue/…`, Chinese `/docs/zh/vue/…`).
- * HeroUI Pro, HeroUI Agents, and HeroSpace are not offered here. Open-source CTAs stay on this site.
+ * HeroUI Pro, HeroUI Agents, and HeroSpace are official HeroUI products surfaced on the homepage;
+ * they are not Vue products in this repo. Open-source Vue CTAs stay on this site.
  */
 
 export const siteRoutes = {

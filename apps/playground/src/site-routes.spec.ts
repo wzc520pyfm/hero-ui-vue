@@ -24,7 +24,7 @@ describe("site routes", () => {
     expect(siteRoutes.docsZh.startsWith("/docs/zh/vue/")).toBe(true);
   });
 
-  it("points open-source CTAs at this site and leaves Pro, Agents, and HeroSpace out of the nav", () => {
+  it("keeps open-source Vue CTAs local and surfaces official HeroUI products only as official products", () => {
     const local = [siteRoutes.quickStart, siteRoutes.components, siteRoutes.playground, siteRoutes.docsZh, siteRoutes.vueMcp, siteRoutes.vueSkills];
     for (const href of local) expect(href.startsWith("http")).toBe(false);
 
@@ -88,29 +88,49 @@ describe("marketing homepage", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
   });
 
-  it("renders the Vue homepage without commercial, logo, community, testimonial, or blog modules", () => {
+  it("renders Products and Open Source blocks with Vue adaptation and official commercial links", () => {
     const wrapper = mount(HomePage);
     const text = wrapper.text();
     expect(text).toContain("Never start from scratch again.");
+    expect(text).toContain("All you need to ship");
+    expect(text).toContain("beautiful interfaces.");
     expect(text).toContain("Hero UI Vue");
+    expect(text).toContain("HeroUI Pro");
+    expect(text).toContain("HeroUI Agents");
+    expect(text).toContain("HeroSpace");
+    expect(text).toContain("One look,");
+    expect(text).toContain("on the web.");
     expect(text).not.toContain("Trusted by teams");
-    expect(text).not.toContain("HeroUI Pro");
-    expect(text).not.toContain("HeroUI Agents");
-    expect(text).not.toContain("HeroSpace");
     expect(text).not.toContain("Testimonials");
     expect(text).not.toContain("From the blog");
     expect(text).not.toContain("Built in the open");
     expect(wrapper.get("h1").text()).not.toContain("Playground");
 
     const html = wrapper.html();
+    expect(wrapper.find("#products").exists()).toBe(true);
+    expect(wrapper.find("#open-source").exists()).toBe(true);
     expect(html).toContain("hero-slot__layer");
-    expect(html).toContain('rx="9"');
-    expect(html).toContain('width="13"');
     expect(html).toContain("#42b883");
-    expect(html).toContain("H52.346l78.526 136.01L209.398.001z");
+    expect(html).toContain('stroke-width="19.631"');
     expect(html).toContain("mcp-diagram");
-    expect(html).not.toMatch(/from ["']\/images\//);
-    expect(html).not.toMatch(/from ["']\/img\//);
+    expect(html).toContain("m-statement-line");
+    expect(html).toContain("m-statement-muted");
+    expect(html).toContain("https://heroui.com/img/textures/herospace-3840.webp");
+    expect(html).toContain("https://heroui.com/img/textures/herospace-night-3840.webp");
+    expect(html).toContain("https://heroui.com/img/textures/agents-night-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/chat-message-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/robot-chat-dark-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/small-album-1-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/northstar-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/northstar-dark-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/herospace-up-next-corner-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/herospace-up-next-corner-dark-3840.webp");
+    expect(html).toContain("How can Banking Copilot help?");
+    expect(html).toContain("Eyes closed");
+    expect(html).toContain("m-os-toolbar");
+    expect(html).toContain("m-os-phone-status");
+    expect(html).not.toContain("warm-dusk-3840.webp");
+    expect(html).not.toContain("night-sky-3840.webp");
 
     const hrefs = wrapper.findAll("a").map((anchor) => anchor.attributes("href"));
     expect(hrefs).toContain(siteRoutes.playground);
@@ -119,15 +139,21 @@ describe("marketing homepage", () => {
     expect(hrefs).toContain(siteRoutes.docsZh);
     expect(hrefs).toContain(siteRoutes.vueMcp);
     expect(hrefs).toContain(siteRoutes.vueSkills);
-    expect(hrefs).not.toContain(officialLinks.pro);
-    expect(hrefs).not.toContain(officialLinks.agents);
-    expect(hrefs).not.toContain(officialLinks.agentsAccess);
-    expect(hrefs).not.toContain(officialLinks.heroSpace);
-    expect(hrefs).not.toContain(officialLinks.heroSpaceAccess);
-    expect(hrefs.some((href) => href?.includes("herospace.ai"))).toBe(false);
+    expect(hrefs).toContain(officialLinks.pro);
+    expect(hrefs).toContain(officialLinks.agentsAccess);
+    expect(hrefs).toContain(officialLinks.heroSpace);
+    expect(hrefs).toContain(officialLinks.nativeDocs);
+
     const browse = wrapper.findAll("a").filter((anchor) => anchor.text().includes("Browse components"));
     expect(browse.length).toBeGreaterThan(0);
     expect(browse.every((anchor) => anchor.attributes("href") === siteRoutes.components)).toBe(true);
+
+    const proCta = wrapper.findAll("a").find((a) => a.text().includes("Explore HeroUI Pro"));
+    expect(proCta?.attributes("href")).toBe(officialLinks.pro);
+    const agentsCta = wrapper.findAll("a").find((a) => a.text().includes("Request access"));
+    expect(agentsCta?.attributes("href")).toBe(officialLinks.agentsAccess);
+    const heroSpaceCta = wrapper.findAll("a").find((a) => a.text().includes("Explore HeroSpace"));
+    expect(heroSpaceCta?.attributes("href")).toBe(officialLinks.heroSpace);
 
     const close = wrapper.get("#close-heading").element.closest("section");
     const closeHrefs = [...(close?.querySelectorAll("a") ?? [])].map((anchor) => anchor.getAttribute("href"));

@@ -51,7 +51,7 @@ const products: Product[] = [
     href: officialLinks.agentsAccess,
     external: true,
     textureLight: "https://heroui.com/img/textures/lavender-3840.webp",
-    textureDark: "https://heroui.com/img/textures/lavender-night-3840.webp",
+    textureDark: "https://heroui.com/img/textures/agents-night-3840.webp",
   },
   {
     id: "herospace",
@@ -61,8 +61,8 @@ const products: Product[] = [
     cta: "Explore HeroSpace",
     href: officialLinks.heroSpace,
     external: true,
-    textureLight: "https://heroui.com/img/textures/warm-dusk-3840.webp",
-    textureDark: "https://heroui.com/img/textures/night-sky-3840.webp",
+    textureLight: "https://heroui.com/img/textures/herospace-3840.webp",
+    textureDark: "https://heroui.com/img/textures/herospace-night-3840.webp",
   },
 ];
 
@@ -153,50 +153,63 @@ const activeId = computed(() => products[active.value]?.id ?? "open-source");
 
                   <template v-else-if="product.id === 'pro'">
                     <span class="m-scene-pro">
-                      <span class="m-scene-pro-card m-scene-pro-card--chat">
-                        <span class="m-scene-pro-label">Pro AI chat</span>
-                        <span class="m-scene-pro-bubble">What’s the real benefit?</span>
-                        <span class="m-scene-pro-copy">You stop rebuilding the same UI decisions over and over. HeroUI gives you a solid baseline so you can spend time on product, not polishing pixels.</span>
-                      </span>
-                      <span class="m-scene-pro-card m-scene-pro-card--music">
-                        <span class="m-scene-pro-label">Music player</span>
-                        <span class="m-scene-pro-music">
-                          <img src="https://heroui.com/img/scenes/album-3840.webp" alt="" loading="lazy" />
-                          <span>
-                            <strong>Demons</strong>
-                            <small>Single By John Smith</small>
+                      <span class="m-scene-pro-player">
+                        <span class="m-scene-pro-kicker">Music player</span>
+                        <span class="m-scene-pro-panel">
+                          <span class="m-scene-pro-now">
+                            <img class="m-scene-pro-cover" src="https://heroui.com/img/scenes/album-3840.webp" alt="" loading="lazy" />
+                            <span>
+                              <strong>Demons</strong>
+                              <small>Single By John Smith</small>
+                              <span class="m-scene-pro-actions"><span>Pause</span><span>Save</span></span>
+                            </span>
+                          </span>
+                          <span class="m-scene-pro-tracks">
+                            <span><img src="https://heroui.com/img/scenes/small-album-1-3840.webp" alt="" loading="lazy" />Eyes closed</span>
+                            <span><img src="https://heroui.com/img/scenes/small-album-2-3840.webp" alt="" loading="lazy" />Hymn for the weekend</span>
+                            <span><img src="https://heroui.com/img/scenes/small-album-3-3840.webp" alt="" loading="lazy" />Something Just Like This</span>
                           </span>
                         </span>
                       </span>
-                      <span class="m-scene-pro-badges">
-                        <span class="m-scene-pro-badge"><strong>120+</strong><span>Web &amp; Native components</span></span>
-                        <span class="m-scene-pro-badge"><strong>5</strong><span>App templates</span></span>
-                        <span class="m-scene-pro-badge"><strong>3</strong><span>Premium themes</span></span>
+                      <span class="m-scene-pro-chat">
+                        <img class="m-show-light" src="https://heroui.com/img/scenes/chat-message-3840.webp" alt="" loading="lazy" />
+                        <img class="m-show-dark" src="https://heroui.com/img/scenes/robot-chat-dark-3840.webp" alt="" loading="lazy" />
                       </span>
                     </span>
                   </template>
 
                   <template v-else-if="product.id === 'agents'">
                     <span class="m-scene-agents">
+                      <span class="m-scene-agents-northstar">
+                        <img class="m-show-light" src="https://heroui.com/img/scenes/northstar-3840.webp" alt="" loading="lazy" />
+                        <img class="m-show-dark" src="https://heroui.com/img/scenes/northstar-dark-3840.webp" alt="" loading="lazy" />
+                      </span>
                       <span class="m-scene-agents-card">
-                        <span class="m-scene-agents-title">Operating balance</span>
-                        <span class="m-scene-agents-value">$398K</span>
-                        <span class="m-scene-agents-chart">
-                          <svg viewBox="0 0 236 100" fill="none" aria-hidden="true">
-                            <path d="M0 0H236M0 25H236M0 50H236M0 75H236M0 100H236" stroke="currentColor" stroke-opacity="0.12" />
-                            <path d="M0 33.8C7.9 32.6 31.5 28.5 47.2 26.7C62.9 24.8 78.7 24.3 94.4 22.7C110.1 21.1 125.9 19.1 141.6 17.1C157.3 15 173.1 12.5 188.8 10.4C204.5 8.3 228.1 5.4 236 4.4L236 100L0 100Z" fill="currentColor" fill-opacity="0.08" />
-                            <path d="M0 33.8C7.9 32.6 31.5 28.5 47.2 26.7C62.9 24.8 78.7 24.3 94.4 22.7C110.1 21.1 125.9 19.1 141.6 17.1C157.3 15 173.1 12.5 188.8 10.4C204.5 8.3 228.1 5.4 236 4.4" stroke="currentColor" stroke-width="1.5" />
-                          </svg>
+                        <span class="m-scene-agents-bar">New chat</span>
+                        <span class="m-scene-agents-hero">
+                          <strong>How can Banking Copilot help?</strong>
+                          <small>Live answers with charts, metrics, and tables.</small>
                         </span>
-                        <span class="m-scene-agents-prompt">Ask Banking Copilot…</span>
+                        <span class="m-scene-agents-prompts">
+                          <span>Chart MRR growth over the last 12 months</span>
+                          <span>Compare MRR, gross burn, and runway</span>
+                          <span>Rank our top vendors over the last 7 days</span>
+                        </span>
+                        <span class="m-scene-agents-ask">Ask Banking Copilot…</span>
                       </span>
                     </span>
                   </template>
 
                   <template v-else>
                     <span class="m-scene-herospace">
-                      <img class="m-show-light" src="https://heroui.com/img/scenes/herospace-up-next-3840.webp" alt="" loading="lazy" />
-                      <img class="m-show-dark" src="https://heroui.com/img/scenes/herospace-up-next-dark-3840.webp" alt="" loading="lazy" />
+                      <span class="m-scene-hs-wide">
+                        <img class="m-show-light" src="https://heroui.com/img/scenes/herospace-up-next-3840.webp" alt="" loading="lazy" />
+                        <img class="m-show-dark" src="https://heroui.com/img/scenes/herospace-up-next-dark-3840.webp" alt="" loading="lazy" />
+                      </span>
+                      <span class="m-scene-hs-corner">
+                        <img class="m-show-light" src="https://heroui.com/img/scenes/herospace-up-next-corner-3840.webp" alt="" loading="lazy" />
+                        <img class="m-show-dark" src="https://heroui.com/img/scenes/herospace-up-next-corner-dark-3840.webp" alt="" loading="lazy" />
+                      </span>
                     </span>
                   </template>
                 </span>

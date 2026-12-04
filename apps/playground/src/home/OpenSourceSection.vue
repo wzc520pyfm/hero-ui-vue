@@ -152,8 +152,19 @@ async function copyPrompt() {
               </div>
 
               <article class="m-os-detail">
+                <div class="m-os-toolbar" aria-hidden="true">
+                  <span class="m-os-tool">
+                    <svg viewBox="0 0 16 16" width="11" height="11"><path fill="currentColor" fill-rule="evenodd" d="M3.47 3.47a.75.75 0 0 1 1.06 0L8 6.94l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 8l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 9.06l-3.47 3.47a.75.75 0 0 1-1.06-1.06L6.94 8 3.47 4.53a.75.75 0 0 1 0-1.06" clip-rule="evenodd"/></svg>
+                  </span>
+                  <svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" fill-rule="evenodd" d="M9 2H7a.5.5 0 0 0-.5.5V3h3v-.5A.5.5 0 0 0 9 2m2 1v-.5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2V3H2.251a.75.75 0 0 0 0 1.5h.312l.317 7.625A3 3 0 0 0 5.878 15h4.245a3 3 0 0 0 2.997-2.875l.318-7.625h.312a.75.75 0 0 0 0-1.5zm.936 1.5H4.064l.315 7.562A1.5 1.5 0 0 0 5.878 13.5h4.245a1.5 1.5 0 0 0 1.498-1.438z" clip-rule="evenodd"/></svg>
+                  <svg viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" fill-rule="evenodd" d="M2.5 8h11v3a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 11zm11-1.5-1.85-2.78a.5.5 0 0 0-.42-.22H5.07a.5.5 0 0 0-.42.22L2.8 6.5zM15 7.4V11a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V7.4a3 3 0 0 1 .5-1.66l1.9-2.85A2 2 0 0 1 5.07 2h5.86a2 2 0 0 1 1.66.89l1.9 2.85A3 3 0 0 1 15 7.4" clip-rule="evenodd"/></svg>
+                  <svg class="is-star" viewBox="0 0 16 16" width="14" height="14"><path fill="currentColor" d="M6.89.77C7.29-.23 8.71-.23 9.11.77l1.48 3.67 3.94.27c1.08.07 1.52 1.42.69 2.12L12.19 9.36l.96 3.83c.27 1.05-.88 1.89-1.8 1.31L8 12.4l-3.35 2.1c-.91.58-2.06-.26-1.8-1.31l.96-3.83L.78 6.83c-.83-.7-.39-2.05.69-2.12l3.94-.27z"/></svg>
+                </div>
                 <h3>{{ openMail.subject }}</h3>
-                <p class="m-os-detail-meta"><strong>{{ openMail.from }}</strong> <span>carlos@heroui.dev</span></p>
+                <p class="m-os-detail-meta">
+                  <img v-if="openMail.avatar" :src="openMail.avatar" alt="" width="28" height="28" loading="lazy" />
+                  <span><strong>{{ openMail.from }}</strong> <span>carlos@heroui.dev</span></span>
+                </p>
                 <p v-for="(line, i) in openMail.body.split('\n\n')" :key="i" class="m-os-detail-body">{{ line }}</p>
                 <div class="m-os-detail-actions">
                   <Button size="sm" variant="secondary">Reply</Button>
@@ -165,13 +176,37 @@ async function copyPrompt() {
 
         <div class="m-os-phone" aria-label="Official HeroUI Native phone inbox preview">
           <div class="m-os-phone-shell">
-            <div class="m-os-phone-top"><span>Inbox</span><span class="m-os-phone-search">Search...</span></div>
+            <div class="m-os-phone-status" aria-hidden="true">
+              <span class="m-os-phone-time">9:41</span>
+              <span class="m-os-phone-island"></span>
+              <span class="m-os-phone-signals">
+                <svg viewBox="0 0 20 13" width="16" height="10"><path fill="currentColor" d="M19.2 1.15C19.2.51 18.72 0 18.13 0h-1.07C16.48 0 16 .51 16 1.15v9.93c0 .63.48 1.15 1.07 1.15h1.06c.6 0 1.07-.52 1.07-1.15zM12.83 2.45h1.07c.59 0 1.06.52 1.06 1.17v7.43c0 .65-.47 1.18-1.06 1.18h-1.07c-.59 0-1.07-.53-1.07-1.18V3.62c0-.65.48-1.17 1.07-1.17zM7.43 5.09H6.37c-.59 0-1.07.53-1.07 1.19v4.75c0 .66.48 1.19 1.07 1.19h1.06c.59 0 1.07-.53 1.07-1.19V6.28c0-.66-.48-1.19-1.07-1.19zM2.13 7.54H1.07C.48 7.54 0 8.06 0 8.71v2.34c0 .65.48 1.18 1.07 1.18h1.06c.59 0 1.07-.53 1.07-1.18V8.71c0-.65-.48-1.17-1.07-1.17z"/></svg>
+                <svg viewBox="0 0 18 13" width="15" height="10"><path fill="currentColor" d="M8.57 2.47a8.2 8.2 0 0 1 6.68 2.57c.14.13.35.13.49 0l1.3-1.26a.35.35 0 0 0 0-.5C12.3-1.09 4.84-1.09.11 3.28a.35.35 0 0 0 0 .5l1.3 1.26c.13.13.35.13.48 0a6.6 6.6 0 0 1 6.68-2.57Zm0 4.22a5.2 5.2 0 0 1 3.67 1.44c.14.13.35.12.49 0l1.28-1.32a.35.35 0 0 0 0-.52 7.4 7.4 0 0 0-10.87 0 .35.35 0 0 0 0 .52l1.28 1.32c.14.13.35.13.49 0a5.2 5.2 0 0 1 3.66-1.44Zm2.52 2.8a.4.4 0 0 1-.1.28L8.81 12.22a.35.35 0 0 1-.48 0L6.15 9.76a.4.4 0 0 1 .11-.56 3.4 3.4 0 0 1 4.83 0c.07.07.11.17.11.28Z"/></svg>
+                <svg viewBox="0 0 28 13" width="22" height="10"><rect height="12" opacity="0.35" rx="3.8" stroke="currentColor" width="24" x="0.5" y="0.5" fill="none"/><rect fill="currentColor" height="8" rx="2" width="18" x="2" y="2.5"/></svg>
+              </span>
+            </div>
+            <div class="m-os-phone-top">
+              <span>Inbox</span>
+              <span class="m-os-phone-actions" aria-hidden="true">
+                <span><svg viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" fill-rule="evenodd" d="M3 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M9.5 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m5 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" clip-rule="evenodd"/></svg></span>
+                <span><svg viewBox="0 0 16 16" width="15" height="15"><path fill="currentColor" fill-rule="evenodd" d="M8 1.75a.75.75 0 0 1 .75.75v4.75h4.75a.75.75 0 0 1 0 1.5H8.75v4.75a.75.75 0 0 1-1.5 0V8.75H2.5a.75.75 0 0 1 0-1.5h4.75V2.5A.75.75 0 0 1 8 1.75" clip-rule="evenodd"/></svg></span>
+              </span>
+            </div>
+            <div class="m-os-phone-search">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0m-.82 4.74a6 6 0 1 1 1.06-1.06l2.79 2.79a.75.75 0 1 1-1.06 1.06z" clip-rule="evenodd"/></svg>
+              <span>Search...</span>
+            </div>
             <div class="m-os-phone-list">
-              <div v-for="(item, index) in mail.slice(0, 8)" :key="'p' + index" class="m-os-phone-row" :class="{ 'is-active': index === 0 }">
-                <strong>{{ item.from }}</strong>
-                <small>{{ item.when }}</small>
-                <span>{{ item.subject }}</span>
-                <em>{{ item.preview }}</em>
+              <div v-for="(item, index) in mail.slice(0, 6)" :key="'p' + index" class="m-os-phone-row" :class="{ 'is-active': index === 0 }">
+                <img v-if="item.avatar" :src="item.avatar" alt="" width="32" height="32" loading="lazy" />
+                <span v-else class="m-os-gh" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2.5a10 10 0 0 0-10 10c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34C5.68 17.31 5.03 17 5.03 17c-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85v2.74c0 .27.16.59.67.5 3.97-1.34 6.83-5.08 6.83-9.5a10 10 0 0 0-10-10Z"/></svg>
+                </span>
+                <span class="m-os-phone-copy">
+                  <span class="m-os-phone-head"><strong>{{ item.from }}</strong><small>{{ item.when }}</small></span>
+                  <span>{{ item.subject }}</span>
+                  <em>{{ item.preview }}</em>
+                </span>
               </div>
             </div>
           </div>

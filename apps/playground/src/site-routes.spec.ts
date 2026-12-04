@@ -111,7 +111,26 @@ describe("marketing homepage", () => {
     expect(wrapper.find("#open-source").exists()).toBe(true);
     expect(html).toContain("hero-slot__layer");
     expect(html).toContain("#42b883");
+    expect(html).toContain('stroke-width="19.631"');
     expect(html).toContain("mcp-diagram");
+    expect(html).toContain("m-statement-line");
+    expect(html).toContain("m-statement-muted");
+    expect(html).toContain("https://heroui.com/img/textures/herospace-3840.webp");
+    expect(html).toContain("https://heroui.com/img/textures/herospace-night-3840.webp");
+    expect(html).toContain("https://heroui.com/img/textures/agents-night-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/chat-message-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/robot-chat-dark-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/small-album-1-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/northstar-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/northstar-dark-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/herospace-up-next-corner-3840.webp");
+    expect(html).toContain("https://heroui.com/img/scenes/herospace-up-next-corner-dark-3840.webp");
+    expect(html).toContain("How can Banking Copilot help?");
+    expect(html).toContain("Eyes closed");
+    expect(html).toContain("m-os-toolbar");
+    expect(html).toContain("m-os-phone-status");
+    expect(html).not.toContain("warm-dusk-3840.webp");
+    expect(html).not.toContain("night-sky-3840.webp");
 
     const hrefs = wrapper.findAll("a").map((anchor) => anchor.attributes("href"));
     expect(hrefs).toContain(siteRoutes.playground);

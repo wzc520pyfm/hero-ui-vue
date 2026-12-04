@@ -1,0 +1,213 @@
+<script setup lang="ts">
+import { computed, ref } from "vue";
+import { Avatar, Button, Chip, Separator } from "@hero-ui-vue/vue";
+import { officialLinks, siteRoutes, vueCopyPrompt } from "../site-routes";
+import CtaLink from "./CtaLink.vue";
+
+const copied = ref(false);
+const accent = ref("default");
+const font = ref("Inter");
+const radius = ref("M");
+const selectedMail = ref(0);
+
+const glyphText = `o   %   x   4   <   :   P   /   t   V   >   L   a   (   ,   C   A   ;   d   ,   R   B   >   T   -   b   1   1   V   >   U   V   x   <   b   )   S   #   k   A   $   Q   -   U
+m   S   8   ~   *   V   U   2   ^   u   /   R   ;   T   >   0   _   K   8   P   B   n   G   V   F   t   l   e   ~   e   .   U   l   O   K   q   E   j   Y   :   -   M   A   ?
+q   %   J   A   )   6   :   S   U   n   q   9   r   X   K   V   F   ;   ,   h   H   6   ;   >   m   3   U   8   E   j   w   6   r   [   G   s   ?   Z   +   K   >   a   j   =
+e   x   x   K   .   ?   E   y   R   i   #   C   R   i   A   s   8   v   c   %   .   !   %   c   5   c   }   J   W   ~   g   j   {   $   A   P   u   Z   T   n   =   9   M   0
+4   7   <   F   8   S   x   x   y   x   *   I   2   y   >   ^   ;   _   D   &   +   q   X   <   *   {   T   %   P   /   t   Z   ]   :   _   Z   v   %   2   f   r   Y   t   H`;
+
+interface MailItem {
+  from: string;
+  when: string;
+  subject: string;
+  preview: string;
+  body: string;
+  avatar?: string;
+  unread?: boolean;
+}
+
+const mail: MailItem[] = [
+  { from: "Carlos Iglesias", when: "10:21 AM", subject: "Launch recap + next steps", preview: "We agreed on the final launch date (Tuesday the 24th)", body: "Quick recap from this morning's launch review so we have it in writing.\n\nWe agreed on the final launch date (Tuesday the 24th) and the three must-ship items: onboarding tour, billing update flow, and the new analytics dashboard.\n\nParker and I will co-own the go/no-go checklist. Can you sync with me and Maya tomorrow at 10:30?", avatar: "https://heroui.com/img/avatars/green-64.webp", unread: true },
+  { from: "Stripe", when: "Yesterday", subject: "Invoice INV-0241 is due tomorrow", preview: "Invoice INV-0241 for $2,450.00 is due on April 30", body: "Invoice INV-0241 for $2,450.00 is due on April 30.", avatar: "https://heroui.com/img/avatars/orange-64.webp", unread: true },
+  { from: "Flights", when: "Apr 22", subject: "Flight itinerary: SFO → NRT", preview: "You're booked on flight FL-482 to Tokyo", body: "You're booked on flight FL-482 to Tokyo.", avatar: "https://heroui.com/img/avatars/violet-64.webp" },
+  { from: "GitHub", when: "9:02 AM", subject: "Review requested on PR #242", preview: "Review requested on #242 - fix(theme): token fallbacks", body: "Review requested on #242 - fix(theme): token fallbacks.", unread: true },
+  { from: "Maya Okafor", when: "Mon", subject: "Design review: dashboard v3", preview: "Pinging ahead of Friday's review with the latest frames", body: "Pinging ahead of Friday's review with the latest frames.", avatar: "https://heroui.com/img/avatars/green-64.webp" },
+  { from: "Amelia from Linear", when: "Mon", subject: "Your weekly summary", preview: "8 issues closed, 3 blocked issues need attention", body: "8 issues closed, 3 blocked issues need attention.", avatar: "https://heroui.com/img/avatars/green-64.webp" },
+  { from: "Ravi Anand", when: "Sun", subject: "Dinner plans for Saturday?", preview: "Are we still on for dinner on Saturday night?", body: "Are we still on for dinner on Saturday night?", avatar: "https://heroui.com/img/avatars/violet-64.webp" },
+  { from: "Parker Wren", when: "Fri", subject: "1:1 notes - Q2 growth plan", preview: "Growth plan notes: define H1 goals and owners", body: "Growth plan notes: define H1 goals and owners.", avatar: "https://heroui.com/img/avatars/violet-64.webp" },
+  { from: "Stripe", when: "Apr 18", subject: "$2,450 was deposited to your account", preview: "A transfer of $2,450.00 landed in your account", body: "A transfer of $2,450.00 landed in your account.", avatar: "https://heroui.com/img/avatars/orange-64.webp" },
+  { from: "Emma Park", when: "Apr 15", subject: "Conference CFP deadline reminder", preview: "Friendly reminder: the CFP for Summit closes Friday", body: "Friendly reminder: the CFP for Summit closes Friday." },
+];
+
+const openMail = computed(() => mail[selectedMail.value] ?? mail[0]);
+const accentValue = computed(() => {
+  if (accent.value === "sky") return "#0ea5e9";
+  if (accent.value === "lavender") return "#8b5cf6";
+  if (accent.value === "mint") return "#10b981";
+  return "";
+});
+const fontValue = computed(() => {
+  if (font.value === "Fraunces") return "Fraunces, serif";
+  if (font.value === "DM Sans") return "DM Sans, sans-serif";
+  if (font.value === "JetBrains Mono") return "JetBrains Mono, monospace";
+  if (font.value === "Geist") return "Geist, sans-serif";
+  return "Inter, sans-serif";
+});
+const radiusValue = computed(() => {
+  if (radius.value === "XS") return "0.35rem";
+  if (radius.value === "S") return "0.7rem";
+  if (radius.value === "L") return "1.5rem";
+  return "1rem";
+});
+
+async function copyPrompt() {
+  try {
+    await navigator.clipboard.writeText(vueCopyPrompt);
+    copied.value = true;
+    window.setTimeout(() => {
+      copied.value = false;
+    }, 1600);
+  } catch {
+    copied.value = false;
+  }
+}
+</script>
+
+<template>
+  <section id="open-source" class="m-wrap m-section" aria-labelledby="open-source-heading">
+    <div class="m-section-head">
+      <div>
+        <p class="m-kicker m-kicker--os">
+          <span class="m-kicker-icons" aria-hidden="true">
+            <svg class="m-kicker-icon" viewBox="0 0 24 24"><defs><linearGradient id="os-web-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#519FFB"/><stop offset="1" stop-color="#0485F7"/></linearGradient></defs><ellipse cx="12" cy="12" fill="none" rx="9" ry="3.6" stroke="url(#os-web-fill)" stroke-width="1.8"/><ellipse cx="12" cy="12" fill="none" rx="9" ry="3.6" stroke="url(#os-web-fill)" stroke-width="1.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" fill="none" rx="9" ry="3.6" stroke="url(#os-web-fill)" stroke-width="1.8" transform="rotate(120 12 12)"/><circle cx="12" cy="12" fill="url(#os-web-fill)" r="2.2"/></svg>
+            <svg class="m-kicker-icon" viewBox="0 0 24 24"><defs><linearGradient id="os-phone-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#905DD6"/><stop offset="1" stop-color="#7828C8"/></linearGradient></defs><rect fill="url(#os-phone-fill)" height="20" rx="3.5" width="13" x="5.5" y="2"/><path stroke="#FFF" stroke-linecap="round" d="M10.5 18.5h3" fill="none" stroke-width="1.25"/></svg>
+          </span>
+          HeroUI Open Source
+        </p>
+        <h2 class="m-statement" id="open-source-heading">
+          <span class="m-statement-line">One look,</span>
+          <span class="m-statement-line m-statement-muted">on the web.</span>
+        </h2>
+      </div>
+      <p class="m-section-copy">
+        Free components for Vue, styled with official @heroui/styles. Change the theme once and the web components follow.
+        Native remains official HeroUI Native.
+      </p>
+    </div>
+
+    <div class="m-os-frame">
+      <img class="m-os-texture m-show-light" src="https://heroui.com/img/textures/lavender-3840.webp" alt="" loading="lazy" />
+      <img class="m-os-texture m-show-dark" src="https://heroui.com/img/textures/lavender-night-3840.webp" alt="" loading="lazy" />
+      <div class="m-os-glyphs" aria-hidden="true">{{ glyphText }}</div>
+
+      <div class="m-os-stage">
+        <div
+          class="m-os-desktop"
+          :style="{
+            '--os-font': fontValue,
+            '--os-radius': radiusValue,
+            '--accent': accentValue || undefined,
+          }"
+        >
+          <div class="m-os-window">
+            <div class="m-os-window-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="m-os-window-body">
+              <aside class="m-os-sidebar">
+                <div class="m-os-user">
+                  <img src="https://heroui.com/img/avatars/orange-64.webp" alt="" width="26" height="26" loading="lazy" />
+                  <div><strong>You</strong><small>you@heroui.dev</small></div>
+                </div>
+                <button class="m-os-folder is-active" type="button"><span>Inbox</span><Chip size="sm" color="accent">4</Chip></button>
+                <button class="m-os-folder" type="button"><span>Starred</span><small>2</small></button>
+                <button class="m-os-folder" type="button"><span>Sent</span></button>
+                <button class="m-os-folder" type="button"><span>Drafts</span></button>
+                <button class="m-os-folder" type="button"><span>Archive</span></button>
+                <p class="m-os-labels">Labels</p>
+                <div class="m-os-label"><span class="m-os-dot" style="--dot:var(--accent)"></span>Work</div>
+                <div class="m-os-label"><span class="m-os-dot" style="--dot:var(--warning)"></span>Billing</div>
+                <div class="m-os-label"><span class="m-os-dot" style="--dot:var(--success)"></span>Travel</div>
+                <Button size="sm" color="accent" fullWidth class="m-os-new">New email</Button>
+              </aside>
+
+              <div class="m-os-list">
+                <div class="m-os-search">Search...</div>
+                <button
+                  v-for="(item, index) in mail"
+                  :key="item.subject + index"
+                  type="button"
+                  class="m-os-mail-row"
+                  :class="{ 'is-active': selectedMail === index }"
+                  @click="selectedMail = index"
+                >
+                  <img v-if="item.avatar" :src="item.avatar" alt="" width="24" height="24" loading="lazy" />
+                  <span v-else class="m-os-gh" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M12 2.5a10 10 0 0 0-10 10c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34C5.68 17.31 5.03 17 5.03 17c-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85v2.74c0 .27.16.59.67.5 3.97-1.34 6.83-5.08 6.83-9.5a10 10 0 0 0-10-10Z"/></svg>
+                  </span>
+                  <span class="m-os-mail-copy">
+                    <span class="m-os-mail-head"><strong>{{ item.from }}</strong><small :class="{ 'is-unread': item.unread }">{{ item.when }}</small></span>
+                    <span class="m-os-mail-subject">{{ item.subject }}</span>
+                    <span class="m-os-mail-preview">{{ item.preview }}</span>
+                  </span>
+                </button>
+              </div>
+
+              <article class="m-os-detail">
+                <h3>{{ openMail.subject }}</h3>
+                <p class="m-os-detail-meta"><strong>{{ openMail.from }}</strong> <span>carlos@heroui.dev</span></p>
+                <p v-for="(line, i) in openMail.body.split('\n\n')" :key="i" class="m-os-detail-body">{{ line }}</p>
+                <div class="m-os-detail-actions">
+                  <Button size="sm" variant="secondary">Reply</Button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="m-os-phone" aria-label="Official HeroUI Native phone inbox preview">
+          <div class="m-os-phone-shell">
+            <div class="m-os-phone-top"><span>Inbox</span><span class="m-os-phone-search">Search...</span></div>
+            <div class="m-os-phone-list">
+              <div v-for="(item, index) in mail.slice(0, 8)" :key="'p' + index" class="m-os-phone-row" :class="{ 'is-active': index === 0 }">
+                <strong>{{ item.from }}</strong>
+                <small>{{ item.when }}</small>
+                <span>{{ item.subject }}</span>
+                <em>{{ item.preview }}</em>
+              </div>
+            </div>
+          </div>
+          <p class="m-os-phone-note">Phone layout shown from official HeroUI Native. This Vue port ships web components.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-os-controls">
+      <label class="m-os-control"><span>Accent</span>
+        <select v-model="accent"><option value="default">Default</option><option value="sky">Sky</option><option value="lavender">Lavender</option><option value="mint">Mint</option></select>
+      </label>
+      <label class="m-os-control"><span>Font</span>
+        <select v-model="font"><option>Inter</option><option>Geist</option><option>DM Sans</option><option>Fraunces</option><option>JetBrains Mono</option></select>
+      </label>
+      <label class="m-os-control"><span>Radius</span>
+        <select v-model="radius"><option>XS</option><option>S</option><option>M</option><option>L</option></select>
+      </label>
+      <CtaLink :href="officialLinks.nativeDocs" variant="tertiary" external class="m-os-native-link">Official Native docs</CtaLink>
+    </div>
+
+    <div class="m-os-prompt">
+      <button class="m-os-copy" type="button" aria-describedby="copy-prompt-hint" @click="copyPrompt">
+        <span class="m-os-copy-icons" aria-hidden="true">
+          <span><img src="https://heroui.com/images/tools/prompt-cursor.svg" alt="" width="20" height="20" loading="lazy" /></span>
+          <span><img src="https://heroui.com/images/tools/prompt-claude.svg" alt="" width="20" height="20" loading="lazy" /></span>
+          <span><img src="https://heroui.com/images/tools/prompt-codex.svg" alt="" width="20" height="20" loading="lazy" /></span>
+        </span>
+        <span>{{ copied ? "Copied" : "Copy prompt" }}</span>
+      </button>
+      <p id="copy-prompt-hint" class="m-chart-note">Paste into Cursor, Claude Code, or Codex to set up Hero UI Vue. The prompt names this Vue port and official @heroui/styles.</p>
+    </div>
+
+    <div class="m-hero-actions" style="justify-content: flex-start">
+      <CtaLink :href="siteRoutes.components">Browse components</CtaLink>
+      <CtaLink :href="siteRoutes.playground" variant="secondary">Open playground</CtaLink>
+    </div>
+  </section>
+</template>

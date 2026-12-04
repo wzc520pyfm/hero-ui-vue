@@ -137,22 +137,93 @@ const activeId = computed(() => products[active.value]?.id ?? "open-source");
                 <img class="m-product-texture m-show-light" :src="product.textureLight" alt="" loading="lazy" :style="product.texturePosition ? { objectPosition: product.texturePosition } : undefined" />
                 <img class="m-product-texture m-show-dark" :src="product.textureDark" alt="" loading="lazy" :style="product.texturePosition ? { objectPosition: product.texturePosition } : undefined" />
 
-                <span class="m-product-scene" :data-scene="product.id">
-                  <template v-if="product.id === 'open-source'">
-                    <span class="m-scene-os">
+                <!-- Expanded layer: the full composition, visible when the card is active. -->
+                <span class="m-product-expanded">
+                  <span class="m-product-scene" :data-scene="product.id">
+                    <template v-if="product.id === 'open-source'">
+                      <span class="m-scene-os">
+                        <span class="m-scene-card m-scene-card--calendar">
+                          <img class="m-show-light" src="https://heroui.com/img/scenes/calendar-3840.webp" alt="" loading="lazy" />
+                          <img class="m-show-dark" src="https://heroui.com/img/scenes/calendar-dark-3840.webp" alt="" loading="lazy" />
+                        </span>
+                        <span class="m-scene-card m-scene-card--picker">
+                          <img class="m-show-light" src="https://heroui.com/img/scenes/color-picker-3840.webp" alt="" loading="lazy" />
+                          <img class="m-show-dark" src="https://heroui.com/img/scenes/color-picker-dark-3840.webp" alt="" loading="lazy" />
+                        </span>
+                      </span>
+                    </template>
+
+                    <template v-else-if="product.id === 'pro'">
+                      <span class="m-scene-pro">
+                        <span class="m-scene-pro-player">
+                          <span class="m-scene-pro-kicker">Music player</span>
+                          <span class="m-scene-pro-panel">
+                            <span class="m-scene-pro-now">
+                              <img class="m-scene-pro-cover" src="https://heroui.com/img/scenes/album-3840.webp" alt="" loading="lazy" />
+                              <span>
+                                <strong>Demons</strong>
+                                <small>Single By John Smith</small>
+                                <span class="m-scene-pro-actions"><span>Pause</span><span>Save</span></span>
+                              </span>
+                            </span>
+                            <span class="m-scene-pro-tracks">
+                              <span><img src="https://heroui.com/img/scenes/small-album-1-3840.webp" alt="" loading="lazy" />Eyes closed</span>
+                              <span><img src="https://heroui.com/img/scenes/small-album-2-3840.webp" alt="" loading="lazy" />Hymn for the weekend</span>
+                              <span><img src="https://heroui.com/img/scenes/small-album-3-3840.webp" alt="" loading="lazy" />Something Just Like This</span>
+                            </span>
+                          </span>
+                        </span>
+                        <span class="m-scene-pro-chat">
+                          <img class="m-show-light" src="https://heroui.com/img/scenes/chat-message-3840.webp" alt="" loading="lazy" />
+                          <img class="m-show-dark" src="https://heroui.com/img/scenes/robot-chat-dark-3840.webp" alt="" loading="lazy" />
+                        </span>
+                      </span>
+                    </template>
+
+                    <template v-else-if="product.id === 'agents'">
+                      <span class="m-scene-agents">
+                        <span class="m-scene-agents-northstar">
+                          <img class="m-show-light" src="https://heroui.com/img/scenes/northstar-3840.webp" alt="" loading="lazy" />
+                          <img class="m-show-dark" src="https://heroui.com/img/scenes/northstar-dark-3840.webp" alt="" loading="lazy" />
+                        </span>
+                        <span class="m-scene-agents-card">
+                          <span class="m-scene-agents-bar">New chat</span>
+                          <span class="m-scene-agents-hero">
+                            <strong>How can Banking Copilot help?</strong>
+                            <small>Live answers with charts, metrics, and tables.</small>
+                          </span>
+                          <span class="m-scene-agents-prompts">
+                            <span>Chart MRR growth over the last 12 months</span>
+                            <span>Compare MRR, gross burn, and runway</span>
+                            <span>Rank our top vendors over the last 7 days</span>
+                          </span>
+                          <span class="m-scene-agents-ask">Ask Banking Copilot…</span>
+                        </span>
+                      </span>
+                    </template>
+
+                    <template v-else>
+                      <span class="m-scene-herospace">
+                        <span class="m-scene-hs-wide">
+                          <img class="m-show-light" src="https://heroui.com/img/scenes/herospace-up-next-3840.webp" alt="" loading="lazy" />
+                          <img class="m-show-dark" src="https://heroui.com/img/scenes/herospace-up-next-dark-3840.webp" alt="" loading="lazy" />
+                        </span>
+                      </span>
+                    </template>
+                  </span>
+                </span>
+
+                <!-- Collapsed layer: a single device with a side gradient mask. -->
+                <span class="m-product-collapsed">
+                  <span class="m-product-collapsed-mask">
+                    <template v-if="product.id === 'open-source'">
                       <span class="m-scene-card m-scene-card--calendar">
                         <img class="m-show-light" src="https://heroui.com/img/scenes/calendar-3840.webp" alt="" loading="lazy" />
                         <img class="m-show-dark" src="https://heroui.com/img/scenes/calendar-dark-3840.webp" alt="" loading="lazy" />
                       </span>
-                      <span class="m-scene-card m-scene-card--picker">
-                        <img class="m-show-light" src="https://heroui.com/img/scenes/color-picker-3840.webp" alt="" loading="lazy" />
-                        <img class="m-show-dark" src="https://heroui.com/img/scenes/color-picker-dark-3840.webp" alt="" loading="lazy" />
-                      </span>
-                    </span>
-                  </template>
+                    </template>
 
-                  <template v-else-if="product.id === 'pro'">
-                    <span class="m-scene-pro">
+                    <template v-else-if="product.id === 'pro'">
                       <span class="m-scene-pro-player">
                         <span class="m-scene-pro-kicker">Music player</span>
                         <span class="m-scene-pro-panel">
@@ -171,19 +242,9 @@ const activeId = computed(() => products[active.value]?.id ?? "open-source");
                           </span>
                         </span>
                       </span>
-                      <span class="m-scene-pro-chat">
-                        <img class="m-show-light" src="https://heroui.com/img/scenes/chat-message-3840.webp" alt="" loading="lazy" />
-                        <img class="m-show-dark" src="https://heroui.com/img/scenes/robot-chat-dark-3840.webp" alt="" loading="lazy" />
-                      </span>
-                    </span>
-                  </template>
+                    </template>
 
-                  <template v-else-if="product.id === 'agents'">
-                    <span class="m-scene-agents">
-                      <span class="m-scene-agents-northstar">
-                        <img class="m-show-light" src="https://heroui.com/img/scenes/northstar-3840.webp" alt="" loading="lazy" />
-                        <img class="m-show-dark" src="https://heroui.com/img/scenes/northstar-dark-3840.webp" alt="" loading="lazy" />
-                      </span>
+                    <template v-else-if="product.id === 'agents'">
                       <span class="m-scene-agents-card">
                         <span class="m-scene-agents-bar">New chat</span>
                         <span class="m-scene-agents-hero">
@@ -197,21 +258,15 @@ const activeId = computed(() => products[active.value]?.id ?? "open-source");
                         </span>
                         <span class="m-scene-agents-ask">Ask Banking Copilot…</span>
                       </span>
-                    </span>
-                  </template>
+                    </template>
 
-                  <template v-else>
-                    <span class="m-scene-herospace">
-                      <span class="m-scene-hs-wide">
-                        <img class="m-show-light" src="https://heroui.com/img/scenes/herospace-up-next-3840.webp" alt="" loading="lazy" />
-                        <img class="m-show-dark" src="https://heroui.com/img/scenes/herospace-up-next-dark-3840.webp" alt="" loading="lazy" />
-                      </span>
+                    <template v-else>
                       <span class="m-scene-hs-corner">
                         <img class="m-show-light" src="https://heroui.com/img/scenes/herospace-up-next-corner-3840.webp" alt="" loading="lazy" />
                         <img class="m-show-dark" src="https://heroui.com/img/scenes/herospace-up-next-corner-dark-3840.webp" alt="" loading="lazy" />
                       </span>
-                    </span>
-                  </template>
+                    </template>
+                  </span>
                 </span>
               </span>
 

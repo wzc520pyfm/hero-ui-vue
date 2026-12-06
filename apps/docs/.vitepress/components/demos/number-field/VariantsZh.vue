@@ -4,9 +4,7 @@ import { Label, NumberField } from "@hero-ui-vue/vue";
 <template>
     <div class="flex flex-col gap-4">
       <NumberField :default-value="100" :min-value="0" name="primary-width" variant="primary">
-        <Label>
-          主要变体
-        </Label>
+        <Label>主要变体</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
           <NumberField.Input class="w-[120px]" />
@@ -14,9 +12,7 @@ import { Label, NumberField } from "@hero-ui-vue/vue";
         </NumberField.Group>
       </NumberField>
       <NumberField :default-value="100" :min-value="0" name="secondary-width" variant="secondary">
-        <Label>
-          次要变体
-        </Label>
+        <Label>次要变体</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
           <NumberField.Input class="w-[120px]" />

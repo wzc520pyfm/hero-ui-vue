@@ -3,9 +3,7 @@ import { Label, NumberField } from "@hero-ui-vue/vue";
 </script>
 <template>
     <NumberField class="w-full max-w-64" :default-value="1024" :min-value="0" name="width">
-      <Label>
-        宽度
-      </Label>
+      <Label>宽度</Label>
       <NumberField.Group>
         <NumberField.DecrementButton />
         <NumberField.Input class="w-[120px]" />

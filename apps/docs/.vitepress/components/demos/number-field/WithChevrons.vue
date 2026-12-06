@@ -3,9 +3,7 @@ import { Label, NumberField } from "@hero-ui-vue/vue";
 </script>
 <template>
     <NumberField class="w-full max-w-64" :default-value="99" :min-value="0" name="amount" :format-options="{ currency: 'EUR', currencySign: 'accounting', style: 'currency' }">
-      <Label>
-        Number field with chevrons
-      </Label>
+      <Label>Number field with chevrons</Label>
       <NumberField.Group class="flex">
         <NumberField.Input class="flex-1" />
         <div class="flex h-full flex-col border-s border-field-placeholder/15">

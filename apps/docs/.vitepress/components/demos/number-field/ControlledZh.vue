@@ -7,26 +7,17 @@ const value = ref(1024);
 <template>
     <div class="flex w-full max-w-64 flex-col gap-4">
       <NumberField v-model="value" :min-value="0" name="width">
-        <Label>
-          宽度
-        </Label>
+        <Label>宽度</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
           <NumberField.Input class="w-[120px]" />
           <NumberField.IncrementButton />
         </NumberField.Group>
-        <Description>
-          当前值： 
-          {{ value }}
-        </Description>
+        <Description>当前值：{{ value }}</Description>
       </NumberField>
       <div class="flex gap-2">
-        <Button variant="tertiary" @press="() => (value = 0)">
-          重置为 0
-        </Button>
-        <Button variant="tertiary" @press="() => (value = 2048)">
-          设为 2048
-        </Button>
+        <Button variant="tertiary" @press="() => (value = 0)">重置为 0</Button>
+        <Button variant="tertiary" @press="() => (value = 2048)">设为 2048</Button>
       </div>
     </div>
 </template>

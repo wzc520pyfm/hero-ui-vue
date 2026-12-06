@@ -4,9 +4,7 @@ import { Description, Label, NumberField } from "@hero-ui-vue/vue";
 <template>
     <div class="flex w-full max-w-64 flex-col gap-4">
       <NumberField :default-value="1024" :min-value="0" name="width">
-        <Label>
-          Width (Custom Icons)
-        </Label>
+        <Label>Width (Custom Icons)</Label>
         <NumberField.Group>
           <NumberField.DecrementButton>
             <svg height="16" view-box="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
@@ -20,9 +18,7 @@ import { Description, Label, NumberField } from "@hero-ui-vue/vue";
             </svg>
           </NumberField.IncrementButton>
         </NumberField.Group>
-        <Description>
-          Custom icon children
-        </Description>
+        <Description>Custom icon children</Description>
       </NumberField>
     </div>
 </template>

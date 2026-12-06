@@ -24,30 +24,17 @@ const handleSubmit = (e: Event) => {
 <template>
     <Form class="flex w-[280px] flex-col gap-4" @submit="handleSubmit">
       <NumberField v-model="value" is-required :is-invalid="isOutOfStock" :max-value="5" :min-value="1" name="quantity">
-        <Label>
-          Order quantity
-        </Label>
+        <Label>Order quantity</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
           <NumberField.Input class="w-[120px]" />
           <NumberField.IncrementButton />
         </NumberField.Group>
-        <FieldError v-if="isOutOfStock">
-          Only 
-          {{ STOCK_AVAILABLE }}
-           items left in stock
-        </FieldError>
-        <Description v-else>
-          Only 
-          {{ STOCK_AVAILABLE }}
-           items available
-        </Description>
+        <FieldError v-if="isOutOfStock">Only {{ STOCK_AVAILABLE }} items left in stock</FieldError>
+        <Description v-else>Only {{ STOCK_AVAILABLE }} items available</Description>
       </NumberField>
       <Button class="w-full" :is-disabled="value === undefined || value < 1 || value > STOCK_AVAILABLE" :is-pending="isSubmitting" type="submit" variant="primary">
-        <template v-if="isSubmitting">
-          <Spinner color="current" size="sm" />
-          Processing...
-        </template>
+        <template v-if="isSubmitting"><Spinner color="current" size="sm" /> Processing...</template>
         <template v-else>Place Order</template>
       </Button>
     </Form>

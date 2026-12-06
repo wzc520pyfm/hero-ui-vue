@@ -24,9 +24,7 @@ const handleSubmit = (e: Event) => {
 <template>
     <Form class="flex w-[280px] flex-col gap-4" @submit="handleSubmit">
       <NumberField v-model="value" is-required :is-invalid="isOutOfStock" :max-value="5" :min-value="1" name="quantity">
-        <Label>
-          订购数量
-        </Label>
+        <Label>订购数量</Label>
         <NumberField.Group>
           <NumberField.DecrementButton />
           <NumberField.Input class="w-[120px]" />
@@ -36,10 +34,7 @@ const handleSubmit = (e: Event) => {
         <Description v-else>仅剩 {{ STOCK_AVAILABLE }} 件可购</Description>
       </NumberField>
       <Button class="w-full" :is-disabled="value === undefined || value < 1 || value > STOCK_AVAILABLE" :is-pending="isSubmitting" type="submit" variant="primary">
-        <template v-if="isSubmitting">
-          <Spinner color="current" size="sm" />
-          处理中…
-        </template>
+        <template v-if="isSubmitting"><Spinner color="current" size="sm" /> 处理中…</template>
         <template v-else>下单</template>
       </Button>
     </Form>

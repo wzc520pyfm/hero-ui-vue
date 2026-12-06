@@ -4,9 +4,7 @@ import { Envelope } from "../../icons";
 </script>
 <template>
     <TextField class="w-full max-w-xs" name="email">
-      <Label>
-        Work email
-      </Label>
+      <Label>Work email</Label>
       <InputGroup class="rounded-xl border border-border/80 bg-default shadow-sm">
         <InputGroup.Prefix>
           <Envelope class="size-4 text-muted" />

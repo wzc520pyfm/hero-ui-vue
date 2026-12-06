@@ -4,9 +4,7 @@ import { Copy, Globe } from "../../icons";
 </script>
 <template>
     <TextField class="w-full max-w-[280px]" default-value="heroui.com" name="website">
-      <Label>
-        网站
-      </Label>
+      <Label>网站</Label>
       <InputGroup>
         <InputGroup.Prefix>
           <Globe class="size-4 text-muted" />

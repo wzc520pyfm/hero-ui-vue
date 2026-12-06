@@ -8,9 +8,7 @@ import { Input, InputGroup, Kbd, TextField } from "@hero-ui-vue/vue";
         <InputGroup.Suffix class="pe-2">
           <Kbd>
             <Kbd.Abbr key-value="command" />
-            <Kbd.Content>
-              K
-            </Kbd.Content>
+            <Kbd.Content>K</Kbd.Content>
           </Kbd>
         </InputGroup.Suffix>
       </InputGroup>

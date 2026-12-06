@@ -3,20 +3,12 @@ import { Description, Input, InputGroup, Label, TextField } from "@hero-ui-vue/v
 </script>
 <template>
     <TextField class="w-full max-w-[280px]" default-value="10" name="price">
-      <Label>
-        设置价格
-      </Label>
+      <Label>设置价格</Label>
       <InputGroup>
-        <InputGroup.Prefix>
-          $
-        </InputGroup.Prefix>
+        <InputGroup.Prefix>$</InputGroup.Prefix>
         <InputGroup.Input class="w-full max-w-[200px]" type="number" />
-        <InputGroup.Suffix>
-          USD
-        </InputGroup.Suffix>
+        <InputGroup.Suffix>USD</InputGroup.Suffix>
       </InputGroup>
-      <Description>
-        客户将支付的价格
-      </Description>
+      <Description>客户将支付的价格</Description>
     </TextField>
 </template>

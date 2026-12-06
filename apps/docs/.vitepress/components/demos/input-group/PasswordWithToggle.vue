@@ -7,9 +7,7 @@ const isVisible = ref(false);
 </script>
 <template>
     <TextField class="w-full max-w-[280px]" name="password">
-      <Label>
-        Password
-      </Label>
+      <Label>Password</Label>
       <InputGroup>
         <InputGroup.Input class="w-full max-w-[280px]" :type="isVisible ? 'text' : 'password'" :value="isVisible ? '87$2h.3diua' : '••••••••'" />
         <InputGroup.Suffix class="pe-0">

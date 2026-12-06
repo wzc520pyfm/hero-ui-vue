@@ -159,7 +159,7 @@ InputGroup 会自动反映父级 TextField 的无效状态。
 
 多行输入请使用 **InputGroup.TextArea**，并搭配前缀与后缀。当存在 textarea 时，容器高度会自动适应内容，并将前缀/后缀与顶部对齐。
 
-<Demo name="input-group/WithTextArea" />
+<Demo name="input-group/WithTextAreaZh" />
 
 ### 用法示例
 

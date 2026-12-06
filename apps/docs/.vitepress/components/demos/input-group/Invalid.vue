@@ -5,35 +5,23 @@ import { Envelope } from "../../icons";
 <template>
     <div class="flex flex-col gap-4">
       <TextField is-invalid is-required class="w-full max-w-[280px]" name="email">
-        <Label>
-          Email address
-        </Label>
+        <Label>Email address</Label>
         <InputGroup>
           <InputGroup.Prefix>
             <Envelope class="size-4 text-muted" />
           </InputGroup.Prefix>
           <InputGroup.Input class="w-full max-w-[280px]" placeholder="name@email.com" />
         </InputGroup>
-        <FieldError>
-          Please enter a valid email address
-        </FieldError>
+        <FieldError>Please enter a valid email address</FieldError>
       </TextField>
       <TextField is-invalid is-required class="w-full max-w-[280px]" name="price">
-        <Label>
-          Set a price
-        </Label>
+        <Label>Set a price</Label>
         <InputGroup>
-          <InputGroup.Prefix>
-            $
-          </InputGroup.Prefix>
+          <InputGroup.Prefix>$</InputGroup.Prefix>
           <InputGroup.Input class="w-full max-w-[200px]" placeholder="0" type="number" />
-          <InputGroup.Suffix>
-            USD
-          </InputGroup.Suffix>
+          <InputGroup.Suffix>USD</InputGroup.Suffix>
         </InputGroup>
-        <FieldError>
-          Price must be greater than 0
-        </FieldError>
+        <FieldError>Price must be greater than 0</FieldError>
       </TextField>
     </div>
 </template>

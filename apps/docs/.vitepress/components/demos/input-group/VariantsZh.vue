@@ -5,9 +5,7 @@ import { Envelope } from "../../icons";
 <template>
     <div class="flex flex-col gap-4">
       <TextField class="w-[280px]" name="primary">
-        <Label>
-          主要变体
-        </Label>
+        <Label>主要变体</Label>
         <InputGroup variant="primary">
           <InputGroup.Prefix>
             <Envelope class="size-4 text-muted" />
@@ -16,9 +14,7 @@ import { Envelope } from "../../icons";
         </InputGroup>
       </TextField>
       <TextField class="w-[280px]" name="secondary">
-        <Label>
-          次要变体
-        </Label>
+        <Label>次要变体</Label>
         <InputGroup variant="secondary">
           <InputGroup.Prefix>
             <Envelope class="size-4 text-muted" />

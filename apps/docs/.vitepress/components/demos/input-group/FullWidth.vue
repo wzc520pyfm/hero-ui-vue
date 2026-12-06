@@ -5,9 +5,7 @@ import { Envelope, Eye } from "../../icons";
 <template>
     <div class="w-[400px] space-y-4">
       <TextField full-width name="email">
-        <Label>
-          Email address
-        </Label>
+        <Label>Email address</Label>
         <InputGroup full-width>
           <InputGroup.Prefix>
             <Envelope class="size-4 text-muted" />
@@ -16,9 +14,7 @@ import { Envelope, Eye } from "../../icons";
         </InputGroup>
       </TextField>
       <TextField full-width name="password">
-        <Label>
-          Password
-        </Label>
+        <Label>Password</Label>
         <InputGroup full-width>
           <InputGroup.Input placeholder="Enter password" type="password" />
           <InputGroup.Suffix>

@@ -6,9 +6,7 @@ import { Chip, Input, InputGroup, TextField } from "@hero-ui-vue/vue";
       <InputGroup>
         <InputGroup.Input class="w-full max-w-[280px]" placeholder="邮箱地址" />
         <InputGroup.Suffix class="pe-2">
-          <Chip color="accent" size="md" variant="soft">
-            Pro
-          </Chip>
+          <Chip color="accent" size="md" variant="soft">Pro</Chip>
         </InputGroup.Suffix>
       </InputGroup>
     </TextField>

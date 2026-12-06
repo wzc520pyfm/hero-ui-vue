@@ -5,9 +5,7 @@ import { Envelope } from "../../icons";
 <template>
     <div class="flex flex-col gap-4">
       <TextField is-required class="w-full max-w-[280px]" name="email">
-        <Label>
-          Email address
-        </Label>
+        <Label>Email address</Label>
         <InputGroup>
           <InputGroup.Prefix>
             <Envelope class="size-4 text-muted" />
@@ -16,21 +14,13 @@ import { Envelope } from "../../icons";
         </InputGroup>
       </TextField>
       <TextField is-required class="w-full max-w-[280px]" name="price">
-        <Label>
-          Set a price
-        </Label>
+        <Label>Set a price</Label>
         <InputGroup>
-          <InputGroup.Prefix>
-            $
-          </InputGroup.Prefix>
+          <InputGroup.Prefix>$</InputGroup.Prefix>
           <InputGroup.Input class="w-full max-w-[200px]" placeholder="0" type="number" />
-          <InputGroup.Suffix>
-            USD
-          </InputGroup.Suffix>
+          <InputGroup.Suffix>USD</InputGroup.Suffix>
         </InputGroup>
-        <Description>
-          What customers would pay
-        </Description>
+        <Description>What customers would pay</Description>
       </TextField>
     </div>
 </template>

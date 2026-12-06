@@ -19,10 +19,7 @@ function handleSubmit() {
   <TextField full-width aria-label="Prompt input" class="flex w-sm flex-col sm:w-lg" name="prompt">
     <InputGroup full-width class="flex flex-col gap-2 rounded-3xl py-2">
       <InputGroup.Prefix class="px-3 py-0">
-        <Button aria-label="Add context" size="sm" variant="outline">
-          <At />
-          Add Context
-        </Button>
+        <Button aria-label="Add context" size="sm" variant="outline"><At /> Add Context</Button>
       </InputGroup.Prefix>
       <InputGroup.TextArea v-model="value" class="w-full resize-none px-3.5 py-0" placeholder="Assign tasks or ask anything..." :rows="5" />
       <InputGroup.Suffix class="flex w-full items-center gap-1.5 px-3 py-0">

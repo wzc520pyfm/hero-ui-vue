@@ -4,12 +4,8 @@ import { Input, InputOTP, Label, Link, Surface } from "@hero-ui-vue/vue";
 <template>
     <Surface class="flex w-full flex-col gap-2 rounded-3xl p-6">
       <div class="flex flex-col gap-1">
-        <Label>
-          验证账户
-        </Label>
-        <p class="text-sm text-muted">
-          我们已向 a****@gmail.com 发送验证码
-        </p>
+        <Label>验证账户</Label>
+        <p class="text-sm text-muted">我们已向 a****@gmail.com 发送验证码</p>
       </div>
       <InputOTP :max-length="6" variant="secondary">
         <InputOTP.Group>
@@ -25,12 +21,8 @@ import { Input, InputOTP, Label, Link, Surface } from "@hero-ui-vue/vue";
         </InputOTP.Group>
       </InputOTP>
       <div class="flex items-center gap-[5px] px-1 pt-1">
-        <p class="text-sm text-muted">
-          没有收到验证码？
-        </p>
-        <Link class="text-foreground underline" href="#">
-          重新发送
-        </Link>
+        <p class="text-sm text-muted">没有收到验证码？</p>
+        <Link class="text-foreground underline" href="#">重新发送</Link>
       </div>
     </Surface>
 </template>

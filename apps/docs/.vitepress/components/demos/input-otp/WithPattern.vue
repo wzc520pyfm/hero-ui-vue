@@ -3,12 +3,8 @@ import { Description, Input, InputOTP, Label, REGEXP_ONLY_CHARS } from "@hero-ui
 </script>
 <template>
     <div class="flex w-[280px] flex-col gap-2">
-      <Label>
-        Enter code (letters only)
-      </Label>
-      <Description>
-        Only alphabetic characters are allowed
-      </Description>
+      <Label>Enter code (letters only)</Label>
+      <Description>Only alphabetic characters are allowed</Description>
       <InputOTP :max-length="6" :pattern="REGEXP_ONLY_CHARS">
         <InputOTP.Group>
           <InputOTP.Slot :index="0" />

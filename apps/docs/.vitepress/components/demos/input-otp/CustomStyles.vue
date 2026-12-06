@@ -6,9 +6,7 @@ const slotClass =
 </script>
 <template>
     <div class="flex w-72 flex-col gap-2">
-      <Label>
-        Verify account
-      </Label>
+      <Label>Verify account</Label>
       <InputOTP :max-length="6">
         <InputOTP.Group>
           <InputOTP.Slot :class="slotClass" :index="0" />
@@ -22,8 +20,6 @@ const slotClass =
           <InputOTP.Slot :class="slotClass" :index="5" />
         </InputOTP.Group>
       </InputOTP>
-      <Link class="text-sm text-link" href="#">
-        Resend code
-      </Link>
+      <Link class="text-sm text-link" href="#">Resend code</Link>
     </div>
 </template>

@@ -3,12 +3,8 @@ import { Description, Input, InputOTP, Label } from "@hero-ui-vue/vue";
 </script>
 <template>
     <div class="flex w-[280px] flex-col gap-2">
-      <Label is-disabled>
-        验证账户
-      </Label>
-      <Description>
-        验证码校验当前已禁用
-      </Description>
+      <Label is-disabled>验证账户</Label>
+      <Description>验证码校验当前已禁用</Description>
       <InputOTP is-disabled :max-length="6">
         <InputOTP.Group>
           <InputOTP.Slot :index="0" />

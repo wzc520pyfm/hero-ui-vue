@@ -3,12 +3,8 @@ import { Description, Input, InputOTP, Label } from "@hero-ui-vue/vue";
 </script>
 <template>
     <div class="flex w-[280px] flex-col gap-2">
-      <Label is-disabled>
-        Verify account
-      </Label>
-      <Description>
-        Code verification is currently disabled
-      </Description>
+      <Label is-disabled>Verify account</Label>
+      <Description>Code verification is currently disabled</Description>
       <InputOTP is-disabled :max-length="6">
         <InputOTP.Group>
           <InputOTP.Slot :index="0" />

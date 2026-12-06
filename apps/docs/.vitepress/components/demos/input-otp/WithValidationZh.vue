@@ -24,12 +24,8 @@ const handleChange = (val: string) => {
 <template>
     <div class="flex w-[280px] flex-col gap-2">
       <Form class="flex flex-col gap-2" @submit="onSubmit">
-        <Label>
-          验证账户
-        </Label>
-        <Description>
-          提示：验证码为 123456
-        </Description>
+        <Label>验证账户</Label>
+        <Description>提示：验证码为 123456</Description>
         <InputOTP v-model="value" :aria-describedby="isInvalid ? 'code-error' : undefined" :is-invalid="isInvalid" :max-length="6" name="code">
           <InputOTP.Group>
             <InputOTP.Slot :index="0" />
@@ -43,12 +39,8 @@ const handleChange = (val: string) => {
             <InputOTP.Slot :index="5" />
           </InputOTP.Group>
         </InputOTP>
-        <span class="field-error" :data-visible="isInvalid" id="code-error">
-          验证码无效，请重试。
-        </span>
-        <Button :is-disabled="value.length !== 6" type="submit">
-          提交
-        </Button>
+        <span class="field-error" :data-visible="isInvalid" id="code-error">验证码无效，请重试。</span>
+        <Button :is-disabled="value.length !== 6" type="submit">提交</Button>
       </Form>
     </div>
 </template>

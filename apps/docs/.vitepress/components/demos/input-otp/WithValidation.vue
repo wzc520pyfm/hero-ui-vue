@@ -24,12 +24,8 @@ const handleChange = (val: string) => {
 <template>
     <div class="flex w-[280px] flex-col gap-2">
       <Form class="flex flex-col gap-2" @submit="onSubmit">
-        <Label>
-          Verify account
-        </Label>
-        <Description>
-          Hint: The code is 123456
-        </Description>
+        <Label>Verify account</Label>
+        <Description>Hint: The code is 123456</Description>
         <InputOTP v-model="value" :aria-describedby="isInvalid ? 'code-error' : undefined" :is-invalid="isInvalid" :max-length="6" name="code">
           <InputOTP.Group>
             <InputOTP.Slot :index="0" />
@@ -43,12 +39,8 @@ const handleChange = (val: string) => {
             <InputOTP.Slot :index="5" />
           </InputOTP.Group>
         </InputOTP>
-        <span class="field-error" :data-visible="isInvalid" id="code-error">
-          Invalid code. Please try again.
-        </span>
-        <Button :is-disabled="value.length !== 6" type="submit">
-          Submit
-        </Button>
+        <span class="field-error" :data-visible="isInvalid" id="code-error">Invalid code. Please try again.</span>
+        <Button :is-disabled="value.length !== 6" type="submit">Submit</Button>
       </Form>
     </div>
 </template>

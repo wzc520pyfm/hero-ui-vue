@@ -21,9 +21,7 @@ const handleSubmit = (e: Event) => {
 </script>
 <template>
     <Form class="flex w-[280px] flex-col gap-2" @submit="handleSubmit">
-      <Label>
-        验证账户
-      </Label>
+      <Label>验证账户</Label>
       <InputOTP v-model="value" :max-length="6" @complete="handleComplete">
         <InputOTP.Group>
           <InputOTP.Slot :index="0" />
@@ -38,10 +36,7 @@ const handleSubmit = (e: Event) => {
         </InputOTP.Group>
       </InputOTP>
       <Button class="mt-2 w-full" :is-disabled="!isComplete" :is-pending="isSubmitting" type="submit" variant="primary">
-        <template v-if="isSubmitting">
-          <Spinner color="current" size="sm" />
-          验证中…
-        </template>
+        <template v-if="isSubmitting"><Spinner color="current" size="sm" /> 验证中…</template>
         <template v-else>验证验证码</template>
       </Button>
     </Form>

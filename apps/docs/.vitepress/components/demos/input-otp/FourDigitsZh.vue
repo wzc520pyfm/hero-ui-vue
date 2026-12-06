@@ -3,9 +3,7 @@ import { Input, InputOTP, Label } from "@hero-ui-vue/vue";
 </script>
 <template>
     <div class="flex w-[280px] flex-col gap-2">
-      <Label>
-        输入 PIN
-      </Label>
+      <Label>输入 PIN</Label>
       <InputOTP :max-length="4">
         <InputOTP.Group>
           <InputOTP.Slot :index="0" />

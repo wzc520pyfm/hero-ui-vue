@@ -4,9 +4,7 @@ import { Input, InputOTP, Label } from "@hero-ui-vue/vue";
 <template>
     <div class="flex flex-col gap-6">
       <div class="flex flex-col gap-2">
-        <Label>
-          Primary variant
-        </Label>
+        <Label>Primary variant</Label>
         <InputOTP :max-length="6" variant="primary">
           <InputOTP.Group>
             <InputOTP.Slot :index="0" />
@@ -22,9 +20,7 @@ import { Input, InputOTP, Label } from "@hero-ui-vue/vue";
         </InputOTP>
       </div>
       <div class="flex flex-col gap-2">
-        <Label>
-          Secondary variant
-        </Label>
+        <Label>Secondary variant</Label>
         <InputOTP :max-length="6" variant="secondary">
           <InputOTP.Group>
             <InputOTP.Slot :index="0" />

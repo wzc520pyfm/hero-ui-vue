@@ -32,12 +32,8 @@ const indicatorClassName =
         <div class="flex flex-col gap-0.5">
           <span
             class="font-medium text-foreground group-data-[selected=true]:text-success-soft-foreground"
-          >
-            {{ label }}
-          </span>
-          <Description class="group-data-[selected=true]:text-success-soft-foreground/80">
-            {{ description }}
-          </Description>
+          >{{ label }}</span>
+          <Description class="group-data-[selected=true]:text-success-soft-foreground/80">{{ description }}</Description>
         </div>
       </Radio.Content>
     </Radio>

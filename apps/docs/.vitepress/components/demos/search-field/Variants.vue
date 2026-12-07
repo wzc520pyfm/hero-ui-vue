@@ -4,9 +4,7 @@ import { Label, SearchField } from "@hero-ui-vue/vue";
 <template>
     <div class="flex flex-col gap-4">
       <SearchField name="primary-search" variant="primary">
-        <Label>
-          Primary variant
-        </Label>
+        <Label>Primary variant</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
           <SearchField.Input class="w-[280px]" placeholder="Search..." />
@@ -14,9 +12,7 @@ import { Label, SearchField } from "@hero-ui-vue/vue";
         </SearchField.Group>
       </SearchField>
       <SearchField name="secondary-search" variant="secondary">
-        <Label>
-          Secondary variant
-        </Label>
+        <Label>Secondary variant</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
           <SearchField.Input class="w-[280px]" placeholder="Search..." />

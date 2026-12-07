@@ -3,9 +3,7 @@ import { Label, SearchField } from "@hero-ui-vue/vue";
 </script>
 <template>
     <SearchField name="search">
-      <Label>
-        搜索
-      </Label>
+      <Label>搜索</Label>
       <SearchField.Group>
         <SearchField.SearchIcon />
         <SearchField.Input class="w-[280px]" placeholder="搜索…" />

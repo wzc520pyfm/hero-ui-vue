@@ -4,9 +4,7 @@ import { Description, Label, SearchField } from "@hero-ui-vue/vue";
 <template>
     <div class="flex flex-col gap-4">
       <SearchField is-required name="search">
-        <Label>
-          Search
-        </Label>
+        <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
           <SearchField.Input class="w-[280px]" placeholder="Search..." />
@@ -14,17 +12,13 @@ import { Description, Label, SearchField } from "@hero-ui-vue/vue";
         </SearchField.Group>
       </SearchField>
       <SearchField is-required name="search-query">
-        <Label>
-          Search query
-        </Label>
+        <Label>Search query</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
           <SearchField.Input class="w-[280px]" placeholder="Enter search query..." />
           <SearchField.ClearButton />
         </SearchField.Group>
-        <Description>
-          Minimum 3 characters required
-        </Description>
+        <Description>Minimum 3 characters required</Description>
       </SearchField>
     </div>
 </template>

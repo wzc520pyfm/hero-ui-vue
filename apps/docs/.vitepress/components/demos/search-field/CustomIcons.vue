@@ -4,9 +4,7 @@ import { Description, Label, SearchField } from "@hero-ui-vue/vue";
 <template>
     <div class="flex flex-col gap-4">
       <SearchField name="search-custom">
-        <Label>
-          Search (Custom Icons)
-        </Label>
+        <Label>Search (Custom Icons)</Label>
         <SearchField.Group>
           <SearchField.SearchIcon>
             <svg height="16" view-box="0 0 16 16" width="16" xmlns="http://www.w3.org/2000/svg">
@@ -20,9 +18,7 @@ import { Description, Label, SearchField } from "@hero-ui-vue/vue";
             </svg>
           </SearchField.ClearButton>
         </SearchField.Group>
-        <Description>
-          Custom icon children
-        </Description>
+        <Description>Custom icon children</Description>
       </SearchField>
     </div>
 </template>

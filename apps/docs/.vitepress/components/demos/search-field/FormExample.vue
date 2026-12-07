@@ -24,30 +24,17 @@ const handleSubmit = (e: Event) => {
 <template>
     <Form class="flex w-[280px] flex-col gap-4" @submit="handleSubmit">
       <SearchField v-model="value" is-required :is-invalid="isInvalid" name="search">
-        <Label>
-          Search products
-        </Label>
+        <Label>Search products</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
           <SearchField.Input class="w-full" placeholder="Search products..." />
           <SearchField.ClearButton />
         </SearchField.Group>
-        <FieldError v-if="isInvalid">
-          Search query must be at least 
-          {{ MIN_LENGTH }}
-           characters
-        </FieldError>
-        <Description v-else>
-          Enter at least 
-          {{ MIN_LENGTH }}
-           characters to search
-        </Description>
+        <FieldError v-if="isInvalid">Search query must be at least {{ MIN_LENGTH }} characters</FieldError>
+        <Description v-else>Enter at least {{ MIN_LENGTH }} characters to search</Description>
       </SearchField>
       <Button class="w-full" :is-disabled="value.length < MIN_LENGTH" :is-pending="isSubmitting" type="submit" variant="primary">
-        <template v-if="isSubmitting">
-          <Spinner color="current" size="sm" />
-          Searching...
-        </template>
+        <template v-if="isSubmitting"><Spinner color="current" size="sm" /> Searching...</template>
         <template v-else>Search</template>
       </Button>
     </Form>

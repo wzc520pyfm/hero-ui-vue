@@ -8,28 +8,18 @@ import { Accordion } from "@hero-ui-vue/vue";
       <Accordion is-disabled class="w-full max-w-md">
         <Accordion.Item>
           <Accordion.Heading>
-            <Accordion.Trigger>
-              禁用项 1
-              <Accordion.Indicator />
-            </Accordion.Trigger>
+            <Accordion.Trigger>禁用项 1<Accordion.Indicator /></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
-            <Accordion.Body>
-              手风琴禁用时无法查看此内容。
-            </Accordion.Body>
+            <Accordion.Body>手风琴禁用时无法查看此内容。</Accordion.Body>
           </Accordion.Panel>
         </Accordion.Item>
         <Accordion.Item>
           <Accordion.Heading>
-            <Accordion.Trigger>
-              禁用项 2
-              <Accordion.Indicator />
-            </Accordion.Trigger>
+            <Accordion.Trigger>禁用项 2<Accordion.Indicator /></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
-            <Accordion.Body>
-              手风琴禁用时无法查看此内容。
-            </Accordion.Body>
+            <Accordion.Body>手风琴禁用时无法查看此内容。</Accordion.Body>
           </Accordion.Panel>
         </Accordion.Item>
       </Accordion>
@@ -39,10 +29,7 @@ import { Accordion } from "@hero-ui-vue/vue";
       <Accordion class="w-full max-w-md">
         <Accordion.Item>
           <Accordion.Heading>
-            <Accordion.Trigger>
-              可用项
-              <Accordion.Indicator />
-            </Accordion.Trigger>
+            <Accordion.Trigger>可用项<Accordion.Indicator /></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
             <Accordion.Body>此项可用，可正常展开与折叠。</Accordion.Body>
@@ -50,10 +37,7 @@ import { Accordion } from "@hero-ui-vue/vue";
         </Accordion.Item>
         <Accordion.Item is-disabled>
           <Accordion.Heading>
-            <Accordion.Trigger>
-              禁用项
-              <Accordion.Indicator />
-            </Accordion.Trigger>
+            <Accordion.Trigger>禁用项<Accordion.Indicator /></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
             <Accordion.Body>条目禁用时无法查看此内容。</Accordion.Body>
@@ -61,10 +45,7 @@ import { Accordion } from "@hero-ui-vue/vue";
         </Accordion.Item>
         <Accordion.Item>
           <Accordion.Heading>
-            <Accordion.Trigger>
-              另一可用项
-              <Accordion.Indicator />
-            </Accordion.Trigger>
+            <Accordion.Trigger>另一可用项<Accordion.Indicator /></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
             <Accordion.Body>此项同样可用，可正常切换。</Accordion.Body>

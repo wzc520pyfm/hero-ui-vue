@@ -8,7 +8,7 @@ const items = [
     id: "getting-started",
     title: "Getting Started",
     content:
-      "Learn the basics of HeroUI and how to integrate it into your Vue project. This section covers installation, setup, and your first component.",
+      "Learn the basics of HeroUI and how to integrate it into your React project. This section covers installation, setup, and your first component.",
   },
   {
     id: "core-concepts",
@@ -20,7 +20,7 @@ const items = [
     id: "advanced-usage",
     title: "Advanced Usage",
     content:
-      "Explore advanced features like custom variants, theme customization, and integration with other libraries in your Vue ecosystem.",
+      "Explore advanced features like custom variants, theme customization, and integration with other libraries in your React ecosystem.",
   },
 ];
 
@@ -37,37 +37,16 @@ const { isNextDisabled, isPrevDisabled, onNext, onPrevious } = useDisclosureGrou
 <template>
   <div class="w-full max-w-md">
     <div class="mb-4 flex items-center justify-between">
-      <p class="text-sm text-muted">
-        Expanded: <strong>{{ [...expandedKeys].join(", ") || "none" }}</strong>
-      </p>
+      <p class="text-sm text-muted">Expanded: <strong>{{ [...expandedKeys].join(", ") || "none" }}</strong></p>
       <div class="flex gap-2">
-        <Button
-          aria-label="Previous item"
-          :is-disabled="isPrevDisabled"
-          size="sm"
-          variant="secondary"
-          @press="onPrevious"
-        >
-          <ChevronUp class="size-4" />
-        </Button>
-        <Button
-          aria-label="Next item"
-          :is-disabled="isNextDisabled"
-          size="sm"
-          variant="secondary"
-          @press="onNext"
-        >
-          <ChevronDown class="size-4" />
-        </Button>
+        <Button aria-label="Previous item" :is-disabled="isPrevDisabled" size="sm" variant="secondary" @press="onPrevious"><ChevronUp class="size-4" /></Button>
+        <Button aria-label="Next item" :is-disabled="isNextDisabled" size="sm" variant="secondary" @press="onNext"><ChevronDown class="size-4" /></Button>
       </div>
     </div>
     <Accordion v-model:expanded-keys="expandedKeys">
       <Accordion.Item v-for="item in items" :key="item.id" :id="item.id">
         <Accordion.Heading>
-          <Accordion.Trigger>
-            {{ item.title }}
-            <Accordion.Indicator />
-          </Accordion.Trigger>
+          <Accordion.Trigger>{{ item.title }}<Accordion.Indicator /></Accordion.Trigger>
         </Accordion.Heading>
         <Accordion.Panel>
           <Accordion.Body>{{ item.content }}</Accordion.Body>

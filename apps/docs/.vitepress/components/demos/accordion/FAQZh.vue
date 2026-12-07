@@ -49,21 +49,14 @@ const categories = [
   <div class="flex w-full flex-col gap-6">
     <div class="flex flex-col gap-1">
       <h2 class="text-2xl font-bold">常见问题</h2>
-      <p class="mb-4 text-lg font-medium text-muted">
-        关于许可与使用，你需要了解的内容都在这里。
-      </p>
+      <p class="mb-4 text-lg font-medium text-muted">关于许可与使用，你需要了解的内容都在这里。</p>
     </div>
     <div v-for="category in categories" :key="category.title">
       <p class="text-md mb-2 font-medium text-muted">{{ category.title }}</p>
       <Accordion class="w-full" variant="surface">
         <Accordion.Item v-for="(item, index) in category.items" :key="index">
           <Accordion.Heading>
-            <Accordion.Trigger>
-              {{ item.title }}
-              <Accordion.Indicator>
-                <ChevronDown />
-              </Accordion.Indicator>
-            </Accordion.Trigger>
+            <Accordion.Trigger>{{ item.title }}<Accordion.Indicator><ChevronDown /></Accordion.Indicator></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
             <Accordion.Body>{{ item.content }}</Accordion.Body>

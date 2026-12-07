@@ -5,7 +5,7 @@ const items = [
   {
     title: "Getting Started",
     content:
-      "Learn the basics of HeroUI and how to integrate it into your Vue project. This section covers installation, setup, and your first component.",
+      "Learn the basics of HeroUI and how to integrate it into your React project. This section covers installation, setup, and your first component.",
   },
   {
     title: "Core Concepts",
@@ -15,7 +15,7 @@ const items = [
   {
     title: "Advanced Usage",
     content:
-      "Explore advanced features like custom variants, theme customization, and integration with other libraries in your Vue ecosystem.",
+      "Explore advanced features like custom variants, theme customization, and integration with other libraries in your React ecosystem.",
   },
   {
     title: "Best Practices",
@@ -28,10 +28,7 @@ const items = [
   <Accordion allows-multiple-expanded class="w-full max-w-md">
     <Accordion.Item v-for="item in items" :key="item.title">
       <Accordion.Heading>
-        <Accordion.Trigger>
-          {{ item.title }}
-          <Accordion.Indicator />
-        </Accordion.Trigger>
+        <Accordion.Trigger>{{ item.title }}<Accordion.Indicator /></Accordion.Trigger>
       </Accordion.Heading>
       <Accordion.Panel>
         <Accordion.Body>{{ item.content }}</Accordion.Body>

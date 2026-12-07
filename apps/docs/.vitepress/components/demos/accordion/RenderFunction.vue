@@ -24,15 +24,7 @@ const items = [
   <Accordion class="w-full max-w-md" as="div" data-custom="accordion">
     <Accordion.Item v-for="(item, index) in items" :key="index" as="div" data-custom="item">
       <Accordion.Heading as="div" data-custom="heading">
-        <Accordion.Trigger as="button" data-custom="trigger">
-          <span class="me-3 size-4 shrink-0 text-muted">
-            <component :is="item.icon" />
-          </span>
-          {{ item.title }}
-          <Accordion.Indicator>
-            <ChevronDownIcon />
-          </Accordion.Indicator>
-        </Accordion.Trigger>
+        <Accordion.Trigger as="button" data-custom="trigger"><span class="me-3 size-4 shrink-0 text-muted"><component :is="item.icon" /></span>{{ item.title }}<Accordion.Indicator><ChevronDownIcon /></Accordion.Indicator></Accordion.Trigger>
       </Accordion.Heading>
       <Accordion.Panel as="div" data-custom="panel">
         <Accordion.Body>{{ item.content }}</Accordion.Body>

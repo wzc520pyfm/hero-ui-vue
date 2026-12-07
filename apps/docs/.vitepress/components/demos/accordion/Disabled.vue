@@ -8,28 +8,18 @@ import { Accordion } from "@hero-ui-vue/vue";
       <Accordion is-disabled class="w-full max-w-md">
         <Accordion.Item>
           <Accordion.Heading>
-            <Accordion.Trigger>
-              Disabled Item 1
-              <Accordion.Indicator />
-            </Accordion.Trigger>
+            <Accordion.Trigger>Disabled Item 1<Accordion.Indicator /></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
-            <Accordion.Body>
-              This content cannot be accessed when the accordion is disabled.
-            </Accordion.Body>
+            <Accordion.Body>This content cannot be accessed when the accordion is disabled.</Accordion.Body>
           </Accordion.Panel>
         </Accordion.Item>
         <Accordion.Item>
           <Accordion.Heading>
-            <Accordion.Trigger>
-              Disabled Item 2
-              <Accordion.Indicator />
-            </Accordion.Trigger>
+            <Accordion.Trigger>Disabled Item 2<Accordion.Indicator /></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
-            <Accordion.Body>
-              This content cannot be accessed when the accordion is disabled.
-            </Accordion.Body>
+            <Accordion.Body>This content cannot be accessed when the accordion is disabled.</Accordion.Body>
           </Accordion.Panel>
         </Accordion.Item>
       </Accordion>
@@ -39,10 +29,7 @@ import { Accordion } from "@hero-ui-vue/vue";
       <Accordion class="w-full max-w-md">
         <Accordion.Item>
           <Accordion.Heading>
-            <Accordion.Trigger>
-              Active Item
-              <Accordion.Indicator />
-            </Accordion.Trigger>
+            <Accordion.Trigger>Active Item<Accordion.Indicator /></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
             <Accordion.Body>This item is active and can be toggled normally.</Accordion.Body>
@@ -50,10 +37,7 @@ import { Accordion } from "@hero-ui-vue/vue";
         </Accordion.Item>
         <Accordion.Item is-disabled>
           <Accordion.Heading>
-            <Accordion.Trigger>
-              Disabled Item
-              <Accordion.Indicator />
-            </Accordion.Trigger>
+            <Accordion.Trigger>Disabled Item<Accordion.Indicator /></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
             <Accordion.Body>This content cannot be accessed when the item is disabled.</Accordion.Body>
@@ -61,10 +45,7 @@ import { Accordion } from "@hero-ui-vue/vue";
         </Accordion.Item>
         <Accordion.Item>
           <Accordion.Heading>
-            <Accordion.Trigger>
-              Another Active Item
-              <Accordion.Indicator />
-            </Accordion.Trigger>
+            <Accordion.Trigger>Another Active Item<Accordion.Indicator /></Accordion.Trigger>
           </Accordion.Heading>
           <Accordion.Panel>
             <Accordion.Body>This item is also active and can be toggled.</Accordion.Body>

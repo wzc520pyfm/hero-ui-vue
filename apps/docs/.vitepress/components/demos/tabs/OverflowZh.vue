@@ -18,15 +18,10 @@ const items = [
     <Tabs>
       <Tabs.ListContainer>
         <Tabs.List aria-label="溢出选项">
-          <Tabs.Tab v-for="item in items" :key="item.id" :id="item.id">
-            {{ item.label }}
-            <Tabs.Indicator />
-          </Tabs.Tab>
+          <Tabs.Tab v-for="item in items" :key="item.id" :id="item.id">{{ item.label }}<Tabs.Indicator /></Tabs.Tab>
         </Tabs.List>
       </Tabs.ListContainer>
-      <Tabs.Panel v-for="item in items" :key="item.id" class="pt-4" :id="item.id">
-        <p>{{ item.label }} panel content.</p>
-      </Tabs.Panel>
+      <Tabs.Panel v-for="item in items" :key="item.id" class="pt-4" :id="item.id"><p>{{ item.label }} 面板内容。</p></Tabs.Panel>
     </Tabs>
   </div>
 </template>

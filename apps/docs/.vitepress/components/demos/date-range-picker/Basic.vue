@@ -2,18 +2,16 @@
 import { DateField, DateRangePicker, Label, RangeCalendar } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <DateRangePicker locale="en-US" :should-force-leading-zeros="true">
+  <DateRangePicker class="w-80" end-name="endDate" start-name="startDate">
     <Label>Trip dates</Label>
-    <DateField.Group>
-      <DateField.InputContainer>
-        <DateField.Input v-slot="{ segment }" :slot="'start'">
-          <DateField.Segment :segment="segment" />
-        </DateField.Input>
-        <DateRangePicker.RangeSeparator />
-        <DateField.Input v-slot="{ segment }" :slot="'end'">
-          <DateField.Segment :segment="segment" />
-        </DateField.Input>
-      </DateField.InputContainer>
+    <DateField.Group full-width>
+      <DateField.Input v-slot="{ segment }" :slot="'start'">
+        <DateField.Segment :segment="segment" />
+      </DateField.Input>
+      <DateRangePicker.RangeSeparator />
+      <DateField.Input v-slot="{ segment }" :slot="'end'">
+        <DateField.Segment :segment="segment" />
+      </DateField.Input>
       <DateField.Suffix>
         <DateRangePicker.Trigger>
           <DateRangePicker.TriggerIndicator />
@@ -21,9 +19,12 @@ import { DateField, DateRangePicker, Label, RangeCalendar } from "@hero-ui-vue/v
       </DateField.Suffix>
     </DateField.Group>
     <DateRangePicker.Popover>
-      <RangeCalendar locale="en-US" aria-label="Choose trip dates">
+      <RangeCalendar aria-label="Trip dates">
         <RangeCalendar.Header>
-          <RangeCalendar.Heading />
+          <RangeCalendar.YearPickerTrigger>
+            <RangeCalendar.YearPickerTriggerHeading />
+            <RangeCalendar.YearPickerTriggerIndicator />
+          </RangeCalendar.YearPickerTrigger>
           <RangeCalendar.NavButton slot="previous" />
           <RangeCalendar.NavButton slot="next" />
         </RangeCalendar.Header>
@@ -35,6 +36,11 @@ import { DateField, DateRangePicker, Label, RangeCalendar } from "@hero-ui-vue/v
             <RangeCalendar.Cell :date="date" />
           </RangeCalendar.GridBody>
         </RangeCalendar.Grid>
+        <RangeCalendar.YearPickerGrid>
+          <RangeCalendar.YearPickerGridBody v-slot="{ year }">
+            <RangeCalendar.YearPickerCell :year="year" />
+          </RangeCalendar.YearPickerGridBody>
+        </RangeCalendar.YearPickerGrid>
       </RangeCalendar>
     </DateRangePicker.Popover>
   </DateRangePicker>

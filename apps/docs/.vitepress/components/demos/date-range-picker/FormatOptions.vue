@@ -188,14 +188,7 @@ function onEndTime(state: RangeTimeState, value: TimeValue | null) {
               </TimeField>
             </div>
           </div>
-          <span class="mt-1 text-xs text-muted">
-            Selected:
-            {{
-              state.value && state.value.start && state.value.end
-                ? formatDate({ end: state.value.end, start: state.value.start })
-                : "No date selected"
-            }}
-          </span>
+          <span class="mt-1 text-xs text-muted">Selected: {{ state.value && state.value.start && state.value.end ? formatDate({ end: state.value.end, start: state.value.start }) : "No date selected" }}</span>
         </DateRangePicker.Popover>
       </template>
     </DateRangePicker>

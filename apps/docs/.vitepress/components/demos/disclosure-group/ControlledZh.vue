@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { Button, Disclosure, DisclosureGroup, Separator, useDisclosureGroupNavigation } from "@hero-ui-vue/vue";
-import { ChevronDown, ChevronUp } from "../../icons";
+import { ChevronDownIcon, ChevronUpIcon, ExpoIcon, QrCodeIcon } from "../gravity-icons";
+import { AppleIcon } from "../button/icons";
 
 const expandedKeys = ref(new Set<string | number>(["preview"]));
 const itemIds = ["preview", "download"];
@@ -26,7 +27,7 @@ const { isNextDisabled, isPrevDisabled, onNext, onPrevious } = useDisclosureGrou
             variant="secondary"
             @press="onPrevious"
           >
-            <ChevronUp class="size-4" />
+            <ChevronUpIcon class="size-4" />
           </Button>
           <Button
             aria-label="下一个折叠项"
@@ -35,7 +36,7 @@ const { isNextDisabled, isPrevDisabled, onNext, onPrevious } = useDisclosureGrou
             variant="secondary"
             @press="onNext"
           >
-            <ChevronDown class="size-4" />
+            <ChevronDownIcon class="size-4" />
           </Button>
         </div>
       </div>
@@ -47,17 +48,20 @@ const { isNextDisabled, isPrevDisabled, onNext, onPrevious } = useDisclosureGrou
               :variant="expandedKeys.has('preview') ? 'secondary' : 'tertiary'"
               :class="['w-full border-none', { 'bg-transparent': !expandedKeys.has('preview') }]"
             >
-              <div class="flex w-full items-center justify-start gap-2">预览 HeroUI Native</div>
+              <div class="flex w-full items-center justify-start gap-2"><QrCodeIcon />预览 HeroUI Native</div>
               <Disclosure.Indicator class="text-muted" />
             </Button>
           </Disclosure.Heading>
           <Disclosure.Content>
             <Disclosure.Body class="mx-2 flex flex-col items-center gap-2 p-4 text-center">
-              <p class="text-sm text-muted">
-                使用手机相机扫描此二维码，即可预览 HeroUI Native 组件。
-              </p>
-              <Button class="mt-4" variant="primary">在 Expo
-                  Go 预览</Button>
+              <p class="text-sm text-muted">使用手机相机扫描此二维码，即可预览 HeroUI Native 组件。</p>
+              <img
+                alt="Expo Go 二维码"
+                class="aspect-square w-full max-w-54 object-cover"
+                src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/qr-code-native.png"
+              />
+              <p class="text-sm text-muted">设备需已安装 Expo。</p>
+              <Button class="mt-4" variant="primary"><ExpoIcon class="[&_path]:fill-accent-foreground" />在 Expo Go 预览</Button>
             </Disclosure.Body>
           </Disclosure.Content>
         </Disclosure>
@@ -69,16 +73,20 @@ const { isNextDisabled, isPrevDisabled, onNext, onPrevious } = useDisclosureGrou
               :variant="expandedKeys.has('download') ? 'secondary' : 'tertiary'"
               :class="['w-full border-none', { 'bg-transparent': !expandedKeys.has('download') }]"
             >
-              <div class="flex w-full items-center justify-start gap-2">下载 HeroUI Native</div>
+              <div class="flex w-full items-center justify-start gap-2"><AppleIcon />下载 HeroUI Native</div>
               <Disclosure.Indicator class="text-muted" />
             </Button>
           </Disclosure.Heading>
           <Disclosure.Content>
             <Disclosure.Body class="mx-2 flex flex-col items-center gap-2 p-4 text-center">
-              <p class="text-sm text-muted">
-                Download the HeroUI native app to explore our mobile components on your device.
-              </p>
-              <Button class="mt-4" variant="primary">在 App Store 下载</Button>
+              <p class="text-sm text-muted">使用手机相机扫描此二维码，即可预览 HeroUI Native 组件。</p>
+              <img
+                alt="Expo Go 二维码"
+                class="aspect-square w-full max-w-54 object-cover"
+                src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/images/qr-code-native.png"
+              />
+              <p class="text-sm text-muted">设备需已安装 Expo。</p>
+              <Button class="mt-4" variant="primary"><AppleIcon />在 App Store 下载</Button>
             </Disclosure.Body>
           </Disclosure.Content>
         </Disclosure>

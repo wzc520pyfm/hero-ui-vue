@@ -62,11 +62,11 @@ export default () => (
 
 ### 位置
 
-<Demo name="modal/Placements" />
+<Demo name="modal/PlacementsZh" />
 
 ### 滚动行为
 
-<Demo name="modal/ScrollComparison" />
+<Demo name="modal/ScrollComparisonZh" />
 
 ### 受控状态
 

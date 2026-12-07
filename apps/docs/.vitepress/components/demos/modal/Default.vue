@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button, Modal } from "@hero-ui-vue/vue";
-import { Globe } from "../../icons";
+import { RocketIcon } from "../gravity-icons";
 </script>
 <template>
   <Modal>
@@ -11,15 +11,12 @@ import { Globe } from "../../icons";
           <Modal.CloseTrigger />
           <Modal.Header>
             <Modal.Icon class="bg-default text-foreground">
-              <Globe class="size-5" />
+              <RocketIcon class="size-5" />
             </Modal.Icon>
             <Modal.Heading>Welcome to HeroUI</Modal.Heading>
           </Modal.Header>
           <Modal.Body>
-            <p>
-              A beautiful, fast, and modern Vue UI library for building accessible and
-              customizable web applications with ease.
-            </p>
+            <p>A beautiful, fast, and modern React UI library for building accessible and customizable web applications with ease.</p>
           </Modal.Body>
           <Modal.Footer>
             <Button class="w-full" slot="close">Continue</Button>

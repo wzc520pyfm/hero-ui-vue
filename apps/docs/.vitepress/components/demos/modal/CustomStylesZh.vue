@@ -1,17 +1,13 @@
 <script setup lang="ts">
 import { Button, Modal } from "@hero-ui-vue/vue";
-import { CircleCheck } from "../../icons";
+import { CircleCheckIcon } from "../gravity-icons";
 </script>
 <template>
   <Modal>
-    <Modal.Trigger>
-      <Button variant="secondary">打开</Button>
-    </Modal.Trigger>
+    <Button variant="secondary">打开</Button>
     <Modal.Backdrop class="bg-overlay/50 dark:bg-overlay/65" variant="blur">
       <Modal.Container>
-        <Modal.Dialog
-          class="relative overflow-hidden border border-border/80 bg-surface/90 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl sm:max-w-[340px] dark:border-border/90 dark:bg-surface/85 dark:ring-white/10"
-        >
+        <Modal.Dialog class="relative overflow-hidden border border-border/80 bg-surface/90 shadow-2xl ring-1 ring-black/5 backdrop-blur-xl sm:max-w-[340px] dark:border-border/90 dark:bg-surface/85 dark:ring-white/10">
           <div
             aria-hidden="true"
             class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-linear-to-b from-neutral-500/8 to-transparent dark:from-neutral-400/10"
@@ -23,7 +19,7 @@ import { CircleCheck } from "../../icons";
           <Modal.CloseTrigger />
           <Modal.Header class="relative">
             <Modal.Icon class="bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
-              <CircleCheck class="size-5" />
+              <CircleCheckIcon class="size-5" />
             </Modal.Icon>
             <Modal.Heading>更改已保存</Modal.Heading>
           </Modal.Header>

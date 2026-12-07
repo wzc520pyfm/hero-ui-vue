@@ -5,7 +5,7 @@ description: 时间字段允许用户通过分段输入来输入和编辑时间�
 
 ## 用法
 
-<Demo name="time-field/Basic" />
+<Demo name="time-field/BasicZh" />
 
 ## 组件结构
 
@@ -92,11 +92,6 @@ TimeField 支持通过 `minValue`、`maxValue` 及自定义校验逻辑进行验
 
 <Demo name="time-field/RenderFunctionZh" />
 
-### 秒
-
-线上 Time Field 页面没有单独的「秒」示例。`granularity="second"` 是该公开 prop 已记录的取值。
-
-<Demo name="time-field/Seconds" />
 
 ## 自定义样式
 

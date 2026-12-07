@@ -92,11 +92,6 @@ Official `render` maps to `as` on TimeField (default `div`) plus `data-custom`.
 
 <Demo name="time-field/RenderFunction" />
 
-### Seconds
-
-The live Time Field page does not include a separate seconds example. `granularity="second"` is a documented value of the public prop.
-
-<Demo name="time-field/Seconds" />
 
 ## Customization
 

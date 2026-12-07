@@ -37,8 +37,6 @@ function onSubmit(event: Event) {
       <FieldError v-if="isInvalid">时间须在上午 9:00 至下午 5:00 之间</FieldError>
       <Description v-else>输入上午 9:00 至下午 5:00 之间的时间</Description>
     </TimeField>
-    <Button class="w-full" :is-disabled="!value || isInvalid" :is-pending="isSubmitting" type="submit" variant="primary">
-      {{ isSubmitting ? "提交中…" : "提交" }}
-    </Button>
+    <Button class="w-full" :is-disabled="!value || isInvalid" :is-pending="isSubmitting" type="submit" variant="primary">{{ isSubmitting ? "提交中…" : "提交" }}</Button>
   </Form>
 </template>

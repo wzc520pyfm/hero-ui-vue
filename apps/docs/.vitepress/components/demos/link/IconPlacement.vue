@@ -3,13 +3,7 @@ import { Link } from "@hero-ui-vue/vue";
 </script>
 <template>
   <div class="flex flex-col gap-3">
-    <Link href="#">
-      Icon at end (default)
-      <Link.Icon />
-    </Link>
-    <Link class="gap-1" href="#">
-      <Link.Icon />
-      Icon at start
-    </Link>
+    <Link href="#">Icon at end (default)<Link.Icon /></Link>
+    <Link class="gap-1" href="#"><Link.Icon />Icon at start</Link>
   </div>
 </template>

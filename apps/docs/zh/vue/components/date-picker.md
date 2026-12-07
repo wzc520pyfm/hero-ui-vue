@@ -5,7 +5,7 @@ description: 组合 DateField、Calendar 与弹出层的日期选择器
 
 ## 用法
 
-<Demo name="date-picker/Basic" />
+<Demo name="date-picker/BasicZh" />
 
 ## 组件结构
 

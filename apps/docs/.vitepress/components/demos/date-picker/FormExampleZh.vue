@@ -62,8 +62,6 @@ function onSubmit(event: Event) {
         </Calendar>
       </DatePicker.Popover>
     </DatePicker>
-    <Button class="w-full" :is-disabled="!value || isInvalid" :is-pending="isSubmitting" type="submit">
-      {{ isSubmitting ? "提交中…" : "提交" }}
-    </Button>
+    <Button class="w-full" :is-disabled="!value || isInvalid" :is-pending="isSubmitting" type="submit" variant="primary">{{ isSubmitting ? "提交中…" : "提交" }}</Button>
   </Form>
 </template>

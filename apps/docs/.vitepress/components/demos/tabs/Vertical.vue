@@ -2,31 +2,18 @@
 import { Tabs } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <Tabs class="w-full max-w-md" orientation="vertical">
+  <Tabs class="w-full max-w-lg" orientation="vertical">
     <Tabs.ListContainer>
-      <Tabs.List aria-label="Options">
-        <Tabs.Tab id="overview">
-          Overview
-          <Tabs.Indicator />
-        </Tabs.Tab>
-        <Tabs.Tab id="analytics">
-          Analytics
-          <Tabs.Indicator />
-        </Tabs.Tab>
-        <Tabs.Tab id="reports">
-          Reports
-          <Tabs.Indicator />
-        </Tabs.Tab>
+      <Tabs.List aria-label="Vertical tabs">
+        <Tabs.Tab id="account">Account<Tabs.Indicator /></Tabs.Tab>
+        <Tabs.Tab id="security">Security<Tabs.Indicator /></Tabs.Tab>
+        <Tabs.Tab id="notifications">Notifications<Tabs.Indicator /></Tabs.Tab>
+        <Tabs.Tab id="billing">Billing<Tabs.Indicator /></Tabs.Tab>
       </Tabs.List>
     </Tabs.ListContainer>
-    <Tabs.Panel class="pt-4" id="overview">
-      <p>View your project overview and recent activity.</p>
-    </Tabs.Panel>
-    <Tabs.Panel class="pt-4" id="analytics">
-      <p>Track your metrics and analyze performance data.</p>
-    </Tabs.Panel>
-    <Tabs.Panel class="pt-4" id="reports">
-      <p>Generate and download detailed reports.</p>
-    </Tabs.Panel>
+    <Tabs.Panel class="px-4" id="account"><h3 class="mb-2 font-semibold">Account Settings</h3><p class="text-sm text-muted">Manage your account information and preferences.</p></Tabs.Panel>
+    <Tabs.Panel class="px-4" id="security"><h3 class="mb-2 font-semibold">Security Settings</h3><p class="text-sm text-muted">Configure two-factor authentication and password settings.</p></Tabs.Panel>
+    <Tabs.Panel class="px-4" id="notifications"><h3 class="mb-2 font-semibold">Notification Preferences</h3><p class="text-sm text-muted">Choose how and when you want to receive notifications.</p></Tabs.Panel>
+    <Tabs.Panel class="px-4" id="billing"><h3 class="mb-2 font-semibold">Billing Information</h3><p class="text-sm text-muted">View and manage your subscription and payment methods.</p></Tabs.Panel>
   </Tabs>
 </template>

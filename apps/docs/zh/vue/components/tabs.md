@@ -47,7 +47,7 @@ export default () => (
 
 ### 垂直布局
 
-<Demo name="tabs/Vertical" />
+<Demo name="tabs/VerticalZh" />
 
 ### 溢出
 
@@ -57,7 +57,7 @@ export default () => (
 
 ### 禁用 Tab
 
-<Demo name="tabs/Disabled" />
+<Demo name="tabs/DisabledZh" />
 
 ### 带分隔线
 
@@ -71,7 +71,7 @@ export default () => (
 
 ### 次要类型（垂直）
 
-<Demo name="tabs/SecondaryVertical" />
+<Demo name="tabs/SecondaryVerticalZh" />
 
 ### 对齐方式
 

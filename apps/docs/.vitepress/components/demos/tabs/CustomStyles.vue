@@ -25,21 +25,11 @@ const listClassName = [
   <Tabs class="w-full max-w-sm">
     <Tabs.ListContainer class="rounded-none bg-transparent">
       <Tabs.List aria-label="Billing cycle" :class="listClassName">
-        <Tabs.Tab id="monthly">
-          Monthly
-          <Tabs.Indicator />
-        </Tabs.Tab>
-        <Tabs.Tab id="yearly">
-          Yearly
-          <Tabs.Indicator />
-        </Tabs.Tab>
+        <Tabs.Tab id="monthly">Monthly<Tabs.Indicator /></Tabs.Tab>
+        <Tabs.Tab id="yearly">Yearly<Tabs.Indicator /></Tabs.Tab>
       </Tabs.List>
     </Tabs.ListContainer>
-    <Tabs.Panel class="pt-3 text-sm text-muted" id="monthly">
-      Billed monthly, cancel anytime.
-    </Tabs.Panel>
-    <Tabs.Panel class="pt-3 text-sm text-muted" id="yearly">
-      Save 20% with annual billing.
-    </Tabs.Panel>
+    <Tabs.Panel class="pt-3 text-sm text-muted" id="monthly">Billed monthly, cancel anytime.</Tabs.Panel>
+    <Tabs.Panel class="pt-3 text-sm text-muted" id="yearly">Save 20% with annual billing.</Tabs.Panel>
   </Tabs>
 </template>

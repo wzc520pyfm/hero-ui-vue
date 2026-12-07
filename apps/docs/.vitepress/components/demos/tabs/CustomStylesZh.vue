@@ -25,14 +25,8 @@ const listClassName = [
   <Tabs class="w-full max-w-sm">
     <Tabs.ListContainer class="rounded-none bg-transparent">
       <Tabs.List aria-label="计费周期" :class="listClassName">
-        <Tabs.Tab id="monthly">
-          按月
-          <Tabs.Indicator />
-        </Tabs.Tab>
-        <Tabs.Tab id="yearly">
-          按年
-          <Tabs.Indicator />
-        </Tabs.Tab>
+        <Tabs.Tab id="monthly">按月<Tabs.Indicator /></Tabs.Tab>
+        <Tabs.Tab id="yearly">按年<Tabs.Indicator /></Tabs.Tab>
       </Tabs.List>
     </Tabs.ListContainer>
     <Tabs.Panel class="pt-3 text-sm text-muted" id="monthly">按月计费，随时可取消。</Tabs.Panel>

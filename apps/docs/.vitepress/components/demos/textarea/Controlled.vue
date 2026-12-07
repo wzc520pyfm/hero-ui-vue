@@ -7,10 +7,6 @@ const value = ref("");
 <template>
     <div class="flex w-96 flex-col gap-2">
       <TextArea v-model="value" aria-describedby="textarea-controlled-description" aria-label="Announcement" placeholder="Compose an announcement..." />
-      <Description id="textarea-controlled-description">
-        Characters: 
-        {{ value.length }}
-         / 280
-      </Description>
+      <Description id="textarea-controlled-description">Characters: {{ value.length }} / 280</Description>
     </div>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { h } from "vue";
 import { Button, toast } from "@hero-ui-vue/vue";
-import { Person } from "../../icons";
+import { PersonsIcon } from "../gravity-icons";
 
 function show() {
   const id = toast("You have been invited to join a team", {
@@ -11,7 +11,7 @@ function show() {
       variant: "tertiary",
     },
     description: "Bob sent you an invitation to join HeroUI team",
-    indicator: h(Person),
+    indicator: h(PersonsIcon),
     variant: "default",
   });
 }

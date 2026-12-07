@@ -4,9 +4,7 @@ import { Label, SearchField } from "@hero-ui-vue/vue";
 <template>
     <div class="w-[400px] space-y-4">
       <SearchField full-width name="search">
-        <Label>
-          Search
-        </Label>
+        <Label>Search</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
           <SearchField.Input placeholder="Search..." />

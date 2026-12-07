@@ -4,30 +4,22 @@ import { Description, Label, SearchField } from "@hero-ui-vue/vue";
 <template>
     <div class="flex flex-col gap-4">
       <SearchField name="search">
-        <Label>
-          搜索产品
-        </Label>
+        <Label>搜索产品</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
           <SearchField.Input class="w-[280px]" placeholder="搜索产品…" />
           <SearchField.ClearButton />
         </SearchField.Group>
-        <Description>
-          输入关键词进行搜索 for products
-        </Description>
+        <Description>输入关键词进行搜索 for products</Description>
       </SearchField>
       <SearchField name="search-users">
-        <Label>
-          搜索用户
-        </Label>
+        <Label>搜索用户</Label>
         <SearchField.Group>
           <SearchField.SearchIcon />
           <SearchField.Input class="w-[280px]" placeholder="搜索用户…" />
           <SearchField.ClearButton />
         </SearchField.Group>
-        <Description>
-          按姓名、邮箱或用户名搜索
-        </Description>
+        <Description>按姓名、邮箱或用户名搜索</Description>
       </SearchField>
     </div>
 </template>

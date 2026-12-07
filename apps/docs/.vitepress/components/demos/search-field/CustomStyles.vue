@@ -3,9 +3,7 @@ import { Label, SearchField } from "@hero-ui-vue/vue";
 </script>
 <template>
     <SearchField class="w-full max-w-64" name="docs" variant="secondary">
-      <Label class="font-medium text-foreground">
-        Search docs
-      </Label>
+      <Label class="font-medium text-foreground">Search docs</Label>
       <SearchField.Group class="rounded-xl bg-default">
         <SearchField.SearchIcon class="text-muted" />
         <SearchField.Input class="placeholder:text-muted" placeholder="Components, guides..." />

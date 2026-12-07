@@ -98,7 +98,7 @@ export default () => (
 
 ### Tailwind CSS
 
-<Demo name="pagination/CustomStyles" />
+<Demo name="pagination/CustomStylesZh" />
 
 ### 全局 CSS
 

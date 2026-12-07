@@ -11,20 +11,16 @@ const endItem = computed(() => Math.min(page.value * itemsPerPage, totalItems));
 </script>
 <template>
   <Pagination class="w-full">
-    <Pagination.Summary>
-      {{ startItem }} to {{ endItem }} of {{ totalItems }} invoices
-    </Pagination.Summary>
+    <Pagination.Summary>{{ startItem }} to {{ endItem }} of {{ totalItems }} invoices</Pagination.Summary>
     <Pagination.Content>
       <Pagination.Item>
         <Pagination.Previous :is-disabled="page === 1" @press="page -= 1">
-          <Pagination.PreviousIcon />
-          <span>Prev</span>
+          <Pagination.PreviousIcon /><span>Prev</span>
         </Pagination.Previous>
       </Pagination.Item>
       <Pagination.Item>
         <Pagination.Next :is-disabled="page === totalPages" @press="page += 1">
-          <span>Next</span>
-          <Pagination.NextIcon />
+          <span>Next</span><Pagination.NextIcon />
         </Pagination.Next>
       </Pagination.Item>
     </Pagination.Content>

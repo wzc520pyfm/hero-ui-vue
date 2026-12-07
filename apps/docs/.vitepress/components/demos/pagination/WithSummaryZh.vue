@@ -29,14 +29,11 @@ const endItem = computed(() => Math.min(page.value * itemsPerPage, totalItems));
 </script>
 <template>
   <Pagination class="w-full">
-    <Pagination.Summary>
-      显示第 {{ startItem }}-{{ endItem }} of {{ totalItems }} results
-    </Pagination.Summary>
+    <Pagination.Summary>显示第 {{ startItem }}–{{ endItem }} 条，共 {{ totalItems }} 条结果</Pagination.Summary>
     <Pagination.Content>
       <Pagination.Item>
         <Pagination.Previous :is-disabled="page === 1" @press="page -= 1">
-          <Pagination.PreviousIcon />
-          <span>上一页</span>
+          <Pagination.PreviousIcon /><span>上一页</span>
         </Pagination.Previous>
       </Pagination.Item>
       <template v-for="(p, i) in pageNumbers" :key="p === 'ellipsis' ? `ellipsis-${i}` : p">
@@ -44,15 +41,12 @@ const endItem = computed(() => Math.min(page.value * itemsPerPage, totalItems));
           <Pagination.Ellipsis />
         </Pagination.Item>
         <Pagination.Item v-else>
-          <Pagination.Link :is-active="p === page" @press="page = p">
-            {{ p }}
-          </Pagination.Link>
+          <Pagination.Link :is-active="p === page" @press="page = p">{{ p }}</Pagination.Link>
         </Pagination.Item>
       </template>
       <Pagination.Item>
         <Pagination.Next :is-disabled="page === totalPages" @press="page += 1">
-          <span>下一页</span>
-          <Pagination.NextIcon />
+          <span>下一页</span><Pagination.NextIcon />
         </Pagination.Next>
       </Pagination.Item>
     </Pagination.Content>

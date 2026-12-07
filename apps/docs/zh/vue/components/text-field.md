@@ -68,7 +68,7 @@ export default () => (
 
 多行内容请使用 [TextArea](/zh/vue/components/text-area)，而非 [Input](/zh/vue/components/input)。
 
-<Demo name="textfield/TextArea" />
+<Demo name="textfield/TextAreaZh" />
 
 ### Input 类型
 

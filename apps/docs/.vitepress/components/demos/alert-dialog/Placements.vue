@@ -1,25 +1,31 @@
 <script setup lang="ts">
 import { AlertDialog, Button } from "@hero-ui-vue/vue";
-const placements = ["auto", "center", "top", "bottom"] as const;
+
+const placements = ["auto", "top", "center", "bottom"] as const;
+
+function label(p: string) {
+  return p.charAt(0).toUpperCase() + p.slice(1);
+}
 </script>
 <template>
   <div class="flex flex-wrap gap-4">
     <AlertDialog v-for="placement in placements" :key="placement">
-      <Button variant="secondary">{{ placement }}</Button>
+      <Button variant="secondary">{{ label(placement) }}</Button>
       <AlertDialog.Backdrop>
         <AlertDialog.Container :placement="placement">
-          <AlertDialog.Dialog class="sm:max-w-[360px]">
+          <AlertDialog.Dialog class="sm:max-w-[400px]">
             <AlertDialog.CloseTrigger />
             <AlertDialog.Header>
-              <AlertDialog.Icon />
-              <AlertDialog.Heading>Placement: {{ placement }}</AlertDialog.Heading>
+              <AlertDialog.Icon status="accent" />
+              <AlertDialog.Heading>{{ placement === "auto" ? "Auto Placement" : `${label(placement)} Position` }}</AlertDialog.Heading>
             </AlertDialog.Header>
             <AlertDialog.Body>
-              <p>Positioned with <code>placement="{{ placement }}"</code>.</p>
+              <p v-if="placement === 'auto'">Automatically positions at the bottom on mobile and center on desktop for optimal user experience.</p>
+              <p v-else>This dialog is positioned at the {{ placement }} of the viewport. Critical confirmations are typically centered for maximum attention.</p>
             </AlertDialog.Body>
             <AlertDialog.Footer>
-              <Button slot="close" variant="secondary">Cancel</Button>
-              <Button slot="close" variant="danger">Confirm</Button>
+              <Button slot="close" variant="tertiary">Cancel</Button>
+              <Button slot="close">Confirm</Button>
             </AlertDialog.Footer>
           </AlertDialog.Dialog>
         </AlertDialog.Container>

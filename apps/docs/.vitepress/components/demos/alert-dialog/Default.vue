@@ -3,21 +3,21 @@ import { AlertDialog, Button } from "@hero-ui-vue/vue";
 </script>
 <template>
   <AlertDialog>
-    <Button variant="danger">Delete project</Button>
+    <Button variant="danger">Delete Project</Button>
     <AlertDialog.Backdrop>
       <AlertDialog.Container>
-        <AlertDialog.Dialog class="sm:max-w-[360px]">
+        <AlertDialog.Dialog class="sm:max-w-[400px]">
           <AlertDialog.CloseTrigger />
           <AlertDialog.Header>
-            <AlertDialog.Icon />
-            <AlertDialog.Heading>Delete project?</AlertDialog.Heading>
+            <AlertDialog.Icon status="danger" />
+            <AlertDialog.Heading>Delete project permanently?</AlertDialog.Heading>
           </AlertDialog.Header>
           <AlertDialog.Body>
-            <p>This action cannot be undone. The project and all of its data will be permanently removed.</p>
+            <p>This will permanently delete <strong>My Awesome Project</strong> and all of its data. This action cannot be undone.</p>
           </AlertDialog.Body>
           <AlertDialog.Footer>
-            <Button slot="close" variant="secondary">Cancel</Button>
-            <Button slot="close" variant="danger">Delete</Button>
+            <Button slot="close" variant="tertiary">Cancel</Button>
+            <Button slot="close" variant="danger">Delete Project</Button>
           </AlertDialog.Footer>
         </AlertDialog.Dialog>
       </AlertDialog.Container>

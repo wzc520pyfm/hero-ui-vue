@@ -1,26 +1,26 @@
 <script setup lang="ts">
 import { AlertDialog, Button } from "@hero-ui-vue/vue";
-import { TrashBin } from "../../icons";
+import { LockOpenIcon } from "../gravity-icons";
 </script>
 <template>
   <AlertDialog>
-    <Button variant="danger">Delete</Button>
+    <Button variant="secondary">重置密码</Button>
     <AlertDialog.Backdrop>
       <AlertDialog.Container>
-        <AlertDialog.Dialog class="sm:max-w-[360px]">
+        <AlertDialog.Dialog class="sm:max-w-[400px]">
           <AlertDialog.CloseTrigger />
           <AlertDialog.Header>
-            <AlertDialog.Icon status="danger">
-              <TrashBin class="size-5" />
+            <AlertDialog.Icon status="warning">
+              <LockOpenIcon class="size-5" />
             </AlertDialog.Icon>
-            <AlertDialog.Heading>Custom icon</AlertDialog.Heading>
+            <AlertDialog.Heading>要重置密码吗？</AlertDialog.Heading>
           </AlertDialog.Header>
           <AlertDialog.Body>
-            <p>Pass a custom icon child to <code>AlertDialog.Icon</code>. Official Gravity UI icons are replaced with docs demo icons.</p>
+            <p>我们会向你的邮箱发送重置链接。你需要设置新密码以恢复账户访问。</p>
           </AlertDialog.Body>
           <AlertDialog.Footer>
-            <Button slot="close" variant="secondary">取消</Button>
-            <Button slot="close" variant="danger">Delete</Button>
+            <Button slot="close" variant="tertiary">取消</Button>
+            <Button slot="close">发送重置链接</Button>
           </AlertDialog.Footer>
         </AlertDialog.Dialog>
       </AlertDialog.Container>

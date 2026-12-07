@@ -3,9 +3,7 @@ import { Button, Drawer } from "@hero-ui-vue/vue";
 </script>
 <template>
   <Drawer>
-    <Drawer.Trigger>
-      <Button variant="secondary">Open filters</Button>
-    </Drawer.Trigger>
+    <Button variant="secondary">Open filters</Button>
     <Drawer.Backdrop variant="blur">
       <Drawer.Content placement="right">
         <Drawer.Dialog class="border-l border-border/80 bg-surface">

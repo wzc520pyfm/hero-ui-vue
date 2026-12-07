@@ -3,32 +3,33 @@ import { Button, Drawer, Input, Label, TextField } from "@hero-ui-vue/vue";
 </script>
 <template>
   <Drawer>
-    <Button variant="secondary">Open form</Button>
+    <Button variant="secondary">编辑资料</Button>
     <Drawer.Backdrop>
-      <Drawer.Content>
+      <Drawer.Content placement="right">
         <Drawer.Dialog>
-          <Drawer.Handle />
           <Drawer.CloseTrigger />
           <Drawer.Header>
-            <Drawer.Heading>New message</Drawer.Heading>
+            <Drawer.Heading>编辑资料</Drawer.Heading>
           </Drawer.Header>
-          <Drawer.Body class="flex flex-col gap-4">
-            <TextField class="w-full" name="to" variant="secondary">
-              <Label>To</Label>
-              <Input placeholder="name@example.com" />
-            </TextField>
-            <TextField class="w-full" name="subject" variant="secondary">
-              <Label>Subject</Label>
-              <Input placeholder="Subject" />
-            </TextField>
-            <TextField class="w-full" name="body" variant="secondary">
-              <Label>Message</Label>
-              <Input placeholder="Write a message..." />
-            </TextField>
+          <Drawer.Body>
+            <form class="flex flex-col gap-4">
+              <TextField class="w-full" name="name" type="text">
+                <Label>姓名</Label>
+                <Input placeholder="输入你的姓名" variant="secondary" />
+              </TextField>
+              <TextField class="w-full" name="email" type="email">
+                <Label>邮箱</Label>
+                <Input placeholder="输入你的邮箱" variant="secondary" />
+              </TextField>
+              <TextField class="w-full" name="bio">
+                <Label>简介</Label>
+                <Input placeholder="介绍一下你自己" variant="secondary" />
+              </TextField>
+            </form>
           </Drawer.Body>
           <Drawer.Footer>
             <Button slot="close" variant="secondary">取消</Button>
-            <Button slot="close">Send</Button>
+            <Button slot="close">保存更改</Button>
           </Drawer.Footer>
         </Drawer.Dialog>
       </Drawer.Content>

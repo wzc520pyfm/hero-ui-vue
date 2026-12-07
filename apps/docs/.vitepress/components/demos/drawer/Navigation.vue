@@ -1,15 +1,27 @@
 <script setup lang="ts">
-import { Button, Drawer, Link } from "@hero-ui-vue/vue";
-const items = [
-  { href: "/vue/components/modal", label: "Modal" },
-  { href: "/vue/components/sheet", label: "Sheet" },
-  { href: "/vue/components/alert-dialog", label: "AlertDialog" },
-  { href: "/vue/getting-started/quick-start", label: "Quick Start" },
+import { Button, Drawer } from "@hero-ui-vue/vue";
+import {
+  BarsIcon,
+  BellIcon,
+  EnvelopeIcon,
+  GearIcon,
+  HouseIcon,
+  MagnifierIcon,
+  PersonIcon,
+} from "../gravity-icons";
+
+const navItems = [
+  { icon: HouseIcon, label: "Home" },
+  { icon: MagnifierIcon, label: "Search" },
+  { icon: BellIcon, label: "Notifications" },
+  { icon: EnvelopeIcon, label: "Messages" },
+  { icon: PersonIcon, label: "Profile" },
+  { icon: GearIcon, label: "Settings" },
 ];
 </script>
 <template>
   <Drawer>
-    <Button variant="secondary">Open navigation</Button>
+    <Button variant="secondary"><BarsIcon />Menu</Button>
     <Drawer.Backdrop>
       <Drawer.Content placement="left">
         <Drawer.Dialog>
@@ -17,12 +29,18 @@ const items = [
           <Drawer.Header>
             <Drawer.Heading>Navigation</Drawer.Heading>
           </Drawer.Header>
-          <Drawer.Body class="flex flex-col gap-2">
-            <Link v-for="item in items" :key="item.href" :href="item.href">{{ item.label }}</Link>
+          <Drawer.Body>
+            <nav class="flex flex-col gap-1">
+              <button
+                v-for="item in navItems"
+                :key="item.label"
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-default"
+                type="button"
+              >
+                <component :is="item.icon" class="size-5 text-muted" />{{ item.label }}
+              </button>
+            </nav>
           </Drawer.Body>
-          <Drawer.Footer>
-            <Button class="w-full" slot="close">Close</Button>
-          </Drawer.Footer>
         </Drawer.Dialog>
       </Drawer.Content>
     </Drawer.Backdrop>

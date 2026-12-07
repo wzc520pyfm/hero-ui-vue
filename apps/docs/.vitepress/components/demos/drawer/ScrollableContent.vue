@@ -1,24 +1,25 @@
 <script setup lang="ts">
 import { Button, Drawer } from "@hero-ui-vue/vue";
+
+const paragraphs = Array.from({ length: 20 }, (_, i) => i + 1);
 </script>
 <template>
   <Drawer>
-    <Button variant="secondary">Scrollable content</Button>
+    <Button variant="secondary">Terms & Conditions</Button>
     <Drawer.Backdrop>
       <Drawer.Content>
         <Drawer.Dialog>
           <Drawer.Handle />
           <Drawer.CloseTrigger />
           <Drawer.Header>
-            <Drawer.Heading>Scrollable body</Drawer.Heading>
+            <Drawer.Heading>Terms & Conditions</Drawer.Heading>
           </Drawer.Header>
           <Drawer.Body>
-            <p v-for="n in 20" :key="n" class="mb-3 text-sm text-muted">
-              Row {{ n }}. The body scrolls independently of the header and footer.
-            </p>
+            <p v-for="n in paragraphs" :key="n" class="mb-3">Paragraph {{ n }}: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam.</p>
           </Drawer.Body>
           <Drawer.Footer>
-            <Button class="w-full" slot="close">Close</Button>
+            <Button slot="close" variant="secondary">Decline</Button>
+            <Button slot="close">Accept</Button>
           </Drawer.Footer>
         </Drawer.Dialog>
       </Drawer.Content>

@@ -5,19 +5,17 @@ import { Button, Drawer } from "@hero-ui-vue/vue";
   <Drawer>
     <Button variant="secondary">Open Drawer</Button>
     <Drawer.Backdrop>
-      <Drawer.Content>
+      <Drawer.Content placement="right">
         <Drawer.Dialog>
-          <Drawer.Handle />
-          <Drawer.CloseTrigger />
           <Drawer.Header>
-            <Drawer.Heading>Drawer title</Drawer.Heading>
+            <Drawer.Heading>Drawer Title</Drawer.Heading>
           </Drawer.Header>
           <Drawer.Body>
-            <p>Slide-out panel for supplementary content and actions. Drag the handle to dismiss.</p>
+            <p>This is a bottom drawer built with React Aria's Modal component. It slides up from the bottom of the screen with a smooth CSS transition.</p>
           </Drawer.Body>
           <Drawer.Footer>
             <Button slot="close" variant="secondary">Cancel</Button>
-            <Button slot="close">Save</Button>
+            <Button slot="close">Confirm</Button>
           </Drawer.Footer>
         </Drawer.Dialog>
       </Drawer.Content>

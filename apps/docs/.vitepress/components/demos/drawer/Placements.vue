@@ -1,25 +1,32 @@
 <script setup lang="ts">
 import { Button, Drawer } from "@hero-ui-vue/vue";
+
 const placements = ["bottom", "top", "left", "right"] as const;
+
+function label(p: string) {
+  return p.charAt(0).toUpperCase() + p.slice(1);
+}
 </script>
 <template>
   <div class="flex flex-wrap gap-4">
     <Drawer v-for="placement in placements" :key="placement">
-      <Button variant="secondary">{{ placement }}</Button>
+      <Button variant="secondary">{{ label(placement) }}</Button>
       <Drawer.Backdrop>
         <Drawer.Content :placement="placement">
           <Drawer.Dialog>
-            <Drawer.Handle />
             <Drawer.CloseTrigger />
+            <Drawer.Handle v-if="placement === 'bottom'" />
             <Drawer.Header>
-              <Drawer.Heading>Placement: {{ placement }}</Drawer.Heading>
+              <Drawer.Heading>{{ label(placement) }} Drawer</Drawer.Heading>
             </Drawer.Header>
             <Drawer.Body>
-              <p>This drawer slides in from the <code>{{ placement }}</code> edge. Placement is set on <code>Drawer.Content</code>.</p>
+              <p>This drawer slides in from the <strong>{{ placement }}</strong> edge of the screen.</p>
             </Drawer.Body>
             <Drawer.Footer>
-              <Button class="w-full" slot="close">Close</Button>
+              <Button slot="close" variant="secondary">Cancel</Button>
+              <Button slot="close">Done</Button>
             </Drawer.Footer>
+            <Drawer.Handle v-if="placement === 'top'" />
           </Drawer.Dialog>
         </Drawer.Content>
       </Drawer.Backdrop>

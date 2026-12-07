@@ -57,11 +57,11 @@ export default () => (
 
 ### 不可关闭
 
-<Demo name="drawer/NonDismissable" />
+<Demo name="drawer/NonDismissableZh" />
 
 ### 可滚动内容
 
-<Demo name="drawer/ScrollableContent" />
+<Demo name="drawer/ScrollableContentZh" />
 
 ### 受控模式
 

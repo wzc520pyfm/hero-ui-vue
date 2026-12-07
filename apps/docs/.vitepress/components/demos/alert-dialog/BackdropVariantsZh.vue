@@ -1,25 +1,36 @@
 <script setup lang="ts">
 import { AlertDialog, Button } from "@hero-ui-vue/vue";
+
+const VARIANT_LABELS = {
+  blur: "模糊",
+  opaque: "不透明",
+  transparent: "透明",
+} as const;
+
 const variants = ["opaque", "blur", "transparent"] as const;
+
+const bodies: Record<string, string> = {
+  opaque: "不透明的深色背景会完全遮挡背后内容，让用户把注意力集中在对话框上。",
+  blur: "模糊背景会柔和地虚化背后内容，同时保留一定的环境上下文。",
+  transparent: "透明背景会完整保留背后内容，适合重要性较低的确认场景。",
+};
 </script>
 <template>
   <div class="flex flex-wrap gap-4">
     <AlertDialog v-for="variant in variants" :key="variant">
-      <Button variant="secondary">{{ variant }}</Button>
+      <Button variant="secondary">{{ VARIANT_LABELS[variant] }}</Button>
       <AlertDialog.Backdrop :variant="variant">
         <AlertDialog.Container>
-          <AlertDialog.Dialog class="sm:max-w-[360px]">
+          <AlertDialog.Dialog class="sm:max-w-[400px]">
             <AlertDialog.CloseTrigger />
             <AlertDialog.Header>
-              <AlertDialog.Icon />
-              <AlertDialog.Heading>背景： {{ variant }}</AlertDialog.Heading>
+              <AlertDialog.Icon status="accent" />
+              <AlertDialog.Heading>背景：{{ VARIANT_LABELS[variant] }}</AlertDialog.Heading>
             </AlertDialog.Header>
-            <AlertDialog.Body>
-              <p>This alert dialog uses the <code>{{ variant }}</code> backdrop variant.</p>
-            </AlertDialog.Body>
+            <AlertDialog.Body><p>{{ bodies[variant] }}</p></AlertDialog.Body>
             <AlertDialog.Footer>
-              <Button slot="close" variant="secondary">取消</Button>
-              <Button slot="close" variant="danger">确认</Button>
+              <Button slot="close" variant="tertiary">取消</Button>
+              <Button slot="close">确认</Button>
             </AlertDialog.Footer>
           </AlertDialog.Dialog>
         </AlertDialog.Container>

@@ -84,7 +84,7 @@ export default () => (
 
 ### 自定义遮罩
 
-<Demo name="alert-dialog/CustomBackdrop" />
+<Demo name="alert-dialog/CustomBackdropZh" />
 
 ### 关闭行为
 
@@ -96,11 +96,11 @@ export default () => (
 
 ### 自定义动画
 
-<Demo name="alert-dialog/CustomAnimations" />
+<Demo name="alert-dialog/CustomAnimationsZh" />
 
 ### 自定义 Portal
 
-<Demo name="alert-dialog/CustomPortal" />
+<Demo name="alert-dialog/CustomPortalZh" />
 
 ## 自定义样式
 

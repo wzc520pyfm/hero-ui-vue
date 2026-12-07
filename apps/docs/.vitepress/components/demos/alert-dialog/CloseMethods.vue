@@ -5,44 +5,47 @@ import { AlertDialog, Button } from "@hero-ui-vue/vue";
   <div class="flex max-w-2xl flex-col gap-8">
     <div class="flex flex-col gap-2">
       <h3 class="text-lg font-semibold">Using slot="close"</h3>
+      <p class="text-sm text-muted">The simplest way to close a dialog. Add <code>slot="close"</code> to any Button component within the dialog. When clicked, it will automatically close the dialog.</p>
       <AlertDialog>
-        <Button variant="danger">Open</Button>
+        <Button variant="secondary">Open Dialog</Button>
         <AlertDialog.Backdrop>
           <AlertDialog.Container>
-            <AlertDialog.Dialog class="sm:max-w-[360px]">
+            <AlertDialog.Dialog class="sm:max-w-[400px]">
               <AlertDialog.Header>
-                <AlertDialog.Icon />
-                <AlertDialog.Heading>slot="close"</AlertDialog.Heading>
+                <AlertDialog.Icon status="accent" />
+                <AlertDialog.Heading>Using slot="close"</AlertDialog.Heading>
               </AlertDialog.Header>
               <AlertDialog.Body>
-                <p>Footer buttons use <code>slot="close"</code>.</p>
+                <p>Click either button below - both have <code>slot="close"</code> and will close the dialog automatically.</p>
               </AlertDialog.Body>
               <AlertDialog.Footer>
-                <Button slot="close" variant="secondary">Cancel</Button>
-                <Button slot="close" variant="danger">Delete</Button>
+                <Button slot="close" variant="tertiary">Cancel</Button>
+                <Button slot="close">Confirm</Button>
               </AlertDialog.Footer>
             </AlertDialog.Dialog>
           </AlertDialog.Container>
         </AlertDialog.Backdrop>
       </AlertDialog>
     </div>
+
     <div class="flex flex-col gap-2">
-      <h3 class="text-lg font-semibold">Using Dialog slot props</h3>
+      <h3 class="text-lg font-semibold">Using Dialog render props</h3>
+      <p class="text-sm text-muted">Access the <code>close</code> method from the Dialog's render props. This gives you full control over when and how to close the dialog, allowing you to add custom logic before closing.</p>
       <AlertDialog>
-        <Button variant="danger">Open</Button>
+        <Button variant="secondary">Open Dialog</Button>
         <AlertDialog.Backdrop>
           <AlertDialog.Container>
-            <AlertDialog.Dialog v-slot="{ close }" class="sm:max-w-[360px]">
+            <AlertDialog.Dialog v-slot="{ close }" class="sm:max-w-[400px]">
               <AlertDialog.Header>
-                <AlertDialog.Icon />
-                <AlertDialog.Heading>close()</AlertDialog.Heading>
+                <AlertDialog.Icon status="success" />
+                <AlertDialog.Heading>Using Dialog render props</AlertDialog.Heading>
               </AlertDialog.Header>
               <AlertDialog.Body>
-                <p>Call <code>close</code> from the Dialog scoped slot to dismiss after custom logic.</p>
+                <p>The buttons below use the <code>close</code> method from render props. You can add validation or other logic before calling <code>close()</code>.</p>
               </AlertDialog.Body>
               <AlertDialog.Footer>
-                <Button variant="secondary" @press="close">Cancel</Button>
-                <Button variant="danger" @press="close">Delete</Button>
+                <Button variant="tertiary" @press="close()">Cancel</Button>
+                <Button @press="close()">Confirm</Button>
               </AlertDialog.Footer>
             </AlertDialog.Dialog>
           </AlertDialog.Container>

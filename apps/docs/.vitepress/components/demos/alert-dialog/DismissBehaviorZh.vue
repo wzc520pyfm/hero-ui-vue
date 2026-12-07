@@ -1,53 +1,59 @@
 <script setup lang="ts">
 import { AlertDialog, Button } from "@hero-ui-vue/vue";
+import { CircleInfoIcon } from "../gravity-icons";
 </script>
 <template>
   <div class="flex max-w-sm flex-col gap-6">
     <div class="flex flex-col gap-2">
-      <h3 class="text-lg font-semibold">Defaults (non-dismissable)</h3>
-      <p class="text-sm text-muted">
-        Unlike Modal, AlertDialog defaults to <code>isDismissable=false</code> and
-        <code>isKeyboardDismissDisabled=true</code> so users must confirm or cancel explicitly.
-      </p>
+      <h3 class="text-lg font-semibold">isDismissable</h3>
+      <p class="text-sm text-muted">控制是否允许通过点击遮罩关闭对话框。警告框通常需要明确操作，因此默认为 <code>false</code>。对重要性较低的确认，可设为 <code>true</code>。</p>
       <AlertDialog>
-        <Button variant="danger">Open default</Button>
-        <AlertDialog.Backdrop>
+        <Button variant="secondary">打开警告对话框</Button>
+        <AlertDialog.Backdrop :is-dismissable="false">
           <AlertDialog.Container>
-            <AlertDialog.Dialog class="sm:max-w-[360px]">
+            <AlertDialog.Dialog class="sm:max-w-[400px]">
               <AlertDialog.CloseTrigger />
               <AlertDialog.Header>
-                <AlertDialog.Icon />
-                <AlertDialog.Heading>Requires an explicit action</AlertDialog.Heading>
+                <AlertDialog.Icon status="danger">
+                  <CircleInfoIcon class="size-5" />
+                </AlertDialog.Icon>
+                <AlertDialog.Heading>isDismissable = false</AlertDialog.Heading>
+                <p class="text-sm leading-5 text-muted">点击遮罩不会关闭此对话框</p>
               </AlertDialog.Header>
               <AlertDialog.Body>
-                <p>Clicking the backdrop or pressing Escape will not close this alert.</p>
+                <p>尝试点击遮罩区域——对话框不会关闭，必须通过底部操作按钮关闭。</p>
               </AlertDialog.Body>
               <AlertDialog.Footer>
-                <Button slot="close" variant="secondary">取消</Button>
-                <Button slot="close" variant="danger">确认</Button>
+                <Button slot="close" variant="tertiary">取消</Button>
+                <Button slot="close">确认</Button>
               </AlertDialog.Footer>
             </AlertDialog.Dialog>
           </AlertDialog.Container>
         </AlertDialog.Backdrop>
       </AlertDialog>
     </div>
+
     <div class="flex flex-col gap-2">
-      <h3 class="text-lg font-semibold">Allow dismiss</h3>
+      <h3 class="text-lg font-semibold">isKeyboardDismissDisabled</h3>
+      <p class="text-sm text-muted">控制是否允许通过 ESC 关闭。警告框通常需要明确操作，因此默认为 <code>true</code>（禁用 ESC）。设为 <code>false</code> 时将允许 ESC 关闭。</p>
       <AlertDialog>
-        <Button variant="secondary">Open dismissable</Button>
-        <AlertDialog.Backdrop :is-dismissable="true" :is-keyboard-dismiss-disabled="false">
+        <Button variant="secondary">打开警告对话框</Button>
+        <AlertDialog.Backdrop is-keyboard-dismiss-disabled>
           <AlertDialog.Container>
-            <AlertDialog.Dialog class="sm:max-w-[360px]">
+            <AlertDialog.Dialog class="sm:max-w-[400px]">
               <AlertDialog.CloseTrigger />
               <AlertDialog.Header>
-                <AlertDialog.Icon status="warning" />
-                <AlertDialog.Heading>Dismissable alert</AlertDialog.Heading>
+                <AlertDialog.Icon status="accent">
+                  <CircleInfoIcon class="size-5" />
+                </AlertDialog.Icon>
+                <AlertDialog.Heading>isKeyboardDismissDisabled = true</AlertDialog.Heading>
+                <p class="text-sm leading-5 text-muted">已禁用 ESC 关闭</p>
               </AlertDialog.Header>
               <AlertDialog.Body>
-                <p>Backdrop click and Escape will close this alert.</p>
+                <p>按下 ESC 不会有任何反应，必须通过操作按钮关闭此对话框。</p>
               </AlertDialog.Body>
               <AlertDialog.Footer>
-                <Button slot="close" variant="secondary">取消</Button>
+                <Button slot="close" variant="tertiary">取消</Button>
                 <Button slot="close">确认</Button>
               </AlertDialog.Footer>
             </AlertDialog.Dialog>

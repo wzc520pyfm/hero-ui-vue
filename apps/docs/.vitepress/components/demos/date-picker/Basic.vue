@@ -2,9 +2,9 @@
 import { Calendar, DateField, DatePicker, Label } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <DatePicker locale="en-US" :should-force-leading-zeros="true">
-    <Label>Appointment</Label>
-    <DateField.Group>
+  <DatePicker class="w-72" name="date">
+    <Label>Date</Label>
+    <DateField.Group full-width>
       <DateField.Input v-slot="{ segment }">
         <DateField.Segment :segment="segment" />
       </DateField.Input>
@@ -15,7 +15,7 @@ import { Calendar, DateField, DatePicker, Label } from "@hero-ui-vue/vue";
       </DateField.Suffix>
     </DateField.Group>
     <DatePicker.Popover>
-      <Calendar locale="en-US" aria-label="Choose date">
+      <Calendar aria-label="Event date">
         <Calendar.Header>
           <Calendar.YearPickerTrigger>
             <Calendar.YearPickerTriggerHeading />
@@ -32,7 +32,7 @@ import { Calendar, DateField, DatePicker, Label } from "@hero-ui-vue/vue";
             <Calendar.Cell :date="date" />
           </Calendar.GridBody>
         </Calendar.Grid>
-        <Calendar.YearPickerGrid :visible-years="12">
+        <Calendar.YearPickerGrid>
           <Calendar.YearPickerGridBody v-slot="{ year }">
             <Calendar.YearPickerCell :year="year" />
           </Calendar.YearPickerGridBody>

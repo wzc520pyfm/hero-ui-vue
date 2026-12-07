@@ -1,15 +1,32 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Calendar, CalendarDate, DateField, DatePicker, Label } from "@hero-ui-vue/vue";
+import {
+  Button,
+  Calendar,
+  DateField,
+  DatePicker,
+  Description,
+  Label,
+  getLocalTimeZone,
+  today,
+} from "@hero-ui-vue/vue";
+import type { DateValue } from "@hero-ui-vue/vue";
 
-const value = ref<CalendarDate | null>(new CalendarDate(2024, 6, 15));
+const value = ref<DateValue | null>(today(getLocalTimeZone()));
+
+function setToday() {
+  value.value = today(getLocalTimeZone());
+}
+
+function clear() {
+  value.value = null;
+}
 </script>
 <template>
-  <div class="flex flex-col gap-3">
-    <p class="text-sm">{{ value ? value.toString() : "none" }}</p>
-    <DatePicker v-model="value" locale="en-US" :should-force-leading-zeros="true">
-      <Label>Event date</Label>
-      <DateField.Group>
+  <div class="flex w-72 flex-col gap-4">
+    <DatePicker v-model="value" name="date">
+      <Label>Date</Label>
+      <DateField.Group full-width>
         <DateField.Input v-slot="{ segment }">
           <DateField.Segment :segment="segment" />
         </DateField.Input>
@@ -20,9 +37,12 @@ const value = ref<CalendarDate | null>(new CalendarDate(2024, 6, 15));
         </DateField.Suffix>
       </DateField.Group>
       <DatePicker.Popover>
-        <Calendar locale="en-US" :default-focused-value="new CalendarDate(2024, 6, 15)">
+        <Calendar aria-label="Event date">
           <Calendar.Header>
-            <Calendar.Heading />
+            <Calendar.YearPickerTrigger>
+              <Calendar.YearPickerTriggerHeading />
+              <Calendar.YearPickerTriggerIndicator />
+            </Calendar.YearPickerTrigger>
             <Calendar.NavButton slot="previous" />
             <Calendar.NavButton slot="next" />
           </Calendar.Header>
@@ -34,8 +54,18 @@ const value = ref<CalendarDate | null>(new CalendarDate(2024, 6, 15));
               <Calendar.Cell :date="date" />
             </Calendar.GridBody>
           </Calendar.Grid>
+          <Calendar.YearPickerGrid>
+            <Calendar.YearPickerGridBody v-slot="{ year }">
+              <Calendar.YearPickerCell :year="year" />
+            </Calendar.YearPickerGridBody>
+          </Calendar.YearPickerGrid>
         </Calendar>
       </DatePicker.Popover>
     </DatePicker>
+    <Description>Current value: {{ value ? value.toString() : "(empty)" }}</Description>
+    <div class="flex gap-2">
+      <Button variant="tertiary" @press="setToday">Set today</Button>
+      <Button variant="tertiary" @press="clear">Clear</Button>
+    </div>
   </div>
 </template>

@@ -2,7 +2,7 @@
 import { Calendar } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <Calendar locale="en-US" aria-label="Appointment date">
+  <Calendar aria-label="Event date">
     <Calendar.Header>
       <Calendar.Heading />
       <Calendar.NavButton slot="previous" />

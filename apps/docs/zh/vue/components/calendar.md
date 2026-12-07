@@ -5,7 +5,7 @@ description: 日历展示一个或多个日期网格，并允许用户选择一�
 
 ## 用法
 
-<Demo name="calendar/Basic" />
+<Demo name="calendar/BasicZh" />
 
 ## 组件结构
 
@@ -49,13 +49,13 @@ export default () => (
 
 `Calendar.YearPickerTrigger`、`Calendar.YearPickerGrid` 及其 body/cell 子组件提供集成的年份导航模式。默认组件结构不含该面板，需要时再组合这些部件。
 
-<Demo name="calendar/YearPicker" />
+<Demo name="calendar/YearPickerZh" />
 
 ### 受控组件
 
 使用受控的 `value` 与 `focusedValue` 进行外部状态协调与自定义快捷操作。
 
-<Demo name="calendar/Controlled" />
+<Demo name="calendar/ControlledZh" />
 
 ### 日期范围限制
 
@@ -89,7 +89,7 @@ export default () => (
 
 设置 `selectionMode="multiple"` 允许选择多个日期。`value`、`defaultValue` 与 `onChange` 使用日期数组。
 
-<Demo name="calendar/Multiple" />
+<Demo name="calendar/MultipleZh" />
 
 ### 聚焦值
 
@@ -113,7 +113,7 @@ export default () => (
 
 使用 `visibleDuration` 与 `offset` 渲染多个月份网格，适用于预订与规划场景。
 
-<Demo name="calendar/MultiMonth" />
+<Demo name="calendar/MultiMonthZh" />
 
 ### 典型场景
 

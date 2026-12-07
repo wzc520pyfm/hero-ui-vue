@@ -40,9 +40,9 @@ export default () => (
 
 ### 导航层级
 
-<Demo name="breadcrumbs/Level2" />
+<Demo name="breadcrumbs/Level2Zh" />
 
-<Demo name="breadcrumbs/Level3" />
+<Demo name="breadcrumbs/Level3Zh" />
 
 ### 禁用状态
 

@@ -188,7 +188,7 @@ function onEndTime(state: RangeTimeState, value: TimeValue | null) {
               </TimeField>
             </div>
           </div>
-          <span class="mt-1 text-xs text-muted">已选：{{ state.value && state.value.start && state.value.end ? formatDate({ end: state.value.end, start: state.value.start }) : "未选择日期" }}</span>
+          <span class="mt-1 text-xs text-muted">已选： {{ state.value && state.value.start && state.value.end ? formatDate({ end: state.value.end, start: state.value.start }) : "未选择日期" }}</span>
         </DateRangePicker.Popover>
       </template>
     </DateRangePicker>

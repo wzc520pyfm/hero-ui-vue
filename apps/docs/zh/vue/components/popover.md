@@ -50,11 +50,11 @@ export default () => (
 
 ### 可交互内容
 
-<Demo name="popover/Interactive" />
+<Demo name="popover/InteractiveZh" />
 
 ### 位置
 
-<Demo name="popover/Placement" />
+<Demo name="popover/PlacementZh" />
 
 ### 渲染函数
 

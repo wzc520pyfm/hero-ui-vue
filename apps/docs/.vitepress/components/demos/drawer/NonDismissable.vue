@@ -3,19 +3,19 @@ import { Button, Drawer } from "@hero-ui-vue/vue";
 </script>
 <template>
   <Drawer>
-    <Button variant="secondary">Non-dismissable</Button>
-    <Drawer.Backdrop :is-dismissable="false" :is-keyboard-dismiss-disabled="true">
+    <Button variant="secondary">Important Action</Button>
+    <Drawer.Backdrop :is-dismissable="false">
       <Drawer.Content>
         <Drawer.Dialog>
-          <Drawer.CloseTrigger />
           <Drawer.Header>
-            <Drawer.Heading>Non-dismissable drawer</Drawer.Heading>
+            <Drawer.Heading>Confirm Action</Drawer.Heading>
           </Drawer.Header>
           <Drawer.Body>
-            <p>Backdrop click and Escape are disabled. Use an explicit close action.</p>
+            <p>This drawer cannot be dismissed by clicking outside or dragging. You must use one of the buttons below.</p>
           </Drawer.Body>
           <Drawer.Footer>
-            <Button class="w-full" slot="close">Close</Button>
+            <Button slot="close" variant="secondary">Cancel</Button>
+            <Button slot="close">Confirm</Button>
           </Drawer.Footer>
         </Drawer.Dialog>
       </Drawer.Content>

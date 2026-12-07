@@ -1,15 +1,27 @@
 <script setup lang="ts">
-import { Button, Drawer, Link } from "@hero-ui-vue/vue";
-const items = [
-  { href: "/vue/components/modal", label: "Modal" },
-  { href: "/vue/components/sheet", label: "Sheet" },
-  { href: "/vue/components/alert-dialog", label: "AlertDialog" },
-  { href: "/vue/getting-started/quick-start", label: "Quick Start" },
+import { Button, Drawer } from "@hero-ui-vue/vue";
+import {
+  BarsIcon,
+  BellIcon,
+  EnvelopeIcon,
+  GearIcon,
+  HouseIcon,
+  MagnifierIcon,
+  PersonIcon,
+} from "../gravity-icons";
+
+const navItems = [
+  { icon: HouseIcon, label: "首页" },
+  { icon: MagnifierIcon, label: "搜索" },
+  { icon: BellIcon, label: "通知" },
+  { icon: EnvelopeIcon, label: "消息" },
+  { icon: PersonIcon, label: "个人资料" },
+  { icon: GearIcon, label: "设置" },
 ];
 </script>
 <template>
   <Drawer>
-    <Button variant="secondary">Open navigation</Button>
+    <Button variant="secondary"><BarsIcon />菜单</Button>
     <Drawer.Backdrop>
       <Drawer.Content placement="left">
         <Drawer.Dialog>
@@ -17,12 +29,18 @@ const items = [
           <Drawer.Header>
             <Drawer.Heading>导航</Drawer.Heading>
           </Drawer.Header>
-          <Drawer.Body class="flex flex-col gap-2">
-            <Link v-for="item in items" :key="item.href" :href="item.href">{{ item.label }}</Link>
+          <Drawer.Body>
+            <nav class="flex flex-col gap-1">
+              <button
+                v-for="item in navItems"
+                :key="item.label"
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-default"
+                type="button"
+              >
+                <component :is="item.icon" class="size-5 text-muted" />{{ item.label }}
+              </button>
+            </nav>
           </Drawer.Body>
-          <Drawer.Footer>
-            <Button class="w-full" slot="close">Close</Button>
-          </Drawer.Footer>
         </Drawer.Dialog>
       </Drawer.Content>
     </Drawer.Backdrop>

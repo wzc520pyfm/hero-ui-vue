@@ -3,32 +3,33 @@ import { Button, Drawer, Input, Label, TextField } from "@hero-ui-vue/vue";
 </script>
 <template>
   <Drawer>
-    <Button variant="secondary">Open form</Button>
+    <Button variant="secondary">Edit Profile</Button>
     <Drawer.Backdrop>
-      <Drawer.Content>
+      <Drawer.Content placement="right">
         <Drawer.Dialog>
-          <Drawer.Handle />
           <Drawer.CloseTrigger />
           <Drawer.Header>
-            <Drawer.Heading>New message</Drawer.Heading>
+            <Drawer.Heading>Edit Profile</Drawer.Heading>
           </Drawer.Header>
-          <Drawer.Body class="flex flex-col gap-4">
-            <TextField class="w-full" name="to" variant="secondary">
-              <Label>To</Label>
-              <Input placeholder="name@example.com" />
-            </TextField>
-            <TextField class="w-full" name="subject" variant="secondary">
-              <Label>Subject</Label>
-              <Input placeholder="Subject" />
-            </TextField>
-            <TextField class="w-full" name="body" variant="secondary">
-              <Label>Message</Label>
-              <Input placeholder="Write a message..." />
-            </TextField>
+          <Drawer.Body>
+            <form class="flex flex-col gap-4">
+              <TextField class="w-full" name="name" type="text">
+                <Label>Name</Label>
+                <Input placeholder="Enter your name" variant="secondary" />
+              </TextField>
+              <TextField class="w-full" name="email" type="email">
+                <Label>Email</Label>
+                <Input placeholder="Enter your email" variant="secondary" />
+              </TextField>
+              <TextField class="w-full" name="bio">
+                <Label>Bio</Label>
+                <Input placeholder="Tell us about yourself" variant="secondary" />
+              </TextField>
+            </form>
           </Drawer.Body>
           <Drawer.Footer>
             <Button slot="close" variant="secondary">Cancel</Button>
-            <Button slot="close">Send</Button>
+            <Button slot="close">Save Changes</Button>
           </Drawer.Footer>
         </Drawer.Dialog>
       </Drawer.Content>

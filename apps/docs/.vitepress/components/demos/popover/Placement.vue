@@ -1,17 +1,54 @@
 <script setup lang="ts">
 import { Button, Popover } from "@hero-ui-vue/vue";
-const placements = ["top", "bottom", "left", "right"] as const;
 </script>
 <template>
-  <div class="flex flex-wrap items-center justify-center gap-4 py-16">
-    <Popover v-for="placement in placements" :key="placement">
-      <Button variant="secondary">{{ placement }}</Button>
-      <Popover.Content class="max-w-48" :placement="placement">
+  <div class="grid grid-cols-3 gap-4">
+    <div />
+    <Popover>
+      <Button class="w-full" variant="tertiary">Top</Button>
+      <Popover.Content placement="top">
         <Popover.Dialog>
           <Popover.Arrow />
-          <p class="text-sm">Placement: {{ placement }}</p>
+          <p class="text-sm">Top placement</p>
         </Popover.Dialog>
       </Popover.Content>
     </Popover>
+    <div />
+
+    <Popover>
+      <Button class="w-full" variant="tertiary">Left</Button>
+      <Popover.Content placement="left">
+        <Popover.Dialog>
+          <Popover.Arrow />
+          <p class="text-sm">Left placement</p>
+        </Popover.Dialog>
+      </Popover.Content>
+    </Popover>
+
+    <div class="flex items-center justify-center">
+      <span class="text-sm text-muted">Click buttons</span>
+    </div>
+
+    <Popover>
+      <Button class="w-full" variant="tertiary">Right</Button>
+      <Popover.Content placement="right">
+        <Popover.Dialog>
+          <Popover.Arrow />
+          <p class="text-sm">Right placement</p>
+        </Popover.Dialog>
+      </Popover.Content>
+    </Popover>
+
+    <div />
+    <Popover>
+      <Button class="w-full" variant="tertiary">Bottom</Button>
+      <Popover.Content placement="bottom">
+        <Popover.Dialog>
+          <Popover.Arrow />
+          <p class="text-sm">Bottom placement</p>
+        </Popover.Dialog>
+      </Popover.Content>
+    </Popover>
+    <div />
   </div>
 </template>

@@ -42,8 +42,6 @@ function onSubmit(event: Event) {
       <FieldError v-if="isInvalid">日期须为今天或将来</FieldError>
       <Description v-else>输入日期 from today onwards</Description>
     </DateField>
-    <Button class="w-full" :is-disabled="!value || isInvalid" :is-pending="isSubmitting" type="submit" variant="primary">
-      {{ isSubmitting ? "提交中…" : "Submit" }}
-    </Button>
+    <Button class="w-full" :is-disabled="!value || isInvalid" :is-pending="isSubmitting" type="submit" variant="primary">{{ isSubmitting ? "提交中…" : "Submit" }}</Button>
   </Form>
 </template>

@@ -1,11 +1,5 @@
 <script setup lang="ts">
 import { Button, Sheet } from "@hero-ui-vue/vue";
-
-const paragraphs = Array.from(
-  { length: 20 },
-  (_, index) =>
-    `第 ${index + 1} 段：使用本服务前，请仔细阅读相关条款与条件。继续使用即表示您已了解并同意这些条款。我们会持续改进服务，如有变更，将及时通知您。`,
-);
 </script>
 <template>
   <Sheet>
@@ -21,9 +15,7 @@ const paragraphs = Array.from(
             <Sheet.Heading>条款与条件</Sheet.Heading>
           </Sheet.Header>
           <Sheet.Body>
-            <p v-for="(paragraph, index) in paragraphs" :key="index" class="mb-3 text-sm text-muted">
-              {{ paragraph }}
-            </p>
+            <p v-for="i in 20" :key="i" class="mb-3 text-sm text-muted">第 {{ i }} 段：使用本服务前，请仔细阅读相关条款与条件。继续使用即表示您已了解并同意这些条款。我们会持续改进服务，如有变更，将及时通知您。</p>
           </Sheet.Body>
           <Sheet.Footer>
             <Sheet.Close>

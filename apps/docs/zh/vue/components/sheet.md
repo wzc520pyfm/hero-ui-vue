@@ -5,7 +5,7 @@ description: 支持原生滚动吸附、分段展开和嵌套的滑动面板
 
 ## 用法
 
-<Demo name="sheet/Basic" />
+<Demo name="sheet/BasicZh" />
 
 ::: info
 本页对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/sheet) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
@@ -78,11 +78,11 @@ export default () => (
 
 ### 连续吸附点
 
-<Demo name="sheet/SnapPointsSequential" />
+<Demo name="sheet/SnapPointsSequentialZh" />
 
 ### 吸附点（遮罩渐显）
 
-<Demo name="sheet/SnapPointsCustomFade" />
+<Demo name="sheet/SnapPointsCustomFadeZh" />
 
 ### 遮罩变体
 
@@ -90,7 +90,7 @@ export default () => (
 
 ### 不可关闭
 
-<Demo name="sheet/NonDismissable" />
+<Demo name="sheet/NonDismissableZh" />
 
 ### 可滚动内容
 
@@ -110,11 +110,11 @@ export default () => (
 
 ### 拖动手柄
 
-<Demo name="sheet/HandleOnly" />
+<Demo name="sheet/HandleOnlyZh" />
 
 ### 嵌套面板
 
-<Demo name="sheet/Nested" />
+<Demo name="sheet/NestedZh" />
 
 ### 职业选择器
 

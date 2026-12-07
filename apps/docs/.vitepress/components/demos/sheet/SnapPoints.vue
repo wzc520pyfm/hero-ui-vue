@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Button, Sheet } from "@hero-ui-vue/vue";
+
 const snapPointValues = ["148px", "355px"];
 </script>
 <template>
@@ -16,11 +17,8 @@ const snapPointValues = ["148px", "355px"];
           </Sheet.Header>
           <Sheet.Body>
             <div class="flex flex-col gap-4">
-              <p class="text-sm text-muted">
-                This sheet opens at 148px and snaps again at 355px. Official trailing
-                <code>1</code> / <code>"100%"</code> sentinels are dropped automatically.
-              </p>
-              <p v-for="n in 6" :key="n" class="text-sm text-muted">More content at this level ({{ n }}).</p>
+              <p class="text-sm text-muted">This sheet opens at 148px and snaps again at 355px. Dragging past the last detent reveals the full sheet, and the backdrop fades in after that point.</p>
+              <p v-for="i in 6" :key="i" class="text-sm text-muted">{{ i === 1 ? "Swipe up to reveal more content and fade the backdrop in." : `More content at this level (${i}).` }}</p>
             </div>
           </Sheet.Body>
         </Sheet.Dialog>

@@ -1,23 +1,22 @@
 <script setup lang="ts">
 import { Button, Sheet } from "@hero-ui-vue/vue";
+
+const fadeSnapPoints = ["150px", "300px", "450px"];
 </script>
 <template>
-  <Sheet :snap-points="['120px', '50%', 1]">
+  <Sheet :snap-points="fadeSnapPoints">
     <Sheet.Trigger>
-      <Button variant="secondary">Custom fade</Button>
+      <Button variant="secondary">Custom Fade Index</Button>
     </Sheet.Trigger>
-    <Sheet.Backdrop variant="opaque">
+    <Sheet.Backdrop>
       <Sheet.Content>
         <Sheet.Dialog>
           <Sheet.Handle />
           <Sheet.Header>
-            <Sheet.Heading>Custom fade</Sheet.Heading>
+            <Sheet.Heading>Backdrop fade</Sheet.Heading>
           </Sheet.Header>
           <Sheet.Body>
-            <p class="text-sm text-muted">
-              The backdrop stays clear through 120px and 50%, then fades in as the sheet expands
-              to full height. A trailing <code>1</code> is the implicit full sheet and is dropped.
-            </p>
+            <p class="text-sm text-muted">The backdrop stays clear through the snap points and fades in only after the last detent, as the sheet opens to its full height.</p>
           </Sheet.Body>
         </Sheet.Dialog>
       </Sheet.Content>

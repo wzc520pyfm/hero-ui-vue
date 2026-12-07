@@ -5,7 +5,7 @@ description: 日期字段允许用户通过分段输入来输入和编辑日期�
 
 ## 用法
 
-<Demo name="date-field/Basic" />
+<Demo name="date-field/BasicZh" />
 
 ## 组件结构
 
@@ -78,7 +78,7 @@ export default () => (
 
 ### 受控组件
 
-<Demo name="date-field/Controlled" />
+<Demo name="date-field/ControlledZh" />
 
 ### 表单示例
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Calendar, CalendarDate } from "@hero-ui-vue/vue";
+import { Calendar } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <Calendar locale="en-US" :default-focused-value="new CalendarDate(2024, 6, 15)">
+  <Calendar aria-label="Event date">
     <Calendar.Header>
       <Calendar.YearPickerTrigger>
         <Calendar.YearPickerTriggerHeading />
@@ -19,7 +19,7 @@ import { Calendar, CalendarDate } from "@hero-ui-vue/vue";
         <Calendar.Cell :date="date" />
       </Calendar.GridBody>
     </Calendar.Grid>
-    <Calendar.YearPickerGrid :visible-years="12">
+    <Calendar.YearPickerGrid>
       <Calendar.YearPickerGridBody v-slot="{ year }">
         <Calendar.YearPickerCell :year="year" />
       </Calendar.YearPickerGridBody>

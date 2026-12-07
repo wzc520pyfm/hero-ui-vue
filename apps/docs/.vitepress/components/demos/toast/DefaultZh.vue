@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { h } from "vue";
 import { Button, toast } from "@hero-ui-vue/vue";
-import { Person } from "../../icons";
+import { PersonsIcon } from "../gravity-icons";
 
 function show() {
   const id = toast("您已被邀请加入团队", {
@@ -11,7 +11,7 @@ function show() {
       variant: "tertiary",
     },
     description: "Bob 邀请您加入 HeroUI 团队",
-    indicator: h(Person),
+    indicator: h(PersonsIcon),
     variant: "default",
   });
 }

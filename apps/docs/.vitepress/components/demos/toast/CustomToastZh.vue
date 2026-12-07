@@ -5,7 +5,7 @@ const customQueue = new ToastQueue();
 
 function add() {
   customQueue.add({
-    description: "This uses a custom render function",
+    description: "使用自定义渲染函数",
     title: "自定义布局 Toast",
     variant: "default",
   });
@@ -15,27 +15,13 @@ function add() {
   <div class="flex h-full max-w-xl flex-col items-center justify-center">
     <Toast.Provider placement="bottom" :queue="customQueue">
       <template #default="{ toast: toastItem }">
-        <Toast
-          class="rounded-xl border border-border"
-          :toast="toastItem"
-          :variant="(toastItem.content as ToastContentValue).variant"
-        >
+        <Toast class="rounded-xl border border-border" :toast="toastItem" :variant="(toastItem.content as ToastContentValue).variant">
           <Toast.Content>
             <div class="flex items-center gap-2">
-              <Toast.Indicator
-                class="text-accent"
-                :variant="(toastItem.content as ToastContentValue).variant"
-              />
+              <Toast.Indicator class="text-accent" :variant="(toastItem.content as ToastContentValue).variant" />
               <div class="flex flex-col pe-6">
-                <Toast.Title
-                  v-if="(toastItem.content as ToastContentValue).title"
-                  class="text-accent"
-                >
-                  {{ (toastItem.content as ToastContentValue).title }}
-                </Toast.Title>
-                <Toast.Description v-if="(toastItem.content as ToastContentValue).description">
-                  {{ (toastItem.content as ToastContentValue).description }}
-                </Toast.Description>
+                <Toast.Title v-if="(toastItem.content as ToastContentValue).title" class="text-accent">{{ (toastItem.content as ToastContentValue).title }}</Toast.Title>
+                <Toast.Description v-if="(toastItem.content as ToastContentValue).description">{{ (toastItem.content as ToastContentValue).description }}</Toast.Description>
               </div>
             </div>
           </Toast.Content>

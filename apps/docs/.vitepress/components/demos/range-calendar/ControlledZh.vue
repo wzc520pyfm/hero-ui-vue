@@ -83,9 +83,7 @@ function onFocusChange(next: DateValue) {
         </RangeCalendar.GridBody>
       </RangeCalendar.Grid>
     </RangeCalendar>
-    <Description class="text-center">
-      已选区间： {{ value ? `${value.start.toString()} -> ${value.end.toString()}` : "（无）" }}
-    </Description>
+    <Description class="text-center">已选区间： {{ value ? `${value.start.toString()} -> ${value.end.toString()}` : "（无）" }}</Description>
     <div class="flex gap-2">
       <Button size="sm" variant="secondary" @press="setOneWeek">设为 1 周</Button>
       <Button size="sm" variant="secondary" @press="setHolidays">设为节假日</Button>

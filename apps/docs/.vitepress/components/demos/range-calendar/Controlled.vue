@@ -83,9 +83,7 @@ function onFocusChange(next: DateValue) {
         </RangeCalendar.GridBody>
       </RangeCalendar.Grid>
     </RangeCalendar>
-    <Description class="text-center">
-      Selected range: {{ value ? `${value.start.toString()} -> ${value.end.toString()}` : "(none)" }}
-    </Description>
+    <Description class="text-center">Selected range: {{ value ? `${value.start.toString()} -> ${value.end.toString()}` : "(none)" }}</Description>
     <div class="flex gap-2">
       <Button size="sm" variant="secondary" @press="setOneWeek">Set 1 week</Button>
       <Button size="sm" variant="secondary" @press="setHolidays">Set Holidays</Button>

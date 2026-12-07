@@ -7,10 +7,6 @@ const totalPages = 12;
 
 function getPageNumbers(page: number, totalPages: number) {
   const pages: (number | "ellipsis")[] = [];
-  if (totalPages <= 7) {
-    for (let i = 1; i <= totalPages; i++) pages.push(i);
-    return pages;
-  }
   pages.push(1);
   if (page > 3) pages.push("ellipsis");
   const start = Math.max(2, page - 1);
@@ -29,8 +25,7 @@ const pageNumbers = computed(() => getPageNumbers(page.value, totalPages));
       <Pagination.Content>
         <Pagination.Item>
           <Pagination.Previous :is-disabled="page === 1" @press="page -= 1">
-            <Pagination.PreviousIcon />
-            <span>上一页</span>
+            <Pagination.PreviousIcon /><span>上一页</span>
           </Pagination.Previous>
         </Pagination.Item>
         <template v-for="(p, i) in pageNumbers" :key="p === 'ellipsis' ? `ellipsis-${i}` : p">
@@ -38,15 +33,12 @@ const pageNumbers = computed(() => getPageNumbers(page.value, totalPages));
             <Pagination.Ellipsis />
           </Pagination.Item>
           <Pagination.Item v-else>
-            <Pagination.Link :is-active="p === page" @press="page = p">
-              {{ p }}
-            </Pagination.Link>
+            <Pagination.Link :is-active="p === page" @press="page = p">{{ p }}</Pagination.Link>
           </Pagination.Item>
         </template>
         <Pagination.Item>
           <Pagination.Next :is-disabled="page === totalPages" @press="page += 1">
-            <span>下一页</span>
-            <Pagination.NextIcon />
+            <span>下一页</span><Pagination.NextIcon />
           </Pagination.Next>
         </Pagination.Item>
       </Pagination.Content>

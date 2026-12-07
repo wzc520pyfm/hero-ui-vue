@@ -10,19 +10,15 @@ const totalPages = 3;
     <Pagination.Content>
       <Pagination.Item>
         <Pagination.Previous :is-disabled="page === 1" @press="page -= 1">
-          <Pagination.PreviousIcon />
-          <span>Previous</span>
+          <Pagination.PreviousIcon /><span>Previous</span>
         </Pagination.Previous>
       </Pagination.Item>
       <Pagination.Item v-for="p in totalPages" :key="p">
-        <Pagination.Link :is-active="p === page" @press="page = p">
-          {{ p }}
-        </Pagination.Link>
+        <Pagination.Link :is-active="p === page" @press="page = p">{{ p }}</Pagination.Link>
       </Pagination.Item>
       <Pagination.Item>
         <Pagination.Next :is-disabled="page === totalPages" @press="page += 1">
-          <span>Next</span>
-          <Pagination.NextIcon />
+          <span>Next</span><Pagination.NextIcon />
         </Pagination.Next>
       </Pagination.Item>
     </Pagination.Content>

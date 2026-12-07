@@ -11,20 +11,16 @@ const endItem = computed(() => Math.min(page.value * itemsPerPage, totalItems));
 </script>
 <template>
   <Pagination class="w-full">
-    <Pagination.Summary>
-      {{ startItem }} to {{ endItem }} of {{ totalItems }} invoices
-    </Pagination.Summary>
+    <Pagination.Summary>第 {{ startItem }}–{{ endItem }} 条，共 {{ totalItems }} 张发票</Pagination.Summary>
     <Pagination.Content>
       <Pagination.Item>
         <Pagination.Previous :is-disabled="page === 1" @press="page -= 1">
-          <Pagination.PreviousIcon />
-          <span>上一页</span>
+          <Pagination.PreviousIcon /><span>上一页</span>
         </Pagination.Previous>
       </Pagination.Item>
       <Pagination.Item>
         <Pagination.Next :is-disabled="page === totalPages" @press="page += 1">
-          <span>下一页</span>
-          <Pagination.NextIcon />
+          <span>下一页</span><Pagination.NextIcon />
         </Pagination.Next>
       </Pagination.Item>
     </Pagination.Content>

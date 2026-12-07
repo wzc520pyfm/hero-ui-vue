@@ -1,13 +1,5 @@
 <script setup lang="ts">
 import { Button, Sheet } from "@hero-ui-vue/vue";
-
-// Official Scrollable Content opens fully revealed. It does not pass snapPoints.
-// Twenty long paragraphs overflow the 95vh panel, and Sheet.Body scrolls.
-const paragraphs = Array.from(
-  { length: 20 },
-  (_, index) =>
-    `Paragraph ${index + 1}: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Donec nec vestibulum libero.`,
-);
 </script>
 <template>
   <Sheet>
@@ -23,9 +15,7 @@ const paragraphs = Array.from(
             <Sheet.Heading>Terms &amp; Conditions</Sheet.Heading>
           </Sheet.Header>
           <Sheet.Body>
-            <p v-for="(paragraph, index) in paragraphs" :key="index" class="mb-3 text-sm text-muted">
-              {{ paragraph }}
-            </p>
+            <p v-for="i in 20" :key="i" class="mb-3 text-sm text-muted">Paragraph {{ i }}: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Donec nec vestibulum libero.</p>
           </Sheet.Body>
           <Sheet.Footer>
             <Sheet.Close>

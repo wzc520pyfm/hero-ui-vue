@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { Button, Disclosure } from "@hero-ui-vue/vue";
-import { ShoppingBag } from "../../icons";
+import { ShoppingBagIcon } from "../gravity-icons";
 
 const isExpanded = ref(false);
 </script>
@@ -14,18 +14,12 @@ const isExpanded = ref(false);
           slot="trigger"
           variant="ghost"
         >
-          <span class="flex items-center gap-2">
-            <ShoppingBag class="size-4 text-muted" />
-            Shipping details
-          </span>
+          <span class="flex items-center gap-2"><ShoppingBagIcon class="size-4 text-muted" />Shipping details</span>
           <Disclosure.Indicator class="text-muted" />
         </Button>
       </Disclosure.Heading>
       <Disclosure.Content>
-        <Disclosure.Body class="mt-2 rounded-xl border border-border/70 bg-surface/50 p-4 text-sm leading-relaxed text-muted dark:bg-neutral-900/50">
-          Orders ship within 2 business days. Standard delivery takes 3–5 days; express is
-          available at checkout.
-        </Disclosure.Body>
+        <Disclosure.Body class="mt-2 rounded-xl border border-border/70 bg-surface/50 p-4 text-sm leading-relaxed text-muted dark:bg-neutral-900/50">Orders ship within 2 business days. Standard delivery takes 3–5 days; express is available at checkout.</Disclosure.Body>
       </Disclosure.Content>
     </Disclosure>
   </div>

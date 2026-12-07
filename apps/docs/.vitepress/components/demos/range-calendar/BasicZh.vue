@@ -2,7 +2,7 @@
 import { RangeCalendar } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <RangeCalendar locale="en-US" aria-label="行程日期">
+  <RangeCalendar aria-label="行程日期">
     <RangeCalendar.Header>
       <RangeCalendar.Heading />
       <RangeCalendar.NavButton slot="previous" />

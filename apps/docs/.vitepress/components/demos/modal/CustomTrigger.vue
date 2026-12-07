@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { Button, Modal } from "@hero-ui-vue/vue";
-import { FloppyDisk } from "../../icons";
+import { GearIcon } from "../gravity-icons";
 </script>
 <template>
   <Modal>
     <Modal.Trigger class="group flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-xs select-none hover:bg-surface-secondary">
       <div class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-foreground">
-        <FloppyDisk class="size-6" />
+        <GearIcon class="size-6" />
       </div>
       <div class="flex flex-1 flex-col gap-0.5">
         <p class="text-sm font-semibold">Settings</p>
@@ -19,15 +19,12 @@ import { FloppyDisk } from "../../icons";
           <Modal.CloseTrigger />
           <Modal.Header>
             <Modal.Icon class="bg-accent-soft text-accent-soft-foreground">
-              <FloppyDisk class="size-5" />
+              <GearIcon class="size-5" />
             </Modal.Icon>
             <Modal.Heading>Settings</Modal.Heading>
           </Modal.Header>
           <Modal.Body>
-            <p>
-              Use <code>Modal.Trigger</code> to create custom trigger elements beyond standard
-              buttons. This example shows a card-style trigger with icons and descriptive text.
-            </p>
+            <p>Use <code>Modal.Trigger</code> to create custom trigger elements beyond standard buttons. This example shows a card-style trigger with icons and descriptive text.</p>
           </Modal.Body>
           <Modal.Footer>
             <Button slot="close" variant="secondary">Cancel</Button>

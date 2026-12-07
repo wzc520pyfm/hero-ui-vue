@@ -1,46 +1,43 @@
 <script setup lang="ts">
-import { Button, Modal } from "@hero-ui-vue/vue";
+import { ref } from "vue";
+import { Button, Modal, Radio, RadioGroup } from "@hero-ui-vue/vue";
+
+const scroll = ref<"inside" | "outside">("inside");
 </script>
 <template>
-  <div class="flex flex-wrap gap-4">
+  <div class="flex flex-col gap-4">
+    <RadioGroup v-model="scroll" orientation="horizontal">
+      <Radio value="inside">
+        <Radio.Content>
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>Inside</Radio.Content>
+      </Radio>
+      <Radio value="outside">
+        <Radio.Content>
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>Outside</Radio.Content>
+      </Radio>
+    </RadioGroup>
+
     <Modal>
-      <Button variant="secondary">Scroll inside</Button>
+      <Button variant="secondary">Open Modal ({{ scroll.charAt(0).toUpperCase() + scroll.slice(1) }})</Button>
       <Modal.Backdrop>
-        <Modal.Container scroll="inside">
-          <Modal.Dialog class="sm:max-w-md">
-            <Modal.CloseTrigger />
+        <Modal.Container :scroll="scroll">
+          <Modal.Dialog class="sm:max-w-[360px]">
             <Modal.Header>
-              <Modal.Heading>Scroll inside</Modal.Heading>
+              <Modal.Heading>Scroll: {{ scroll.charAt(0).toUpperCase() + scroll.slice(1) }}</Modal.Heading>
+              <p class="text-sm leading-5 text-muted">Compare scroll behaviors - inside keeps content scrollable within the modal, outside allows page scrolling</p>
             </Modal.Header>
             <Modal.Body>
-              <p v-for="n in 16" :key="n" class="mb-3 text-sm text-muted">
-                Paragraph {{ n }}. The body scrolls while the header and footer stay in place.
-              </p>
+              <p v-for="i in 30" :key="i" class="mb-3">Paragraph {{ i }}: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam.</p>
             </Modal.Body>
             <Modal.Footer>
-              <Button class="w-full" slot="close">Close</Button>
+              <Button slot="close" variant="secondary">Cancel</Button>
+              <Button slot="close">Confirm</Button>
             </Modal.Footer>
-          </Modal.Dialog>
-        </Modal.Container>
-      </Modal.Backdrop>
-    </Modal>
-    <Modal>
-      <Button variant="secondary">Scroll outside</Button>
-      <Modal.Backdrop>
-        <Modal.Container scroll="outside">
-          <Modal.Dialog class="sm:max-w-md">
             <Modal.CloseTrigger />
-            <Modal.Header>
-              <Modal.Heading>Scroll outside</Modal.Heading>
-            </Modal.Header>
-            <Modal.Body>
-              <p v-for="n in 16" :key="n" class="mb-3 text-sm text-muted">
-                Paragraph {{ n }}. The entire modal scrolls within the viewport.
-              </p>
-            </Modal.Body>
-            <Modal.Footer>
-              <Button class="w-full" slot="close">Close</Button>
-            </Modal.Footer>
           </Modal.Dialog>
         </Modal.Container>
       </Modal.Backdrop>

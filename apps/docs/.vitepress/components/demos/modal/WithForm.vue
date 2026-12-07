@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button, Input, Label, Modal, Surface, TextField } from "@hero-ui-vue/vue";
-import { Envelope } from "../../icons";
+import { EnvelopeIcon } from "../gravity-icons";
 </script>
 <template>
   <Modal>
@@ -11,13 +11,10 @@ import { Envelope } from "../../icons";
           <Modal.CloseTrigger />
           <Modal.Header>
             <Modal.Icon class="bg-accent-soft text-accent-soft-foreground">
-              <Envelope class="size-5" />
+              <EnvelopeIcon class="size-5" />
             </Modal.Icon>
             <Modal.Heading>Contact Us</Modal.Heading>
-            <p class="mt-1.5 text-sm leading-5 text-muted">
-              Fill out the form below and we'll get back to you. The modal adapts automatically
-              when the keyboard appears on mobile.
-            </p>
+            <p class="mt-1.5 text-sm leading-5 text-muted">Fill out the form below and we'll get back to you. The modal adapts automatically when the keyboard appears on mobile.</p>
           </Modal.Header>
           <Modal.Body class="p-6">
             <Surface variant="default">
@@ -47,7 +44,7 @@ import { Envelope } from "../../icons";
           </Modal.Body>
           <Modal.Footer>
             <Button slot="close" variant="secondary">Cancel</Button>
-            <Button slot="close">Send</Button>
+            <Button slot="close">Send Message</Button>
           </Modal.Footer>
         </Modal.Dialog>
       </Modal.Container>

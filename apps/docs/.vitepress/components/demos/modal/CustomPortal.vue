@@ -7,14 +7,8 @@ const portalContainer = ref<HTMLElement | null>(null);
 <template>
   <div class="flex flex-col gap-4">
     <div>
-      <p class="text-sm">
-        Render modals inside a custom container instead of <code>document.body</code>. Official
-        <code>UNSTABLE_portalContainer</code> maps to <code>portalContainer</code>.
-      </p>
-      <p class="text-sm text-muted">
-        Apply <code class="rounded px-1 py-0.5 text-xs">transform: translateZ(0)</code> to the
-        container to create a new stacking context.
-      </p>
+      <p class="text-sm">Render modals inside a custom container instead of <code>document.body</code></p>
+      <p class="text-sm text-muted">Apply <code class="rounded px-1 py-0.5 text-xs">transform: translateZ(0)</code> to the container to create a new stacking context.</p>
     </div>
     <div
       ref="portalContainer"
@@ -31,12 +25,12 @@ const portalContainer = ref<HTMLElement | null>(null);
                 <Modal.Heading>Custom Portal</Modal.Heading>
               </Modal.Header>
               <Modal.Body>
-                <p class="text-sm text-muted">
-                  This dialog is portaled into the boxed container rather than the document body.
-                </p>
+                <p class="text-sm text-muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p class="text-sm text-muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                <p class="text-sm text-muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
               </Modal.Body>
               <Modal.Footer>
-                <Button class="w-full" slot="close">Close</Button>
+                <Button slot="close" variant="secondary">Close</Button>
               </Modal.Footer>
             </Modal.Dialog>
           </Modal.Container>

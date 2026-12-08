@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Avatar } from "@hero-ui-vue/vue";
-import { Person } from "../../icons";
+import { Person } from "./icons";
 </script>
 <template>
   <div class="flex items-center gap-4">

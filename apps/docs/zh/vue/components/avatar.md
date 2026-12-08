@@ -42,17 +42,17 @@ export default () => (
 
 ### 尺寸
 
-<Demo name="avatar/Sizes" />
+<Demo name="avatar/SizesZh" />
 
 
 ### 颜色
 
-<Demo name="avatar/Colors" />
+<Demo name="avatar/ColorsZh" />
 
 
 ### 变体
 
-<Demo name="avatar/Variants" />
+<Demo name="avatar/VariantsZh" />
 
 
 ### 回退内容

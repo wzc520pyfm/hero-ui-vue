@@ -2,12 +2,10 @@
 import { Switch } from "@hero-ui-vue/vue";
 </script>
 <template>
-    <Switch is-disabled>
-      <Switch.Content>
-        <Switch.Control>
-          <Switch.Thumb />
-        </Switch.Control>
-        Enable notifications
-      </Switch.Content>
-    </Switch>
+  <Switch is-disabled>
+    <Switch.Content>
+      <Switch.Control>
+        <Switch.Thumb />
+      </Switch.Control>Enable notifications</Switch.Content>
+  </Switch>
 </template>

@@ -1,5 +1,5 @@
 ---
-title: ColorSwatchPicker
+title: ColorSwatchPicker 颜色色块选择器
 description: 允许用户从预置调色板中选择颜色的 swatch 列表
 ---
 
@@ -38,7 +38,7 @@ export default () => (
 
 ### 尺寸
 
-<Demo name="color-swatch-picker/Sizes" />
+<Demo name="color-swatch-picker/SizesZh" />
 
 ### 禁用
 
@@ -58,13 +58,9 @@ export default () => (
 
 ### 自定义指示器
 
-官方示例把 Gravity UI `HeartFill` 放进 `ColorSwatchPicker.Indicator`。该图标是 MIT `heart-fill` 路径，内联在文档应用中，因此不依赖 `@gravity-ui/icons`。指示器插槽内容会替换默认对勾。官方中英文示例相同。
-
 <Demo name="color-swatch-picker/CustomIndicator" />
 
 ### 渲染函数
-
-React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as` 加上透传属性。`as` 替换元素（默认 `"div"`）。选择器行为与类名仍在该宿主上。官方中英文示例相同。
 
 <Demo name="color-swatch-picker/RenderFunction" />
 
@@ -136,6 +132,23 @@ ColorSwatchPicker 组件使用以下 CSS 类（[查看源码样式](https://gith
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-swatch-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-swatch-picker)。
 :::
 
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change`（回调参数为 `Color`） |
+| `defaultValue` | `default-value` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`（默认 `"md"`） |
+| `variant` | `"circle"`（默认）或 `"square"` |
+| `layout` | `"grid"`（默认）或 `"stack"` |
+| `ColorSwatchPicker.Item` `color` | 必填 `color` |
+| `isDisabled`（Item） | `is-disabled` |
+| `parseColor` | 从 `@hero-ui-vue/vue` 重新导出 |
+| `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
+| `ColorSwatchPicker.Indicator` 子节点 | 插槽内容替换默认对勾 |
+
+在 [ColorPicker](/zh/vue/components/color-picker) 内，未传入本地值的选择器会继承共享颜色。
+
 ## API 参考
 
 ### ColorSwatchPicker
@@ -186,23 +199,6 @@ const green = parseColor('rgb(0, 255, 0)');
 // 解析 HSL
 const blue = parseColor('hsl(240, 100%, 50%)');
 ```
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change`（回调参数为 `Color`） |
-| `defaultValue` | `default-value` |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"`（默认 `"md"`） |
-| `variant` | `"circle"`（默认）或 `"square"` |
-| `layout` | `"grid"`（默认）或 `"stack"` |
-| `ColorSwatchPicker.Item` `color` | 必填 `color` |
-| `isDisabled`（Item） | `is-disabled` |
-| `parseColor` | 从 `@hero-ui-vue/vue` 重新导出 |
-| `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
-| `ColorSwatchPicker.Indicator` 子节点 | 插槽内容替换默认对勾 |
-
-在 [ColorPicker](/zh/vue/components/color-picker) 内，未传入本地值的选择器会继承共享颜色。
 
 ## 相关组件
 

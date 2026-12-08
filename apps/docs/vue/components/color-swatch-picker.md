@@ -58,13 +58,9 @@ export default () => (
 
 ### Custom Indicator
 
-The official example puts Gravity UI `HeartFill` inside `ColorSwatchPicker.Indicator`. The glyph is the MIT `heart-fill` path, inlined in the docs app, so `@gravity-ui/icons` is not a dependency. Indicator slot content replaces the default checkmark. Official English and Chinese copies of this example are the same.
-
 <Demo name="color-swatch-picker/CustomIndicator" />
 
 ### Render Function
-
-React `render={(props) => <div {...props} data-custom="foo" />}` on `ColorSwatchPicker` maps to `as` plus fallthrough attributes. `as` replaces the element (default `"div"`). Picker behavior and classes stay on that host. Official English and Chinese copies of this example are the same.
 
 <Demo name="color-swatch-picker/RenderFunction" />
 
@@ -132,6 +128,27 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 - **Selected**: `[data-selected="true"]` - Inner border with same color as swatch
 - **Disabled**: `[data-disabled="true"]` - Reduced opacity
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-swatch-picker) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-swatch-picker).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` (emits a `Color`) |
+| `defaultValue` | `default-value` |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` (default `"md"`) |
+| `variant` | `"circle"` (default) or `"square"` |
+| `layout` | `"grid"` (default) or `"stack"` |
+| `ColorSwatchPicker.Item` `color` | required `color` |
+| `isDisabled` (Item) | `is-disabled` |
+| `parseColor` | Re-exported from `@hero-ui-vue/vue` |
+| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
+| `ColorSwatchPicker.Indicator` children | slot content replaces the default checkmark |
+
+Inside a [ColorPicker](/vue/components/color-picker), a picker with no local value inherits the shared color.
+
 ## API Reference
 
 ### ColorSwatchPicker
@@ -186,23 +203,3 @@ const blue = parseColor('hsl(240, 100%, 50%)');
 ## Related Components
 
 <RelatedComponents component="color-swatch-picker" />
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-swatch-picker) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-swatch-picker).
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change` (emits a `Color`) |
-| `defaultValue` | `default-value` |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` (default `"md"`) |
-| `variant` | `"circle"` (default) or `"square"` |
-| `layout` | `"grid"` (default) or `"stack"` |
-| `ColorSwatchPicker.Item` `color` | required `color` |
-| `isDisabled` (Item) | `is-disabled` |
-| `parseColor` | Re-exported from `@hero-ui-vue/vue` |
-| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
-| `ColorSwatchPicker.Indicator` children | slot content replaces the default checkmark |
-
-Inside a [ColorPicker](/vue/components/color-picker), a picker with no local value inherits the shared color.

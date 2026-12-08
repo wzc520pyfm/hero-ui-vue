@@ -19,8 +19,6 @@ description: A visual preview of a color value with accessibility support
 
 ### Transparency
 
-The swatch uses a checkerboard behind `--color-swatch-current`, so semi-transparent colors are visible.
-
 <Demo name="color-swatch/Transparency" />
 
 ### Render Function
@@ -76,43 +74,6 @@ The ColorSwatch component uses these CSS classes ([View source styles](https://g
 - `.color-swatch--lg` - Large (36px)
 - `.color-swatch--xl` - Extra large (40px)
 
-## API Reference
-
-### ColorSwatch
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `color` | `string \| Color` | - | The color value to display (hex, rgb, hsl, etc.) |
-| `colorName` | `string` | - | Accessible name for the color (overrides auto-generated description) |
-| `class` | `string` | - | Additional CSS classes |
-| `shape` | `"circle" \| "square"` | `"circle"` | Shape of the swatch |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Size of the swatch |
-| `style` | `StyleValue` | - | Object inline style, applied after `--color-swatch-current` |
-| `renderStyle` | `(state: { color: Color }) => StyleValue` | - | Official function `style`. Receives `{ color }` and is applied after `--color-swatch-current` |
-| `aria-label` | `string` | - | Accessible label for the swatch |
-| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSwatchRenderProps>` | - | Overrides the default DOM element with a custom render function.|
-
-### Style Render Props
-
-The official style render function maps to Vue `renderStyle`. The function receives `{ color }`:
-
-```vue
-<ColorSwatch
-  color="#0485F7"
-  :render-style="({ color }) => ({
-    boxShadow: `0 4px 14px ${color.toString('css')}80`,
-  })"
-/>
-```
-
-The `color` object provides methods like:
-- `color.toString("css")` - Returns CSS color string
-- `color.toString("hex")` - Returns hex color string
-- `color.getChannelValue("alpha")` - Returns alpha channel value
-
-## Related Components
-
-<RelatedComponents component="color-swatch" />
 ::: info
 This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-swatch) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-swatch).
 :::
@@ -151,3 +112,41 @@ The `color` object provides methods like:
 `parseColor` / `Color` live in `@hero-ui-vue/vue`. `@internationalized/color` is not published on npm, and this port does not depend on RAC / `@react-stately/color`. The same parse / channel / conversion surface is implemented in-tree, including official-style `getColorName(locale)`, `getChannelName(channel, locale)`, and `getHueName(locale)` (OKLCH classification with English strings; no React runtime). `toString("hex")` / `toString("hexa")` use lowercase digits, matching official Hero UI examples such as `"#3b82f6"`. A caller-provided `aria-label` is never overwritten; otherwise `color-name`, then `getColorName()`, is used.
 
 The Render Function demo maps the official `render` prop to `as` plus fallthrough attributes. Tailwind customization uses `class`. The glow and gradient examples pass the official `style` render prop as `renderStyle`, which receives `{ color }` and is applied after `--color-swatch-current`.
+
+## API Reference
+
+### ColorSwatch
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `color` | `string \| Color` | - | The color value to display (hex, rgb, hsl, etc.) |
+| `colorName` | `string` | - | Accessible name for the color (overrides auto-generated description) |
+| `class` | `string` | - | Additional CSS classes |
+| `shape` | `"circle" \| "square"` | `"circle"` | Shape of the swatch |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Size of the swatch |
+| `style` | `StyleValue` | - | Object inline style, applied after `--color-swatch-current` |
+| `renderStyle` | `(state: { color: Color }) => StyleValue` | - | Official function `style`. Receives `{ color }` and is applied after `--color-swatch-current` |
+| `aria-label` | `string` | - | Accessible label for the swatch |
+| `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorSwatchRenderProps>` | - | Overrides the default DOM element with a custom render function.|
+
+### Style Render Props
+
+The official style render function maps to Vue `renderStyle`. The function receives `{ color }`:
+
+```vue
+<ColorSwatch
+  color="#0485F7"
+  :render-style="({ color }) => ({
+    boxShadow: `0 4px 14px ${color.toString('css')}80`,
+  })"
+/>
+```
+
+The `color` object provides methods like:
+- `color.toString("css")` - Returns CSS color string
+- `color.toString("hex")` - Returns hex color string
+- `color.getChannelValue("alpha")` - Returns alpha channel value
+
+## Related Components
+
+<RelatedComponents component="color-swatch" />

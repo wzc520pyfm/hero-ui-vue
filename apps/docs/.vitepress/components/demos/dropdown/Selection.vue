@@ -9,7 +9,7 @@ const selected = ref(new Set(["apple"]));
     <Dropdown.Trigger>
       <Button aria-label="Menu" variant="secondary">Fruit</Button>
     </Dropdown.Trigger>
-    <Dropdown.Popover class="min-w-64">
+    <Dropdown.Popover class="min-w-[256px]">
       <Dropdown.Menu v-model:selected-keys="selected" selection-mode="single">
         <Dropdown.Section>
           <Header>Select a fruit</Header>

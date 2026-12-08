@@ -36,7 +36,7 @@ function onAction(key: string | number) {
               </Dropdown.Item>
               <Dropdown.SubmenuTrigger>
                 <Dropdown.Item id="email" text-value="邮件">
-                  <Label>邮件</Label>
+                  <Label>Email</Label>
                   <Dropdown.SubmenuIndicator>
                     <svg
                       class="size-3.5 text-muted"

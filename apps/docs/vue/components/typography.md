@@ -1,6 +1,6 @@
 ---
 title: Typography
-description: A semantic typography primitive for headings, body copy, and inline code with semantic types and a Vue `as` prop.
+description: A semantic typography primitive for headings, body copy, and inline code built on React Aria Components Text.
 ---
 
 ## Usage
@@ -13,6 +13,7 @@ description: A semantic typography primitive for headings, body copy, and inline
 `Typography` maps visual `type` values to semantic elements by default.
 
 ```tsx
+import { Typography } from "@hero-ui-vue/vue";
 
 export default () => (
   <Typography type="h1">Heading</Typography>
@@ -79,18 +80,18 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The Typography component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/typography.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.typography` - Base typography primitive
 - `.typography-prose` - Rich prose container
 
-#### Type Classes
+#### Type Classes [!toc]
 
 - `.typography--h1` through `.typography--h6`
 - `.typography--body`, `.typography--body-sm`, `.typography--body-xs`
 - `.typography--code`
 
-#### Modifier Classes
+#### Modifier Classes [!toc]
 
 - `.typography--align-start`, `.typography--align-center`, `.typography--align-end`, `.typography--align-justify`
 - `.typography--color-default`, `.typography--color-muted`

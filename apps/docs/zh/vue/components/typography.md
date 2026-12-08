@@ -8,29 +8,12 @@ description: 面向标题、正文与行内代码的语义化排版原语，基�
 <Demo name="typography/DefaultZh" />
 
 
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/typography) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `onPress` | `@press` |
-| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
-| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
-| `onVisibilityChange` | `@visibility-change` |
-| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
-| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
-| `className` | `class` |
-| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
-
 ## 组件结构
 
 默认情况下，`Typography` 会将视觉上的 `type` 映射到对应的语义化元素。
 
 ```tsx
+import { Typography } from "@hero-ui-vue/vue";
 
 export default () => (
   <Typography type="h1">Heading</Typography>
@@ -97,23 +80,41 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 Typography 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/typography.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
 - `.typography` - 排版基础原语
 - `.typography-prose` - 富文本文章体容器
 
-#### 类型类
+#### 类型类 [!toc]
 
 - `.typography--h1` 至 `.typography--h6`
 - `.typography--body`、`.typography--body-sm`、`.typography--body-xs`
 - `.typography--code`
 
-#### 修饰类
+#### 修饰类 [!toc]
 
 - `.typography--align-start`、`.typography--align-center`、`.typography--align-end`、`.typography--align-justify`
 - `.typography--color-default`、`.typography--color-muted`
 - `.typography--truncate`
 - `.typography--weight-normal`、`.typography--weight-medium`、`.typography--weight-semibold`、`.typography--weight-bold`
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/typography) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
+| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
+| `className` | `class` |
+| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
 
 ## API 参考
 

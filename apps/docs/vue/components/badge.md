@@ -93,35 +93,35 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The Badge component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/badge.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 - `.badge` - Base badge container styles
 - `.badge__label` - Label text slot styles
 - `.badge-anchor` - Positioning wrapper for the anchored element
 
-#### Color Classes
+#### Color Classes [!toc]
 - `.badge--accent` - Accent color variant
 - `.badge--danger` - Danger color variant
 - `.badge--default` - Default color variant
 - `.badge--success` - Success color variant
 - `.badge--warning` - Warning color variant
 
-#### Variant Classes
+#### Variant Classes [!toc]
 - `.badge--primary` - Primary variant with filled background
 - `.badge--secondary` - Secondary variant with default background
 - `.badge--soft` - Soft variant with lighter background
 
-#### Size Classes
+#### Size Classes [!toc]
 - `.badge--sm` - Small size
 - `.badge--md` - Medium size (default)
 - `.badge--lg` - Large size
 
-#### Placement Classes
+#### Placement Classes [!toc]
 - `.badge--top-right` - Position at top-right corner (default)
 - `.badge--top-left` - Position at top-left corner
 - `.badge--bottom-right` - Position at bottom-right corner
 - `.badge--bottom-left` - Position at bottom-left corner
 
-#### Compound Variant Classes
+#### Compound Variant Classes [!toc]
 
 Badges support combining variant and color classes (e.g., `.badge--primary.badge--accent`). The following combinations have default styles defined:
 

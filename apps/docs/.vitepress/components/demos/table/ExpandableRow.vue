@@ -1,6 +1,7 @@
 <script lang="ts">
 import { defineComponent, h, type PropType } from "vue";
 import { Button, Table } from "@hero-ui-vue/vue";
+import { ChevronRight } from "../../icons";
 
 export type FileRow = {
   id: string;
@@ -12,7 +13,10 @@ export type FileRow = {
 
 export default defineComponent({
   name: "ExpandableRow",
-  props: { item: { type: Object as PropType<FileRow>, required: true } },
+  props: {
+    item: { type: Object as PropType<FileRow>, required: true },
+    toggleAriaLabel: { type: String, default: "Toggle row" },
+  },
   setup(props) {
     const renderRow = (item: FileRow) =>
       h(Table.Row, { id: item.id, textValue: item.title }, () => [
@@ -32,21 +36,20 @@ export default defineComponent({
                       Button,
                       {
                         isIconOnly: true,
-                        "aria-label": "Toggle row",
+                        "aria-label": props.toggleAriaLabel,
                         isDisabled: slot.isDisabled,
                         size: "sm",
                         slot: "chevron",
                         variant: "ghost",
                       },
                       () =>
-                        h(
-                          "span",
-                          {
-                            class: slot.isExpanded ? "inline-block rotate-90" : "inline-block",
-                            "aria-hidden": "true",
-                          },
-                          "›",
-                        ),
+                        h(ChevronRight, {
+                          "aria-hidden": "true",
+                          class: [
+                            "size-4 text-muted transition-transform duration-150",
+                            slot.isExpanded ? "rotate-90" : "rtl:rotate-180",
+                          ],
+                        }),
                     )
                   : null,
                 h("span", item.title),

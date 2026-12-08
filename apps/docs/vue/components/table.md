@@ -61,7 +61,7 @@ Enable row selection with `selection-mode` on `Table.Content`. Use `Checkbox` wi
 
 ### Expandable Rows
 
-Rows can be nested to display hierarchical data. Use the `tree-column` prop to designate a column, and render a `Button` with `slot="chevron"` in that column's cells so users can expand and collapse the row. Use `v-model:expanded-keys` to control which rows are expanded. Official Iconify chevrons are replaced with a short `›` label.
+Rows can be nested to display hierarchical data. Use the `tree-column` prop to designate a column, and render a `Button` with `slot="chevron"` in that column's cells so users can expand and collapse the row. Use `v-model:expanded-keys` to control which rows are expanded. The expand chevron uses docs `ChevronRight` with the official rotate classes.
 
 <Demo name="table/ExpandableRows" />
 
@@ -95,31 +95,10 @@ The official React docs show Hero UI Table as a rendering layer on top of [TanSt
 
 ### Custom Cells
 
-Official Iconify icons in this example are replaced with [Avatar](/vue/components/avatar), [Chip](/vue/components/chip), and [Button](/vue/components/button).
+This example composes [Avatar](/vue/components/avatar), [Chip](/vue/components/chip), [Button](/vue/components/button), and docs icons for actions.
 
 <Demo name="table/CustomCells" />
 
-### Drag and drop
-
-The live HeroUI Table page does not include a drag-and-drop example. `Table.Content` on [heroui.com](https://heroui.com/docs/react/components/table) inherits [React Aria Table](https://react-spectrum.adobe.com/react-aria/Table.html#drag-and-drop), and that guide's reorderable table is the example below, mapped to Vue.
-
-`useDragAndDrop({ getItems, onReorder })` returns `dragAndDropHooks` for `Table.Content`. The drag handle is `Button` with `slot="drag"`. There is no `useListData` helper; update your own array in `onReorder`. `getItems` receives the dragged keys only. The React Aria second argument (collection nodes) is not passed — the official example looks each row up from its own list, which is what this demo does.
-
-Drag the ≡ handle, or focus it and press Enter, then Arrow Up or Arrow Down, then Enter. Escape cancels. If the dragged row is selected, every selected row moves with it. Click a row to select it (`selection-mode="multiple"`).
-
-The line between rows is `[data-drop-target="true"]` and its height is `dropIndicatorThickness` (default 2). Dragged rows get `[data-dragging="true"]`. Change the thickness with `Virtualizer`, `TableLayout`, and `layout-options`.
-
-<Demo name="table/Reorder" />
-
-These React Aria Table drag-and-drop examples are not on the HeroUI Table page, and they are not ported:
-
-- External drops (`onInsert`, `onRootDrop`, `acceptedDragTypes`)
-- Moving rows between hierarchy levels (`onMove`)
-- A custom `renderDragPreview`
-- Screen-reader drag mode that uses Tab to move between collections
-- Virtualized auto-scroll while dragging
-
-`onItemDrop` is supported. When you pass it, the middle of a row is an "on" target and that row gets `[data-drop-target="true"]`. The React Aria folder-drop example is not reproduced here.
 
 ## Customization
 
@@ -168,7 +147,7 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The Table component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/table.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 - `.table-root` - Root container (named `table-root` instead of `table` because `table` is a built-in Tailwind CSS utility class for `display: table`)
 - `.table__scroll-container` - Horizontal scroll wrapper with custom scrollbar
 - `.table__content` - The `<table>` element
@@ -179,15 +158,13 @@ The Table component uses these CSS classes ([View source styles](https://github.
 - `.table__cell` - Data cell (`<td>`)
 - `.table__footer` - Footer container (outside table)
 
-#### Advanced Classes
+#### Advanced Classes [!toc]
 - `.table__column-resizer` - Drag handle for column resizing
 - `.table__resizable-container` - Wrapper enabling column resizing
 - `.table__load-more` - Sentinel row for infinite scrolling
 - `.table__load-more-content` - Styled container for the loading indicator
-- `.table__sortable-column-header` - Wrapper for the sortable column label and indicator
-- `.table__sortable-column-indicator` - Sort direction chevron (flips via `[data-direction="descending"]`)
 
-#### Variant Classes
+#### Variant Classes [!toc]
 - `.table-root--primary` - Gray background container with card-style body (default)
 - `.table-root--secondary` - No background, standalone rounded headers
 
@@ -226,7 +203,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | RAC `Virtualizer` + `TableLayout` | Vue `Virtualizer` + `TableLayout` exported from `@hero-ui-vue/vue` (Vue ports, not React Aria) |
 | `className` | `class` |
 
-Official Iconify / Gravity icons in table demos are replaced with already-exported components (`Avatar`, `Chip`, `Button`, `Spinner`) or a short `›` label on the expand chevron, so examples only import symbols exported from `@hero-ui-vue/vue`. The official TanStack Table demo is omitted (see below) so `@tanstack/vue-table` is not added as a runtime dependency.
+Official Iconify / Gravity icons in table demos use docs icons (`ChevronRight`, `Tray`, `Copy`, `Eye`, `TrashBin`) plus `PencilIcon` from docs gravity-icons, alongside exported components (`Avatar`, `Chip`, `Button`, `Spinner`, `EmptyState`). The official TanStack Table demo is omitted (see above) so `@tanstack/vue-table` is not added as a runtime dependency.
 
 ## API Reference
 

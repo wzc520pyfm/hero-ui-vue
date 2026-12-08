@@ -7,31 +7,6 @@ description: 表格以行和列展示结构化数据，支持排序、选择、�
 
 <Demo name="table/BasicZh" />
 
-::: info
-本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/table)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/table)。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change`（`Selection` 为 `"all" \| Set<Key>`） |
-| `sortDescriptor` / `onSortChange` | `v-model:sort-descriptor` + `@sort-change` |
-| `expandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change` |
-| `selectionMode` / `treeColumn` | `selection-mode` / `tree-column` |
-| `Header` / `Body` / `Collection` 函数子节点 | Vue 作用域插槽（`#default="column"` / `#default="item"`） |
-| `Column` 渲染参数 `{ sortDirection }` | `v-slot="{ sortDirection }"` |
-| `Cell` 渲染参数 | `v-slot="{ hasChildItems, isDisabled, isExpanded, isTreeColumn }"` |
-| `Checkbox slot="selection"` | 同样使用 `slot="selection"`（需组合 `Checkbox.Content` / `Control` / `Indicator`） |
-| `Button slot="chevron"` | 同样使用 `slot="chevron"` |
-| `useDragAndDrop` / `dragAndDropHooks` | `useDragAndDrop()` 与 `:drag-and-drop-hooks`。`getItems(keys)` 没有集合节点参数。`Button slot="drag"` |
-| `renderEmptyState` | `render-empty-state` 或 `#empty` |
-| `LoadMore` `onLoadMore` / `isLoading` / `scrollOffset` | `@load-more` / `is-loading` / `scroll-offset` |
-| RAC `Virtualizer` + `TableLayout` | 从 `@hero-ui-vue/vue` 导出的 Vue `Virtualizer` + `TableLayout`（Vue 移植，不是 React Aria） |
-| `className` | `class` |
-
-官方示例中的 Iconify / Gravity 图标已替换为已导出组件（`Avatar`、`Chip`、`Button`、`Spinner`）或展开按钮上的 `›` 文本，以保证示例只从 `@hero-ui-vue/vue` 导入符号。官方 TanStack Table 示例未移植（见下文），因此不会把 `@tanstack/vue-table` 加为运行时依赖。
-
 ## 组件结构
 
 ```tsx
@@ -42,7 +17,13 @@ export default () => (
     <Table.ScrollContainer>
       <Table.Content aria-label="Example table">
         <Table.Header>
-          <Table.Column>Name</Table.Column>
+          <Table.Column allowsSorting>
+            {({ sortDirection }) => (
+              <Table.SortableColumnHeader sortDirection={sortDirection}>
+                Name
+              </Table.SortableColumnHeader>
+            )}
+          </Table.Column>
           <Table.Column>Role</Table.Column>
         </Table.Header>
         <Table.Body>
@@ -84,7 +65,7 @@ export default () => (
 
 ### 可展开行
 
-可以通过嵌套行展示层级数据。用 `tree-column` 指定树列，并在该列单元格中渲染 `slot="chevron"` 的 `Button` 以展开/折叠。用 `v-model:expanded-keys` 控制展开的行。官方 Iconify chevron 已替换为简短的 `›` 文本。
+可以通过嵌套行展示层级数据。用 `tree-column` 指定树列，并在该列单元格中渲染 `slot="chevron"` 的 `Button` 以展开/折叠。用 `v-model:expanded-keys` 控制展开的行。展开 chevron 使用文档图标 `ChevronRight` 与官方旋转类名。
 
 <Demo name="table/ExpandableRowsZh" />
 
@@ -118,31 +99,10 @@ export default () => (
 
 ### 自定义单元格
 
-该示例中的官方 Iconify 图标已替换为 [Avatar](/zh/vue/components/avatar)、[Chip](/zh/vue/components/chip) 和 [Button](/zh/vue/components/button)。
+该示例组合 [Avatar](/zh/vue/components/avatar)、[Chip](/zh/vue/components/chip)、[Button](/zh/vue/components/button) 与文档图标实现操作列。
 
 <Demo name="table/CustomCellsZh" />
 
-### 拖放
-
-线上 HeroUI Table 页面没有拖放示例。heroui.com 上的 `Table.Content` 继承 [React Aria Table](https://react-spectrum.adobe.com/react-aria/Table.html#drag-and-drop)，该指南中的可重排表格就是下面这个示例的 Vue 映射。
-
-`useDragAndDrop({ getItems, onReorder })` 返回交给 `Table.Content` 的 `dragAndDropHooks`。拖动手柄是带 `slot="drag"` 的 `Button`。没有 `useListData`；在 `onReorder` 里更新你自己的数组。`getItems` 只接收被拖动的 key。React Aria 的第二个参数（集合节点）不会传入——官方示例是从自己的列表里查找行，本示例也是这样做的。
-
-拖动 ≡ 手柄，或聚焦后按 Enter，再用 Arrow Up / Arrow Down 移动，最后按 Enter 放下。Escape 取消。如果被拖动的行已选中，所有选中行会一起移动。点击行即可选中（`selection-mode="multiple"`）。
-
-行与行之间的指示线为 `[data-drop-target="true"]`，高度是 `dropIndicatorThickness`（默认 2）。被拖动的行带有 `[data-dragging="true"]`。用 `Virtualizer`、`TableLayout` 和 `layout-options` 可以改厚度。
-
-<Demo name="table/Reorder" />
-
-下列 React Aria Table 拖放示例不在 HeroUI Table 页面上，也尚未移植：
-
-- 来自表格外部的放置（`onInsert`、`onRootDrop`、`acceptedDragTypes`）
-- 在层级之间移动行（`onMove`）
-- 自定义 `renderDragPreview`
-- 用 Tab 在不同集合之间移动的屏幕阅读器拖放模式
-- 拖动过程中的虚拟滚动自动滚动
-
-支持 `onItemDrop`。传入后，行的中部成为 “on” 目标，该行会带上 `[data-drop-target="true"]`。React Aria 的文件夹放置示例没有放在本页。
 
 ## 自定义样式
 
@@ -224,6 +184,31 @@ Table 同时支持 CSS 伪类与 data 属性，以提供更灵活的状态控制
 - **可排序**：`[data-allows-sorting="true"]`（列上的交互指针样式）
 - **拖动中**：`[data-dragging="true"]`（降低透明度）
 - **放置目标**：`[data-drop-target="true"]`（强调色背景）
+
+::: info
+本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/table)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/table)。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `selectedKeys` / `onSelectionChange` | `v-model:selected-keys` + `@selection-change`（`Selection` 为 `"all" \| Set<Key>`） |
+| `sortDescriptor` / `onSortChange` | `v-model:sort-descriptor` + `@sort-change` |
+| `expandedKeys` / `onExpandedChange` | `v-model:expanded-keys` + `@expanded-change` |
+| `selectionMode` / `treeColumn` | `selection-mode` / `tree-column` |
+| `Header` / `Body` / `Collection` 函数子节点 | Vue 作用域插槽（`#default="column"` / `#default="item"`） |
+| `Column` 渲染参数 `{ sortDirection }` | `v-slot="{ sortDirection }"` |
+| `Cell` 渲染参数 | `v-slot="{ hasChildItems, isDisabled, isExpanded, isTreeColumn }"` |
+| `Checkbox slot="selection"` | 同样使用 `slot="selection"`（需组合 `Checkbox.Content` / `Control` / `Indicator`） |
+| `Button slot="chevron"` | 同样使用 `slot="chevron"` |
+| `useDragAndDrop` / `dragAndDropHooks` | `useDragAndDrop()` 与 `:drag-and-drop-hooks`。`getItems(keys)` 没有集合节点参数。`Button slot="drag"` |
+| `renderEmptyState` | `render-empty-state` 或 `#empty` |
+| `LoadMore` `onLoadMore` / `isLoading` / `scrollOffset` | `@load-more` / `is-loading` / `scroll-offset` |
+| RAC `Virtualizer` + `TableLayout` | 从 `@hero-ui-vue/vue` 导出的 Vue `Virtualizer` + `TableLayout`（Vue 移植，不是 React Aria） |
+| `className` | `class` |
+
+官方示例中的 Iconify / Gravity 图标使用文档图标（`ChevronRight`、`Tray`、`Copy`、`Eye`、`TrashBin`）以及 docs gravity-icons 的 `PencilIcon`，并配合已导出组件（`Avatar`、`Chip`、`Button`、`Spinner`、`EmptyState`）。官方 TanStack Table 示例未移植（见上文），因此不会把 `@tanstack/vue-table` 加为运行时依赖。
 
 ## API 参考
 

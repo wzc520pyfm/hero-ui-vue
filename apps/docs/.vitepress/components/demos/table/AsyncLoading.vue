@@ -1,38 +1,95 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { Spinner, Table } from "@hero-ui-vue/vue";
-import { people, type Person } from "./people";
+import { computed, ref } from "vue";
+import { Chip, Spinner, Table } from "@hero-ui-vue/vue";
 
-const rows = ref<Person[]>(people.slice(0, 3));
+interface User {
+  id: number;
+  name: string;
+  role: string;
+  status: string;
+  email: string;
+}
+
+const statusColorMap: Record<string, "success" | "danger" | "warning"> = {
+  Active: "success",
+  Inactive: "danger",
+  "On Leave": "warning",
+};
+
+const allUsers: User[] = [
+  { email: "kate@acme.com", id: 1, name: "Kate Moore", role: "CEO", status: "Active" },
+  { email: "john@acme.com", id: 2, name: "John Smith", role: "CTO", status: "Active" },
+  { email: "sara@acme.com", id: 3, name: "Sara Johnson", role: "CMO", status: "On Leave" },
+  { email: "michael@acme.com", id: 4, name: "Michael Brown", role: "CFO", status: "Active" },
+  { email: "emily@acme.com", id: 5, name: "Emily Davis", role: "Product Manager", status: "Inactive" },
+  { email: "davis@acme.com", id: 6, name: "Davis Wilson", role: "Lead Designer", status: "Active" },
+  { email: "olivia@acme.com", id: 7, name: "Olivia Martinez", role: "Frontend Engineer", status: "Active" },
+  { email: "james@acme.com", id: 8, name: "James Taylor", role: "Backend Engineer", status: "Active" },
+  { email: "sophia@acme.com", id: 9, name: "Sophia Anderson", role: "QA Engineer", status: "On Leave" },
+  { email: "liam@acme.com", id: 10, name: "Liam Thomas", role: "DevOps Engineer", status: "Active" },
+  { email: "lucas@acme.com", id: 11, name: "Lucas Martinez", role: "Product Manager", status: "Active" },
+  { email: "emma@acme.com", id: 12, name: "Emma Johnson", role: "Frontend Engineer", status: "Active" },
+  { email: "noah@acme.com", id: 13, name: "Noah Davis", role: "Backend Engineer", status: "Active" },
+  { email: "ava@acme.com", id: 14, name: "Ava Wilson", role: "Lead Designer", status: "Active" },
+  { email: "oliver@acme.com", id: 15, name: "Oliver Martinez", role: "Frontend Engineer", status: "Active" },
+  { email: "isabella@acme.com", id: 16, name: "Isabella Johnson", role: "Backend Engineer", status: "Active" },
+  { email: "mia@acme.com", id: 17, name: "Mia Davis", role: "Lead Designer", status: "Active" },
+  { email: "william@acme.com", id: 18, name: "William Wilson", role: "Frontend Engineer", status: "Active" },
+];
+
+const ITEMS_PER_PAGE = 6;
+const columns = [
+  { id: "name", name: "Name" },
+  { id: "role", name: "Role" },
+  { id: "status", name: "Status" },
+  { id: "email", name: "Email" },
+];
+
+const items = ref<User[]>(allUsers.slice(0, ITEMS_PER_PAGE));
 const isLoading = ref(false);
-const hasMore = ref(true);
+const isLoadingLock = ref(false);
+const hasMore = computed(() => items.value.length < allUsers.length);
 
-function onLoadMore() {
-  if (isLoading.value || !hasMore.value) return;
+function loadMore() {
+  if (!hasMore.value || isLoadingLock.value) return;
+  isLoadingLock.value = true;
   isLoading.value = true;
   window.setTimeout(() => {
-    const next = people.slice(rows.value.length, rows.value.length + 3);
-    rows.value = [...rows.value, ...next];
-    if (rows.value.length >= people.length) hasMore.value = false;
+    items.value = allUsers.slice(0, items.value.length + ITEMS_PER_PAGE);
     isLoading.value = false;
-  }, 600);
+    requestAnimationFrame(() => {
+      isLoadingLock.value = false;
+    });
+  }, 1500);
 }
 </script>
 
 <template>
   <Table>
-    <Table.ScrollContainer class="max-h-[240px] overflow-auto">
-      <Table.Content aria-label="Async loading table">
-        <Table.Header>
-          <Table.Column id="name" is-row-header>Name</Table.Column>
-          <Table.Column id="role">Role</Table.Column>
+    <Table.ScrollContainer class="h-[280px] overflow-y-auto">
+      <Table.Content aria-label="Async loading table" class="min-w-[600px]">
+        <Table.Header class="sticky top-0 z-10 bg-surface-secondary">
+          <Table.Column
+            v-for="col in columns"
+            :key="col.id"
+            :id="col.id"
+            :is-row-header="col.id === 'name'"
+          >
+            {{ col.name }}
+          </Table.Column>
         </Table.Header>
         <Table.Body>
-          <Table.Collection :items="rows">
-            <template #default="person">
-              <Table.Row :id="person.id" :text-value="person.name">
-                <Table.Cell>{{ person.name }}</Table.Cell>
-                <Table.Cell>{{ person.role }}</Table.Cell>
+          <Table.Collection :items="items">
+            <template #default="user">
+              <Table.Row :id="user.id" :text-value="user.name">
+                <Table.Cell>{{ user.name }}</Table.Cell>
+                <Table.Cell>{{ user.role }}</Table.Cell>
+                <Table.Cell>
+                  <Chip :color="statusColorMap[user.status]" size="sm" variant="soft">
+                    {{ user.status }}
+                  </Chip>
+                </Table.Cell>
+                <Table.Cell>{{ user.email }}</Table.Cell>
               </Table.Row>
             </template>
           </Table.Collection>
@@ -40,11 +97,10 @@ function onLoadMore() {
             v-if="hasMore"
             :is-loading="isLoading"
             :scroll-offset="0"
-            @load-more="onLoadMore"
+            @load-more="loadMore"
           >
             <Table.LoadMoreContent>
-              <Spinner size="sm" />
-              Loading more
+              <Spinner size="md" />
             </Table.LoadMoreContent>
           </Table.LoadMore>
         </Table.Body>

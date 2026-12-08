@@ -27,6 +27,8 @@ export default () => (
 
 ### Color Space & Channels
 
+Use `colorSpace` to set the color space (RGB, HSL, HSB) and `xChannel`/`yChannel` props to customize which color channels are displayed on each axis.
+
 <Demo name="color-area/SpaceAndChannels" />
 
 ### Disabled
@@ -89,6 +91,26 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 - **Focus**: `[data-focus-visible="true"]`
 - **Dragging**: `[data-dragging="true"]` (thumb only)
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-area) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-area).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` |
+| `onChangeEnd` | `@change-end` |
+| `xChannel` | `x-channel` (default `"saturation"`) |
+| `yChannel` | `y-channel` (default `"brightness"`) |
+| `colorSpace` | `color-space` (`"hsl" \| "hsb" \| "rgb"`) |
+| `isDisabled` | `is-disabled` |
+| `showDots` | `show-dots` (default `false`) |
+| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
+| locale direction | `I18nProvider` locale. The horizontal axis, thumb, pointer, and Left/Right keys flip for RTL locales; `document.dir` alone does not |
+
+When used inside [ColorPicker](/vue/components/color-picker) without a local value, the area reads and writes the shared color.
+
 ## API Reference
 
 ### ColorArea
@@ -121,22 +143,3 @@ These official rows are omitted because the Vue public API does not expose that 
 ## Related Components
 
 <RelatedComponents component="color-area" />
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-area) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-area).
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change` |
-| `onChangeEnd` | `@change-end` |
-| `xChannel` | `x-channel` (default `"saturation"`) |
-| `yChannel` | `y-channel` (default `"brightness"`) |
-| `colorSpace` | `color-space` (`"hsl" \| "hsb" \| "rgb"`) |
-| `isDisabled` | `is-disabled` |
-| `showDots` | `show-dots` (default `false`) |
-| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
-| locale direction | `I18nProvider` locale. The horizontal axis, thumb, pointer, and Left/Right keys flip for RTL locales; `document.dir` alone does not |
-
-When used inside [ColorPicker](/vue/components/color-picker) without a local value, the area reads and writes the shared color.

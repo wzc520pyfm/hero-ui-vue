@@ -12,8 +12,7 @@ const color = ref(parseColor("#9B80FF"));
     <div class="flex w-[300px] items-center gap-3">
       <ColorSwatch :color="color" size="md" />
       <p class="text-sm text-muted">
-        Current color:
-        <span class="font-medium">{{ color.toString("hex") }}</span>
+        Current color: <span class="font-medium">{{ color ? color.toString("hex") : "(empty)" }}</span>
       </p>
     </div>
   </div>

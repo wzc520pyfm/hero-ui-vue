@@ -35,7 +35,7 @@ const color = ref<Color | null>(parseColor("#7F007F"));
     </div>
     <div class="flex items-center gap-2">
       <ColorSwatch :color="color ?? undefined" size="md" />
-      <span class="text-sm">当前： {{ color ? color.toString("hex") : "（空）" }}</span>
+      <span class="text-sm">当前：{{ color ? color.toString("hex") : "（空）" }}</span>
     </div>
   </div>
 </template>

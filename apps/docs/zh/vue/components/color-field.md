@@ -1,6 +1,6 @@
 ---
-title: ColorField
-description: 颜色输入字段，支持标签、描述与验证
+title: ColorField 颜色输入框
+description: 基于 React Aria ColorField 的颜色输入字段，支持标签、描述与验证
 ---
 
 ## 用法
@@ -27,13 +27,22 @@ export default () => (
 );
 ```
 
+> **ColorField** 将标签、颜色输入、描述与错误合并为单个无障碍组件。
+
 ## 示例
 
 ### 变体
 
+ColorField.Group 组件支持两种视觉变体：
+
+- **`primary`**（默认）- 标准样式带阴影，适用于大多数场景
+- **`secondary`** - 低强调变体无阴影，适用于 Surface 组件内
+
 <Demo name="color-field/VariantsZh" />
 
 ### 表面样式
+
+在 [Surface](/zh/vue/components/surface) 组件内使用时，在 ColorField.Group 上使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
 
 <Demo name="color-field/OnSurfaceZh" />
 
@@ -55,13 +64,19 @@ export default () => (
 
 ### 表单校验
 
+将 `isInvalid` 与 `FieldError` 一起使用以显示验证消息。
+
 <Demo name="color-field/InvalidZh" />
 
 ### 分量编辑
 
+ColorField 支持通过设置 `colorSpace` 与 `channel` 属性编辑单个颜色通道（hue、saturation、lightness、red、green、blue、alpha）。
+
 <Demo name="color-field/ChannelEditingZh" />
 
 ### 受控组件
+
+控制值以与其他组件或状态管理同步。
 
 <Demo name="color-field/ControlledZh" />
 
@@ -132,6 +147,23 @@ ColorField 根据状态自动管理以下 data 属性：
 ::: info
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-field)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-field)。
 :::
+
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change`（`Color \| null`） |
+| `channel` / `colorSpace` | `channel` / `color-space`。未设置 `channel` 时编辑十六进制 |
+| `isRequired` / `isDisabled` / `isReadOnly` / `isInvalid` | `is-required` / `is-disabled` / `is-read-only` / `is-invalid` |
+| `isWheelDisabled` | `is-wheel-disabled`（仅通道模式） |
+| `validate` | `validate` |
+| `fullWidth` | `full-width` |
+| `ColorField.Group` `variant` | `"primary"`（默认）或 `"secondary"` |
+| `render` | `as`（默认 `"div"`）加上透传属性，例如 `ColorField` 与 `ColorField.Group` 上的 `data-custom` |
+
+可与已提供的 [Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error) 和 [ColorSwatch](/zh/vue/components/color-swatch) 组合。前缀色块未传 `color` 时继承字段值。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。
+
+`color.toString("hex")` 为小写，与官方示例 `const hex = color.toString('hex'); // "#3b82f6"` 一致。
 
 ## API 参考
 
@@ -351,23 +383,6 @@ ColorField.Suffix 接受标准 HTML `div` 属性：
 - **Disabled**：`[data-disabled="true"]` 或 `[aria-disabled="true"]`
 
 下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`style`、`id`、`aria-label`、`aria-labelledby`、`aria-describedby`、`aria-details`、`isFocused`、`isFocusWithin`、`isFocusVisible`、`placeholder`。
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change`（`Color \| null`） |
-| `channel` / `colorSpace` | `channel` / `color-space`。未设置 `channel` 时编辑十六进制 |
-| `isRequired` / `isDisabled` / `isReadOnly` / `isInvalid` | `is-required` / `is-disabled` / `is-read-only` / `is-invalid` |
-| `isWheelDisabled` | `is-wheel-disabled`（仅通道模式） |
-| `validate` | `validate` |
-| `fullWidth` | `full-width` |
-| `ColorField.Group` `variant` | `"primary"`（默认）或 `"secondary"` |
-| `render` | `as`（默认 `"div"`）加上透传属性，例如 `ColorField` 与 `ColorField.Group` 上的 `data-custom` |
-
-可与已提供的 [Label](/zh/vue/components/label)、[Description](/zh/vue/components/description)、[FieldError](/zh/vue/components/field-error) 和 [ColorSwatch](/zh/vue/components/color-swatch) 组合。前缀色块未传 `color` 时继承字段值。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。
-
-`color.toString("hex")` 为小写，与官方示例 `const hex = color.toString('hex'); // "#3b82f6"` 一致。
 
 ## 相关组件
 

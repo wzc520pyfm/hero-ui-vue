@@ -11,6 +11,7 @@ description: Display important messages and notifications to users with status i
 ## Anatomy
 
 ```tsx
+import { Alert } from "@hero-ui-vue/vue";
 
 export default () => (
   <Alert>

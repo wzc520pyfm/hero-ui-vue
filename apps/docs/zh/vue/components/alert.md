@@ -29,6 +29,7 @@ description: 向用户展示重要消息与通知，并提供状态指示
 ## 组件结构
 
 ```tsx
+import { Alert } from "@hero-ui-vue/vue";
 
 export default () => (
   <Alert>

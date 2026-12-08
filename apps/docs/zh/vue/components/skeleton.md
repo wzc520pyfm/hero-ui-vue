@@ -38,7 +38,7 @@ description: Skeleton 用于展示加载状态，并预览组件的预期形状�
 
 ### 动画类型
 
-<Demo name="skeleton/AnimationTypes" />
+<Demo name="skeleton/AnimationTypesZh" />
 
 
 ## 自定义样式

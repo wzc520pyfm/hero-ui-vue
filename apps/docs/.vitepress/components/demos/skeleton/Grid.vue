@@ -2,7 +2,9 @@
 import { Skeleton } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <div class="grid w-full max-w-lg grid-cols-3 gap-4">
-    <Skeleton v-for="item in 6" :key="item" class="h-24 rounded-xl" />
+  <div class="grid w-full max-w-xl grid-cols-3 gap-4">
+    <Skeleton class="h-24 rounded-xl" />
+    <Skeleton class="h-24 rounded-xl" />
+    <Skeleton class="h-24 rounded-xl" />
   </div>
 </template>

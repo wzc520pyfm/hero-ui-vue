@@ -1,5 +1,5 @@
 ---
-title: ColorArea
+title: ColorArea 颜色区域
 description: 二维颜色选择器，允许用户从渐变区域中选择颜色
 ---
 
@@ -26,6 +26,8 @@ export default () => (
 <Demo name="color-area/WithDots" />
 
 ### 色彩空间与通道
+
+使用 `colorSpace` 设置颜色空间（RGB、HSL、HSB），使用 `xChannel`/`yChannel` 自定义各轴显示的颜色通道。
 
 <Demo name="color-area/SpaceAndChannels" />
 
@@ -93,6 +95,22 @@ ColorArea 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-area)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-area)。
 :::
 
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` |
+| `onChangeEnd` | `@change-end` |
+| `xChannel` | `x-channel`（默认 `"saturation"`） |
+| `yChannel` | `y-channel`（默认 `"brightness"`） |
+| `colorSpace` | `color-space`（`"hsl" \| "hsb" \| "rgb"`） |
+| `isDisabled` | `is-disabled` |
+| `showDots` | `show-dots`（默认 `false`） |
+| `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
+| 阅读方向 | 跟随 `I18nProvider` 的 locale。RTL locale 会翻转水平轴、滑块、指针和左右方向键；仅设置 `document.dir` 不会翻转 |
+
+在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时，会读写共享颜色。
+
 ## API 参考
 
 ### ColorArea
@@ -121,22 +139,6 @@ ColorArea 组件使用以下 CSS 类（[查看源码样式](https://github.com/h
 | `as` | `DOMRenderFunction<keyof React.JSX.IntrinsicElements, ColorThumbRenderProps>` | - | 使用自定义 render 函数覆盖默认 DOM 元素 |
 
 下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`style`。
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change` |
-| `onChangeEnd` | `@change-end` |
-| `xChannel` | `x-channel`（默认 `"saturation"`） |
-| `yChannel` | `y-channel`（默认 `"brightness"`） |
-| `colorSpace` | `color-space`（`"hsl" \| "hsb" \| "rgb"`） |
-| `isDisabled` | `is-disabled` |
-| `showDots` | `show-dots`（默认 `false`） |
-| `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
-| 阅读方向 | 跟随 `I18nProvider` 的 locale。RTL locale 会翻转水平轴、滑块、指针和左右方向键；仅设置 `document.dir` 不会翻转 |
-
-在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时，会读写共享颜色。
 
 ## 相关组件
 

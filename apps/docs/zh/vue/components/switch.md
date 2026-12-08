@@ -73,7 +73,7 @@ export default () => (
 
 ### 带图标
 
-<Demo name="switch/WithIcons" />
+<Demo name="switch/WithIconsZh" />
 
 ### 禁用
 

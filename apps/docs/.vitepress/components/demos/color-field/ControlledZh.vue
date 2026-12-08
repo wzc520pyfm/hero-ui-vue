@@ -14,7 +14,7 @@ const value = ref<Color | null>(parseColor("#0485F7"));
         </ColorField.Prefix>
         <ColorField.Input />
       </ColorField.Group>
-      <Description>当前值： {{ value ? value.toString("hex") : "（空）" }}</Description>
+      <Description>当前值：{{ value ? value.toString("hex") : "（空）" }}</Description>
     </ColorField>
     <div class="flex gap-2">
       <Button variant="tertiary" @press="value = parseColor('#EF4444')">设为红色</Button>

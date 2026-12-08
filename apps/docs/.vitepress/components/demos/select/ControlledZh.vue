@@ -30,6 +30,6 @@ const selectedState = computed(() => states.find((item) => item.id === state.val
         </ListBox>
       </Select.Popover>
     </Select>
-    <p class="text-sm text-muted">已选： {{ selectedState?.name || "无" }}</p>
+    <p class="text-sm text-muted">已选：{{ selectedState?.name || "无" }}</p>
   </div>
 </template>

@@ -12,11 +12,11 @@ import { Label, ListBox, Select } from "@hero-ui-vue/vue";
       <Select.Popover>
         <ListBox>
             <ListBox.Item id="option1" text-value="选项 1">
-              选项 1
+              Option 1
               <ListBox.ItemIndicator />
             </ListBox.Item>
             <ListBox.Item id="option2" text-value="选项 2">
-              选项 2
+              Option 2
               <ListBox.ItemIndicator />
             </ListBox.Item>
         </ListBox>
@@ -31,11 +31,11 @@ import { Label, ListBox, Select } from "@hero-ui-vue/vue";
       <Select.Popover>
         <ListBox>
             <ListBox.Item id="option1" text-value="选项 1">
-              选项 1
+              Option 1
               <ListBox.ItemIndicator />
             </ListBox.Item>
             <ListBox.Item id="option2" text-value="选项 2">
-              选项 2
+              Option 2
               <ListBox.ItemIndicator />
             </ListBox.Item>
         </ListBox>

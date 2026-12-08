@@ -1,6 +1,6 @@
 ---
-title: Select
-description: 选择器展示可折叠的选项列表，并允许用户选择其中一项
+title: Select 选择器
+description: Select 展示可折叠的选项列表，并允许用户从中选择一项。
 ---
 
 ## 用法
@@ -10,7 +10,7 @@ description: 选择器展示可折叠的选项列表，并允许用户选择其�
 ## 组件结构
 
 ```tsx
-import { Description, Header, Label, ListBox, Select } from "@hero-ui-vue/vue";
+import {Select, Label, Description, Header, ListBox, Separator} from "@hero-ui-vue/vue";
 
 export default () => (
   <Select>
@@ -25,26 +25,29 @@ export default () => (
       <ListBox>
         <ListBox.Item>
           <Label />
+          <Description />
           <ListBox.ItemIndicator />
         </ListBox.Item>
         <ListBox.Section>
           <Header />
-          <ListBox.Item />
+          <ListBox.Item>
+            <Label />
+          </ListBox.Item>
         </ListBox.Section>
       </ListBox>
     </Select.Popover>
   </Select>
-)
+);
 ```
 
 ## 示例
 
 ### 变体
 
-Select 支持两种视觉变体：
+Select 组件支持两种视觉变体：
 
-- **`primary`**（默认）— 带阴影的标准样式
-- **`secondary`** — 无阴影的低强调样式，适合放在 Surface 里
+- **`primary`**（默认）— 带阴影的标准样式，适用于大多数场景
+- **`secondary`** — 低强调、无阴影，适合在 Surface 等表面背景上使用
 
 <Demo name="select/VariantsZh" />
 
@@ -66,15 +69,15 @@ Select 支持两种视觉变体：
 
 ### 含禁用选项
 
-<Demo name="select/DisabledOptions" />
+<Demo name="select/DisabledOptionsZh" />
 
 ### 多选
 
-<Demo name="select/Multiple" />
+<Demo name="select/MultipleZh" />
 
 ### 分组选项
 
-<Demo name="select/Sections" />
+<Demo name="select/SectionsZh" />
 
 ### 受控组件
 
@@ -86,11 +89,9 @@ Select 支持两种视觉变体：
 
 ### 受控展开状态
 
-<Demo name="select/ControlledOpen" />
+<Demo name="select/ControlledOpenZh" />
 
 ### 异步加载
-
-`useAsyncList` 对应 React Stately 的 `useAsyncList`。`ListBox.Collection` 对应 React Aria 的 `Collection`（默认插槽参数为 `{ item, index }`）。`ListBox.LoadMoreItem` 对应 `ListBoxLoadMoreItem`，用 `@load-more` 监听。
 
 <Demo name="select/AsynchronousLoadingZh" />
 
@@ -100,33 +101,25 @@ Select 支持两种视觉变体：
 
 ### 带清除按钮
 
-由于 ARIA 将触发器子级视为表现性内容，`Select.ClearButton` 是指针辅助（`span`，`aria-hidden`）。组合该按钮后，关闭状态下的 Backspace / Delete 也会清空选择。
+`Select.Trigger` 本身是 button，因此不能再嵌套 `<button>` 来实现清除。请在触发器内组合 `Select.ClearButton` — 它渲染为非 button 控件，且不会打开菜单。
 
 <Demo name="select/ClearButton" />
 
-### 自定义展示值
+由于 ARIA 将 button 的子节点视为纯展示内容，清除控件无法获得焦点，因此它带有 `aria-hidden`，仅作为指针操作的可视入口。当组合了 `Select.ClearButton` 时，触发器同时支持按 `Backspace` 或 `Delete` 清除，这是键盘与屏幕阅读器用户的清除方式。两种方式都会调用 `onClear`。
 
-`Select.Value` 的作用域插槽包含 `state.selectedItems`，每一项都有 `key` 与 `textValue`。
+### 自定义展示值
 
 <Demo name="select/CustomValueZh" />
 
 ### 渲染函数
 
-React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as` 属性加上透传属性。`as` 替换根元素（默认 `"div"`）。
-
 <Demo name="select/RenderFunctionZh" />
 
 ### 表面样式
 
-放在 [Surface](/zh/vue/components/surface) 里时，使用 `variant="secondary"`，这是适合表面背景的低强调变体。
+在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"`，以应用适合表面背景的低强调变体。
 
 <Demo name="select/OnSurfaceZh" />
-
-### 集合虚拟化
-
-当前线上 Select 页面没有虚拟化小节，也没有把虚拟化和异步加载放在同一个示例里。把 `ListBox.Collection` 放进 `Virtualizer` 与 `ListLayout` 后，只会挂载滚动窗口内的行（`rowHeight` 为 50）。这与 Autocomplete、Table 一样是固定行高窗口，不是 React Aria 的绝对定位 `Virtualizer`。Select 弹出层在当前样式 pin 里没有最大高度，因此列表本身作为滚动容器。
-
-<Demo name="select/Virtualization" />
 
 ## 自定义样式
 

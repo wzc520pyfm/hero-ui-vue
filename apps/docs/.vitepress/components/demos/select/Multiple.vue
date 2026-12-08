@@ -9,7 +9,7 @@ import { Label, ListBox, Select } from "@hero-ui-vue/vue";
       <Select.Indicator />
     </Select.Trigger>
     <Select.Popover>
-      <ListBox>
+      <ListBox selection-mode="multiple">
         <ListBox.Item id="argentina" text-value="Argentina">Argentina<ListBox.ItemIndicator /></ListBox.Item>
         <ListBox.Item id="venezuela" text-value="Venezuela">Venezuela<ListBox.ItemIndicator /></ListBox.Item>
         <ListBox.Item id="japan" text-value="Japan">Japan<ListBox.ItemIndicator /></ListBox.Item>

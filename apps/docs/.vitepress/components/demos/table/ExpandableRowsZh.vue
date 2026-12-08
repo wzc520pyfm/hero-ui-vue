@@ -5,21 +5,32 @@ import ExpandableRow, { type FileRow } from "./ExpandableRow.vue";
 
 const data: FileRow[] = [
   {
+    children: [
+      {
+        children: [
+          { children: [], date: "7/10/2025", id: "3", title: "周报", type: "文件" },
+          { children: [], date: "8/20/2025", id: "4", title: "预算", type: "文件" },
+        ],
+        date: "8/2/2025",
+        id: "2",
+        title: "项目",
+        type: "文件夹",
+      },
+    ],
+    date: "10/20/2025",
     id: "1",
     title: "文档",
     type: "文件夹",
-    date: "10/20/2025",
-    children: [{ id: "2", title: "项目", type: "文件夹", date: "10/20/2025", children: [] }],
   },
   {
+    children: [
+      { children: [], date: "1/23/2026", id: "6", title: "图片 1", type: "文件" },
+      { children: [], date: "2/3/2026", id: "7", title: "图片 2", type: "文件" },
+    ],
+    date: "2/3/2026",
     id: "5",
     title: "照片",
     type: "文件夹",
-    date: "2/3/2026",
-    children: [
-      { id: "6", title: "图片 1", type: "文件", date: "1/23/2026", children: [] },
-      { id: "7", title: "图片 2", type: "文件", date: "2/3/2026", children: [] },
-    ],
   },
 ];
 
@@ -42,7 +53,7 @@ const expandedKeys = ref<Selection>(new Set(["1"]));
         </Table.Header>
         <Table.Body :items="data">
           <template #default="item">
-            <ExpandableRow :item="item" />
+            <ExpandableRow :item="item" toggle-aria-label="切换行" />
           </template>
         </Table.Body>
       </Table.Content>

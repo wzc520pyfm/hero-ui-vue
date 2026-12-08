@@ -10,22 +10,10 @@ const iconClass =
 <template>
   <TagGroup aria-label="主题" selection-mode="single">
     <TagGroup.List class="gap-2">
-      <Tag :class="tagClass" id="news">
-        <SquareArticle :class="iconClass" />
-        资讯
-      </Tag>
-      <Tag :class="tagClass" id="travel">
-        <PlanetEarth :class="iconClass" />
-        旅行
-      </Tag>
-      <Tag :class="tagClass" id="gaming">
-        <Rocket :class="iconClass" />
-        游戏
-      </Tag>
-      <Tag :class="tagClass" id="shopping">
-        <ShoppingBag :class="iconClass" />
-        购物
-      </Tag>
+      <Tag :class="tagClass" id="news"><SquareArticle :class="iconClass" /> 资讯</Tag>
+      <Tag :class="tagClass" id="travel"><PlanetEarth :class="iconClass" /> 旅行</Tag>
+      <Tag :class="tagClass" id="gaming"><Rocket :class="iconClass" /> 游戏</Tag>
+      <Tag :class="tagClass" id="shopping"><ShoppingBag :class="iconClass" /> 购物</Tag>
     </TagGroup.List>
   </TagGroup>
 </template>

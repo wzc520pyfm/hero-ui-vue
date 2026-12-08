@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import { Label, Tag, TagGroup } from "@hero-ui-vue/vue";
+import { Tag, TagGroup } from "@hero-ui-vue/vue";
+import { PlanetEarthIcon, RocketIcon, ShoppingBagIcon, SquareArticleIcon } from "../gravity-icons";
 </script>
 <template>
-  <TagGroup>
-    <Label>Categories</Label>
+  <TagGroup aria-label="Tags" selection-mode="single">
     <TagGroup.List>
-      <Tag id="news">News</Tag>
-      <Tag id="travel">Travel</Tag>
-      <Tag id="food">Food</Tag>
+      <Tag id="default-news"><SquareArticleIcon /> News</Tag>
+      <Tag id="default-travel"><PlanetEarthIcon /> Travel</Tag>
+      <Tag id="default-gaming"><RocketIcon /> Gaming</Tag>
+      <Tag id="default-shopping"><ShoppingBagIcon /> Shopping</Tag>
     </TagGroup.List>
   </TagGroup>
 </template>

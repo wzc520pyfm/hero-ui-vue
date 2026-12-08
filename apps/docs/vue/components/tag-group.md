@@ -1,6 +1,6 @@
 ---
 title: TagGroup
-description: A tag group is a focusable list of labels, categories, keywords, or filters
+description: A focusable list of tags with support for keyboard navigation, selection, and removal
 ---
 
 ## Usage
@@ -10,17 +10,18 @@ description: A tag group is a focusable list of labels, categories, keywords, or
 ## Anatomy
 
 ```tsx
-import { Description, Label, Tag, TagGroup } from "@hero-ui-vue/vue";
+import { TagGroup, Tag, Label, Description, ErrorMessage } from "@hero-ui-vue/vue";
 
 export default () => (
   <TagGroup>
     <Label />
-    <Description />
     <TagGroup.List>
       <Tag>
         <Tag.RemoveButton />
       </Tag>
     </TagGroup.List>
+    <Description />
+    <ErrorMessage />
   </TagGroup>
 )
 ```
@@ -71,17 +72,6 @@ Official `render` maps to `as` on TagGroup (default `div`) plus `data-custom`.
 
 <Demo name="tag-group/RenderFunction" />
 
-### Selection
-
-The live TagGroup page does not include this heading. Selection modes on that page are under Selection Modes.
-
-<Demo name="tag-group/Selection" />
-
-### Removable
-
-The live TagGroup page does not include this heading. Removal on that page is under With Remove Button.
-
-<Demo name="tag-group/Removable" />
 
 ## Customization
 
@@ -173,7 +163,7 @@ Official TagGroup is **key-based**. `Tag` is a separate export, not `TagGroup.Ta
 | `selectionMode` | `selection-mode` (default `"none"`) |
 | `size` / `variant` | `size` (`sm \| md \| lg`, default `md`) / `variant` (`default \| surface`) |
 
-Providing `onRemove` / `@remove` auto-renders `Tag.RemoveButton` when a custom one is not composed. `EmptyState` is exported. Removable demos on this page still keep the list in component state.
+Providing `onRemove` / `@remove` auto-renders `Tag.RemoveButton` when a custom one is not composed. `EmptyState` is exported. With Remove Button / With List Data keep the list in component state (`useListData` is not a public Vue export).
 
 ## API Reference
 

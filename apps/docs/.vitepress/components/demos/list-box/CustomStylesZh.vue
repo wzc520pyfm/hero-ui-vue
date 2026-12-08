@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Avatar, Description, Label, ListBox } from "@hero-ui-vue/vue";
 </script>
+
 <template>
   <ListBox
     aria-label="负责人"

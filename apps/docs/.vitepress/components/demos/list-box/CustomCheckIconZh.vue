@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Avatar, Description, Label, ListBox, Surface } from "@hero-ui-vue/vue";
+import { CheckIcon } from "../gravity-icons";
 </script>
 
 <template>
@@ -19,7 +20,7 @@ import { Avatar, Description, Label, ListBox, Surface } from "@hero-ui-vue/vue";
         </div>
         <ListBox.ItemIndicator>
           <template #default="{ isSelected }">
-            <span v-if="isSelected" class="size-4 text-accent">✓</span>
+            <CheckIcon v-if="isSelected" class="size-4 text-accent" />
           </template>
         </ListBox.ItemIndicator>
       </ListBox.Item>
@@ -37,7 +38,7 @@ import { Avatar, Description, Label, ListBox, Surface } from "@hero-ui-vue/vue";
         </div>
         <ListBox.ItemIndicator>
           <template #default="{ isSelected }">
-            <span v-if="isSelected" class="size-4 text-accent">✓</span>
+            <CheckIcon v-if="isSelected" class="size-4 text-accent" />
           </template>
         </ListBox.ItemIndicator>
       </ListBox.Item>
@@ -55,7 +56,7 @@ import { Avatar, Description, Label, ListBox, Surface } from "@hero-ui-vue/vue";
         </div>
         <ListBox.ItemIndicator>
           <template #default="{ isSelected }">
-            <span v-if="isSelected" class="size-4 text-accent">✓</span>
+            <CheckIcon v-if="isSelected" class="size-4 text-accent" />
           </template>
         </ListBox.ItemIndicator>
       </ListBox.Item>

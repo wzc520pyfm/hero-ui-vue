@@ -11,7 +11,7 @@ const colors = [
 </script>
 
 <template>
-  <div class="flex w-96 flex-col gap-6">
+  <div class="flex w-64 flex-col gap-6">
     <Meter v-for="item in colors" :key="item.color" :color="item.color" :value="50">
       <Label>{{ item.label }}</Label>
       <Meter.Output />

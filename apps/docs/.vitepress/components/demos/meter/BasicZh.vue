@@ -4,7 +4,7 @@ defineOptions({ inheritAttrs: false });
 </script>
 
 <template>
-  <Meter class="w-96" :value="60" v-bind="$attrs">
+  <Meter aria-label="存储空间" class="w-64" :value="60" v-bind="$attrs">
     <Label>存储空间</Label>
     <Meter.Output />
     <Meter.Track>

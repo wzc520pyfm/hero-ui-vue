@@ -5,7 +5,7 @@ const formatOptions = { style: "currency", currency: "USD" } as const;
 </script>
 
 <template>
-  <Meter :format-options="formatOptions" :max-value="1000" :min-value="0" :value="750" class="w-96">
+  <Meter :format-options="formatOptions" :max-value="1000" :min-value="0" :value="750" class="w-64">
     <Label>收入</Label>
     <Meter.Output />
     <Meter.Track>

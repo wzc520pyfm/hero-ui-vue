@@ -18,7 +18,7 @@ const selected = ref(["california", "texas"]);
         <Select.Indicator />
       </Select.Trigger>
       <Select.Popover>
-        <ListBox>
+        <ListBox selection-mode="multiple">
           <ListBox.Item id="california" text-value="California">
             California
             <ListBox.ItemIndicator />

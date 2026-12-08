@@ -2,7 +2,6 @@
 import { Label, ListBox, Select } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <!-- React `render={(props) => <div {...props} data-custom="foo" />}` maps to `as` plus fallthrough attributes. -->
   <Select as="div" class="w-[256px]" data-custom="foo" placeholder="请选择">
     <Label>州</Label>
     <Select.Trigger>

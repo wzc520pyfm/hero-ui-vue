@@ -18,7 +18,7 @@ const selected = ref(["california", "texas"]);
         <Select.Indicator />
       </Select.Trigger>
       <Select.Popover>
-        <ListBox>
+        <ListBox selection-mode="multiple">
           <ListBox.Item id="california" text-value="加利福尼亚">
             加利福尼亚
             <ListBox.ItemIndicator />
@@ -47,7 +47,7 @@ const selected = ref(["california", "texas"]);
       </Select.Popover>
     </Select>
     <p class="text-sm text-muted">
-      已选： {{ selected.length > 0 ? selected.join(", ") : "无" }}
+      已选：{{ selected.length > 0 ? selected.join(", ") : "无" }}
     </p>
   </div>
 </template>

@@ -53,7 +53,7 @@ function selectedUser(key: unknown) {
             {{ defaultChildren }}
           </template>
           <template v-else-if="state.selectedItems.length > 1">
-            {{ state.selectedItems.length }} users selected
+            {{ state.selectedItems.length }} 位用户已选
           </template>
           <span v-else-if="selectedUser(state.selectedItems[0]?.key)" class="flex items-center gap-2">
             <Avatar class="size-4" size="sm">

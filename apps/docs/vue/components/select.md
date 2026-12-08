@@ -10,7 +10,7 @@ description: A select displays a collapsible list of options and allows a user t
 ## Anatomy
 
 ```tsx
-import { Description, Header, Label, ListBox, Select } from "@hero-ui-vue/vue";
+import {Select, Label, Description, Header, ListBox, Separator} from "@hero-ui-vue/vue";
 
 export default () => (
   <Select>
@@ -25,16 +25,19 @@ export default () => (
       <ListBox>
         <ListBox.Item>
           <Label />
+          <Description />
           <ListBox.ItemIndicator />
         </ListBox.Item>
         <ListBox.Section>
           <Header />
-          <ListBox.Item />
+          <ListBox.Item>
+            <Label />
+          </ListBox.Item>
         </ListBox.Section>
       </ListBox>
     </Select.Popover>
   </Select>
-)
+);
 ```
 
 ## Examples
@@ -90,8 +93,6 @@ The Select component supports two visual variants:
 
 ### Asynchronous Loading
 
-`useAsyncList` is the Vue stand-in for React Stately `useAsyncList`. `ListBox.Collection` maps React Aria `Collection` (default slot `{ item, index }`). `ListBox.LoadMoreItem` maps `ListBoxLoadMoreItem`; listen with `@load-more`.
-
 <Demo name="select/AsynchronousLoading" />
 
 ### Custom Indicator
@@ -100,19 +101,17 @@ The Select component supports two visual variants:
 
 ### With Clear Button
 
-Because ARIA treats trigger children as presentational, `Select.ClearButton` is a pointer affordance (`span`, `aria-hidden`). When it is composed, Backspace / Delete on the closed trigger also clears.
+`Select.Trigger` is a button, so a nested `<button>` cannot be used for clear. Compose `Select.ClearButton` inside the trigger instead — it renders as a non-button control and does not open the menu.
 
 <Demo name="select/ClearButton" />
 
-### Custom Value
+Because ARIA treats the children of a button as presentational, the clear control cannot take focus. It is therefore `aria-hidden` and acts as a pointer affordance only. When a `Select.ClearButton` is composed, the trigger also clears on `Backspace` or `Delete`, which is how keyboard and screen reader users clear the selection. Both paths call `onClear`.
 
-`Select.Value`'s scoped slot includes `state.selectedItems`, each with `key` and `textValue`.
+### Custom Value
 
 <Demo name="select/CustomValue" />
 
 ### Render Function
-
-React `render={(props) => <div {...props} data-custom="foo" />}` maps to the `as` prop plus fallthrough attributes. `as` replaces the root element (default `"div"`).
 
 <Demo name="select/RenderFunction" />
 
@@ -121,12 +120,6 @@ React `render={(props) => <div {...props} data-custom="foo" />}` maps to the `as
 When used inside a [Surface](/vue/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
 
 <Demo name="select/OnSurface" />
-
-### Collection virtualization
-
-The live Select page does not publish a virtualization section, and it does not combine virtualization with asynchronous loading. `ListBox.Collection` inside `Virtualizer` and `ListLayout` mounts only the rows in the scroll window (`rowHeight` 50). That is the same fixed-row window as Autocomplete and Table, not the React Aria absolute `Virtualizer`. The list is the scrollport because the Select popover in the pinned styles does not set a max height.
-
-<Demo name="select/Virtualization" />
 
 ## Customization
 

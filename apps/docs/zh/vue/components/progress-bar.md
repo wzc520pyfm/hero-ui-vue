@@ -48,25 +48,27 @@ export default () => (
 
 ### 尺寸
 
-<Demo name="progress-bar/Sizes" />
+<Demo name="progress-bar/SizesZh" />
 
 ### 颜色
 
-<Demo name="progress-bar/Colors" />
+<Demo name="progress-bar/ColorsZh" />
 
 ### 无可见标签
 
-不需要可见标签时，请使用 `aria-label` 保证可访问性。
+无需可见标签时，使用 `aria-label` 提供无障碍标签。
 
 <Demo name="progress-bar/WithoutLabelZh" />
 
 ### 不确定进度
 
+无法确定进度时使用 `isIndeterminate`。
+
 <Demo name="progress-bar/IndeterminateZh" />
 
 ### 自定义数值范围
 
-使用 `minValue`、`maxValue` 和 `formatOptions` 自定义取值范围与展示格式。
+使用 `minValue`、`maxValue` 与 `formatOptions` 自定义取值范围与显示格式。
 
 <Demo name="progress-bar/CustomValueZh" />
 
@@ -78,8 +80,7 @@ export default () => (
 
 ### 全局 CSS
 
-可以使用 `@layer components` 指令自定义 ProgressBar 的类名。
-[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
 
 ```css
 @layer components {
@@ -99,9 +100,11 @@ export default () => (
 
 ## 样式参考
 
-HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件变体与状态可复用、易定制。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
+
+ProgressBar 使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/progress-bar.css)）：
 
 #### 基础与元素类
 

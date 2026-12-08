@@ -4,11 +4,11 @@ import { Separator } from "@hero-ui-vue/vue";
 <template>
   <div class="max-w-md">
     <div class="space-y-1">
-      <h4 class="font-medium">Hero UI Vue Components</h4>
-      <p class="text-sm text-muted">Beautiful, fast and modern Vue UI library.</p>
+      <h4 class="text-base font-medium">HeroUI v3 组件</h4>
+      <p class="text-sm text-muted">美观、快速、现代的 React UI 库。</p>
     </div>
     <Separator class="my-4" />
-    <div class="flex h-5 items-center space-x-4 text-sm">
+    <div class="text-sm flex h-5 items-center space-x-4">
       <div>博客</div>
       <Separator orientation="vertical" />
       <div>文档</div>

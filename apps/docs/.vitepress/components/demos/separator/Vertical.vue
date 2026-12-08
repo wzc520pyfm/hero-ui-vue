@@ -2,9 +2,11 @@
 import { Separator } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <div class="flex h-20 items-center gap-4">
-    <span>Left</span>
+  <div class="text-sm flex h-5 items-center space-x-4">
+    <div>Blog</div>
     <Separator orientation="vertical" />
-    <span>Right</span>
+    <div>Docs</div>
+    <Separator orientation="vertical" />
+    <div>Source</div>
   </div>
 </template>

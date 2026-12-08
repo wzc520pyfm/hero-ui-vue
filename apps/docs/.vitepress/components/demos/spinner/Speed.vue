@@ -2,9 +2,18 @@
 import { Spinner } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <div class="flex flex-wrap items-center gap-4">
-    <Spinner class="[animation-duration:2s]" />
-    <Spinner />
-    <Spinner class="[animation-duration:0.5s]" />
+  <div class="flex items-center gap-8">
+    <div class="flex flex-col items-center gap-2">
+      <Spinner class="animate-[spin_1.5s_linear_infinite] motion-reduce:animate-none" />
+      <span class="text-xs text-muted">Slow</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <Spinner />
+      <span class="text-xs text-muted">Default</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <Spinner class="animate-[spin_0.4s_linear_infinite] motion-reduce:animate-none" />
+      <span class="text-xs text-muted">Fast</span>
+    </div>
   </div>
 </template>

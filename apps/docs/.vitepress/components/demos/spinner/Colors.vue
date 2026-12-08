@@ -2,7 +2,26 @@
 import { Spinner } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <div class="flex flex-wrap items-center gap-4">
-    <Spinner v-for="color in ['current', 'default', 'accent', 'success', 'warning', 'danger'] as const" :key="color" :color="color" />
+  <div class="flex items-center gap-8">
+    <div class="flex flex-col items-center gap-2">
+      <Spinner color="current" />
+      <span class="text-xs text-muted">Current</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <Spinner color="accent" />
+      <span class="text-xs text-muted">Accent</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <Spinner color="success" />
+      <span class="text-xs text-muted">Success</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <Spinner color="warning" />
+      <span class="text-xs text-muted">Warning</span>
+    </div>
+    <div class="flex flex-col items-center gap-2">
+      <Spinner color="danger" />
+      <span class="text-xs text-muted">Danger</span>
+    </div>
   </div>
 </template>

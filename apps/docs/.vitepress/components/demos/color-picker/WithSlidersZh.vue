@@ -11,6 +11,17 @@ import {
   type ColorSpace,
 } from "@hero-ui-vue/vue";
 
+const CHANNEL_LABELS: Record<ColorChannel, string> = {
+  alpha: "透明度",
+  blue: "蓝",
+  brightness: "亮度",
+  green: "绿",
+  hue: "色相",
+  lightness: "明度",
+  red: "红",
+  saturation: "饱和度",
+};
+
 const colorSpace = ref<ColorSpace>("hsl");
 const colorChannelsByColorSpace: Record<ColorSpace, ColorChannel[]> = {
   hsb: ["hue", "saturation", "brightness", "alpha"],
@@ -45,12 +56,12 @@ const channels = computed(() => colorChannelsByColorSpace[colorSpace.value]);
         <ColorSlider
           v-for="channel in channels"
           :key="channel"
-          :aria-label="channel"
+          :aria-label="CHANNEL_LABELS[channel]"
           :channel="channel"
           class="gap-1 px-1"
           :color-space="colorSpace"
         >
-          <Label class="capitalize">{{ channel }}</Label>
+          <Label>{{ CHANNEL_LABELS[channel] }}</Label>
           <ColorSlider.Output class="text-muted" />
           <ColorSlider.Track>
             <ColorSlider.Thumb />

@@ -1,5 +1,5 @@
 ---
-title: ColorPicker
+title: ColorPicker 颜色选择器
 description: 可组合的颜色选择器，在多个颜色组件间同步颜色值
 ---
 
@@ -8,6 +8,8 @@ description: 可组合的颜色选择器，在多个颜色组件间同步颜色�
 <Demo name="color-picker/BasicZh" />
 
 ## 组件结构
+
+ColorPicker 是组合多个颜色组件的可组合组件：
 
 ```tsx
 import { ColorArea, ColorPicker, ColorSlider, ColorSwatch, Label } from "@hero-ui-vue/vue";
@@ -44,11 +46,13 @@ export default () => (
 
 ### 带输入字段
 
-使用 [ColorField](/zh/vue/components/color-field) 编辑单个通道，并用 [Select](/zh/vue/components/select) 切换色彩空间。
+使用 [ColorField](/zh/vue/components/color-field) 允许用户编辑单个颜色通道值，配合 [Select](/zh/vue/components/select) 切换颜色空间。
 
 <Demo name="color-picker/WithFieldsZh" />
 
 ### 带滑块
+
+使用多个 `ColorSlider` 组件调整颜色值的各通道。
 
 <Demo name="color-picker/WithSlidersZh" />
 
@@ -103,6 +107,19 @@ ColorPicker 组件使用以下 CSS 类（[查看源码样式](https://github.com
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-picker)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-picker)。
 :::
 
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `value` / `onChange` | `v-model` + `@change` |
+| `isOpen` / `onOpenChange`（浮层） | 根组件上的 `v-model:is-open` + `@open-change`（同时提供 `openChange`） |
+| `ColorPicker.Popover` `placement` | 默认 `"bottom left"`（映射到已有浮层的 `bottom start`） |
+| 组合的 `ColorArea` / `ColorSlider` / `ColorField` / `ColorSwatch` / `ColorSwatchPicker` | 未传入本地值时继承共享颜色 |
+
+`ColorPicker.Popover` 复用已落地的浮层原语（锚点定位、exit-hold、Teleport）。官方受控示例中的 Iconify 随机图标改为带 “Shuffle” 文案的 tertiary [Button](/zh/vue/components/button)。
+
+仓库内的 `Color` 对象与官方方法面对齐：`toString(format)`（`"hex"` / `"hexa"` 为小写，例如 `"#3b82f6"`）、`toFormat`、`getChannelValue`、`withChannelValue`，以及官方文档所指向的 RAC Color 完整接口中的 `getColorName()`、`getChannelName()`、`getHueName()`。
+
 ## API 参考
 
 ### ColorPicker
@@ -154,19 +171,6 @@ import { parseColor } from 'react-aria-components';
 const color = parseColor('#ff0000');
 const hslColor = parseColor('hsl(0, 100%, 50%)');
 ```
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `value` / `onChange` | `v-model` + `@change` |
-| `isOpen` / `onOpenChange`（浮层） | 根组件上的 `v-model:is-open` + `@open-change`（同时提供 `openChange`） |
-| `ColorPicker.Popover` `placement` | 默认 `"bottom left"`（映射到已有浮层的 `bottom start`） |
-| 组合的 `ColorArea` / `ColorSlider` / `ColorField` / `ColorSwatch` / `ColorSwatchPicker` | 未传入本地值时继承共享颜色 |
-
-`ColorPicker.Popover` 复用已落地的浮层原语（锚点定位、exit-hold、Teleport）。官方受控示例中的 Iconify 随机图标改为带 “Shuffle” 文案的 tertiary [Button](/zh/vue/components/button)。
-
-仓库内的 `Color` 对象与官方方法面对齐：`toString(format)`（`"hex"` / `"hexa"` 为小写，例如 `"#3b82f6"`）、`toFormat`、`getChannelValue`、`withChannelValue`，以及官方文档所指向的 RAC Color 完整接口中的 `getColorName()`、`getChannelName()`、`getHueName()`。
 
 ## 相关组件
 

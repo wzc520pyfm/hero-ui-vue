@@ -39,13 +39,19 @@ export default () => (
 
 ### HSL Channels
 
+Use multiple ColorSliders to control different channels of a color value. The sliders can share the same color value to create a complete color picker.
+
 <Demo name="color-slider/Channels" />
 
 ### Alpha Channel
 
+The alpha channel slider shows a transparency checkerboard pattern to help visualize the transparency level.
+
 <Demo name="color-slider/AlphaChannel" />
 
 ### RGB Channels
+
+You can also use RGB color space with red, green, and blue channels.
 
 <Demo name="color-slider/RgbChannels" />
 
@@ -116,6 +122,27 @@ The component supports both CSS pseudo-classes and data attributes for flexibili
 - **Dragging**: `[data-dragging="true"]` on thumb
 - **Disabled**: `:disabled` or `[data-disabled="true"]` on slider or thumb
 
+::: info
+This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-slider) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-slider).
+:::
+
+## Vue API mapping
+
+| Official React | Hero UI Vue |
+| --- | --- |
+| `channel` | required `channel` |
+| `colorSpace` | `color-space`. Invalid combinations are auto-corrected like official Hero (`red`/`green`/`blue` → `rgb`, `lightness` → `hsl`, `brightness` → `hsb`, `hue`/`saturation` with `rgb` → `hsl`) |
+| `value` / `onChange` | `v-model` + `@change` |
+| `onChangeEnd` | `@change-end` |
+| `orientation` | default `"horizontal"` |
+| `isDisabled` | `is-disabled` |
+| `ColorSlider.Output` | defaults to the formatted channel value |
+| `name` | `name` — renders a hidden form input whose value is the current channel number, matching official form integration |
+| locale direction | `I18nProvider` locale. Horizontal geometry flips for RTL locales; `document.dir` alone does not |
+| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
+
+Works with already-shipped [Label](/vue/components/label). Inside [ColorPicker](/vue/components/color-picker), the slider inherits the shared color when no local value is passed.
+
 ## API Reference
 
 ### ColorSlider
@@ -177,23 +204,3 @@ These official rows are omitted because the Vue public API does not expose that 
 ## Related Components
 
 <RelatedComponents component="color-slider" />
-::: info
-This page follows the official [Hero UI React v3 documentation](https://heroui.com/docs/react/components/color-slider) structure (Apache License 2.0, Copyright HeroUI / heroui-inc) and is rewritten for Vue. Chinese source: [heroui.com/cn/...](https://heroui.com/cn/docs/react/components/color-slider).
-:::
-
-## Vue API mapping
-
-| Official React | Hero UI Vue |
-| --- | --- |
-| `channel` | required `channel` |
-| `colorSpace` | `color-space`. Invalid combinations are auto-corrected like official Hero (`red`/`green`/`blue` → `rgb`, `lightness` → `hsl`, `brightness` → `hsb`, `hue`/`saturation` with `rgb` → `hsl`) |
-| `value` / `onChange` | `v-model` + `@change` |
-| `onChangeEnd` | `@change-end` |
-| `orientation` | default `"horizontal"` |
-| `isDisabled` | `is-disabled` |
-| `ColorSlider.Output` | defaults to the formatted channel value |
-| `name` | `name` — renders a hidden form input whose value is the current channel number, matching official form integration |
-| locale direction | `I18nProvider` locale. Horizontal geometry flips for RTL locales; `document.dir` alone does not |
-| `render` | `as` (default `"div"`) plus fallthrough attributes such as `data-custom` |
-
-Works with already-shipped [Label](/vue/components/label). Inside [ColorPicker](/vue/components/color-picker), the slider inherits the shared color when no local value is passed.

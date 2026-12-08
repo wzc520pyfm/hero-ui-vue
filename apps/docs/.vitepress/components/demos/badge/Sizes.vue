@@ -1,11 +1,17 @@
 <script setup lang="ts">
-import { Badge } from "@hero-ui-vue/vue";
+import { Avatar, Badge } from "@hero-ui-vue/vue";
+
+const AVATAR_URL = "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg";
+const sizes = ["sm", "md", "lg"] as const;
 </script>
 <template>
-  <div class="flex flex-wrap items-center gap-6">
-    <Badge v-for="size in ['sm', 'md', 'lg'] as const" :key="size" :size="size">
-      <Badge.Anchor><div class="h-10 w-10 rounded-medium bg-default" /></Badge.Anchor>
-      <Badge.Label>5</Badge.Label>
-    </Badge>
+  <div class="flex items-center gap-6">
+    <Badge.Anchor v-for="size in sizes" :key="size">
+      <Avatar :size="size">
+        <Avatar.Image :src="AVATAR_URL" />
+        <Avatar.Fallback>JD</Avatar.Fallback>
+      </Avatar>
+      <Badge color="danger" :size="size">5</Badge>
+    </Badge.Anchor>
   </div>
 </template>

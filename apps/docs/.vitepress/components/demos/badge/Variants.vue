@@ -1,11 +1,26 @@
 <script setup lang="ts">
-import { Badge } from "@hero-ui-vue/vue";
+import { Avatar, Badge, Separator } from "@hero-ui-vue/vue";
+
+const AVATAR_URL = "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg";
+const variants = ["primary", "secondary", "soft"] as const;
+const colors = ["accent", "default", "success", "warning", "danger"] as const;
 </script>
 <template>
-  <div class="flex flex-wrap items-center gap-6">
-    <Badge v-for="variant in ['primary', 'secondary'] as const" :key="variant" :variant="variant">
-      <Badge.Anchor><div class="h-10 w-10 rounded-medium bg-default" /></Badge.Anchor>
-      <Badge.Label>5</Badge.Label>
-    </Badge>
+  <div class="flex flex-col gap-8">
+    <template v-for="(variant, index) in variants" :key="variant">
+      <div class="flex flex-col gap-4">
+        <h3 class="text-sm font-semibold text-muted capitalize">{{ variant }}</h3>
+        <div class="flex items-center gap-6">
+          <Badge.Anchor v-for="color in colors" :key="color">
+            <Avatar>
+              <Avatar.Image :src="AVATAR_URL" />
+              <Avatar.Fallback>JD</Avatar.Fallback>
+            </Avatar>
+            <Badge :color="color" size="sm" :variant="variant">5</Badge>
+          </Badge.Anchor>
+        </div>
+      </div>
+      <Separator v-if="index < variants.length - 1" />
+    </template>
   </div>
 </template>

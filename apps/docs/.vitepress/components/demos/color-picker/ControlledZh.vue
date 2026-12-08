@@ -75,7 +75,7 @@ function shuffleColor() {
       </ColorPicker.Popover>
     </ColorPicker>
     <p class="w-60 text-sm text-muted">
-      已选： <span class="font-medium">{{ color.toString("hex") }}</span>
+      已选：<span class="font-medium">{{ color.toString("hex") }}</span>
     </p>
   </div>
 </template>

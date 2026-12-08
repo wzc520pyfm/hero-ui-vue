@@ -1,33 +1,55 @@
 <script setup lang="ts">
 import { Button, ButtonGroup, Separator, ToggleButton, ToggleButtonGroup, Toolbar } from "@hero-ui-vue/vue";
+import { Bold, Italic, Underline } from "../../icons";
+import {
+  ArrowUturnCcwLeft,
+  ArrowUturnCwRight,
+  TextAlignCenter,
+  TextAlignLeft,
+  TextAlignRight,
+} from "./icons";
 </script>
 
 <template>
   <Toolbar aria-label="Editor toolbar">
-    <ButtonGroup>
-      <Button variant="secondary">Undo</Button>
-      <ButtonGroup.Separator />
-      <Button variant="secondary">Redo</Button>
+    <ButtonGroup variant="tertiary">
+      <Button>
+        <ArrowUturnCcwLeft />
+        Undo
+      </Button>
+      <Button>
+        <ButtonGroup.Separator />
+        <ArrowUturnCwRight />
+        Redo
+      </Button>
     </ButtonGroup>
     <Separator />
     <ToggleButtonGroup aria-label="Text style" selection-mode="multiple">
-      <ToggleButton id="group-bold" is-icon-only aria-label="Bold">B</ToggleButton>
+      <ToggleButton id="group-bold" is-icon-only aria-label="Bold">
+        <Bold />
+      </ToggleButton>
       <ToggleButton id="group-italic" is-icon-only aria-label="Italic">
         <ToggleButtonGroup.Separator />
-        I
+        <Italic />
       </ToggleButton>
       <ToggleButton id="group-underline" is-icon-only aria-label="Underline">
         <ToggleButtonGroup.Separator />
-        U
+        <Underline />
       </ToggleButton>
     </ToggleButtonGroup>
     <Separator />
-    <ButtonGroup>
-      <Button is-icon-only aria-label="Align left" variant="secondary">Left</Button>
-      <ButtonGroup.Separator />
-      <Button is-icon-only aria-label="Align center" variant="secondary">Center</Button>
-      <ButtonGroup.Separator />
-      <Button is-icon-only aria-label="Align right" variant="secondary">Right</Button>
+    <ButtonGroup variant="tertiary">
+      <Button is-icon-only aria-label="Align left">
+        <TextAlignLeft />
+      </Button>
+      <Button is-icon-only aria-label="Align center">
+        <ButtonGroup.Separator />
+        <TextAlignCenter />
+      </Button>
+      <Button is-icon-only aria-label="Align right">
+        <ButtonGroup.Separator />
+        <TextAlignRight />
+      </Button>
     </ButtonGroup>
   </Toolbar>
 </template>

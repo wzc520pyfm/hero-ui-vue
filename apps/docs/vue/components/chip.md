@@ -75,29 +75,29 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The Chip component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/chip.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 - `.chip` - Base chip container styles
 - `.chip__label` - Label text slot styles
 
-#### Color Classes
+#### Color Classes [!toc]
 - `.chip--accent` - Accent color variant
 - `.chip--danger` - Danger color variant
 - `.chip--default` - Default color variant
 - `.chip--success` - Success color variant
 - `.chip--warning` - Warning color variant
 
-#### Variant Classes
+#### Variant Classes [!toc]
 - `.chip--primary` - Primary variant with filled background
 - `.chip--secondary` - Secondary variant with border
 - `.chip--tertiary` - Tertiary variant with transparent background
 - `.chip--soft` - Soft variant with lighter background
 
-#### Size Classes
+#### Size Classes [!toc]
 - `.chip--sm` - Small size
 - `.chip--md` - Medium size (default)
 - `.chip--lg` - Large size
 
-#### Compound Variant Classes
+#### Compound Variant Classes [!toc]
 
 Chips support combining variant and color classes (e.g., `.chip--secondary.chip--accent`). The following combinations have default styles defined:
 

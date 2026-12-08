@@ -2,7 +2,7 @@
 import { ComboBox, Description, Input, Label, ListBox } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <div class="flex w-full max-w-sm flex-col gap-8">
+  <div class="flex flex-col gap-8">
     <div class="flex flex-col gap-2">
       <p class="text-sm font-medium text-muted">聚焦（默认）</p>
       <ComboBox class="w-[256px]" menu-trigger="focus">

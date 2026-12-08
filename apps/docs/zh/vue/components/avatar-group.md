@@ -5,7 +5,7 @@ description: 以叠放或网格展示多个头像，并支持溢出计数
 
 ## 用法
 
-<Demo name="avatar-group/Basic" />
+<Demo name="avatar-group/BasicZh" />
 
 
 ::: info
@@ -44,22 +44,22 @@ export default () => (
 
 ### 最大数量
 
-<Demo name="avatar-group/Max" />
+<Demo name="avatar-group/MaxZh" />
 
 
 ### 自定义计数
 
-<Demo name="avatar-group/Count" />
+<Demo name="avatar-group/CountZh" />
 
 
 ### 尺寸
 
-<Demo name="avatar-group/Sizes" />
+<Demo name="avatar-group/SizesZh" />
 
 
 ### 网格
 
-<Demo name="avatar-group/Grid" />
+<Demo name="avatar-group/GridZh" />
 
 
 ### 叠放样式（Overlap）

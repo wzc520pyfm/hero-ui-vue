@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Avatar, AvatarGroup } from "@hero-ui-vue/vue";
-import { Person } from "../../icons";
+import { Person } from "../avatar/icons";
 
 const assignees = [
   {

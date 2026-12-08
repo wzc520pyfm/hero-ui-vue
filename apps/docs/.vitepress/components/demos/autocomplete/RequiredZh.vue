@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete, Button, FieldError, Form, Label, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
+import { Autocomplete, EmptyState, Button, FieldError, Form, Label, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
 
 const { contains } = useFilter({ sensitivity: "base" });
 
@@ -21,9 +21,6 @@ const countries = [
   { id: "germany", name: "Germany" },
 ];
 
-function hasMatch(inputValue: string, list: { name: string }[]) {
-  return list.some((item) => contains(item.name, inputValue));
-}
 
 function onSubmit(event: Event) {
   event.preventDefault();
@@ -40,7 +37,7 @@ function onSubmit(event: Event) {
         <Autocomplete.Indicator />
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
-        <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+        <Autocomplete.Filter :filter="contains">
           <SearchField auto-focus aria-label="搜索州名" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
@@ -49,14 +46,14 @@ function onSubmit(event: Event) {
             </SearchField.Group>
           </SearchField>
           <ListBox>
+            <template #empty>
+              <EmptyState>未找到结果</EmptyState>
+            </template>
             <ListBox.Item v-for="item in states" :id="item.id" :key="item.id" :text-value="item.name">
               {{ item.name }}
               <ListBox.ItemIndicator />
             </ListBox.Item>
-            <div v-if="!hasMatch(inputValue, states)" class="empty-state" data-slot="empty-state">
-              未找到结果
-            </div>
-          </ListBox>
+        </ListBox>
         </Autocomplete.Filter>
       </Autocomplete.Popover>
       <FieldError />
@@ -75,7 +72,7 @@ function onSubmit(event: Event) {
         <Autocomplete.Indicator />
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
-        <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+        <Autocomplete.Filter :filter="contains">
           <SearchField auto-focus aria-label="搜索国家" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
@@ -84,6 +81,9 @@ function onSubmit(event: Event) {
             </SearchField.Group>
           </SearchField>
           <ListBox>
+            <template #empty>
+              <EmptyState>未找到结果</EmptyState>
+            </template>
             <ListBox.Item
               v-for="item in countries"
               :id="item.id"
@@ -93,10 +93,7 @@ function onSubmit(event: Event) {
               {{ item.name }}
               <ListBox.ItemIndicator />
             </ListBox.Item>
-            <div v-if="!hasMatch(inputValue, countries)" class="empty-state" data-slot="empty-state">
-              未找到结果
-            </div>
-          </ListBox>
+        </ListBox>
         </Autocomplete.Filter>
       </Autocomplete.Popover>
       <FieldError />

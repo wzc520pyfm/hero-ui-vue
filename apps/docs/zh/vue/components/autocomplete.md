@@ -1,6 +1,6 @@
 ---
-title: Autocomplete
-description: 自动完成是可搜索的选择器，会从列表中过滤选项
+title: Autocomplete 自动完成
+description: 结合选择与过滤，让用户从选项列表中搜索并选择
 ---
 
 ## 用法
@@ -10,7 +10,7 @@ description: 自动完成是可搜索的选择器，会从列表中过滤选项
 ## 组件结构
 
 ```tsx
-import { Autocomplete, Label, ListBox, SearchField } from "@hero-ui-vue/vue";
+import { Autocomplete, Label, Description, ListBox, SearchField } from "@hero-ui-vue/vue";
 
 export default () => (
   <Autocomplete>
@@ -20,6 +20,7 @@ export default () => (
       <Autocomplete.ClearButton />
       <Autocomplete.Indicator />
     </Autocomplete.Trigger>
+    <Description />
     <Autocomplete.Popover>
       <Autocomplete.Filter>
         <SearchField>
@@ -44,6 +45,11 @@ export default () => (
 
 ### 变体
 
+Autocomplete 组件支持两种视觉变体：
+
+- **`primary`**（默认）- 标准样式带阴影，适用于大多数场景
+- **`secondary`** - 低强调变体无阴影，适用于 Surface 组件内
+
 <Demo name="autocomplete/VariantsZh" />
 
 ### 宽度充满
@@ -64,23 +70,37 @@ export default () => (
 
 ### 含禁用选项
 
-<Demo name="autocomplete/DisabledOptions" />
+<Demo name="autocomplete/DisabledOptionsZh" />
 
 ### 允许空选项
 
-`allowsEmptyCollection` 让列表为空时字段仍然可用。在 `ListBox` 的 `#empty` 插槽里渲染公开的 `EmptyState`（对应 React 的 `renderEmptyState`）。
+`allowsEmptyCollection` 属性允许集合为空时仍可使用自动完成，适用于列表初始为空或全部被过滤掉的场景。
 
-<Demo name="autocomplete/AllowsEmpty" />
+<Demo name="autocomplete/AllowsEmptyZh" />
 
 ### 分组选项
 
-<Demo name="autocomplete/Sections" />
+<Demo name="autocomplete/SectionsZh" />
 
 ### 多选
 
-<Demo name="autocomplete/Multiple" />
+<Demo name="autocomplete/MultipleZh" />
 
-多选时，单独的 `Autocomplete.Value` 会用所选项目的 `textValue` 拼接显示。作用域插槽还提供 `selectedText`、`defaultChildren`、`isPlaceholder` 与 `selectedItems`。
+<Callout type="warning">
+  在多选模式下，直接使用 `<Autocomplete.Value />` 会将每个选中项在 `ListBox.Item` 中的 children 复制到触发器中，并以符合当前语言环境的分隔符连接。仅包含文本的选项会显示为纯文本，但复选框、头像等可见内容会随每个选中项各出现一次；函数形式的 children 也始终以 `isSelected: false` 调用。
+</Callout>
+
+如需以纯文本显示选中值，请使用 `selectedText` 渲染属性，它会将每个选中项的 `textValue` 连接为一个字符串：
+
+```vue
+<Autocomplete.Value>
+  <template #default="{ isPlaceholder, defaultChildren, selectedText }">
+    {{ isPlaceholder ? defaultChildren : selectedText }}
+  </template>
+</Autocomplete.Value>
+```
+
+如需可移除标签等更丰富的布局，请参考上方示例，基于 `state.selectedItems` 自行渲染内容。
 
 ### 受控组件
 
@@ -92,11 +112,9 @@ export default () => (
 
 ### 受控展开状态
 
-<Demo name="autocomplete/ControlledOpen" />
+<Demo name="autocomplete/ControlledOpenZh" />
 
 ### 异步搜索
-
-把 `Autocomplete.Filter` 绑到 `:input-value="list.filterText"` 与 `@input-change="list.setFilterText"`。过滤文本变化时 `useAsyncList` 会中止上一次请求。`#empty` 对应 React 的 `renderEmptyState`。
 
 <Demo name="autocomplete/AsynchronousFilteringZh" />
 
@@ -106,19 +124,19 @@ export default () => (
 
 ### 自定义展示值
 
-可以用作用域插槽自定义展示值。`state.selectedItems` 与 React render prop 一致。
+可使用 render props 自定义显示值：
 
 <Demo name="autocomplete/CustomValueZh" />
 
 ### 表面样式
 
-放在 [Surface](/zh/vue/components/surface) 里时，使用 `variant="secondary"`。
+在 [Surface](/zh/vue/components/surface) 组件内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
 
 <Demo name="autocomplete/OnSurfaceZh" />
 
 ### 虚拟滚动
 
-Autocomplete 通过 `Virtualizer` 支持虚拟化，只渲染视口内的行。从 `@hero-ui-vue/vue` 导入 `Virtualizer` 和 `ListLayout`，并传入 `layout-options`（线上示例的 `rowHeight` 为 50）。这与表格一样是固定行高窗口，不是 React Aria 的绝对定位 `Virtualizer`。列表会先按姓名或邮箱过滤，再做窗口化，与线上示例一致。
+Autocomplete 通过 [Virtualizer](https://react-aria.adobe.com/Virtualizer) 支持虚拟化，仅渲染视口内可见行以高效处理大数据集。
 
 <Demo name="autocomplete/VirtualizationZh" />
 
@@ -126,19 +144,13 @@ Autocomplete 通过 `Virtualizer` 支持虚拟化，只渲染视口内的行。�
 
 ### 用户选择
 
-触发器根据 `state.selectedItems` 渲染所选用户的头像。
-
 <Demo name="autocomplete/UserSelectionZh" />
 
 ### 用户多选
 
-已选成员渲染为可移除的 `TagGroup` 标签。在标签移除按钮上按下不会切换菜单。线上示例同时传入 `defaultValue` 和从空数组开始的受控 `value`，因此显示的是受控值。
-
 <Demo name="autocomplete/UserSelectionMultipleZh" />
 
 ### 地点搜索
-
-`Autocomplete.Filter` 的 `filter` 接收选项文本和输入值。加载标记跟随查询，并在短暂延迟后清除，因此空状态可以先显示 “Searching...”，再显示 “No cities found”。
 
 <Demo name="autocomplete/LocationSearchZh" />
 

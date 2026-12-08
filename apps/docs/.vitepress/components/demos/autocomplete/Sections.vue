@@ -1,27 +1,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Autocomplete, Header, Label, ListBox, SearchField, Separator, useFilter } from "@hero-ui-vue/vue";
+import { Autocomplete, EmptyState, Header, Label, ListBox, SearchField, Separator, useFilter } from "@hero-ui-vue/vue";
 
 const { contains } = useFilter({ sensitivity: "base" });
 const selected = ref<string | null>(null);
-const names = [
-  "United States",
-  "Canada",
-  "Mexico",
-  "United Kingdom",
-  "France",
-  "Germany",
-  "Spain",
-  "Italy",
-  "Japan",
-  "China",
-  "India",
-  "South Korea",
-];
-
-function hasMatch(inputValue: string) {
-  return names.some((name) => contains(name, inputValue));
-}
 </script>
 <template>
   <Autocomplete v-model="selected" class="w-[256px]" placeholder="Select a country" selection-mode="single">
@@ -32,7 +14,7 @@ function hasMatch(inputValue: string) {
       <Autocomplete.Indicator />
     </Autocomplete.Trigger>
     <Autocomplete.Popover>
-      <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+      <Autocomplete.Filter :filter="contains">
         <SearchField auto-focus aria-label="Search countries" name="search" variant="secondary">
           <SearchField.Group>
             <SearchField.SearchIcon />
@@ -41,6 +23,9 @@ function hasMatch(inputValue: string) {
           </SearchField.Group>
         </SearchField>
         <ListBox>
+            <template #empty>
+              <EmptyState>No results found</EmptyState>
+            </template>
           <ListBox.Section>
             <Header>North America</Header>
             <ListBox.Item id="usa" text-value="United States">United States<ListBox.ItemIndicator /></ListBox.Item>
@@ -64,7 +49,6 @@ function hasMatch(inputValue: string) {
             <ListBox.Item id="india" text-value="India">India<ListBox.ItemIndicator /></ListBox.Item>
             <ListBox.Item id="south-korea" text-value="South Korea">South Korea<ListBox.ItemIndicator /></ListBox.Item>
           </ListBox.Section>
-          <div v-if="!hasMatch(inputValue)" class="empty-state" data-slot="empty-state">No results found</div>
         </ListBox>
       </Autocomplete.Filter>
     </Autocomplete.Popover>

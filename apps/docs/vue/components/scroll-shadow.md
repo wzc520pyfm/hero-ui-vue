@@ -71,16 +71,16 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The ScrollShadow component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/scroll-shadow.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.scroll-shadow` - Root container element
 
-#### Orientation Variants
+#### Orientation Variants [!toc]
 
 - `.scroll-shadow--vertical` - Vertical scrolling (default)
 - `.scroll-shadow--horizontal` - Horizontal scrolling
 
-#### State Modifiers
+#### State Modifiers [!toc]
 
 - `.scroll-shadow--hide-scrollbar` - Hides native scrollbar
 
@@ -126,15 +126,11 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 
 | Official React | Hero UI Vue |
 | --- | --- |
-| `onPress` | `@press` |
-| `onChange` (ToggleButton) | `v-model:is-selected` / `@change` |
-| `onSelectionChange` | `v-model:selected-keys` / `@selection-change` (emits a `Set`) |
+| `hideScrollBar` | `hide-scroll-bar` |
+| `isEnabled` | `is-enabled` |
 | `onVisibilityChange` | `@visibility-change` |
-| `children` render prop | default scoped slot (`#default="{ isPending, isPressed, ... }"` ) |
-| `render` | `as` when the component implements it (Button, Typography, Separator, Link). |
-| Avatar.Image `asChild` | `Avatar.Image` default slot |
 | `className` | `class` |
-| `Kbd.Key` in the official API table | Official source and examples use `Kbd.Content`; this port implements `Kbd.Content` only. |
+| `children` | default slot |
 
 ## API Reference
 

@@ -5,29 +5,29 @@ description: 通过阴影提示可滚动溢出内容，并根据滚动位置自�
 
 ## 用法
 
-<Demo name="scroll-shadow/Default" />
+<Demo name="scroll-shadow/DefaultZh" />
 
 
 ## 示例
 
 ### 方向
 
-<Demo name="scroll-shadow/Orientation" />
+<Demo name="scroll-shadow/OrientationZh" />
 
 
 ### 阴影尺寸
 
-<Demo name="scroll-shadow/Size" />
+<Demo name="scroll-shadow/SizeZh" />
 
 
 ### 与 Card 组合
 
-<Demo name="scroll-shadow/WithCard" />
+<Demo name="scroll-shadow/WithCardZh" />
 
 
 ### 隐藏滚动条
 
-<Demo name="scroll-shadow/HideScrollBar" />
+<Demo name="scroll-shadow/HideScrollBarZh" />
 
 
 ### 可见性变化
@@ -70,16 +70,16 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 ScrollShadow 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/scroll-shadow.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
 - `.scroll-shadow` - 根容器元素
 
-#### 方向变体
+#### 方向变体 [!toc]
 
 - `.scroll-shadow--vertical` - 纵向滚动（默认）
 - `.scroll-shadow--horizontal` - 横向滚动
 
-#### 状态修饰符
+#### 状态修饰符 [!toc]
 
 - `.scroll-shadow--hide-scrollbar` - 隐藏原生滚动条
 
@@ -122,15 +122,11 @@ ScrollShadow 组件使用 CSS 变量设置渐变遮罩尺寸，并为可见的�
 
 | 官方 React | Hero UI Vue |
 | --- | --- |
-| `onPress` | `@press` |
-| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
-| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
+| `hideScrollBar` | `hide-scroll-bar` |
+| `isEnabled` | `is-enabled` |
 | `onVisibilityChange` | `@visibility-change` |
-| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
-| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
 | `className` | `class` |
-| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
+| `children` | 默认插槽 |
 
 ## API 参考
 

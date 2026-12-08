@@ -46,13 +46,15 @@ export default () => (
 
 ### 尺寸
 
-<Demo name="progress-circle/Sizes" />
+<Demo name="progress-circle/SizesZh" />
 
 ### 颜色
 
-<Demo name="progress-circle/Colors" />
+<Demo name="progress-circle/ColorsZh" />
 
 ### 不确定进度
+
+无法确定进度时使用 `isIndeterminate`。
 
 <Demo name="progress-circle/IndeterminateZh" />
 
@@ -62,9 +64,9 @@ export default () => (
 
 ### 自定义 SVG 属性
 
-每个部件都是可组合组件，因此可以直接覆盖 `strokeWidth`、`r`、`cx`、`cy`、`viewBox` 等 SVG 属性。在 Vue 模板中请使用 kebab-case，例如 `stroke-width`。
+各子部分均为可组合组件，可直接覆盖 `strokeWidth`、`r`、`cx`、`cy`、`viewBox` 等 SVG 属性。
 
-<Demo name="progress-circle/CustomSvg" />
+<Demo name="progress-circle/CustomSvgZh" />
 
 ## 自定义样式
 
@@ -74,8 +76,7 @@ export default () => (
 
 ### 全局 CSS
 
-可以使用 `@layer components` 指令自定义 ProgressCircle 的类名。
-[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
+若要自定义组件类，可使用 `@layer components` 指令。[了解更多](https://tailwindcss.com/docs/adding-custom-styles#adding-component-classes)。
 
 ```css
 @layer components {
@@ -95,9 +96,11 @@ export default () => (
 
 ## 样式参考
 
-HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件变体与状态可复用、易定制。
+HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件变体与状态可复用且易于自定义。
 
 ### CSS 类
+
+ProgressCircle 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/progress-circle.css)）：
 
 #### 基础与元素类
 

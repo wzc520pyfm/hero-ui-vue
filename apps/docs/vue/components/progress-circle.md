@@ -34,6 +34,8 @@ export default () => (
 
 ### Indeterminate
 
+Use `isIndeterminate` when progress cannot be determined.
+
 <Demo name="progress-circle/Indeterminate" />
 
 ### With Label
@@ -42,7 +44,7 @@ export default () => (
 
 ### Custom SVG Props
 
-Since each part is a composable component, you can override SVG attributes like `strokeWidth`, `r`, `cx`, `cy`, and `viewBox` directly. In Vue templates, use kebab-case attributes such as `stroke-width`.
+Since each part is a composable component, you can override SVG attributes like `strokeWidth`, `r`, `cx`, `cy`, and `viewBox` directly.
 
 <Demo name="progress-circle/CustomSvg" />
 
@@ -78,6 +80,8 @@ To customize the ProgressCircle component classes, you can use the `@layer compo
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
+
+The ProgressCircle component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/progress-circle.css)):
 
 #### Base & Element Classes
 

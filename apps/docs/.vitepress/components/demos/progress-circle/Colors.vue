@@ -4,31 +4,31 @@ import { ProgressCircle } from "@hero-ui-vue/vue";
 
 <template>
   <div class="flex items-center gap-6">
-    <ProgressCircle aria-label="Loading" :value="60" color="default">
+    <ProgressCircle aria-label="Default" :value="60" color="default">
       <ProgressCircle.Track>
         <ProgressCircle.TrackCircle />
         <ProgressCircle.FillCircle />
       </ProgressCircle.Track>
     </ProgressCircle>
-    <ProgressCircle aria-label="Loading" :value="60" color="accent">
+    <ProgressCircle aria-label="Accent" :value="60" color="accent">
       <ProgressCircle.Track>
         <ProgressCircle.TrackCircle />
         <ProgressCircle.FillCircle />
       </ProgressCircle.Track>
     </ProgressCircle>
-    <ProgressCircle aria-label="Loading" :value="60" color="success">
+    <ProgressCircle aria-label="Success" :value="60" color="success">
       <ProgressCircle.Track>
         <ProgressCircle.TrackCircle />
         <ProgressCircle.FillCircle />
       </ProgressCircle.Track>
     </ProgressCircle>
-    <ProgressCircle aria-label="Loading" :value="60" color="warning">
+    <ProgressCircle aria-label="Warning" :value="60" color="warning">
       <ProgressCircle.Track>
         <ProgressCircle.TrackCircle />
         <ProgressCircle.FillCircle />
       </ProgressCircle.Track>
     </ProgressCircle>
-    <ProgressCircle aria-label="Loading" :value="60" color="danger">
+    <ProgressCircle aria-label="Danger" :value="60" color="danger">
       <ProgressCircle.Track>
         <ProgressCircle.TrackCircle />
         <ProgressCircle.FillCircle />

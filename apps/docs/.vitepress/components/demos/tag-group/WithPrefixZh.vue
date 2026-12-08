@@ -21,23 +21,17 @@ import { PlanetEarthIcon, RocketIcon, ShoppingBagIcon, SquareArticleIcon } from 
           <Avatar class="size-4">
             <Avatar.Image src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg" />
             <Avatar.Fallback>F</Avatar.Fallback>
-          </Avatar>
-          Fred
-        </Tag>
+          </Avatar> Fred</Tag>
         <Tag>
           <Avatar class="size-4">
             <Avatar.Image src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/green.jpg" />
             <Avatar.Fallback>M</Avatar.Fallback>
-          </Avatar>
-          Michael
-        </Tag>
+          </Avatar> Michael</Tag>
         <Tag>
           <Avatar class="size-4">
             <Avatar.Image src="https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/purple.jpg" />
             <Avatar.Fallback>J</Avatar.Fallback>
-          </Avatar>
-          Jane
-        </Tag>
+          </Avatar> Jane</Tag>
       </TagGroup.List>
       <Description>带头像的标签</Description>
     </TagGroup>

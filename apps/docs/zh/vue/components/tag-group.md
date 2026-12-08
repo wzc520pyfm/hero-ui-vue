@@ -1,6 +1,6 @@
 ---
 title: TagGroup
-description: 标签组是一组可聚焦的标签、分类、关键词或过滤器
+description: 可聚焦的标签列表，支持键盘导航、选择与移除。
 ---
 
 ## 用法
@@ -10,17 +10,18 @@ description: 标签组是一组可聚焦的标签、分类、关键词或过滤�
 ## 组件结构
 
 ```tsx
-import { Description, Label, Tag, TagGroup } from "@hero-ui-vue/vue";
+import { TagGroup, Tag, Label, Description, ErrorMessage } from "@hero-ui-vue/vue";
 
 export default () => (
   <TagGroup>
     <Label />
-    <Description />
     <TagGroup.List>
       <Tag>
         <Tag.RemoveButton />
       </Tag>
     </TagGroup.List>
+    <Description />
+    <ErrorMessage />
   </TagGroup>
 )
 ```
@@ -71,17 +72,6 @@ export default () => (
 
 <Demo name="tag-group/RenderFunctionZh" />
 
-### 选择
-
-线上 TagGroup 页面没有这个标题。该页的选择模式在「选择模式」下。
-
-<Demo name="tag-group/Selection" />
-
-### 可删除
-
-线上 TagGroup 页面没有这个标题。该页的移除在「带移除按钮」下。
-
-<Demo name="tag-group/Removable" />
 
 ## 自定义样式
 
@@ -172,7 +162,7 @@ TagGroup 组件使用以下 CSS 类（[查看源码样式](https://github.com/he
 | `selectionMode` | `selection-mode`（默认 `"none"`） |
 | `size` / `variant` | `size`（`sm \| md \| lg`，默认 `md`） / `variant`（`default \| surface`） |
 
-提供 `onRemove` / `@remove` 且没有自定义 `Tag.RemoveButton` 时会自动渲染删除按钮。`EmptyState` 已导出。本页可移除示例仍在组件状态中维护列表。
+提供 `onRemove` / `@remove` 且没有自定义 `Tag.RemoveButton` 时会自动渲染删除按钮。`EmptyState` 已导出。带移除按钮 / 带列表数据示例用组件状态维护列表（`useListData` 不是公开的 Vue 导出）。
 
 ## API 参考
 

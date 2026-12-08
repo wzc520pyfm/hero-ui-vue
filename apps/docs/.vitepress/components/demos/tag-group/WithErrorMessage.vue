@@ -21,9 +21,7 @@ function onSelectionChange(keys: Selection) {
       <Tag id="pool">Swimming pool</Tag>
       <Tag id="breakfast">Breakfast</Tag>
     </TagGroup.List>
-    <Description>
-      {{ isInvalid ? "Select at least one category" : "Selected: " + selectedList.join(", ") }}
-    </Description>
+    <Description>{{ isInvalid ? "Select at least one category" : "Selected: " + selectedList.join(", ") }}</Description>
     <ErrorMessage>
       <template v-if="isInvalid">Please select at least one category</template>
     </ErrorMessage>

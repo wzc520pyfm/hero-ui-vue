@@ -21,9 +21,7 @@ function onSelectionChange(keys: Selection) {
       <Tag id="pool">游泳池</Tag>
       <Tag id="breakfast">早餐</Tag>
     </TagGroup.List>
-    <Description>
-      {{ isInvalid ? "请至少选择一个分类" : "已选：" + selectedList.join(", ") }}
-    </Description>
+    <Description>{{ isInvalid ? "请至少选择一个分类" : "已选：" + selectedList.join(", ") }}</Description>
     <ErrorMessage>
       <template v-if="isInvalid">请至少选择一个分类</template>
     </ErrorMessage>

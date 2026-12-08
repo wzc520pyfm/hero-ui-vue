@@ -47,9 +47,7 @@ const selectedUsers = computed(() => {
             <Avatar class="size-4" size="sm">
               <Avatar.Image :src="asUser(item).avatar" />
               <Avatar.Fallback>{{ asUser(item).fallback }}</Avatar.Fallback>
-            </Avatar>
-            {{ asUser(item).name }}
-          </Tag>
+            </Avatar> {{ asUser(item).name }}</Tag>
         </template>
         <template #renderEmptyState>
           <EmptyState class="p-1">暂无团队成员</EmptyState>
@@ -64,8 +62,7 @@ const selectedUsers = computed(() => {
           <Avatar class="size-4" size="sm">
             <Avatar.Image :src="user.avatar" />
             <Avatar.Fallback>{{ user.fallback }}</Avatar.Fallback>
-          </Avatar>
-          <span class="text-sm">{{ user.name }}</span>
+          </Avatar> <span class="text-sm">{{ user.name }}</span>
         </div>
       </div>
     </div>

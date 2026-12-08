@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Button, Tooltip } from "@hero-ui-vue/vue";
-import { CircleInfo } from "../../icons";
+import { CircleInfoIcon } from "../gravity-icons";
 </script>
 <template>
   <div class="flex items-center gap-4">
@@ -12,7 +12,7 @@ import { CircleInfo } from "../../icons";
     </Tooltip>
     <Tooltip :delay="0">
       <Button is-icon-only aria-label="More information" variant="tertiary">
-        <CircleInfo />
+        <CircleInfoIcon />
       </Button>
       <Tooltip.Content>
         <p>More information</p>

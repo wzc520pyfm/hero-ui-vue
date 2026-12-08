@@ -125,7 +125,7 @@ This page follows the official [Hero UI React v3 documentation](https://heroui.c
 | `className` | `class` |
 | `render` | `as` plus extra DOM attributes (the official render callback is not ported) |
 
-Official Gravity UI icons are replaced with docs demo icons. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
+Demo icons use demos-local Gravity UI paths (`CircleInfo`, `CircleCheckFill`, `CircleQuestion`) inlined in `gravity-icons.ts`. Anatomy and copy-pasteable samples only import symbols exported from `@hero-ui-vue/vue`.
 
 ## API Reference
 

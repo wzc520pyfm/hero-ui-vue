@@ -22,7 +22,7 @@ description: 当用户悬停或聚焦某个元素时，展示提示性文本。
 | `className` | `class` |
 | `render` | `as` 与额外 DOM 属性（官方 render 回调未移植） |
 
-官方 Gravity UI 图标已改为文档演示图标。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
+示例图标使用 demos-local Gravity UI 路径（`CircleInfo`、`CircleCheckFill`、`CircleQuestion`），内联于 `gravity-icons.ts`。结构示例与可复制代码只使用 `@hero-ui-vue/vue` 已导出的符号。
 
 ## 组件结构
 
@@ -46,15 +46,15 @@ export default () => (
 
 ### 位置
 
-<Demo name="tooltip/Placement" />
+<Demo name="tooltip/PlacementZh" />
 
 ### 带箭头
 
-<Demo name="tooltip/WithArrow" />
+<Demo name="tooltip/WithArrowZh" />
 
 ### 自定义触发
 
-<Demo name="tooltip/CustomTrigger" />
+<Demo name="tooltip/CustomTriggerZh" />
 
 ### 渲染函数
 

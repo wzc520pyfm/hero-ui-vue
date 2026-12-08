@@ -12,29 +12,29 @@ description: 在内容区块之间进行视觉分隔。
 
 ### 变体
 
-<Demo name="separator/Variants" />
+<Demo name="separator/VariantsZh" />
 
 
 ### 与 Surface 组合
 
 Separator 组件会根据不同的表面背景自动适配，以获得更好的可见性。
 
-<Demo name="separator/WithSurface" />
+<Demo name="separator/WithSurfaceZh" />
 
 
 ### 垂直方向
 
-<Demo name="separator/Vertical" />
+<Demo name="separator/VerticalZh" />
 
 
 ### 带内容
 
-<Demo name="separator/WithContent" />
+<Demo name="separator/WithContentZh" />
 
 
 ### 装饰性分隔线
 
-当分隔线仅用于视觉装饰（例如列表框分区之间的分隔线）时，使用 `isDecorative`。默认渲染带有 `aria-hidden` 和呈现性语义的 `div`，同时保留视觉样式。`as` 属性会接收装饰性属性和 ref。
+当分隔线仅用于视觉装饰（例如列表框分区之间的分隔线）时，使用 `isDecorative`。默认渲染带有 `aria-hidden` 和呈现性语义的 `div`，同时保留视觉样式。自定义渲染函数会接收装饰性属性和 ref。
 
 ```tsx
 <Separator isDecorative />

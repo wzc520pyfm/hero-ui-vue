@@ -1,5 +1,5 @@
 ---
-title: ColorSlider
+title: ColorSlider 颜色滑块
 description: 颜色滑块允许用户调整颜色值的单个通道
 ---
 
@@ -39,13 +39,19 @@ export default () => (
 
 ### HSL 通道
 
+使用多个 ColorSlider 控制颜色值的不同通道。滑块可共享同一颜色值以构建完整颜色选择器。
+
 <Demo name="color-slider/ChannelsZh" />
 
 ### 透明度通道
 
+Alpha 通道滑块显示透明棋盘格图案，帮助可视化透明度级别。
+
 <Demo name="color-slider/AlphaChannelZh" />
 
 ### RGB 通道
+
+也可使用 RGB 颜色空间的红、绿、蓝通道。
 
 <Demo name="color-slider/RgbChannelsZh" />
 
@@ -120,6 +126,23 @@ ColorSlider 组件使用以下 CSS 类（[查看源码样式](https://github.com
 本页结构对照官方 [Hero UI React v3 文档](https://heroui.com/cn/docs/react/components/color-slider)（Apache License 2.0，Copyright HeroUI / heroui-inc），并按 Vue 改写。英文原文：[heroui.com/docs/...](https://heroui.com/docs/react/components/color-slider)。
 :::
 
+## Vue API 映射
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `channel` | 必填 `channel` |
+| `colorSpace` | `color-space`。非法组合会按官方 Hero 自动纠正（`red`/`green`/`blue` → `rgb`，`lightness` → `hsl`，`brightness` → `hsb`，`hue`/`saturation` 搭配 `rgb` → `hsl`） |
+| `value` / `onChange` | `v-model` + `@change` |
+| `onChangeEnd` | `@change-end` |
+| `orientation` | 默认 `"horizontal"` |
+| `isDisabled` | `is-disabled` |
+| `ColorSlider.Output` | 默认展示格式化后的通道值 |
+| `name` | `name` — 渲染隐藏表单字段，值为当前通道数值，对应官方的表单集成 |
+| 阅读方向 | 跟随 `I18nProvider` 的 locale。RTL locale 会翻转水平方向的填充、滑块、指针和左右方向键；仅设置 `document.dir` 不会翻转 |
+| `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
+
+可与已提供的 [Label](/zh/vue/components/label) 组合。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。
+
 ## API 参考
 
 ### ColorSlider
@@ -177,23 +200,6 @@ ColorSlider 组件实现 ARIA slider 模式，提供：
 更多信息请参阅 [React Aria ColorSlider 文档](https://react-spectrum.adobe.com/react-aria/ColorSlider.html)。
 
 下列官方行未写入，因为当前 Vue 公开 API 没有对应的 prop、事件或部件：`aria-label`、`style`、`state`、`color`。默认插槽不会收到 `state`、`color`、`orientation` 或 `isDisabled`。Track 与 Thumb 会把对象形式的 `style` 与自身定位样式合并，但不接受 style 渲染函数。
-
-## Vue API 映射
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `channel` | 必填 `channel` |
-| `colorSpace` | `color-space`。非法组合会按官方 Hero 自动纠正（`red`/`green`/`blue` → `rgb`，`lightness` → `hsl`，`brightness` → `hsb`，`hue`/`saturation` 搭配 `rgb` → `hsl`） |
-| `value` / `onChange` | `v-model` + `@change` |
-| `onChangeEnd` | `@change-end` |
-| `orientation` | 默认 `"horizontal"` |
-| `isDisabled` | `is-disabled` |
-| `ColorSlider.Output` | 默认展示格式化后的通道值 |
-| `name` | `name` — 渲染隐藏表单字段，值为当前通道数值，对应官方的表单集成 |
-| 阅读方向 | 跟随 `I18nProvider` 的 locale。RTL locale 会翻转水平方向的填充、滑块、指针和左右方向键；仅设置 `document.dir` 不会翻转 |
-| `render` | `as`（默认 `"div"`）加上透传属性，例如 `data-custom` |
-
-可与已提供的 [Label](/zh/vue/components/label) 组合。在 [ColorPicker](/zh/vue/components/color-picker) 内未传入本地值时继承共享颜色。
 
 ## 相关组件
 

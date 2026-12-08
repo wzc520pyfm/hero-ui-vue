@@ -16,7 +16,7 @@ const color = ref(parseColor("hsl(200, 100%, 50%)"));
     <div class="flex items-center gap-2">
       <ColorSwatch :color="color" size="sm" />
       <p class="text-sm text-muted">
-        当前颜色： <code class="font-mono">{{ color.toString("hsl") }}</code>
+        当前颜色：<code class="font-mono">{{ color.toString("hsl") }}</code>
       </p>
     </div>
   </div>

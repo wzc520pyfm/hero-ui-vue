@@ -1,26 +1,43 @@
 <script setup lang="ts">
-import { Button, Card } from "@hero-ui-vue/vue";
+import { Button, Card, Form, Input, Label, Link, TextField } from "@hero-ui-vue/vue";
+
+const onSubmit = (e: Event) => {
+  e.preventDefault();
+  const formData = new FormData(e.currentTarget as HTMLFormElement);
+  const data: Record<string, string> = {};
+  formData.forEach((value, key) => {
+    data[key] = value.toString();
+  });
+  alert("表单提交成功！");
+};
 </script>
 <template>
-  <Card class="w-[360px]">
+  <Card class="w-full max-w-md">
     <Card.Header>
-      <Card.Title>Sign in</Card.Title>
-      <Card.Description>
-        Official Hero UI uses Form and Input here. Those components are not in this Vue batch, so this example uses native fields.
-      </Card.Description>
+      <Card.Title>登录</Card.Title>
+      <Card.Description>输入账号信息以访问您的账户</Card.Description>
     </Card.Header>
-    <Card.Content class="flex flex-col gap-3">
-      <label class="flex flex-col gap-1 text-sm">
-        邮箱
-        <input class="rounded-medium border bg-transparent px-3 py-2" type="email" placeholder="you@example.com" />
-      </label>
-      <label class="flex flex-col gap-1 text-sm">
-        密码
-        <input class="rounded-medium border bg-transparent px-3 py-2" type="password" />
-      </label>
-    </Card.Content>
-    <Card.Footer>
-      <Button type="submit">Continue</Button>
-    </Card.Footer>
+    <Form @submit="onSubmit">
+      <Card.Content>
+        <div class="flex flex-col gap-4">
+          <TextField name="email" type="email">
+            <Label>邮箱</Label>
+            <Input placeholder="email@example.com" variant="secondary" />
+          </TextField>
+          <TextField name="password" type="password">
+            <Label>密码</Label>
+            <Input placeholder="••••••••" variant="secondary" />
+          </TextField>
+        </div>
+      </Card.Content>
+      <Card.Footer class="mt-4 flex flex-col gap-2">
+        <Button class="w-full" type="submit">
+          登录
+        </Button>
+        <Link class="text-center text-sm" href="#">
+          忘记密码？
+        </Link>
+      </Card.Footer>
+    </Form>
   </Card>
 </template>

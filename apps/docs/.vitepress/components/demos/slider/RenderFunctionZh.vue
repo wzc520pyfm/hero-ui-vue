@@ -2,14 +2,13 @@
 import { Label, Slider } from "@hero-ui-vue/vue";
 </script>
 <template>
-    <Slider class="w-full max-w-xs" :default-value="30" data-custom="foo">
-      <Label>
-        音量
-      </Label>
-      <Slider.Output />
-      <Slider.Track>
-        <Slider.Fill />
-        <Slider.Thumb />
-      </Slider.Track>
-    </Slider>
+  <!-- Official render={(props) => <div {...props} data-custom="foo" />} maps to as + fallthrough attrs. -->
+  <Slider class="w-full max-w-xs" :default-value="30" as="div" data-custom="foo">
+    <Label>音量</Label>
+    <Slider.Output />
+    <Slider.Track>
+      <Slider.Fill />
+      <Slider.Thumb />
+    </Slider.Track>
+  </Slider>
 </template>

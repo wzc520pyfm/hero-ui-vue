@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { Card, Link } from "@hero-ui-vue/vue";
+import { CircleDollar } from "../../icons";
 </script>
 <template>
   <Card class="w-[400px]">
+    <CircleDollar aria-label="Dollar sign icon" class="text-primary size-6" role="img" />
     <Card.Header>
       <Card.Title>Become an Acme Creator!</Card.Title>
       <Card.Description>

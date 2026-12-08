@@ -4,6 +4,8 @@ const iconProps = {
   width: { type: [Number, String] as PropType<number | string>, default: 16 },
   height: { type: [Number, String] as PropType<number | string>, default: 16 },
   class: { type: String, default: undefined },
+  "aria-label": { type: String, default: undefined },
+  role: { type: String, default: undefined },
 };
 
 function createIcon(name: string, path: string, viewBox = "0 0 16 16") {
@@ -11,19 +13,22 @@ function createIcon(name: string, path: string, viewBox = "0 0 16 16") {
     name,
     props: iconProps,
     setup(props) {
-      return () =>
-        h(
-          "svg",
-          {
-            width: props.width,
-            height: props.height,
-            viewBox,
-            fill: "currentColor",
-            class: props.class,
-            "aria-hidden": "true",
-          },
-          [h("path", { d: path, "fill-rule": "evenodd" })],
-        );
+      return () => {
+        const attrs: Record<string, unknown> = {
+          width: props.width,
+          height: props.height,
+          viewBox,
+          fill: "currentColor",
+          class: props.class,
+        };
+        if (props["aria-label"]) {
+          attrs["aria-label"] = props["aria-label"];
+          attrs.role = props.role ?? "img";
+        } else {
+          attrs["aria-hidden"] = "true";
+        }
+        return h("svg", attrs, [h("path", { d: path, "fill-rule": "evenodd" })]);
+      };
     },
   });
 }
@@ -248,3 +253,10 @@ export const Underline = createIcon(
   "UnderlineIcon",
   "M5 2.75a.75.75 0 0 0-1.5 0V7a4.5 4.5 0 0 0 9 0V2.75a.75.75 0 0 0-1.5 0V7a3 3 0 0 1-6 0zm-.75 9.75a.75.75 0 0 0 0 1.5h7.5a.75.75 0 0 0 0-1.5z",
 );
+
+// Gravity UI MIT path.
+export const CircleDollar = createIcon(
+  "CircleDollarIcon",
+  "M13.5 8a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0M8.75 4.25a.75.75 0 0 0-1.5 0v.339a2.5 2.5 0 0 0-1.007.47 1.95 1.95 0 0 0-.74 1.546c0 .764.474 1.265.94 1.559.456.287 1.007.448 1.448.547.462.102.843.191 1.118.341.228.125.275.224.275.376 0 .102-.04.217-.248.341-.224.135-.577.229-.982.229-.344 0-.683-.114-.953-.29-.281-.184-.42-.388-.457-.506a.75.75 0 1 0-1.43.452c.171.543.591 1 1.068 1.31.284.185.612.335.968.429v.357a.75.75 0 0 0 1.5 0v-.313c.375-.067.74-.19 1.058-.382.53-.319.976-.864.976-1.627 0-.864-.51-1.394-1.055-1.692-.478-.26-1.056-.389-1.46-.478l-.053-.012c-.386-.086-.736-.202-.973-.352-.227-.142-.24-.236-.24-.29a.45.45 0 0 1 .18-.375c.134-.108.403-.227.87-.227.47 0 .742.11.9.218a.83.83 0 0 1 .316.41.75.75 0 0 0 1.407-.52 2.33 2.33 0 0 0-.878-1.13 2.7 2.7 0 0 0-1.048-.417z",
+);
+

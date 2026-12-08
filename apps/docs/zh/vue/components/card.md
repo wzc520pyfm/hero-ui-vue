@@ -68,7 +68,7 @@ Card 提供语义变体，描述 prominence 级别而非具体视觉样式，允
 
 ### 带图片
 
-<Demo name="card/WithImages" />
+<Demo name="card/WithImagesZh" />
 
 
 ### 搭配表单

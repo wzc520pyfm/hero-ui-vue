@@ -10,7 +10,7 @@ import { Button, Card, CloseButton } from "@hero-ui-vue/vue";
       <Card.Header class="gap-1">
         <Card.Title class="pe-8">成为 ACME 创作者！</Card.Title>
         <Card.Description>
-          Lorem ipsum dolor sit amet consectetur. Sed arcu donec id aliquam dolor sed amet faucibus etiam.
+          这是一段占位说明文字，用于展示横向卡片布局、配图与右上角关闭按钮的排版效果。
         </Card.Description>
         <CloseButton aria-label="关闭横幅" class="absolute end-3 top-3" />
       </Card.Header>

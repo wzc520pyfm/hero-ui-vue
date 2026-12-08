@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { Card, Link } from "@hero-ui-vue/vue";
+import { CircleDollar } from "../../icons";
 </script>
 <template>
   <Card class="w-[400px]">
+    <CircleDollar aria-label="美元图标" class="text-primary size-6" role="img" />
     <Card.Header>
       <Card.Title>成为 Acme 创作者！</Card.Title>
       <Card.Description>
-        Visit the Acme Creator Hub to sign up today and start earning credits from your fans and followers.
+        前往 Acme 创作者中心立即注册，开始从粉丝与支持者处获得积分奖励。
       </Card.Description>
     </Card.Header>
     <Card.Footer>

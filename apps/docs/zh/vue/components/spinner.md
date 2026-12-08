@@ -12,19 +12,19 @@ description: 用于展示等待或处理中状态的加载指示组件。
 
 ### 颜色
 
-<Demo name="spinner/Colors" />
+<Demo name="spinner/ColorsZh" />
 
 
 ### 尺寸
 
-<Demo name="spinner/Sizes" />
+<Demo name="spinner/SizesZh" />
 
 
 ### 速度
 
 为单个 Spinner 添加动画工具类即可调整其旋转速度。请同时加上 `motion-reduce:animate-none`，以便在用户开启“减少动态效果”时保持静止。
 
-<Demo name="spinner/Speed" />
+<Demo name="spinner/SpeedZh" />
 
 
 ## 自定义样式

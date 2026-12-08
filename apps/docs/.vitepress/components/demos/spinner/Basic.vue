@@ -2,5 +2,7 @@
 import { Spinner } from "@hero-ui-vue/vue";
 </script>
 <template>
-  <Spinner />
+  <div class="flex items-center gap-4">
+    <Spinner />
+  </div>
 </template>

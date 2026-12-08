@@ -1,16 +1,21 @@
 <script setup lang="ts">
 import { Button, Tooltip } from "@hero-ui-vue/vue";
+import { CircleInfoIcon } from "../gravity-icons";
 </script>
 <template>
-  <div class="flex flex-col items-start gap-3">
-    <p class="text-sm text-muted">
-      Official <code>render</code> callbacks are not ported. Use <code>class</code> and extra DOM
-      attributes on <code>Tooltip.Content</code>.
-    </p>
+  <div class="flex items-center gap-4">
     <Tooltip :delay="0">
       <Button variant="secondary">Hover me</Button>
-      <Tooltip.Content class="max-w-56" data-custom="foo">
-        <p>Extra attributes fall through onto the tooltip element.</p>
+      <Tooltip.Content data-custom="foo">
+        <p>This is a tooltip</p>
+      </Tooltip.Content>
+    </Tooltip>
+    <Tooltip :delay="0">
+      <Button is-icon-only aria-label="More information" variant="tertiary">
+        <CircleInfoIcon />
+      </Button>
+      <Tooltip.Content data-custom="foo">
+        <p>More information</p>
       </Tooltip.Content>
     </Tooltip>
   </div>

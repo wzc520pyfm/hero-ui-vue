@@ -80,6 +80,8 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 ### CSS Classes
 
+The Meter component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/meter.css)):
+
 #### Base & Element Classes
 
 - `.meter` - Base container (grid layout)

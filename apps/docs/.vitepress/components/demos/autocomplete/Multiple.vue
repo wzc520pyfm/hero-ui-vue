@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Autocomplete, Label, ListBox, SearchField, Tag, TagGroup, useFilter } from "@hero-ui-vue/vue";
+import { Autocomplete, EmptyState, Label, ListBox, SearchField, Tag, TagGroup, useFilter } from "@hero-ui-vue/vue";
 
 const { contains } = useFilter({ sensitivity: "base" });
 const selected = ref<string[]>([]);
@@ -12,9 +12,6 @@ const items = [
   { id: "illinois", name: "Illinois" },
   { id: "pennsylvania", name: "Pennsylvania" },
 ];
-function hasMatch(inputValue: string) {
-  return items.some((item) => contains(item.name, inputValue));
-}
 function onRemove(keys: Set<string | number>) {
   selected.value = selected.value.filter((key) => !keys.has(key));
 }
@@ -46,7 +43,7 @@ function onRemove(keys: Set<string | number>) {
       <Autocomplete.Indicator />
     </Autocomplete.Trigger>
     <Autocomplete.Popover>
-      <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+      <Autocomplete.Filter :filter="contains">
         <SearchField auto-focus aria-label="Search options" name="search" variant="secondary">
           <SearchField.Group>
             <SearchField.SearchIcon />
@@ -55,6 +52,9 @@ function onRemove(keys: Set<string | number>) {
           </SearchField.Group>
         </SearchField>
         <ListBox>
+            <template #empty>
+              <EmptyState>No results found</EmptyState>
+            </template>
           <ListBox.Item
             v-for="item in items"
             :id="item.id"
@@ -64,9 +64,6 @@ function onRemove(keys: Set<string | number>) {
             {{ item.name }}
             <ListBox.ItemIndicator />
           </ListBox.Item>
-          <div v-if="!hasMatch(inputValue)" class="empty-state" data-slot="empty-state">
-            No results found
-          </div>
         </ListBox>
       </Autocomplete.Filter>
     </Autocomplete.Popover>

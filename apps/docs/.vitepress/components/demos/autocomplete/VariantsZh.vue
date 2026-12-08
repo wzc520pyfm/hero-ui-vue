@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Autocomplete, Label, ListBox, SearchField, Tag, TagGroup, useFilter } from "@hero-ui-vue/vue";
+import { Autocomplete, EmptyState, Label, ListBox, SearchField, Tag, TagGroup, useFilter } from "@hero-ui-vue/vue";
 
 const { contains } = useFilter({ sensitivity: "base" });
 const selectedKey1 = ref<string | null>(null);
@@ -15,9 +15,6 @@ const items = [
   { id: "option4", name: "选项 4" },
 ];
 
-function hasMatch(inputValue: string) {
-  return items.some((item) => contains(item.name, inputValue));
-}
 
 function onRemove(which: 1 | 2, keys: Set<string | number>) {
   const target = which === 1 ? selectedKeys1 : selectedKeys2;
@@ -42,7 +39,7 @@ function onRemove(which: 1 | 2, keys: Set<string | number>) {
           <Autocomplete.Indicator />
         </Autocomplete.Trigger>
         <Autocomplete.Popover>
-          <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+          <Autocomplete.Filter :filter="contains">
             <SearchField auto-focus aria-label="搜索选项" name="search" variant="secondary">
               <SearchField.Group>
                 <SearchField.SearchIcon />
@@ -51,12 +48,14 @@ function onRemove(which: 1 | 2, keys: Set<string | number>) {
               </SearchField.Group>
             </SearchField>
             <ListBox>
+            <template #empty>
+              <EmptyState>未找到结果</EmptyState>
+            </template>
               <ListBox.Item v-for="item in items" :id="item.id" :key="item.id" :text-value="item.name">
                 {{ item.name }}
                 <ListBox.ItemIndicator />
               </ListBox.Item>
-              <div v-if="!hasMatch(inputValue)" class="empty-state" data-slot="empty-state">未找到结果</div>
-            </ListBox>
+        </ListBox>
           </Autocomplete.Filter>
         </Autocomplete.Popover>
       </Autocomplete>
@@ -74,7 +73,7 @@ function onRemove(which: 1 | 2, keys: Set<string | number>) {
           <Autocomplete.Indicator />
         </Autocomplete.Trigger>
         <Autocomplete.Popover>
-          <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+          <Autocomplete.Filter :filter="contains">
             <SearchField auto-focus aria-label="搜索选项" name="search" variant="secondary">
               <SearchField.Group>
                 <SearchField.SearchIcon />
@@ -83,12 +82,14 @@ function onRemove(which: 1 | 2, keys: Set<string | number>) {
               </SearchField.Group>
             </SearchField>
             <ListBox>
+            <template #empty>
+              <EmptyState>未找到结果</EmptyState>
+            </template>
               <ListBox.Item v-for="item in items" :id="item.id" :key="'s-' + item.id" :text-value="item.name">
                 {{ item.name }}
                 <ListBox.ItemIndicator />
               </ListBox.Item>
-              <div v-if="!hasMatch(inputValue)" class="empty-state" data-slot="empty-state">未找到结果</div>
-            </ListBox>
+        </ListBox>
           </Autocomplete.Filter>
         </Autocomplete.Popover>
       </Autocomplete>
@@ -120,7 +121,7 @@ function onRemove(which: 1 | 2, keys: Set<string | number>) {
           <Autocomplete.Indicator />
         </Autocomplete.Trigger>
         <Autocomplete.Popover>
-          <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+          <Autocomplete.Filter :filter="contains">
             <SearchField auto-focus aria-label="搜索选项" name="search" variant="secondary">
               <SearchField.Group>
                 <SearchField.SearchIcon />
@@ -129,12 +130,14 @@ function onRemove(which: 1 | 2, keys: Set<string | number>) {
               </SearchField.Group>
             </SearchField>
             <ListBox>
+            <template #empty>
+              <EmptyState>未找到结果</EmptyState>
+            </template>
               <ListBox.Item v-for="item in items" :id="item.id" :key="'m1-' + item.id" :text-value="item.name">
                 {{ item.name }}
                 <ListBox.ItemIndicator />
               </ListBox.Item>
-              <div v-if="!hasMatch(inputValue)" class="empty-state" data-slot="empty-state">未找到结果</div>
-            </ListBox>
+        </ListBox>
           </Autocomplete.Filter>
         </Autocomplete.Popover>
       </Autocomplete>
@@ -163,7 +166,7 @@ function onRemove(which: 1 | 2, keys: Set<string | number>) {
           <Autocomplete.Indicator />
         </Autocomplete.Trigger>
         <Autocomplete.Popover>
-          <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+          <Autocomplete.Filter :filter="contains">
             <SearchField auto-focus aria-label="搜索选项" name="search" variant="secondary">
               <SearchField.Group>
                 <SearchField.SearchIcon />
@@ -172,12 +175,14 @@ function onRemove(which: 1 | 2, keys: Set<string | number>) {
               </SearchField.Group>
             </SearchField>
             <ListBox>
+            <template #empty>
+              <EmptyState>未找到结果</EmptyState>
+            </template>
               <ListBox.Item v-for="item in items" :id="item.id" :key="'m2-' + item.id" :text-value="item.name">
                 {{ item.name }}
                 <ListBox.ItemIndicator />
               </ListBox.Item>
-              <div v-if="!hasMatch(inputValue)" class="empty-state" data-slot="empty-state">未找到结果</div>
-            </ListBox>
+        </ListBox>
           </Autocomplete.Filter>
         </Autocomplete.Popover>
       </Autocomplete>

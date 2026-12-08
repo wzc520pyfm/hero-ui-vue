@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Autocomplete, Label, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
+import { Autocomplete, EmptyState, Label, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
 
 const { contains } = useFilter({ sensitivity: "base" });
 const selected = ref(["california", "texas"]);
@@ -12,9 +12,6 @@ const items = [
   { id: "illinois", name: "Illinois" },
   { id: "pennsylvania", name: "Pennsylvania" },
 ];
-function hasMatch(inputValue: string) {
-  return items.some((item) => contains(item.name, inputValue));
-}
 </script>
 <template>
   <div class="space-y-2">
@@ -31,7 +28,7 @@ function hasMatch(inputValue: string) {
         <Autocomplete.Indicator />
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
-        <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+        <Autocomplete.Filter :filter="contains">
           <SearchField auto-focus aria-label="搜索州名" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
@@ -40,6 +37,9 @@ function hasMatch(inputValue: string) {
             </SearchField.Group>
           </SearchField>
           <ListBox>
+            <template #empty>
+              <EmptyState>未找到结果</EmptyState>
+            </template>
             <ListBox.Item
               v-for="item in items"
               :id="item.id"
@@ -49,10 +49,7 @@ function hasMatch(inputValue: string) {
               {{ item.name }}
               <ListBox.ItemIndicator />
             </ListBox.Item>
-            <div v-if="!hasMatch(inputValue)" class="empty-state" data-slot="empty-state">
-              未找到结果
-            </div>
-          </ListBox>
+        </ListBox>
         </Autocomplete.Filter>
       </Autocomplete.Popover>
     </Autocomplete>

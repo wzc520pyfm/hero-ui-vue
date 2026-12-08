@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { Autocomplete, Label, ListBox, SearchField, Tag, TagGroup, useFilter } from "@hero-ui-vue/vue";
+import { Autocomplete, EmptyState, Label, ListBox, SearchField, Tag, TagGroup, useFilter } from "@hero-ui-vue/vue";
 
 const { contains } = useFilter({ sensitivity: "base" });
 
@@ -19,9 +19,6 @@ function onRemove(keys: Set<string | number>) {
   selected.value = selected.value.filter((key) => !keys.has(key));
 }
 
-function hasMatch(inputValue: string) {
-  return items.some((item) => contains(item.name, inputValue));
-}
 </script>
 <template>
   <Autocomplete
@@ -49,7 +46,7 @@ function hasMatch(inputValue: string) {
       <Autocomplete.Indicator />
     </Autocomplete.Trigger>
     <Autocomplete.Popover>
-      <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+      <Autocomplete.Filter :filter="contains">
         <SearchField auto-focus aria-label="Search options" name="search" variant="secondary">
           <SearchField.Group>
             <SearchField.SearchIcon />
@@ -58,6 +55,9 @@ function hasMatch(inputValue: string) {
           </SearchField.Group>
         </SearchField>
         <ListBox>
+            <template #empty>
+              <EmptyState>No results found</EmptyState>
+            </template>
           <ListBox.Item
             v-for="item in items"
             :id="item.id"
@@ -67,9 +67,6 @@ function hasMatch(inputValue: string) {
             {{ item.name }}
             <ListBox.ItemIndicator />
           </ListBox.Item>
-          <div v-if="!hasMatch(inputValue)" class="empty-state" data-slot="empty-state">
-            No results found
-          </div>
         </ListBox>
       </Autocomplete.Filter>
     </Autocomplete.Popover>

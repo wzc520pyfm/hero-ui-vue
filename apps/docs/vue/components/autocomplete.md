@@ -1,6 +1,6 @@
 ---
 title: Autocomplete
-description: An autocomplete is a searchable select that filters options from a list
+description: An autocomplete combines a select with filtering, allowing users to search and select from a list of options
 ---
 
 ## Usage
@@ -10,7 +10,7 @@ description: An autocomplete is a searchable select that filters options from a 
 ## Anatomy
 
 ```tsx
-import { Autocomplete, Label, ListBox, SearchField } from "@hero-ui-vue/vue";
+import { Autocomplete, Label, Description, ListBox, SearchField } from "@hero-ui-vue/vue";
 
 export default () => (
   <Autocomplete>
@@ -20,6 +20,7 @@ export default () => (
       <Autocomplete.ClearButton />
       <Autocomplete.Indicator />
     </Autocomplete.Trigger>
+    <Description />
     <Autocomplete.Popover>
       <Autocomplete.Filter>
         <SearchField>
@@ -44,7 +45,10 @@ export default () => (
 
 ### Variants
 
-Autocomplete supports `primary` (default, with shadow) and `secondary` (lower emphasis, for surfaces). Multiple values render as tags.
+The Autocomplete component supports two visual variants:
+
+- **`primary`** (default) - Standard styling with shadow, suitable for most use cases
+- **`secondary`** - Lower emphasis variant without shadow, suitable for use in Surface components
 
 <Demo name="autocomplete/Variants" />
 
@@ -70,7 +74,7 @@ Autocomplete supports `primary` (default, with shadow) and `secondary` (lower em
 
 ### Allows Empty Collection
 
-`allowsEmptyCollection` keeps the field usable when the list is empty. Render the public `EmptyState` from `ListBox`'s `#empty` slot (React `renderEmptyState`).
+The `allowsEmptyCollection` prop enables the autocomplete to function even when there are no items in the collection. This is useful for scenarios where the list might be empty initially or when all items are filtered out.
 
 <Demo name="autocomplete/AllowsEmpty" />
 
@@ -82,7 +86,11 @@ Autocomplete supports `primary` (default, with shadow) and `secondary` (lower em
 
 <Demo name="autocomplete/Multiple" />
 
-In multiple mode, a bare `Autocomplete.Value` joins each selected item's `textValue`. The scoped slot also receives `selectedText` (that joined string), `defaultChildren`, `isPlaceholder`, and `selectedItems`.
+<Callout type="warning">
+  In multiple mode, a bare `<Autocomplete.Value />` renders a copy of each selected item's `ListBox.Item` children in the trigger, joined with locale-aware separators. Text-only items read as plain text, but visual content such as checkboxes or avatars appears once per selected item, and render function children are always called with `isSelected: false`.
+</Callout>
+
+To display selected values as plain text, use the `selectedText` render prop, which joins the `textValue` of each selected item:
 
 ```vue
 <Autocomplete.Value>
@@ -92,7 +100,7 @@ In multiple mode, a bare `Autocomplete.Value` joins each selected item's `textVa
 </Autocomplete.Value>
 ```
 
-For removable tags, render `selectedItems` yourself, as in the example above.
+For richer layouts such as removable tags, render your own content from `state.selectedItems` as shown in the example above.
 
 ### Controlled
 
@@ -108,8 +116,6 @@ For removable tags, render `selectedItems` yourself, as in the example above.
 
 ### Asynchronous Filtering
 
-Bind `Autocomplete.Filter` with `:input-value="list.filterText"` and `@input-change="list.setFilterText"`. `useAsyncList` aborts the previous request when the filter text changes. `#empty` maps React `renderEmptyState`.
-
 <Demo name="autocomplete/AsynchronousFiltering" />
 
 ### Custom Indicator
@@ -118,7 +124,7 @@ Bind `Autocomplete.Filter` with `:input-value="list.filterText"` and `@input-cha
 
 ### Custom Value
 
-You can customize the displayed value with the scoped slot. `state.selectedItems` matches the React render prop.
+You can customize the displayed value using render props:
 
 <Demo name="autocomplete/CustomValue" />
 
@@ -130,7 +136,7 @@ When used inside a [Surface](/vue/components/surface) component, use `variant="s
 
 ### Virtualization
 
-Autocomplete supports virtualization through `Virtualizer`, so only the rows inside the viewport are rendered. Import `Virtualizer` and `ListLayout` from `@hero-ui-vue/vue` and pass `layout-options` (`rowHeight` 50 in the live example). This is the same fixed-row window as Table, not the React Aria absolute `Virtualizer`. The list filters by name or email before it is windowed, matching the live example.
+Autocomplete supports virtualization through [Virtualizer](https://react-aria.adobe.com/Virtualizer), enabling efficient rendering of large datasets by displaying only the rows visible within the viewport.
 
 <Demo name="autocomplete/Virtualization" />
 
@@ -138,19 +144,13 @@ Autocomplete supports virtualization through `Virtualizer`, so only the rows ins
 
 ### User Selection
 
-The trigger renders the selected user's avatar from `state.selectedItems`.
-
 <Demo name="autocomplete/UserSelection" />
 
 ### User Selection Multiple
 
-Selected teammates render as removable `TagGroup` tags. A press on the tag remove button does not toggle the menu. The live example passes both `defaultValue` and a controlled `value` that starts empty, so the controlled value is what shows.
-
 <Demo name="autocomplete/UserSelectionMultiple" />
 
 ### Location Search
-
-`Autocomplete.Filter`'s `filter` receives the option text and the input. The loading flag follows the query and clears after a short delay, so the empty state can read "Searching..." and then "No cities found".
 
 <Demo name="autocomplete/LocationSearch" />
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Autocomplete, Label, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
+import { Autocomplete, EmptyState, Label, ListBox, SearchField, useFilter } from "@hero-ui-vue/vue";
 
 const { contains } = useFilter({ sensitivity: "base" });
 
@@ -21,9 +21,6 @@ const countries = [
   { id: "spain", name: "Spain" },
 ];
 
-function hasMatch(inputValue: string, list: { name: string }[]) {
-  return list.some((item) => contains(item.name, inputValue));
-}
 </script>
 <template>
   <div class="flex flex-col gap-4">
@@ -41,7 +38,7 @@ function hasMatch(inputValue: string, list: { name: string }[]) {
         <Autocomplete.Indicator />
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
-        <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+        <Autocomplete.Filter :filter="contains">
           <SearchField auto-focus aria-label="Search states" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
@@ -50,14 +47,14 @@ function hasMatch(inputValue: string, list: { name: string }[]) {
             </SearchField.Group>
           </SearchField>
           <ListBox>
+            <template #empty>
+              <EmptyState>No results found</EmptyState>
+            </template>
             <ListBox.Item v-for="item in items" :id="item.id" :key="item.id" :text-value="item.name">
               {{ item.name }}
               <ListBox.ItemIndicator />
             </ListBox.Item>
-            <div v-if="!hasMatch(inputValue, items)" class="empty-state" data-slot="empty-state">
-              No results found
-            </div>
-          </ListBox>
+        </ListBox>
         </Autocomplete.Filter>
       </Autocomplete.Popover>
     </Autocomplete>
@@ -75,7 +72,7 @@ function hasMatch(inputValue: string, list: { name: string }[]) {
         <Autocomplete.Indicator />
       </Autocomplete.Trigger>
       <Autocomplete.Popover>
-        <Autocomplete.Filter v-slot="{ inputValue }" :filter="contains">
+        <Autocomplete.Filter :filter="contains">
           <SearchField auto-focus aria-label="Search countries" name="search" variant="secondary">
             <SearchField.Group>
               <SearchField.SearchIcon />
@@ -84,6 +81,9 @@ function hasMatch(inputValue: string, list: { name: string }[]) {
             </SearchField.Group>
           </SearchField>
           <ListBox>
+            <template #empty>
+              <EmptyState>No results found</EmptyState>
+            </template>
             <ListBox.Item
               v-for="item in countries"
               :id="item.id"
@@ -93,10 +93,7 @@ function hasMatch(inputValue: string, list: { name: string }[]) {
               {{ item.name }}
               <ListBox.ItemIndicator />
             </ListBox.Item>
-            <div v-if="!hasMatch(inputValue, countries)" class="empty-state" data-slot="empty-state">
-              No results found
-            </div>
-          </ListBox>
+        </ListBox>
         </Autocomplete.Filter>
       </Autocomplete.Popover>
     </Autocomplete>

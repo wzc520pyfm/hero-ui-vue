@@ -8,27 +8,10 @@ description: 展示键盘快捷键与按键组合
 <Demo name="kbd/Basic" />
 
 
-::: info
-本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/kbd) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
-:::
-
-## Vue API 对照
-
-| 官方 React | Hero UI Vue |
-| --- | --- |
-| `onPress` | `@press` |
-| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
-| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
-| `onVisibilityChange` | `@visibility-change` |
-| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
-| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
-| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
-| `className` | `class` |
-| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
-
 ## 组件结构
 
 ```tsx
+import { Kbd } from "@hero-ui-vue/vue";
 
 export default () => (
   <Kbd>
@@ -42,12 +25,12 @@ export default () => (
 
 ### 变体
 
-<Demo name="kbd/Variants" />
+<Demo name="kbd/VariantsZh" />
 
 
 ### 导航按键
 
-<Demo name="kbd/Navigation" />
+<Demo name="kbd/NavigationZh" />
 
 
 ### 行内用法
@@ -101,11 +84,29 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 Kbd 组件使用以下 CSS 类（[查看源码样式](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/kbd.css)）：
 
-#### 基础类
+#### 基础类 [!toc]
 
 - `.kbd` - 基础按键样式，含背景、边框与间距
 - `.kbd__abbr` - 修饰键的缩写元素
 - `.kbd__content` - 按键文本的内容包裹层
+
+::: info
+本页对照官方 [Hero UI React v3 文档](https://heroui.com/docs/react/components/kbd) 的章节结构（Apache License 2.0，Copyright HeroUI / heroui-inc），并改写为 Vue 写法。
+:::
+
+## Vue API 对照
+
+| 官方 React | Hero UI Vue |
+| --- | --- |
+| `onPress` | `@press` |
+| `onChange`（ToggleButton） | `v-model:is-selected` / `@change` |
+| `onSelectionChange` | `v-model:selected-keys` / `@selection-change`（发出 `Set`） |
+| `onVisibilityChange` | `@visibility-change` |
+| `children` 渲染函数 | 默认作用域插槽（`#default="{ isPending, isPressed, ... }"`） |
+| `render` | 若组件实现了则用 `as`（Button、Typography、Separator、Link）。 |
+| Avatar.Image `asChild` | `Avatar.Image` 的默认插槽 |
+| `className` | `class` |
+| 官方 API 表中的 `Kbd.Key` | 官方源码与示例均为 `Kbd.Content`，本移植只实现 `Kbd.Content`。 |
 
 ## API 参考
 

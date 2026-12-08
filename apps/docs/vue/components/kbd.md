@@ -11,6 +11,7 @@ description: Display keyboard shortcuts and key combinations
 ## Anatomy
 
 ```tsx
+import { Kbd } from "@hero-ui-vue/vue";
 
 export default () => (
   <Kbd>
@@ -83,7 +84,7 @@ HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure
 
 The Kbd component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/kbd.css)):
 
-#### Base Classes
+#### Base Classes [!toc]
 
 - `.kbd` - Base keyboard key styles with background, border, and spacing
 - `.kbd__abbr` - Abbreviation element for modifier keys

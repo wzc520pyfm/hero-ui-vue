@@ -43,6 +43,8 @@ When no visible label is needed, use `aria-label` for accessibility.
 
 ### Indeterminate
 
+Use `isIndeterminate` when progress cannot be determined.
+
 <Demo name="progress-bar/Indeterminate" />
 
 ### Custom Value Scale
@@ -83,6 +85,8 @@ To customize the ProgressBar component classes, you can use the `@layer componen
 HeroUI follows the [BEM](https://bem.info/en/methodology/) methodology to ensure component variants and states are reusable and easy to customize.
 
 ### CSS Classes
+
+The ProgressBar component uses these CSS classes ([View source styles](https://github.com/heroui-inc/heroui/blob/v3/packages/styles/components/progress-bar.css)):
 
 #### Base & Element Classes
 

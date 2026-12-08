@@ -4,7 +4,7 @@ defineOptions({ inheritAttrs: false });
 </script>
 
 <template>
-  <ProgressBar class="w-96" :value="60" v-bind="$attrs">
+  <ProgressBar aria-label="Loading" class="w-64" :value="60" v-bind="$attrs">
     <Label>Loading</Label>
     <ProgressBar.Output />
     <ProgressBar.Track>

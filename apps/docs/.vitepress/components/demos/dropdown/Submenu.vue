@@ -22,7 +22,7 @@ import { Button, Dropdown, Label } from "@hero-ui-vue/vue";
             <Label>Other</Label>
             <Dropdown.SubmenuIndicator />
           </Dropdown.Item>
-          <Dropdown.Popover placement="right">
+          <Dropdown.Popover>
             <Dropdown.Menu>
               <Dropdown.Item id="whatsapp" text-value="WhatsApp">
                 <Label>WhatsApp</Label>
@@ -38,7 +38,7 @@ import { Button, Dropdown, Label } from "@hero-ui-vue/vue";
                   <Label>Email</Label>
                   <Dropdown.SubmenuIndicator />
                 </Dropdown.Item>
-                <Dropdown.Popover placement="right">
+                <Dropdown.Popover>
                   <Dropdown.Menu>
                     <Dropdown.Item id="work" text-value="Work email">
                       <Label>Work email</Label>

@@ -69,7 +69,7 @@ export default () => (
 
 ### 多选
 
-<Demo name="dropdown/Multiple" />
+<Demo name="dropdown/MultipleZh" />
 
 ### 受控组件
 
@@ -77,11 +77,11 @@ export default () => (
 
 ### 受控展开状态
 
-<Demo name="dropdown/ControlledOpen" />
+<Demo name="dropdown/ControlledOpenZh" />
 
 ### 单选
 
-<Demo name="dropdown/Selection" />
+<Demo name="dropdown/SelectionZh" />
 
 ### 单选自定义指示器
 
@@ -103,7 +103,7 @@ export default () => (
 
 ### 含子菜单
 
-<Demo name="dropdown/Submenu" />
+<Demo name="dropdown/SubmenuZh" />
 
 ### 自定义子菜单指示器
 
@@ -117,7 +117,7 @@ export default () => (
 
 ### 长按触发
 
-<Demo name="dropdown/LongPress" />
+<Demo name="dropdown/LongPressZh" />
 
 ## 自定义样式
 

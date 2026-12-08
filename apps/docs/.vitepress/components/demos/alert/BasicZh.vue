@@ -7,18 +7,14 @@ import { Alert, Button, CloseButton, Spinner } from "@hero-ui-vue/vue";
       <Alert.Indicator />
       <Alert.Content>
         <Alert.Title>新功能已上线</Alert.Title>
-        <Alert.Description>
-          Check out our latest updates including dark mode support and improved accessibility features.
-        </Alert.Description>
+        <Alert.Description>查看我们的最新更新，包括深色模式支持与改进的无障碍体验。</Alert.Description>
       </Alert.Content>
     </Alert>
     <Alert status="accent">
       <Alert.Indicator />
       <Alert.Content>
         <Alert.Title>有可用更新</Alert.Title>
-        <Alert.Description>
-          A new version of the application is available. Please refresh to get the latest features and bug fixes.
-        </Alert.Description>
+        <Alert.Description>应用有新版本可用。请刷新页面以获取最新功能与问题修复。</Alert.Description>
         <Button class="mt-2 sm:hidden" size="sm" variant="primary">刷新</Button>
       </Alert.Content>
       <Button class="hidden sm:block" size="sm" variant="primary">刷新</Button>
@@ -35,8 +31,9 @@ import { Alert, Button, CloseButton, Spinner } from "@hero-ui-vue/vue";
             <li>清除浏览器缓存</li>
           </ul>
         </Alert.Description>
+        <Button class="mt-2 sm:hidden" size="sm" variant="danger">重试</Button>
       </Alert.Content>
-      <Button size="sm" variant="danger">重试</Button>
+      <Button class="hidden sm:block" size="sm" variant="danger">重试</Button>
     </Alert>
     <Alert status="success">
       <Alert.Indicator />
@@ -56,9 +53,7 @@ import { Alert, Button, CloseButton, Spinner } from "@hero-ui-vue/vue";
       <Alert.Indicator />
       <Alert.Content>
         <Alert.Title>计划维护</Alert.Title>
-        <Alert.Description>
-          Our services will be unavailable on Sunday, March 15th from 2:00 AM to 6:00 AM UTC for scheduled maintenance.
-        </Alert.Description>
+        <Alert.Description>我们将于 UTC 时间 3 月 15 日（周日）凌晨 2:00 至上午 6:00 进行计划维护，期间服务将暂时不可用。</Alert.Description>
       </Alert.Content>
     </Alert>
   </div>

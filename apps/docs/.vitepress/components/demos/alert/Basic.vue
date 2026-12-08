@@ -7,18 +7,14 @@ import { Alert, Button, CloseButton, Spinner } from "@hero-ui-vue/vue";
       <Alert.Indicator />
       <Alert.Content>
         <Alert.Title>New features available</Alert.Title>
-        <Alert.Description>
-          Check out our latest updates including dark mode support and improved accessibility features.
-        </Alert.Description>
+        <Alert.Description>Check out our latest updates including dark mode support and improved accessibility features.</Alert.Description>
       </Alert.Content>
     </Alert>
     <Alert status="accent">
       <Alert.Indicator />
       <Alert.Content>
         <Alert.Title>Update available</Alert.Title>
-        <Alert.Description>
-          A new version of the application is available. Please refresh to get the latest features and bug fixes.
-        </Alert.Description>
+        <Alert.Description>A new version of the application is available. Please refresh to get the latest features and bug fixes.</Alert.Description>
         <Button class="mt-2 sm:hidden" size="sm" variant="primary">Refresh</Button>
       </Alert.Content>
       <Button class="hidden sm:block" size="sm" variant="primary">Refresh</Button>
@@ -35,8 +31,9 @@ import { Alert, Button, CloseButton, Spinner } from "@hero-ui-vue/vue";
             <li>Clear your browser cache</li>
           </ul>
         </Alert.Description>
+        <Button class="mt-2 sm:hidden" size="sm" variant="danger">Retry</Button>
       </Alert.Content>
-      <Button size="sm" variant="danger">Retry</Button>
+      <Button class="hidden sm:block" size="sm" variant="danger">Retry</Button>
     </Alert>
     <Alert status="success">
       <Alert.Indicator />
@@ -56,9 +53,7 @@ import { Alert, Button, CloseButton, Spinner } from "@hero-ui-vue/vue";
       <Alert.Indicator />
       <Alert.Content>
         <Alert.Title>Scheduled maintenance</Alert.Title>
-        <Alert.Description>
-          Our services will be unavailable on Sunday, March 15th from 2:00 AM to 6:00 AM UTC for scheduled maintenance.
-        </Alert.Description>
+        <Alert.Description>Our services will be unavailable on Sunday, March 15th from 2:00 AM to 6:00 AM UTC for scheduled maintenance.</Alert.Description>
       </Alert.Content>
     </Alert>
   </div>

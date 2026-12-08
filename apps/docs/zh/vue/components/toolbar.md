@@ -66,8 +66,6 @@ HeroUI 采用 [BEM](https://bem.info/en/methodology/) 方法论，以便组件�
 
 放在 Toolbar 内且未指定 `orientation` 的 `Separator` 会使用相反方向（水平工具栏 → 垂直分割线）。未指定方向的 `ToggleButtonGroup` 会继承 Toolbar 的 `orientation`。方向键移动焦点（水平为 `ArrowRight`/`ArrowLeft`，垂直为 `ArrowDown`/`ArrowUp`，另支持 `Home`/`End`）。水平工具栏在自身或祖先为 `direction: rtl` 时会交换左右方向键，与官方 RTL 行为一致。
 
-官方示例中的 Iconify 图标改为短文本标签（`B` / `I` / `U`、`Copy` / `Cut`、`Undo` / `Redo`），以便示例只从 `@hero-ui-vue/vue` 导入已导出的符号。
-
 ## API 参考
 
 ### Toolbar

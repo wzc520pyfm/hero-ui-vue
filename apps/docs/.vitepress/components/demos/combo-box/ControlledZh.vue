@@ -30,6 +30,6 @@ const selectedAnimal = computed(() => animals.find((animal) => animal.id === sel
         </ListBox>
       </ComboBox.Popover>
     </ComboBox>
-    <p class="text-sm text-muted">已选： {{ selectedAnimal?.name || "无" }}</p>
+    <p class="text-sm text-muted">已选：{{ selectedAnimal?.name || "无" }}</p>
   </div>
 </template>

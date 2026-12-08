@@ -41,6 +41,6 @@ const inputValue = ref("");
         </ListBox>
       </ComboBox.Popover>
     </ComboBox>
-    <p class="text-sm text-muted">输入值： {{ inputValue || "（空）" }}</p>
+    <p class="text-sm text-muted">输入值：{{ inputValue || "（空）" }}</p>
   </div>
 </template>

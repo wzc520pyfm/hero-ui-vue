@@ -1,6 +1,6 @@
 ---
-title: ComboBox
-description: 组合框将文本输入与列表框结合，允许用户过滤选项
+title: ComboBox 组合框
+description: 将文本输入与 ListBox 结合，用户可通过输入查询把选项列表过滤为匹配项
 ---
 
 ## 用法
@@ -10,7 +10,7 @@ description: 组合框将文本输入与列表框结合，允许用户过滤选�
 ## 组件结构
 
 ```tsx
-import { ComboBox, Description, Input, Label, ListBox } from "@hero-ui-vue/vue";
+import { ComboBox, Input, Label, Description, Header, ListBox, Separator } from "@hero-ui-vue/vue";
 
 export default () => (
   <ComboBox>
@@ -19,14 +19,22 @@ export default () => (
       <Input />
       <ComboBox.Trigger />
     </ComboBox.InputGroup>
+    {/* 展示已选中的值，主要用于多选 */}
     <ComboBox.Value />
     <Description />
     <ComboBox.Popover>
       <ListBox>
         <ListBox.Item>
           <Label />
+          <Description />
           <ListBox.ItemIndicator />
         </ListBox.Item>
+        <ListBox.Section>
+          <Header />
+          <ListBox.Item>
+            <Label />
+          </ListBox.Item>
+        </ListBox.Section>
       </ListBox>
     </ComboBox.Popover>
   </ComboBox>
@@ -44,8 +52,6 @@ export default () => (
 <Demo name="combo-box/WithDescriptionZh" />
 
 ### 必填
-
-`is-required` 会给输入框设置原生 `required`，并向 `Form` 注册。提交空值时 `FieldError` 会显示错误。
 
 <Demo name="combo-box/RequiredZh" />
 
@@ -71,8 +77,6 @@ export default () => (
 
 ### 异步加载
 
-`useAsyncList` 对应 React Stately 的 `useAsyncList`。`ListBox.Collection` 对应 RAC 的 `items` 渲染（`#default` 接收 `{ item, index }`）。`ListBox` 的 `#empty` 渲染 `EmptyState`，`ListBox.LoadMoreItem` 通过 `@load-more` 监听。
-
 <Demo name="combo-box/AsynchronousLoadingZh" />
 
 ### 默认选中项
@@ -84,8 +88,6 @@ export default () => (
 <Demo name="combo-box/AllowsCustomValueZh" />
 
 ### 自定义指示器
-
-触发器图标是 Gravity UI 的 `chevrons-expand-vertical`（MIT），内联在文档中，与 Select 自定义指示器示例使用同一路径。
 
 <Demo name="combo-box/CustomIndicatorZh" />
 
@@ -99,25 +101,27 @@ export default () => (
 
 ### 渲染函数
 
-React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as` 加上透传属性。`as` 替换根元素（默认 `"div"`）。组合框类名与状态仍在该宿主上。文案使用线上中文示例（「最喜欢的动物」、占位符「搜索动物…」、土豚 / 猫 / 狗 / 袋鼠 / 熊猫 / 蛇）。
-
 <Demo name="combo-box/RenderFunctionZh" />
 
 ### 菜单触发方式
 
-使用 `menu-trigger` 控制弹出层何时打开。`focus`（默认）在输入框聚焦时打开，`input` 在输入时打开，`manual` 仅在按下触发按钮或使用方向键时打开。
+使用 `menuTrigger` prop 控制 Popover 何时打开：
+
+- `focus`（默认）：输入框获得焦点时打开 Popover
+- `input`：用户编辑输入文本时打开 Popover
+- `manual`：仅当用户按下触发按钮或使用方向键时打开 Popover
 
 <Demo name="combo-box/MenuTriggerZh" />
 
 ### 表单值
 
-`form-value` 决定隐藏域提交选中项的 key（`"key"`，默认）还是输入文本（`"text"`）。设置 `allows-custom-value` 时始终提交文本。
+使用 `formValue` 控制提交表单时提交选中项的 key 还是文本。默认值为 `key`。当 `allowsCustomValue` 为 true 时，始终提交文本。
 
 <Demo name="combo-box/FormValueZh" />
 
 ### 校验行为
 
-使用 `validation-behavior` 控制校验信息的展示方式：
+使用 `validationBehavior` 控制校验信息的展示方式：
 
 - `native`（默认）：值为空或无效时阻止表单提交
 - `aria`：实时显示错误，不阻止提交
@@ -126,23 +130,25 @@ React 的 `render={(props) => <div {...props} data-custom="foo" />}` 对应 `as`
 
 ### 自定义校验
 
-`validate` 收到 `{ inputValue, selectedKey, selectedKeys }`。值无效时返回错误信息，有效时返回 `true`。
+使用 `validate` 在值无效时返回错误信息，有效时返回 `true`。
 
 <Demo name="combo-box/CustomValidationZh" />
 
 ### 只读
 
+使用 `isReadOnly` 将 ComboBox 设为只读。选中值可以获得焦点，但不能修改。
+
 <Demo name="combo-box/ReadOnlyZh" />
 
 ### 多选
 
-`selection-mode="multiple"` 在选择时保持弹出层打开。`ComboBox.Value` 列出已选文案，并把同一模式传给 `ListBox`。值是 `Key[]`，通过 `v-model` 控制。
+设置 `selectionMode="multiple"` 以允许选择多个选项。在多选模式下，使用 `ComboBox.Value` 展示已选项，并同时给内部的 `ListBox` 传入 `selectionMode="multiple"`。选择通过 `value` / `defaultValue`（`Key[]`）以及 `onChange` 回调来控制。
 
 <Demo name="combo-box/MultipleSelectionZh" />
 
 ### 表面样式
 
-当组合框放在[Surface](/zh/vue/components/surface)内时，使用 `variant="secondary"` 应用适合表面背景的较低强调样式。
+在 [Surface](/zh/vue/components/surface) 内使用时，请使用 `variant="secondary"` 以应用适合 Surface 背景的低强调变体。
 
 <Demo name="combo-box/InSurfaceZh" />
 

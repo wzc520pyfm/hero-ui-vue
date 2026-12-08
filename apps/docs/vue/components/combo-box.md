@@ -1,6 +1,6 @@
 ---
 title: ComboBox
-description: A combo box combines a text input with a listbox, allowing users to filter a list of options
+description: A combo box combines a text input with a listbox, allowing users to filter a list of options to items matching a query
 ---
 
 ## Usage
@@ -10,7 +10,7 @@ description: A combo box combines a text input with a listbox, allowing users to
 ## Anatomy
 
 ```tsx
-import { ComboBox, Description, Input, Label, ListBox } from "@hero-ui-vue/vue";
+import { ComboBox, Input, Label, Description, Header, ListBox, Separator } from "@hero-ui-vue/vue";
 
 export default () => (
   <ComboBox>
@@ -19,14 +19,22 @@ export default () => (
       <Input />
       <ComboBox.Trigger />
     </ComboBox.InputGroup>
+    {/* Displays the selected values, primarily used for multiple selection */}
     <ComboBox.Value />
     <Description />
     <ComboBox.Popover>
       <ListBox>
         <ListBox.Item>
           <Label />
+          <Description />
           <ListBox.ItemIndicator />
         </ListBox.Item>
+        <ListBox.Section>
+          <Header />
+          <ListBox.Item>
+            <Label />
+          </ListBox.Item>
+        </ListBox.Section>
       </ListBox>
     </ComboBox.Popover>
   </ComboBox>
@@ -44,8 +52,6 @@ export default () => (
 <Demo name="combo-box/WithDescription" />
 
 ### Required
-
-`is-required` sets the native `required` attribute and registers the combo box with `Form`. Submitting an empty value shows `FieldError`.
 
 <Demo name="combo-box/Required" />
 
@@ -71,8 +77,6 @@ export default () => (
 
 ### Asynchronous Loading
 
-`useAsyncList` is the Vue stand-in for React Stately `useAsyncList`. `ListBox.Collection` is the Vue stand-in for the RAC `items` render (`#default` receives `{ item, index }`). `ListBox` `#empty` renders `EmptyState`, and `ListBox.LoadMoreItem` listens with `@load-more`.
-
 <Demo name="combo-box/AsynchronousLoading" />
 
 ### Default Selected Key
@@ -84,8 +88,6 @@ export default () => (
 <Demo name="combo-box/AllowsCustomValue" />
 
 ### Custom Indicator
-
-The trigger icon is Gravity UI `chevrons-expand-vertical` (MIT), inlined in the docs. It is the same path the Select custom-indicator demo uses.
 
 <Demo name="combo-box/CustomIndicator" />
 
@@ -99,25 +101,27 @@ The trigger icon is Gravity UI `chevrons-expand-vertical` (MIT), inlined in the 
 
 ### Render Function
 
-React `render={(props) => <div {...props} data-custom="foo" />}` on `ComboBox` maps to `as` plus fallthrough attributes. `as` replaces the root element (default `"div"`). Combo box classes and state stay on that host.
-
 <Demo name="combo-box/RenderFunction" />
 
 ### Menu Trigger
 
-Use the `menu-trigger` prop to control when the popover opens. `focus` (the default) opens it when the input is focused, `input` opens it while typing, and `manual` opens it from the trigger button or arrow keys.
+Use the `menuTrigger` prop to control when the popover opens:
+
+- `focus` (default): popover opens when the user focuses the input
+- `input`: popover opens when the user edits the input text
+- `manual`: popover only opens when the user presses the trigger button or uses the arrow keys
 
 <Demo name="combo-box/MenuTrigger" />
 
 ### Form Value
 
-`form-value` chooses whether the hidden input submits the selected key (`"key"`, the default) or the input text (`"text"`). When `allows-custom-value` is set, the text is submitted.
+Use the `formValue` prop to control whether the selected item's key or text is submitted in forms. `key` is the default. When `allowsCustomValue` is true, the text is always submitted.
 
 <Demo name="combo-box/FormValue" />
 
 ### Validation Behavior
 
-`validation-behavior` controls how validation is displayed:
+Use the `validationBehavior` prop to control how validation is displayed:
 
 - `native` (default): blocks form submission when the value is missing or invalid
 - `aria`: shows errors in realtime and does not block submission
@@ -126,23 +130,25 @@ Use the `menu-trigger` prop to control when the popover opens. `focus` (the defa
 
 ### Custom Validation
 
-`validate` receives `{ inputValue, selectedKey, selectedKeys }`. Return an error message when the value is invalid, or `true` when it is valid.
+Use the `validate` prop to return an error message when the value is invalid, or `true` when it is valid.
 
 <Demo name="combo-box/CustomValidation" />
 
 ### Read Only
 
+Use the `isReadOnly` prop to make the ComboBox read-only. The selected value can be focused, but it cannot be changed.
+
 <Demo name="combo-box/ReadOnly" />
 
 ### Multiple Selection
 
-`selection-mode="multiple"` keeps the popover open as options are chosen. `ComboBox.Value` lists the selected labels. The same mode is passed to `ListBox`. The value is `Key[]` through `v-model`.
+Set `selectionMode="multiple"` to allow selecting more than one option. In multiple selection mode, use `ComboBox.Value` to display the selected items and pass `selectionMode="multiple"` to the inner `ListBox` as well. Selection is controlled with the `value` / `defaultValue` (`Key[]`) props and the `onChange` handler.
 
 <Demo name="combo-box/MultipleSelection" />
 
 ### In Surface
 
-When used inside a [Surface](/vue/components/surface), use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
+When used inside a [Surface](/vue/components/surface) component, use `variant="secondary"` to apply the lower emphasis variant suitable for surface backgrounds.
 
 <Demo name="combo-box/InSurface" />
 

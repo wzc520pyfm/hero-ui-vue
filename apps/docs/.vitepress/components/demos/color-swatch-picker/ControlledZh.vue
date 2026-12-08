@@ -14,7 +14,7 @@ const value = ref(parseColor("#F43F5E"));
       </ColorSwatchPicker.Item>
     </ColorSwatchPicker>
     <p class="text-sm text-muted">
-      已选： <span class="font-medium">{{ value.toString("hex") }}</span>
+      已选：<span class="font-medium">{{ value.toString("hex") }}</span>
     </p>
   </div>
 </template>

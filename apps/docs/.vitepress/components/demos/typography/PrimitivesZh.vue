@@ -5,7 +5,7 @@ import { Typography } from "@hero-ui-vue/vue";
   <div class="flex max-w-xl flex-col gap-4">
     <Typography.Heading :level="1">仪表盘</Typography.Heading>
     <Typography.Paragraph>
-      Convenience primitives are thin wrappers over Typography, so you can choose explicit composition without learning a second styling system.
+      便捷原语是 Typography 的薄封装，可在不学习第二套样式系统的情况下选择显式组合。
     </Typography.Paragraph>
     <Typography.Paragraph color="muted" size="sm">
       Paragraph 支持 base、sm 和 xs 尺寸。

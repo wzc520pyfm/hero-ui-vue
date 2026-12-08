@@ -8,11 +8,11 @@ import { Typography } from "@hero-ui-vue/vue";
     <Typography type="h3">默认可组合</Typography>
     <Typography type="h4">小标题</Typography>
     <Typography>
-      Hero UI Vue Typography keeps semantic typography types and maps the official render prop to the <code>as</code> prop.
+      HeroUI Typography 以 React Aria Components Text 为原语，提供语义化排版类型与 render prop 多态。
     </Typography>
     <Typography color="muted" type="body-sm">
       用于次要说明的较小弱化正文。
     </Typography>
-    <Typography type="code">pnpm add @heroui/styles</Typography>
+    <Typography type="code">pnpm add @heroui/react</Typography>
   </div>
 </template>

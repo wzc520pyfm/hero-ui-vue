@@ -8,11 +8,11 @@ import { Typography } from "@hero-ui-vue/vue";
     <Typography type="h3">Composable by default</Typography>
     <Typography type="h4">Small heading</Typography>
     <Typography>
-      Hero UI Vue Typography keeps semantic typography types and maps the official render prop to the <code>as</code> prop.
+      HeroUI Typography uses React Aria Components Text as the primitive, with semantic typography types and render-prop polymorphism.
     </Typography>
     <Typography color="muted" type="body-sm">
       Smaller muted body copy for secondary descriptions.
     </Typography>
-    <Typography type="code">pnpm add @heroui/styles</Typography>
+    <Typography type="code">pnpm add @heroui/react</Typography>
   </div>
 </template>

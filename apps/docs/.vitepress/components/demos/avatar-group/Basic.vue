@@ -5,7 +5,7 @@ import { initials, users } from "../../data/avatars";
 
 <template>
   <AvatarGroup>
-    <Avatar v-for="user in users" :key="user.id">
+    <Avatar v-for="user in users.slice(0, 4)" :key="user.id">
       <Avatar.Image :alt="user.name" :src="user.image" />
       <Avatar.Fallback>{{ initials(user.name) }}</Avatar.Fallback>
     </Avatar>

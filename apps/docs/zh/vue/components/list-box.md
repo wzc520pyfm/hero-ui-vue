@@ -33,21 +33,19 @@ export default () => (
 
 ### 含禁用项
 
-Gravity UI 的 `SquarePlus`、`Pencil`、`TrashBin` 未引入。列表项保留标签、描述和快捷键。下方演示沿用英文页面的文案。
-
-<Demo name="list-box/Disabled" />
+<Demo name="list-box/DisabledZh" />
 
 ### 分组选项
 
-<Demo name="list-box/Sections" />
+<Demo name="list-box/SectionsZh" />
 
 ### 多选
 
-<Demo name="list-box/Multiple" />
+<Demo name="list-box/MultipleZh" />
 
 ### 受控组件
 
-`v-model:selected-keys` 对应 `selectedKeys` / `onSelectionChange`。Gravity UI 的 `Check` 改为 `ItemIndicator` 插槽里的文本勾号（`isSelected`）。演示文案与英文页面一致；线上中文示例的状态行是「已选：… / 无」。
+`v-model:selected-keys` 对应 `selectedKeys` / `onSelectionChange`。Gravity UI 的 `Check` 在 `ItemIndicator` 作用域插槽中于 `isSelected` 为真时渲染。状态行与官方中文示例一致：「已选：… / 无」，多项用顿号分隔。
 
 <Demo name="list-box/ControlledZh" />
 
@@ -160,7 +158,7 @@ HeroUI 遵循 [BEM](https://bem.info/en/methodology/) 方法论，确保组件�
 
 ### 尚未移植
 
-- 不引入 Gravity UI / Iconify。文件操作示例保留 `Label`、`Description` 和 `Kbd`。受控选择与自定义指示器在 `ItemIndicator` 插槽中使用文本勾号。
+- 文档示例通过 `gravity-icons.ts` 内联 Gravity UI 路径字形（`Check`、`SquarePlus`、`Pencil`、`TrashBin`），因此文档不依赖 `@gravity-ui/icons`。
 - 官方 `ListLayout` 列出了 `dropIndicatorThickness`（默认 2），本移植不读取它。HeroUI 3.2.8 没有 ListBox 放置指示器，也没有拖放示例。表格行重排仍从 `TableLayout` 读取该选项。
 - `estimatedRowHeight` 与 `estimatedHeadingHeight` 是固定高度。行在渲染后不会重新测量。
 

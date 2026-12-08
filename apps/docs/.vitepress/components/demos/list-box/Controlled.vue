@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { Avatar, Description, Label, ListBox, Surface, type Selection } from "@hero-ui-vue/vue";
+import { CheckIcon } from "../gravity-icons";
 
 const selected = ref<Selection>(new Set(["1"]));
 const selectedItems = computed(() =>
@@ -30,7 +31,7 @@ const selectedItems = computed(() =>
           </div>
           <ListBox.ItemIndicator>
             <template #default="{ isSelected }">
-              <span v-if="isSelected" class="size-4 text-accent-soft-foreground">✓</span>
+              <CheckIcon v-if="isSelected" class="size-4 text-accent-soft-foreground" />
             </template>
           </ListBox.ItemIndicator>
         </ListBox.Item>
@@ -48,7 +49,7 @@ const selectedItems = computed(() =>
           </div>
           <ListBox.ItemIndicator>
             <template #default="{ isSelected }">
-              <span v-if="isSelected" class="size-4 text-accent-soft-foreground">✓</span>
+              <CheckIcon v-if="isSelected" class="size-4 text-accent-soft-foreground" />
             </template>
           </ListBox.ItemIndicator>
         </ListBox.Item>
@@ -66,7 +67,7 @@ const selectedItems = computed(() =>
           </div>
           <ListBox.ItemIndicator>
             <template #default="{ isSelected }">
-              <span v-if="isSelected" class="size-4 text-accent-soft-foreground">✓</span>
+              <CheckIcon v-if="isSelected" class="size-4 text-accent-soft-foreground" />
             </template>
           </ListBox.ItemIndicator>
         </ListBox.Item>

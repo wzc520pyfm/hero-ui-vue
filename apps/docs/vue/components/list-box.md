@@ -33,8 +33,6 @@ export default () => (
 
 ### With Disabled Items
 
-`SquarePlus`, `Pencil`, and `TrashBin` from Gravity UI are omitted. The item label, description, and shortcut stay.
-
 <Demo name="list-box/Disabled" />
 
 ### With Sections
@@ -47,7 +45,7 @@ export default () => (
 
 ### Controlled
 
-`v-model:selected-keys` maps `selectedKeys` / `onSelectionChange`. The Gravity UI `Check` icon is a text checkmark in the `ItemIndicator` slot (`isSelected`).
+`v-model:selected-keys` maps `selectedKeys` / `onSelectionChange`. The Gravity UI `Check` icon is rendered in the `ItemIndicator` scoped slot when `isSelected` is true.
 
 <Demo name="list-box/Controlled" />
 
@@ -162,7 +160,7 @@ Official ListBox is **key-based** (`selectedKeys` / `onSelectionChange`). This p
 
 ### Not yet ported
 
-- Gravity UI / Iconify icons are not dependencies. File-action examples keep `Label`, `Description`, and `Kbd`. Controlled selection and the custom indicator use a text checkmark in the `ItemIndicator` slot.
+- Docs demos inline Gravity UI path glyphs (`Check`, `SquarePlus`, `Pencil`, `TrashBin`) via `gravity-icons.ts` so the docs stay free of an `@gravity-ui/icons` dependency.
 - `dropIndicatorThickness` is listed on official `ListLayout` (default 2) and is not read. HeroUI 3.2.8 does not document a ListBox drop indicator or a drag-and-drop example. Table row reorder reads that option from `TableLayout`.
 - `estimatedRowHeight` and `estimatedHeadingHeight` are fixed heights. Rows are not remeasured after render.
 

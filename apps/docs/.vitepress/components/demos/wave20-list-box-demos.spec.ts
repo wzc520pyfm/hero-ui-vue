@@ -129,6 +129,7 @@ describe("wave 20 ListBox docs demos", () => {
     const disabled = mount(Disabled, { attachTo: document.body });
     expect(disabled.text()).toContain("Actions");
     expect(disabled.text()).toContain("Danger zone");
+    expect(disabled.findAll("svg").length).toBeGreaterThanOrEqual(3);
     expect(itemByText("Delete file")?.getAttribute("data-disabled")).toBe("true");
     pointerClick(itemByText("Delete file")!);
     await nextTick();
@@ -149,20 +150,19 @@ describe("wave 20 ListBox docs demos", () => {
 
     const controlled = mount(Controlled, { attachTo: document.body });
     expect(controlled.text()).toContain("Selected: 1");
-    expect(itemByText("Bob")?.textContent).toContain("✓");
-    expect(itemByText("Fred")?.textContent).not.toContain("✓");
+    expect(itemByText("Bob")?.querySelector("[data-slot='list-box-item-indicator'] svg")).not.toBeNull();
+    expect(itemByText("Fred")?.querySelector("[data-slot='list-box-item-indicator'] svg")).toBeNull();
     pointerClick(itemByText("Fred")!);
     await nextTick();
     expect(controlled.text()).toContain("Selected: 1, 2");
-    expect(itemByText("Fred")?.textContent).toContain("✓");
+    expect(itemByText("Fred")?.querySelector("[data-slot='list-box-item-indicator'] svg")).not.toBeNull();
     controlled.unmount();
 
     const custom = mount(CustomCheckIcon, { attachTo: document.body });
-    expect(custom.text()).not.toContain("✓");
+    expect(custom.find("[data-slot='list-box-item-indicator'] svg").exists()).toBe(false);
     pointerClick(itemByText("Martha")!);
     await nextTick();
-    expect(itemByText("Martha")?.textContent).toContain("✓");
-    expect(itemByText("Martha")?.querySelector("[data-slot='list-box-item-indicator'] svg")).toBeNull();
+    expect(itemByText("Martha")?.querySelector("[data-slot='list-box-item-indicator'] svg")).not.toBeNull();
     custom.unmount();
 
     const styles = mount(CustomStyles, { attachTo: document.body });

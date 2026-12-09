@@ -147,4 +147,48 @@ describe("Tabs", () => {
     await nextTick();
     expect(tabs[0].attributes("aria-selected")).toBe("true");
   });
+
+  it("renders Tabs.Indicator only inside the selected tab (Usage, no Separator)", async () => {
+    const usage = defineComponent({
+      setup() {
+        return () =>
+          h(Tabs, null, () => [
+            h(Tabs.ListContainer, () =>
+              h(Tabs.List, { "aria-label": "Options" }, () =>
+                ["Overview", "Analytics", "Reports"].map((label) =>
+                  h(Tabs.Tab, { id: label }, () => [label, h(Tabs.Indicator)]),
+                ),
+              ),
+            ),
+          ]);
+      },
+    });
+    const wrapper = mount(usage);
+    await nextTick();
+    const tabs = wrapper.findAll("[data-slot='tabs-tab']");
+    expect(tabs).toHaveLength(3);
+    expect(wrapper.findAll("[data-slot='tabs-separator']")).toHaveLength(0);
+
+    expect(tabs[0].attributes("aria-selected")).toBe("true");
+    expect(wrapper.findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
+    expect(tabs[0].findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
+    expect(tabs[1].findAll("[data-slot='tabs-indicator']")).toHaveLength(0);
+    expect(tabs[2].findAll("[data-slot='tabs-indicator']")).toHaveLength(0);
+
+    pointerClick(tabs[1].element);
+    await nextTick();
+    expect(tabs[1].attributes("aria-selected")).toBe("true");
+    expect(tabs[0].attributes("aria-selected")).toBe("false");
+    expect(wrapper.findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
+    expect(tabs[0].findAll("[data-slot='tabs-indicator']")).toHaveLength(0);
+    expect(tabs[1].findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
+    expect(tabs[2].findAll("[data-slot='tabs-indicator']")).toHaveLength(0);
+
+    pointerClick(tabs[2].element);
+    await nextTick();
+    expect(tabs[2].attributes("aria-selected")).toBe("true");
+    expect(wrapper.findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
+    expect(tabs[2].findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
+    expect(tabs[1].findAll("[data-slot='tabs-indicator']")).toHaveLength(0);
+  });
 });

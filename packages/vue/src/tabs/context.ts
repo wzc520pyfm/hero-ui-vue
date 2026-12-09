@@ -29,3 +29,9 @@ export const tabsContextKey: InjectionKey<TabsContext> = Symbol("hero-ui-vue-tab
 export const tabsListContainerContextKey: InjectionKey<TabsListContainerContext> = Symbol(
   "hero-ui-vue-tabs-list-container",
 );
+
+export type TabsTabContext = {
+  isSelected: ComputedRef<boolean>;
+};
+
+export const tabsTabContextKey: InjectionKey<TabsTabContext> = Symbol("hero-ui-vue-tabs-tab");

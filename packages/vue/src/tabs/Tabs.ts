@@ -7,6 +7,7 @@ import {
   onMounted,
   provide,
   ref,
+  watch,
   useAttrs,
   useId,
   type PropType,
@@ -35,6 +36,7 @@ import {
   tabsListContainerContextKey,
   tabsTabContextKey,
   type TabsContext,
+  type TabsIndicatorSnapshotHolder,
   type TabsKey,
   type TabsOrientation,
 } from "./context";
@@ -78,6 +80,7 @@ export const TabsRoot = defineComponent({
     const tabIds = ref<TabsKey[]>([]);
     const tabEls = new Map<TabsKey, HTMLElement>();
     const isIndicatorReady = ref(false);
+    const indicatorSnapshot: TabsIndicatorSnapshotHolder = { current: null };
     const reactId = useId();
 
     const { current, set } = useControllableValue<TabsKey | undefined>({
@@ -135,6 +138,7 @@ export const TabsRoot = defineComponent({
       orientation: computed(() => props.orientation),
       selectedKey: current,
       isIndicatorReady,
+      indicatorSnapshot,
       select,
       registerTab,
       unregisterTab,
@@ -395,6 +399,80 @@ export const TabsTab = defineComponent({
   },
 });
 
+type StyleRecord = Record<string, string>;
+
+function readComputedStyleValue(style: CSSStyleDeclaration, property: string): string {
+  const value = (style as unknown as StyleRecord)[property];
+  return typeof value === "string" && value !== "" ? value : style.getPropertyValue(property);
+}
+
+function readInlineStyleValue(element: HTMLElement, property: string): string {
+  const value = (element.style as unknown as StyleRecord)[property];
+  return typeof value === "string" ? value : element.style.getPropertyValue(property);
+}
+
+function writeInlineStyleValue(element: HTMLElement, property: string, value: string) {
+  (element.style as unknown as StyleRecord)[property] = value;
+}
+
+function getElementAnimations(element: HTMLElement): Animation[] {
+  // happy-dom does not implement Element.getAnimations.
+  return typeof element.getAnimations === "function" ? element.getAnimations() : [];
+}
+
+/**
+ * Stores the outgoing indicator's rect and the computed values of its
+ * transitioned properties on the owning Tabs root.
+ */
+function captureIndicatorSnapshot(element: HTMLElement, holder: TabsIndicatorSnapshotHolder) {
+  const style = window.getComputedStyle(element);
+  // `none` covers data-animation-ready="false" and prefers-reduced-motion.
+  if (style.transitionProperty === "none") return;
+  const properties = style.transitionProperty.split(/\s*,\s*/).filter(Boolean);
+  holder.current = {
+    rect: element.getBoundingClientRect(),
+    style: properties.map((property) => [property, readComputedStyleValue(style, property)]),
+  };
+}
+
+/**
+ * Shared-element (FLIP) step: moves the freshly mounted indicator back to the
+ * previous indicator's position/size via inline styles, then restores the
+ * inline styles on the next frame so the CSS transition
+ * (`transition-property: translate, width, height`) animates it to its place.
+ */
+function applyIndicatorSnapshot(element: HTMLElement, holder: TabsIndicatorSnapshotHolder) {
+  const snapshot = holder.current;
+  if (!snapshot) return;
+  // Consume it so it is never reused (e.g. by a later mount).
+  holder.current = null;
+
+  const animations = getElementAnimations(element);
+  const previousInline = snapshot.style.map(([property, previousValue]) => {
+    const inlineValue = readInlineStyleValue(element, property);
+    if (property === "translate") {
+      const currentRect = element.getBoundingClientRect();
+      const deltaX = snapshot.rect.left - currentRect.left;
+      const deltaY = snapshot.rect.top - currentRect.top;
+      element.style.translate = `${deltaX}px ${deltaY}px`;
+    } else {
+      writeInlineStyleValue(element, property, previousValue);
+    }
+    return [property, inlineValue] as [string, string];
+  });
+
+  // Cancel animations newly started by the inline assignments above.
+  for (const animation of getElementAnimations(element)) {
+    if (!animations.includes(animation)) animation.cancel();
+  }
+
+  requestAnimationFrame(() => {
+    for (const [property, inlineValue] of previousInline) {
+      writeInlineStyleValue(element, property, inlineValue);
+    }
+  });
+}
+
 export const TabsIndicator = defineComponent({
   name: "HeroTabsIndicator",
   inheritAttrs: false,
@@ -407,6 +485,54 @@ export const TabsIndicator = defineComponent({
         class: normalizeClass(attrs.class),
       }),
     );
+
+    // Element of the rendered span (a plain variable: no reactivity needed).
+    let indicatorEl: HTMLElement | null = null;
+    const setIndicatorEl = (inst: unknown) => {
+      indicatorEl = resolveEl(inst);
+    };
+    const isSelected = () => tabCtx?.isSelected.value === true;
+
+    // All `pre` watchers run before the DOM patch: when this indicator's tab
+    // goes from selected to unselected, its span is still in the DOM here,
+    // regardless of whether the old tab is before or after the new one.
+    watch(
+      isSelected,
+      (selected, wasSelected) => {
+        if (selected || !wasSelected || !ctx) return;
+        if (indicatorEl) captureIndicatorSnapshot(indicatorEl, ctx.indicatorSnapshot);
+      },
+      { flush: "pre" },
+    );
+
+    // `post` watchers run after the DOM patch: the newly selected span exists.
+    watch(
+      isSelected,
+      (selected, wasSelected) => {
+        if (!selected || wasSelected || !ctx) return;
+        if (indicatorEl) applyIndicatorSnapshot(indicatorEl, ctx.indicatorSnapshot);
+      },
+      { flush: "post" },
+    );
+
+    onMounted(() => {
+      // Covers an indicator that is created already selected (e.g. v-if).
+      // Initial mount of the Tabs has no snapshot, so nothing animates.
+      if (ctx && isSelected() && indicatorEl) {
+        applyIndicatorSnapshot(indicatorEl, ctx.indicatorSnapshot);
+      }
+    });
+
+    onBeforeUnmount(() => {
+      // The whole indicator component is going away (e.g. its tab is removed in
+      // the same tick the selection moves). If its span is still rendered, keep
+      // its snapshot so a replacement indicator can animate from it, as React
+      // Aria does in its layout-effect cleanup.
+      if (ctx && indicatorEl) {
+        captureIndicatorSnapshot(indicatorEl, ctx.indicatorSnapshot);
+      }
+    });
+
     return () => {
       if (!tabCtx?.isSelected.value) return null;
       return h(
@@ -414,6 +540,7 @@ export const TabsIndicator = defineComponent({
         {
           ...omitClass(attrs as Record<string, unknown>),
           as: "span",
+          ref: setIndicatorEl,
           class: className.value,
           "data-slot": "tabs-indicator",
           "data-animation-ready": ctx?.isIndicatorReady.value ? "true" : "false",

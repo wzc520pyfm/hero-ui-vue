@@ -33,6 +33,7 @@ import { normalizeClass, omitClass } from "../utils/class-name";
 import {
   tabsContextKey,
   tabsListContainerContextKey,
+  tabsTabContextKey,
   type TabsContext,
   type TabsKey,
   type TabsOrientation,
@@ -336,6 +337,7 @@ export const TabsTab = defineComponent({
     onBeforeUnmount(() => ctx?.unregisterTab(props.id));
 
     const isSelected = computed(() => ctx?.selectedKey.value === props.id);
+    provide(tabsTabContextKey, { isSelected });
     const isDisabled = computed(() => props.isDisabled);
     const { isPressed, pressProps } = usePress({
       isDisabled,
@@ -399,13 +401,15 @@ export const TabsIndicator = defineComponent({
   setup(_, { slots }) {
     const attrs = useAttrs();
     const ctx = inject(tabsContextKey, null);
+    const tabCtx = inject(tabsTabContextKey, null);
     const className = computed(() =>
       (ctx?.slots.value ?? tabsVariants()).tabIndicator({
         class: normalizeClass(attrs.class),
       }),
     );
-    return () =>
-      h(
+    return () => {
+      if (!tabCtx?.isSelected.value) return null;
+      return h(
         BehaviorElement,
         {
           ...omitClass(attrs as Record<string, unknown>),
@@ -417,6 +421,7 @@ export const TabsIndicator = defineComponent({
         },
         () => slots.default?.(),
       );
+    };
   },
 });
 

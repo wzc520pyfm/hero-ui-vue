@@ -105,6 +105,45 @@ describe("Table", () => {
     expect(wrapper.get('[data-slot="table"]').classes()).toContain("table-root--secondary");
   });
 
+  it("renders isRowHeader cells as td with role=rowheader (RAC parity)", () => {
+    const Comp = defineComponent({
+      setup() {
+        return () =>
+          h(Table, null, () =>
+            h(Table.Content, { "aria-label": "Row headers" }, () => [
+              h(Table.Header, null, () => [
+                h(Table.Column, { id: "name", isRowHeader: true }, () => "Name"),
+                h(Table.Column, { id: "role" }, () => "Role"),
+              ]),
+              h(Table.Body, null, () =>
+                people.map((person) =>
+                  h(Table.Row, { id: person.id, textValue: person.name }, () => [
+                    h(Table.Cell, null, () => person.name),
+                    h(Table.Cell, null, () => person.role),
+                  ]),
+                ),
+              ),
+            ]),
+          );
+      },
+    });
+    const wrapper = mount(Comp);
+    const rows = wrapper.findAll("tbody [data-slot='table-row']");
+    expect(rows).toHaveLength(3);
+    for (const row of rows) {
+      const cells = row.findAll('[data-slot="table-cell"]');
+      expect(cells).toHaveLength(2);
+      const header = cells[0]!;
+      const plain = cells[1]!;
+      expect(header.element.tagName).toBe("TD");
+      expect(header.attributes("role")).toBe("rowheader");
+      expect(header.attributes("scope")).toBeUndefined();
+      expect(plain.element.tagName).toBe("TD");
+      expect(plain.attributes("role")).toBeUndefined();
+    }
+    expect(wrapper.findAll("tbody th")).toHaveLength(0);
+  });
+
   it("renders dynamic Header columns and Body items through scoped slots", () => {
     const Comp = defineComponent({
       setup() {

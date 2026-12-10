@@ -1,6 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Tabs } from "./index";
 
 function pointerClick(el: Element) {
@@ -190,5 +190,139 @@ describe("Tabs", () => {
     expect(wrapper.findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
     expect(tabs[2].findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
     expect(tabs[1].findAll("[data-slot='tabs-indicator']")).toHaveLength(0);
+  });
+});
+
+describe("Tabs.Indicator shared-element animation", () => {
+  // Tab positions (left, top, width, height) used by the stubbed getBoundingClientRect.
+  const tabRects: Record<string, [number, number, number, number]> = {
+    one: [0, 0, 80, 32],
+    two: [84, 4, 100, 32],
+    three: [188, 4, 120, 36],
+  };
+
+  function stubIndicatorEnvironment() {
+    const originalGetComputedStyle = window.getComputedStyle.bind(window);
+    vi.spyOn(window, "getComputedStyle").mockImplementation((el: Element, pseudo?: string | null) => {
+      const style = originalGetComputedStyle(el, pseudo);
+      if ((el as HTMLElement).getAttribute?.("data-slot") !== "tabs-indicator") return style;
+      // Mirror the official CSS: no transition until the root's first frame.
+      const transitionProperty =
+        (el as HTMLElement).getAttribute("data-animation-ready") === "false"
+          ? "none"
+          : "translate, width, height";
+      return new Proxy(style, {
+        get(target, prop) {
+          if (prop === "transitionProperty") return transitionProperty;
+          const value = Reflect.get(target, prop);
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+    });
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      const tabId = this.closest("[data-slot='tabs-tab']")?.getAttribute("id") ?? "";
+      const id = Object.keys(tabRects).find((key) => tabId.endsWith(`-${key}`)) ?? "";
+      const [left, top, width, height] = tabRects[id] ?? [0, 0, 0, 0];
+      return {
+        left,
+        top,
+        width,
+        height,
+        right: left + width,
+        bottom: top + height,
+        x: left,
+        y: top,
+        toJSON() {},
+      } as DOMRect;
+    });
+  }
+
+  function animatedSample(ids: string[]) {
+    return defineComponent({
+      setup() {
+        return () =>
+          h(Tabs, null, () =>
+            h(Tabs.List, { "aria-label": "Options" }, () =>
+              ids.map((id) => h(Tabs.Tab, { id }, () => [id, h(Tabs.Indicator)])),
+            ),
+          );
+      },
+    });
+  }
+
+  async function flushAnimationFrame() {
+    vi.advanceTimersToNextFrame();
+    await nextTick();
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
+  it("slides the newly selected indicator from the previous indicator and restores it next frame", async () => {
+    vi.useFakeTimers();
+    stubIndicatorEnvironment();
+    const wrapper = mount(animatedSample(["one", "two", "three"]), { attachTo: document.body });
+    await nextTick();
+    await flushAnimationFrame();
+
+    // Initial mount: no previous indicator, so no inline translate.
+    const initial = wrapper.get("[data-slot='tabs-indicator']").element as HTMLElement;
+    expect(initial.getAttribute("data-animation-ready")).toBe("true");
+    expect(initial.style.translate).toBeFalsy();
+
+    const tabs = wrapper.findAll("[data-slot='tabs-tab']");
+
+    // one -> three (new tab is after the old tab)
+    pointerClick(tabs[2].element);
+    await nextTick();
+    let indicators = wrapper.findAll("[data-slot='tabs-indicator']");
+    expect(indicators).toHaveLength(1);
+    expect(tabs[2].findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
+    let indicator = indicators[0].element as HTMLElement;
+    expect(indicator).not.toBe(initial);
+    // delta = previous rect (one) - current rect (three)
+    expect(indicator.style.translate).toBe(
+      `${tabRects.one[0] - tabRects.three[0]}px ${tabRects.one[1] - tabRects.three[1]}px`,
+    );
+
+    await flushAnimationFrame();
+    expect(indicator.style.translate).toBeFalsy();
+
+    // three -> one (old tab is after the new tab)
+    pointerClick(tabs[0].element);
+    await nextTick();
+    indicators = wrapper.findAll("[data-slot='tabs-indicator']");
+    expect(indicators).toHaveLength(1);
+    expect(tabs[0].findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
+    indicator = indicators[0].element as HTMLElement;
+    expect(indicator.style.translate).toBe(
+      `${tabRects.three[0] - tabRects.one[0]}px ${tabRects.three[1] - tabRects.one[1]}px`,
+    );
+
+    await flushAnimationFrame();
+    expect(indicator.style.translate).toBeFalsy();
+    wrapper.unmount();
+  });
+
+  it("does not animate before the root is animation-ready", async () => {
+    vi.useFakeTimers();
+    stubIndicatorEnvironment();
+    const wrapper = mount(animatedSample(["one", "two", "three"]), { attachTo: document.body });
+    await nextTick();
+    const tabs = wrapper.findAll("[data-slot='tabs-tab']");
+    expect(
+      wrapper.get("[data-slot='tabs-indicator']").attributes("data-animation-ready"),
+    ).toBe("false");
+
+    pointerClick(tabs[1].element);
+    await nextTick();
+    const indicator = wrapper.get("[data-slot='tabs-indicator']").element as HTMLElement;
+    expect(tabs[1].findAll("[data-slot='tabs-indicator']")).toHaveLength(1);
+    expect(indicator.style.translate).toBeFalsy();
+    wrapper.unmount();
   });
 });

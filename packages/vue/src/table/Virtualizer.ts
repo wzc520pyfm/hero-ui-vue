@@ -44,26 +44,41 @@ export function findListScrollElement(from: HTMLElement | null): HTMLElement | n
   return from.querySelector<HTMLElement>("[data-slot='list-box']") ?? from;
 }
 
-function isScrollable(el: HTMLElement) {
-  const style = typeof window !== "undefined" ? window.getComputedStyle(el) : undefined;
-  const overflowY = style?.overflowY ?? "";
-  const overflow = style?.overflow ?? "";
-  return (
-    overflowY === "auto" ||
-    overflowY === "scroll" ||
-    overflow === "auto" ||
-    overflow === "scroll" ||
-    el.scrollHeight > el.clientHeight + 1
-  );
+const TABLE_SCROLL_CANDIDATES =
+  "[data-slot='table-resizable-container'], [data-slot='table-scroll-container'], [data-slot='table-content']";
+
+function overflowAllowsScroll(value: string | undefined) {
+  return value === "auto" || value === "scroll" || value === "overlay";
+}
+
+/** The element's own overflow style lets it scroll vertically (overflow hidden/clip cannot). */
+function permitsVerticalScroll(el: HTMLElement) {
+  if (typeof window === "undefined") return false;
+  const style = window.getComputedStyle(el);
+  return overflowAllowsScroll(style.overflowY) || overflowAllowsScroll(style.overflow);
+}
+
+/**
+ * The element actually scrolls vertically: its overflow style permits it and its
+ * content is taller than its box. Note that `overflow-x: auto` makes a `visible`
+ * overflow-y compute to `auto`, so an outer wrapper (`.table__scroll-container`)
+ * can look scrollable while only the inner `table-content` really scrolls.
+ */
+function scrollsVertically(el: HTMLElement) {
+  return permitsVerticalScroll(el) && el.scrollHeight > el.clientHeight + 1;
 }
 
 export function findTableScrollElement(from: HTMLElement | null): HTMLElement | null {
   if (!from) return null;
-  const nodes = from.querySelectorAll<HTMLElement>(
-    "[data-slot='table-resizable-container'], [data-slot='table-scroll-container'], [data-slot='table-content']",
-  );
-  for (const el of nodes) {
-    if (isScrollable(el)) return el;
+  const nodes = Array.from(from.querySelectorAll<HTMLElement>(TABLE_SCROLL_CANDIDATES));
+  // Prefer the innermost candidate that really scrolls vertically (document order
+  // puts ancestors before descendants).
+  for (let i = nodes.length - 1; i >= 0; i -= 1) {
+    if (scrollsVertically(nodes[i]!)) return nodes[i]!;
+  }
+  // Nothing overflows yet (first paint, tests): innermost candidate whose style permits it.
+  for (let i = nodes.length - 1; i >= 0; i -= 1) {
+    if (permitsVerticalScroll(nodes[i]!)) return nodes[i]!;
   }
   return (
     from.querySelector<HTMLElement>("[data-slot='table-content']") ??
@@ -92,7 +107,13 @@ export const Virtualizer = defineComponent({
     function measure() {
       if (!attached) return;
       viewportHeight.value = attached.clientHeight;
-      viewportWidth.value = attached.clientWidth;
+      // Column widths follow the outer wrapper's width (as before), so an inner
+      // vertical scrollbar does not shrink the columns and add horizontal scroll.
+      const widthHost =
+        attached.closest<HTMLElement>("[data-slot='table-scroll-container']") ??
+        attached.closest<HTMLElement>("[data-slot='table-resizable-container']") ??
+        attached;
+      viewportWidth.value = widthHost.clientWidth || attached.offsetWidth;
     }
 
     function onScroll() {

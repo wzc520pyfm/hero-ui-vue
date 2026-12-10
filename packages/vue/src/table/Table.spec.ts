@@ -12,7 +12,7 @@ function SelectionCheckbox() {
 }
 import { Button } from "../button";
 import { Table, type SortDescriptor } from "./Table";
-import { TableLayout, Virtualizer } from "./Virtualizer";
+import { TableLayout, Virtualizer, findTableScrollElement } from "./Virtualizer";
 import type { Selection } from "../selection/keys";
 
 function pointerClick(el: Element) {
@@ -740,6 +740,100 @@ describe("Table advanced", () => {
     tall.unmount();
   });
 
+
+  it("follows the inner table-content scroll when the outer scroll container only looks scrollable", async () => {
+    const items = Array.from({ length: 1000 }, (_, i) => ({ id: i + 1, name: `User ${i + 1}` }));
+    const Comp = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Virtualizer,
+            { layout: TableLayout, layoutOptions: { headingHeight: 42, rowHeight: 42 } },
+            () =>
+              h(Table, null, () =>
+                h(Table.ScrollContainer, null, () =>
+                  h(Table.Content, { "aria-label": "Virtual scroll", class: "h-[300px] overflow-auto" }, () => [
+                    h(Table.Header, null, () => h(Table.Column, { id: "name" }, () => "Name")),
+                    h(Table.Body, { items }, { default: (item: { id: number; name: string }) =>
+                      h(Table.Row, { id: item.id }, () => h(Table.Cell, null, () => item.name)),
+                    }),
+                  ]),
+                ),
+              ),
+          );
+      },
+    });
+
+    // Chrome computes overflow-y to `auto` on `.table__scroll-container` because
+    // `overflow-x: auto` is set, yet the wrapper has no vertical overflow
+    // (scrollHeight === clientHeight). Only the inner `table-content` scrolls
+    // (scrollHeight 42042, clientHeight 285). happy-dom has no layout, so fake it
+    // per data-slot before mounting, so the Virtualizer binds on mount.
+    const fakeSizes: Record<string, Record<string, number>> = {
+      "table-scroll-container": { clientHeight: 300, scrollHeight: 300, clientWidth: 952, offsetWidth: 952 },
+      "table-content": { clientHeight: 285, scrollHeight: 42042, clientWidth: 937, offsetWidth: 952 },
+    };
+    const restorers: Array<() => void> = [];
+    for (const prop of ["clientHeight", "scrollHeight", "clientWidth", "offsetWidth"]) {
+      let owner: object | null = HTMLElement.prototype;
+      while (owner && !Object.getOwnPropertyDescriptor(owner, prop)) owner = Object.getPrototypeOf(owner);
+      const descriptor = Object.getOwnPropertyDescriptor(owner!, prop)!;
+      Object.defineProperty(owner!, prop, {
+        configurable: true,
+        get(this: HTMLElement) {
+          const fake = fakeSizes[this.dataset?.slot ?? ""]?.[prop];
+          return fake ?? descriptor.get!.call(this);
+        },
+      });
+      restorers.push(() => Object.defineProperty(owner!, prop, descriptor));
+    }
+    const originalGetComputedStyle = window.getComputedStyle;
+    window.getComputedStyle = ((el: Element, pseudo?: string) => {
+      const style = originalGetComputedStyle.call(window, el, pseudo);
+      const slot = (el as HTMLElement).dataset?.slot;
+      if (slot !== "table-scroll-container" && slot !== "table-content") return style;
+      return new Proxy(style, {
+        get(target, key) {
+          if (key === "overflowX" || key === "overflowY") return "auto";
+          if (key === "overflow") return "";
+          const value = Reflect.get(target, key);
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      });
+    }) as typeof window.getComputedStyle;
+
+    try {
+      const wrapper = mount(Comp, { attachTo: document.body });
+      await nextTick();
+      const virtualizerRoot = wrapper.get('[data-slot="virtualizer"]').element as HTMLElement;
+      const content = wrapper.get('[data-slot="table-content"]').element as HTMLElement;
+      expect(findTableScrollElement(virtualizerRoot)).toBe(content);
+
+      const rowNames = () =>
+        wrapper
+          .findAll('[data-slot="table-body"] [data-slot="table-row"]')
+          .map((row) => row.text().trim());
+      expect(rowNames()).toContain("User 1");
+
+      content.scrollTop = 20000;
+      content.dispatchEvent(new Event("scroll"));
+      await nextTick();
+      await nextTick();
+
+      const rows = wrapper.findAll('[data-slot="table-body"] [data-slot="table-row"]');
+      expect(rows.length).toBeGreaterThan(0);
+      expect(rows.length).toBeLessThan(40);
+      const tops = rows.map((row) => Number.parseFloat((row.element as HTMLElement).style.top));
+      // scrollTop 20000 with a 42px heading and 42px rows lands around row index 475.
+      expect(Math.min(...tops)).toBeGreaterThan(15000);
+      expect(rowNames()).not.toContain("User 1");
+      expect(rowNames().some((name) => /^User 4\d\d$/.test(name))).toBe(true);
+      wrapper.unmount();
+    } finally {
+      window.getComputedStyle = originalGetComputedStyle;
+      for (const restore of restorers) restore();
+    }
+  });
 
   it("flips cell arrow keys under RTL when keyboardNavigationBehavior is arrow", async () => {
     const wrapper = mount(BasicTable({}, { keyboardNavigationBehavior: "arrow" }), {

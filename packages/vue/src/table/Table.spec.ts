@@ -12,7 +12,7 @@ function SelectionCheckbox() {
 }
 import { Button } from "../button";
 import { Table, type SortDescriptor } from "./Table";
-import { TableLayout, Virtualizer, findTableScrollElement } from "./Virtualizer";
+import { ListLayout, TableLayout, Virtualizer, findTableScrollElement } from "./Virtualizer";
 import type { Selection } from "../selection/keys";
 
 function pointerClick(el: Element) {
@@ -693,6 +693,87 @@ describe("Table advanced", () => {
     expect(cellWrappers[0]!.style.left).toBe("0px");
     expect(cellWrappers[1]!.style.left).not.toBe("0px");
 
+    wrapper.unmount();
+  });
+
+  it("applies inline width 100% to the table-layout Virtualizer root but not to the list-layout root", async () => {
+    function mountVirtual(layout: unknown, style?: Record<string, string>) {
+      return mount(
+        defineComponent({
+          setup() {
+            return () => h(Virtualizer, { layout, style }, () => h("div", null, "content"));
+          },
+        }),
+      );
+    }
+    const tableWrapper = mountVirtual(TableLayout, { color: "red" });
+    await nextTick();
+    const tableRoot = tableWrapper.get('[data-slot="virtualizer"]').element as HTMLElement;
+    expect(tableRoot.style.width).toBe("100%");
+    expect(tableRoot.style.color).toBe("red");
+    tableWrapper.unmount();
+
+    const listWrapper = mountVirtual(ListLayout, { color: "red" });
+    await nextTick();
+    const listRoot = listWrapper.get('[data-slot="virtualizer"]').element as HTMLElement;
+    expect(listRoot.style.width).toBe("");
+    expect(listRoot.style.color).toBe("red");
+    expect(listRoot.getAttribute("style")).not.toContain("width:100%");
+    listWrapper.unmount();
+  });
+
+  it("distributes flex column widths with min constraints (clientWidth 700, mins 160/220/240)", async () => {
+    const items = Array.from({ length: 100 }, (_, i) => ({ id: i + 1, name: `Row ${i + 1}`, type: `Type ${i + 1}` }));
+    const Comp = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Virtualizer,
+            { layout: TableLayout, layoutOptions: { rowHeight: 40, headingHeight: 36 } },
+            () =>
+              h(Table, null, () =>
+                h(Table.ScrollContainer, null, () =>
+                  h(Table.Content, { "aria-label": "Virtual widths", class: "h-[300px] overflow-auto" }, () => [
+                    h(Table.Header, null, () => [
+                      h(Table.Column, { id: "name", minWidth: 160 }, () => "Name"),
+                      h(Table.Column, { id: "type", minWidth: 220 }, () => "Type"),
+                      h(Table.Column, { id: "extra", minWidth: 240 }, () => "Extra"),
+                    ]),
+                    h(Table.Body, { items }, {
+                      default: (item: { id: number; name: string; type: string }) =>
+                        h(Table.Row, { id: item.id }, () => [
+                          h(Table.Cell, null, () => item.name),
+                          h(Table.Cell, null, () => item.type),
+                          h(Table.Cell, null, () => "Extra"),
+                        ]),
+                    }),
+                  ]),
+                ),
+              ),
+          );
+      },
+    });
+    const wrapper = mount(Comp, { attachTo: document.body });
+    await nextTick();
+    const scrollContainer = wrapper.get('[data-slot="table-scroll-container"]');
+    const scrollRef = scrollContainer.element as HTMLElement;
+    Object.defineProperty(scrollRef, "clientHeight", { value: 300, configurable: true });
+    Object.defineProperty(scrollRef, "clientWidth", { value: 700, configurable: true });
+    scrollRef.dispatchEvent(new Event("scroll"));
+    const contentEl = wrapper.get('[data-slot="table-content"]').element as HTMLElement;
+    Object.defineProperty(contentEl, "clientHeight", { value: 300, configurable: true });
+    Object.defineProperty(contentEl, "clientWidth", { value: 700, configurable: true });
+    contentEl.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    await nextTick();
+
+    const header = wrapper.get('[data-slot="table-header"]');
+    const colWrappers = Array.from(header.element.querySelectorAll('div[role="presentation"]')).filter(
+      (el) => el.querySelector('[data-slot="table-column"]'),
+    ) as HTMLElement[];
+    expect(colWrappers).toHaveLength(3);
+    expect(colWrappers.map((el) => el.style.width)).toEqual(["230px", "230px", "240px"]);
+    expect(colWrappers.map((el) => el.style.left)).toEqual(["0px", "230px", "460px"]);
     wrapper.unmount();
   });
 

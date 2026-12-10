@@ -87,6 +87,17 @@ export function findTableScrollElement(from: HTMLElement | null): HTMLElement | 
   );
 }
 
+function styleWithFullWidth(style: unknown): unknown {
+  if (Array.isArray(style)) return [...style, { width: "100%" }];
+  if (typeof style === "string") {
+    return style.trim() ? `${style.trim().replace(/;?$/, ";")}width:100%` : "width:100%";
+  }
+  return {
+    ...((style && typeof style === "object" ? style : {}) as Record<string, unknown>),
+    width: "100%",
+  };
+}
+
 export const Virtualizer = defineComponent({
   name: "HeroVirtualizer",
   inheritAttrs: false,
@@ -189,6 +200,9 @@ export const Virtualizer = defineComponent({
         {
           ...omitClass(attrs as Record<string, unknown>),
           class: normalizeClass(attrs.class),
+          style: isTableLayout(layout.value)
+            ? styleWithFullWidth(attrs.style)
+            : (attrs.style as Record<string, unknown> | undefined),
           "data-slot": "virtualizer",
           ref: (el: unknown) => {
             const node = el as { $el?: HTMLElement } | HTMLElement | null;

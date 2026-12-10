@@ -42,6 +42,7 @@ import {
   type DragAndDropOptions,
   type DragItem,
 } from "./drag-and-drop";
+import { distributeFlexColumnWidths } from "./column-widths";
 import { computeTableWindow, resolveTableLayoutOptions } from "./virtual-window";
 import {
   DEFAULT_TABLE_LAYOUT,
@@ -270,22 +271,7 @@ export const TableContent = defineComponent({
       const total = virtualizer.viewportWidth.value || 0;
       if (total <= 0) return;
       const mins = cols.map((c) => c.minWidth ?? 0);
-      const n = cols.length;
-      const base = total / n;
-      let widths = mins.map((min) => Math.max(min, base));
-      let sum = widths.reduce((a, b) => a + b, 0);
-      if (sum > total) {
-        const sumMins = mins.reduce((a, b) => a + b, 0);
-        if (sumMins >= total) {
-          widths = mins.slice();
-        } else {
-          const extra = (total - sumMins) / n;
-          widths = mins.map((m) => m + extra);
-        }
-      } else if (sum < total) {
-        const extra = (total - sum) / n;
-        widths = widths.map((w) => w + extra);
-      }
+      const widths = distributeFlexColumnWidths(total, mins);
       const next = new Map<Key, number>();
       cols.forEach((col, index) => {
         next.set(col.id, widths[index]!);

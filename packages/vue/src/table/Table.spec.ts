@@ -675,6 +675,8 @@ describe("Table advanced", () => {
     expect(colPresentationWrappers.length).toBe(2);
     expect(colPresentationWrappers[0]!.style.position).toBe("absolute");
     expect(colPresentationWrappers[1]!.style.position).toBe("absolute");
+    expect(colPresentationWrappers[0]!.style.top).toBe("0px");
+    expect(colPresentationWrappers[1]!.style.top).toBe("0px");
     expect(colPresentationWrappers[0]!.style.left).toBe("0px");
     expect(colPresentationWrappers[1]!.style.left).not.toBe("0px");
     expect(colPresentationWrappers[0]!.style.left).not.toBe(colPresentationWrappers[1]!.style.left);
@@ -686,6 +688,8 @@ describe("Table advanced", () => {
     expect(cellWrappers.length).toBe(2);
     expect(cellWrappers[0]!.style.position).toBe("absolute");
     expect(cellWrappers[1]!.style.position).toBe("absolute");
+    expect(cellWrappers[0]!.style.top).toBe("0px");
+    expect(cellWrappers[1]!.style.top).toBe("0px");
     expect(cellWrappers[0]!.style.left).toBe("0px");
     expect(cellWrappers[1]!.style.left).not.toBe("0px");
 

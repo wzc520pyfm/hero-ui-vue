@@ -1042,6 +1042,7 @@ export const TableColumn = defineComponent({
             role: "presentation",
             style: {
               position: "absolute",
+              top: 0,
               left: `${left}px`,
               width: w != null ? `${w}px` : undefined,
               height: `${headingHeight}px`,
@@ -1475,6 +1476,7 @@ export const TableCell = defineComponent({
             role: "presentation",
             style: {
               position: "absolute",
+              top: 0,
               left: `${left}px`,
               width: w != null ? `${w}px` : undefined,
               height: `${rowHeight}px`,

@@ -1275,8 +1275,9 @@ export const TableCell = defineComponent({
     const isRowHeader = computed(() => rowRender?.isRowHeaderAt(cellIndex.value) ?? false);
     const tag = computed(() => {
       if (props.as) return props.as;
+      // Match RAC Cell: always <td> (or <div> when virtualized); row headers use role=rowheader.
       if (isVirtualized.value) return "div";
-      return isRowHeader.value ? "th" : "td";
+      return "td";
     });
     const className = computed(() =>
       (content?.slots.value ?? root?.slots.value ?? tableVariants()).cell({
@@ -1305,8 +1306,10 @@ export const TableCell = defineComponent({
           ...omitClass(attrs as Record<string, unknown>),
           ...focusProps,
           as: tag.value,
-          role: tag.value === "td" || tag.value === "th" ? undefined : (isRowHeader.value ? "rowheader" : "cell"),
-          scope: tag.value === "th" ? "row" : undefined,
+          role:
+            tag.value === "td"
+              ? (isRowHeader.value ? "rowheader" : undefined)
+              : (isRowHeader.value ? "rowheader" : "cell"),
           class: className.value,
           tabindex: -1,
           "data-level": row?.level.value,

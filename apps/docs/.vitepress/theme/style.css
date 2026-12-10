@@ -492,7 +492,7 @@ html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
 .doc-table-scroll { max-width: 100%; overflow-x: auto; margin: 1.5rem 0; }
 .vp-doc .doc-table-scroll :where(table) { margin: 0; }
 .vp-doc :where(table):not(:where(.not-prose, .not-prose *)) { width: 100%; border-collapse: collapse; margin: 0; font-size: 14px; line-height: 24px; display: table; background: transparent; }
-.vp-doc th, .vp-doc td {
+.vp-doc :where(th, td):not(:where(.not-prose, .not-prose *)) {
   border: 0;
   border-bottom: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent);
   padding: 12px 16px 12px 0;
@@ -500,8 +500,8 @@ html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
   vertical-align: top;
   background: transparent;
 }
-.vp-doc th { color: var(--foreground, var(--docs-fg)); font-weight: 500; padding-block: 10px; }
-.vp-doc :is(th, td):last-child { padding-inline-end: 0; }
+.vp-doc :where(th):not(:where(.not-prose, .not-prose *)) { color: var(--foreground, var(--docs-fg)); font-weight: 500; padding-block: 10px; }
+.vp-doc :where(th, td):not(:where(.not-prose, .not-prose *)):last-child { padding-inline-end: 0; }
 .vp-doc :where(ul, ol):not(:where(.not-prose, .not-prose *)) { padding-inline-start: 16px; margin: 0 0 1.25em; }
 .vp-doc :where(ul):not(:where(.not-prose, .not-prose *)) { list-style: disc; }
 .vp-doc :where(ol):not(:where(.not-prose, .not-prose *)) { list-style: decimal; }

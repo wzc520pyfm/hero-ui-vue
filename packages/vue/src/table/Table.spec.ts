@@ -541,6 +541,72 @@ describe("Table advanced", () => {
     expect(treeCell.attributes("data-tree-column")).toBe("true");
   });
 
+  it("keeps tree-column cell stable after focusing the cell (expandable)", async () => {
+    const expanded = ref<Selection>(new Set());
+    const Comp = defineComponent({
+      setup() {
+        const renderRow = (item: FileRow) =>
+          h(Table.Row, { id: item.id, textValue: item.title }, () => [
+            h(Table.Cell, null, {
+              default: (slot: {
+                hasChildItems: boolean;
+                isExpanded: boolean;
+                isTreeColumn: boolean;
+              }) =>
+                h("span", [
+                  slot.hasChildItems && slot.isTreeColumn
+                    ? h(Button, { slot: "chevron", "aria-label": "Toggle row" }, () => ">")
+                    : null,
+                  item.title,
+                ]),
+            }),
+            h(Table.Cell, null, () => item.type),
+            h(Table.Collection, { items: item.children }, { default: (child: FileRow) => renderRow(child) }),
+          ]);
+        return () =>
+          h(Table, null, () =>
+            h(
+              Table.Content,
+              {
+                "aria-label": "Files",
+                treeColumn: "name",
+                expandedKeys: expanded.value,
+                "onUpdate:expandedKeys": (value: Selection) => {
+                  expanded.value = value;
+                },
+                "onExpandedChange": (value: Selection) => {
+                  expanded.value = value;
+                },
+              },
+              () => [
+                h(Table.Header, null, () => [
+                  h(Table.Column, { id: "name", isRowHeader: true }, () => "Name"),
+                  h(Table.Column, { id: "type" }, () => "Type"),
+                ]),
+                h(Table.Body, { items: files }, { default: (item: FileRow) => renderRow(item) }),
+              ],
+            ),
+          );
+      },
+    });
+    const wrapper = mount(Comp, { attachTo: document.body });
+    await nextTick();
+    const docsRow = wrapper.findAll("tbody [data-slot='table-row']")[0]!;
+    const treeCell = docsRow.findAll('[data-slot="table-cell"]')[0]!;
+    const secondCell = docsRow.findAll('[data-slot="table-cell"]')[1]!;
+    (treeCell.element as HTMLElement).focus();
+    await nextTick();
+    expect(treeCell.attributes("data-tree-column")).toBe("true");
+    expect(treeCell.find('[aria-label="Toggle row"]').exists()).toBe(true);
+    (secondCell.element as HTMLElement).focus();
+    await nextTick();
+    (treeCell.element as HTMLElement).focus();
+    await nextTick();
+    expect(treeCell.attributes("data-tree-column")).toBe("true");
+    expect(treeCell.find('[aria-label="Toggle row"]').exists()).toBe(true);
+    wrapper.unmount();
+  });
+
   it("calls onLoadMore when the LoadMore sentinel intersects", async () => {
     let ioCallback: ((entries: Array<{ isIntersecting: boolean }>) => void) | undefined;
     const Original = globalThis.IntersectionObserver;
@@ -692,6 +758,85 @@ describe("Table advanced", () => {
     expect(cellWrappers[1]!.style.top).toBe("0px");
     expect(cellWrappers[0]!.style.left).toBe("0px");
     expect(cellWrappers[1]!.style.left).not.toBe("0px");
+
+    wrapper.unmount();
+  });
+
+  it("keeps virtualization layout stable when a cell is focused (3 columns)", async () => {
+    const items = Array.from({ length: 100 }, (_, i) => ({
+      id: i + 1,
+      name: `Row ${i + 1}`,
+      type: `Type ${i + 1}`,
+      date: `2026-01-${String((i % 28) + 1).padStart(2, "0")}`,
+    }));
+    const Comp = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Virtualizer,
+            { layout: TableLayout, layoutOptions: { rowHeight: 40, headingHeight: 36 } },
+            () =>
+              h(Table, null, () =>
+                h(Table.ScrollContainer, null, () =>
+                  h(Table.Content, { "aria-label": "Virtual layout focus", class: "h-[300px] overflow-auto" }, () => [
+                    h(Table.Header, null, () => [
+                      h(Table.Column, { id: "name", isRowHeader: true, minWidth: 160 }, () => "Name"),
+                      h(Table.Column, { id: "type", minWidth: 220 }, () => "Type"),
+                      h(Table.Column, { id: "date", minWidth: 240 }, () => "Date"),
+                    ]),
+                    h(Table.Body, { items }, {
+                      default: (item: { id: number; name: string; type: string; date: string }) =>
+                        h(Table.Row, { id: item.id }, () => [
+                          h(Table.Cell, null, () => item.name),
+                          h(Table.Cell, null, () => item.type),
+                          h(Table.Cell, null, () => item.date),
+                        ]),
+                    }),
+                  ]),
+                ),
+              ),
+          );
+      },
+    });
+    const wrapper = mount(Comp, { attachTo: document.body });
+    await nextTick();
+    const scrollContainer = wrapper.get('[data-slot="table-scroll-container"]');
+    const scrollRef = scrollContainer.element as HTMLElement;
+    Object.defineProperty(scrollRef, "clientHeight", { value: 300, configurable: true });
+    Object.defineProperty(scrollRef, "clientWidth", { value: 740, configurable: true });
+    scrollRef.dispatchEvent(new Event("scroll"));
+    const contentEl = wrapper.get('[data-slot="table-content"]').element as HTMLElement;
+    Object.defineProperty(contentEl, "clientHeight", { value: 300, configurable: true });
+    Object.defineProperty(contentEl, "clientWidth", { value: 740, configurable: true });
+    contentEl.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    await nextTick();
+
+    const firstRow = wrapper.get('[data-slot="table-body"] [data-slot="table-row"]');
+    const cellWrappers = Array.from(firstRow.element.children).filter(
+      (el) => (el as HTMLElement).getAttribute("role") === "presentation",
+    ) as HTMLElement[];
+    expect(cellWrappers.length).toBe(3);
+    const before = cellWrappers.map((el) => ({ left: el.style.left, width: el.style.width }));
+
+    const cells = firstRow.findAll('[data-slot="table-cell"]');
+    expect(cells.length).toBe(3);
+    // Focus 2nd cell, then 1st cell
+    (cells[1]!.element as HTMLElement).focus();
+    await nextTick();
+    (cells[0]!.element as HTMLElement).focus();
+    await nextTick();
+
+    const cellWrappersAfter = Array.from(firstRow.element.children).filter(
+      (el) => (el as HTMLElement).getAttribute("role") === "presentation",
+    ) as HTMLElement[];
+    expect(cellWrappersAfter.length).toBe(3);
+    cellWrappersAfter.forEach((el, i) => {
+      expect(el.style.left).toBe(before[i]!.left);
+      expect(el.style.width).toBe(before[i]!.width);
+    });
+    // first cell keeps role="rowheader"
+    expect(cells[0]!.attributes("role")).toBe("rowheader");
 
     wrapper.unmount();
   });

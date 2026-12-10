@@ -2,6 +2,7 @@ import {
   computed,
   defineComponent,
   Fragment,
+  getCurrentInstance,
   h,
   inject,
   onBeforeUnmount,
@@ -112,6 +113,8 @@ function isNamedVNode(vnode: VNode, names: string[]): boolean {
   const name = typeof type === "object" ? type?.name : undefined;
   return Boolean(name && names.includes(name));
 }
+
+const CELL_INDEX = Symbol("hero-table-cell-index");
 
 function splitRowChildren(input: unknown): { cells: VNode[]; rows: VNode[]; other: VNode[] } {
   const cells: VNode[] = [];
@@ -1312,6 +1315,12 @@ export const TableRow = defineComponent({
     return () => {
       const raw = slots.default?.();
       const split = splitRowChildren(raw);
+      // Stamp the column index onto each cell vnode in order. When a single cell re-renders alone,
+      // Vue keeps the instance but reuses the vnode reference from the parent's last patch; reading
+      // this stamp avoids depending on a per-row cursor that is only reset on full row renders.
+      split.cells.forEach((vnode, index) => {
+        (vnode as unknown as Record<symbol, unknown>)[CELL_INDEX] = index;
+      });
       hasChildItems.value = split.rows.some((vnode) => {
         if (isNamedVNode(vnode, ["HeroTableRow", "HeroTableLoadMore"])) return true;
         if (isNamedVNode(vnode, ["HeroTableCollection"])) {
@@ -1421,7 +1430,8 @@ export const TableCell = defineComponent({
     );
 
     return () => {
-      cellIndex.value = rowRender?.claimCellIndex() ?? 0;
+      const stamped = (getCurrentInstance()?.vnode as unknown as Record<symbol, unknown> | undefined)?.[CELL_INDEX];
+      cellIndex.value = typeof stamped === "number" ? stamped : (rowRender?.claimCellIndex() ?? 0);
       const renderProps: TableCellRenderProps = {
         hasChildItems: row?.hasChildItems.value ?? false,
         isDisabled: row?.isDisabled.value ?? false,

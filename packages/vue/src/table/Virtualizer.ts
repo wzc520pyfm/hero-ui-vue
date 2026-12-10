@@ -85,11 +85,19 @@ export const Virtualizer = defineComponent({
     const rootRef = ref<HTMLElement | null>(null);
     const scrollTop = ref(0);
     const viewportHeight = ref(0);
+    const viewportWidth = ref(0);
     let attached: HTMLElement | null = null;
+    let resizeObserver: ResizeObserver | null = null;
+
+    function measure() {
+      if (!attached) return;
+      viewportHeight.value = attached.clientHeight;
+      viewportWidth.value = attached.clientWidth;
+    }
 
     function onScroll() {
       if (!attached) return;
-      viewportHeight.value = attached.clientHeight;
+      measure();
       const fromElement = attached.scrollTop;
       const canScroll = attached.scrollHeight > attached.clientHeight + 1;
       // Keep a programmatic offset when the element has no overflow yet (tests, first paint).
@@ -101,10 +109,20 @@ export const Virtualizer = defineComponent({
       if (attached) {
         attached.removeEventListener("scroll", onScroll);
       }
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
       attached = el;
       if (el) {
         el.addEventListener("scroll", onScroll, { passive: true });
         onScroll();
+        if (typeof ResizeObserver !== "undefined") {
+          resizeObserver = new ResizeObserver(() => {
+            measure();
+          });
+          resizeObserver.observe(el);
+        }
       }
     }
 
@@ -127,6 +145,7 @@ export const Virtualizer = defineComponent({
       })),
       scrollTop,
       viewportHeight,
+      viewportWidth,
       registerScrollElement: attach,
       setScrollTop,
     });
@@ -135,7 +154,13 @@ export const Virtualizer = defineComponent({
       const root = rootRef.value;
       attach(listLayout.value ? findListScrollElement(root) : findTableScrollElement(root));
     });
-    onBeforeUnmount(() => attach(null));
+    onBeforeUnmount(() => {
+      attach(null);
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+      }
+    });
 
     return () =>
       h(

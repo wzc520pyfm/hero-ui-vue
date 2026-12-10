@@ -389,7 +389,15 @@ const files = [
     title: "Documents",
     type: "Directory",
     children: [
-      { id: "2", title: "Project", type: "Directory", children: [] },
+      {
+        id: "2",
+        title: "Project",
+        type: "Directory",
+        children: [
+          { id: "3", title: "Weekly Report", type: "File", children: [] },
+          { id: "4", title: "Budget", type: "File", children: [] },
+        ],
+      },
     ],
   },
   {
@@ -511,6 +519,23 @@ describe("Table advanced", () => {
     expect(wrapper.text()).toContain("Project");
     const project = wrapper.findAll("tbody [data-slot='table-row']").find((row) => row.text().includes("Project"))!;
     expect((project.element as HTMLElement).style.getPropertyValue("--table-row-level")).toBe("2");
+    // Project has real children, so it must be expandable.
+    expect(project.attributes("aria-expanded")).toBe("false");
+
+    // Expand Project to reveal leaf rows.
+    const projectChevron = project.get('[aria-label="Toggle row"]');
+    pointerClick(projectChevron.element);
+    await nextTick();
+    expect(expanded.value).toEqual(new Set(["1", "2"]));
+
+    const weekly = wrapper.findAll("tbody [data-slot='table-row']").find((row) => row.text().includes("Weekly Report"))!;
+    const budget = wrapper.findAll("tbody [data-slot='table-row']").find((row) => row.text().includes("Budget"))!;
+    // Leaf rows (empty children collection) must not be expandable.
+    expect(weekly.attributes("aria-expanded")).toBeUndefined();
+    expect(budget.attributes("aria-expanded")).toBeUndefined();
+    expect(weekly.find('[aria-label="Toggle row"]').exists()).toBe(false);
+    expect(budget.find('[aria-label="Toggle row"]').exists()).toBe(false);
+
     const treeCell = docsRow.findAll('[data-slot="table-cell"]')[0]!;
     // first column is tree column
     expect(treeCell.attributes("data-tree-column")).toBe("true");
@@ -590,6 +615,81 @@ describe("Table advanced", () => {
     expect(rows.length).toBeLessThan(80);
     expect(wrapper.text()).toContain("Row 1");
     expect(wrapper.text()).not.toContain("Row 200");
+  });
+
+  it("lays out virtualized columns/cells with absolute positions and content height", async () => {
+    const items = Array.from({ length: 100 }, (_, i) => ({
+      id: i + 1,
+      name: `Row ${i + 1}`,
+      type: `Type ${i + 1}`,
+    }));
+    const Comp = defineComponent({
+      setup() {
+        return () =>
+          h(
+            Virtualizer,
+            { layout: TableLayout, layoutOptions: { rowHeight: 40, headingHeight: 36 } },
+            () =>
+              h(Table, null, () =>
+                h(Table.ScrollContainer, null, () =>
+                  h(Table.Content, { "aria-label": "Virtual layout", class: "h-[300px] overflow-auto" }, () => [
+                    h(Table.Header, null, () => [
+                      h(Table.Column, { id: "name", minWidth: 160 }, () => "Name"),
+                      h(Table.Column, { id: "type", minWidth: 220 }, () => "Type"),
+                    ]),
+                    h(Table.Body, { items }, {
+                      default: (item: { id: number; name: string; type: string }) =>
+                        h(Table.Row, { id: item.id }, () => [
+                          h(Table.Cell, null, () => item.name),
+                          h(Table.Cell, null, () => item.type),
+                        ]),
+                    }),
+                  ]),
+                ),
+              ),
+          );
+      },
+    });
+    const wrapper = mount(Comp, { attachTo: document.body });
+    await nextTick();
+    const scrollContainer = wrapper.get('[data-slot="table-scroll-container"]');
+    const scrollRef = scrollContainer.element as HTMLElement;
+    Object.defineProperty(scrollRef, "clientHeight", { value: 300, configurable: true });
+    Object.defineProperty(scrollRef, "clientWidth", { value: 740, configurable: true });
+    scrollRef.dispatchEvent(new Event("scroll"));
+    const contentEl = wrapper.get('[data-slot="table-content"]').element as HTMLElement;
+    Object.defineProperty(contentEl, "clientHeight", { value: 300, configurable: true });
+    Object.defineProperty(contentEl, "clientWidth", { value: 740, configurable: true });
+    contentEl.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    await nextTick();
+
+    const virtualContent = wrapper.get('[data-slot="table-virtual-content"]');
+    expect((virtualContent.element as HTMLElement).style.position).toBe("relative");
+    expect((virtualContent.element as HTMLElement).style.height).toBe(`${36 + 100 * 40}px`);
+
+    const header = wrapper.get('[data-slot="table-header"]');
+    const colPresentationWrappers = Array.from(
+      header.element.querySelectorAll('div[role="presentation"]'),
+    ).filter((el) => el.querySelector('[data-slot="table-column"]')) as HTMLElement[];
+    expect(colPresentationWrappers.length).toBe(2);
+    expect(colPresentationWrappers[0]!.style.position).toBe("absolute");
+    expect(colPresentationWrappers[1]!.style.position).toBe("absolute");
+    expect(colPresentationWrappers[0]!.style.left).toBe("0px");
+    expect(colPresentationWrappers[1]!.style.left).not.toBe("0px");
+    expect(colPresentationWrappers[0]!.style.left).not.toBe(colPresentationWrappers[1]!.style.left);
+
+    const firstRow = wrapper.get('[data-slot="table-body"] [data-slot="table-row"]');
+    const cellWrappers = Array.from(firstRow.element.children).filter(
+      (el) => (el as HTMLElement).getAttribute("role") === "presentation",
+    ) as HTMLElement[];
+    expect(cellWrappers.length).toBe(2);
+    expect(cellWrappers[0]!.style.position).toBe("absolute");
+    expect(cellWrappers[1]!.style.position).toBe("absolute");
+    expect(cellWrappers[0]!.style.left).toBe("0px");
+    expect(cellWrappers[1]!.style.left).not.toBe("0px");
+
+    wrapper.unmount();
   });
 
   it("applies official fixed-row-height layoutOptions to header, rows, and the visible window", async () => {

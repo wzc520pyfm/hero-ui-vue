@@ -77,6 +77,8 @@ export interface TableContentContext {
   isResizing: Ref<boolean>;
   isVirtualized: ComputedRef<boolean>;
   layoutOptions: ComputedRef<TableLayoutOptions>;
+  virtualItemCount: Ref<number>;
+  setVirtualItemCount: (count: number) => void;
   drag: TableDragController;
 }
 
@@ -132,6 +134,7 @@ export interface TableVirtualizerContext {
   isVirtualized: ComputedRef<boolean>;
   scrollTop: Ref<number>;
   viewportHeight: Ref<number>;
+  viewportWidth: Ref<number>;
   registerScrollElement: (el: HTMLElement | null) => void;
   /** Move the list window. The ref stays put when the element cannot scroll yet. */
   setScrollTop: (value: number) => void;
@@ -146,6 +149,10 @@ export interface TableRowRenderContext {
   resetCellIndex: () => void;
   isTreeColumnAt: (index: number) => boolean;
   isRowHeaderAt: (index: number) => boolean;
+}
+
+export interface TableVirtualRowContext {
+  index: Ref<number>;
 }
 
 export const tableRootContextKey: InjectionKey<TableRootContext> = Symbol("hero-ui-vue-table-root");
@@ -164,6 +171,10 @@ export const tableResizableContextKey: InjectionKey<TableResizableContext> = Sym
 );
 export const tableRowRenderContextKey: InjectionKey<TableRowRenderContext> = Symbol(
   "hero-ui-vue-table-row-render",
+);
+
+export const tableVirtualRowContextKey: InjectionKey<TableVirtualRowContext> = Symbol(
+  "hero-ui-vue-table-virtual-row",
 );
 
 export const DEFAULT_TABLE_LAYOUT: Required<

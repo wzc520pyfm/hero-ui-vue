@@ -10,6 +10,7 @@ import {
   ref,
   useAttrs,
   useId,
+  watchEffect,
   type PropType,
   type StyleValue,
   type VNode,
@@ -41,6 +42,7 @@ import {
   type DragAndDropOptions,
   type DragItem,
 } from "./drag-and-drop";
+import { distributeFlexColumnWidths } from "./column-widths";
 import { computeTableWindow, resolveTableLayoutOptions } from "./virtual-window";
 import {
   DEFAULT_TABLE_LAYOUT,
@@ -51,6 +53,7 @@ import {
   tableRowContextKey,
   tableRowRenderContextKey,
   tableVirtualizerContextKey,
+  tableVirtualRowContextKey,
   type SortDescriptor,
   type TableCellRenderProps,
   type TableColumnRecord,
@@ -259,6 +262,31 @@ export const TableContent = defineComponent({
     const dropTarget = ref<TableDragTarget | null>(null);
     const dragItems = ref<DragItem[]>([]);
     const dragAndDropOptions = computed(() => resolveDragAndDropOptions(props.dragAndDropHooks));
+    const virtualItemCount = ref(0);
+
+    function distributeColumnWidths() {
+      if (!virtualizer?.isVirtualized.value) return;
+      const cols = columns.value;
+      if (!cols.length) return;
+      const total = virtualizer.viewportWidth.value || 0;
+      if (total <= 0) return;
+      const mins = cols.map((c) => c.minWidth ?? 0);
+      const widths = distributeFlexColumnWidths(total, mins);
+      const next = new Map<Key, number>();
+      cols.forEach((col, index) => {
+        next.set(col.id, widths[index]!);
+      });
+      columnWidths.value = next;
+    }
+
+    watchEffect(() => {
+      // depend on these
+      void columns.value.length;
+      void columns.value.map((c) => `${String(c.id)}:${c.minWidth ?? ""}`).join("|");
+      void virtualizer?.viewportWidth.value;
+      void virtualizer?.isVirtualized.value;
+      distributeColumnWidths();
+    });
 
     const { current: selectedCurrent, set: setSelected } = useControllableValue<Selection>({
       modelValue: () =>
@@ -660,6 +688,10 @@ export const TableContent = defineComponent({
       layoutOptions: computed(
         () => virtualizer?.layoutOptions.value ?? DEFAULT_TABLE_LAYOUT,
       ),
+      virtualItemCount,
+      setVirtualItemCount: (count: number) => {
+        virtualItemCount.value = count;
+      },
       drag: {
         enabled: computed(() => dragOptions() != null),
         draggingKeys: computed(() => draggingKeys.value),
@@ -743,8 +775,32 @@ export const TableContent = defineComponent({
       return resolved;
     });
 
-    return () =>
-      h(
+    return () => {
+      const children = slots.default?.();
+      let contentChildren: unknown = children;
+      if (isVirtualized.value) {
+        const layoutOpts = resolveTableLayoutOptions(virtualizer?.layoutOptions.value);
+        const totalWidth = (columns.value ?? []).reduce((sum, col) => {
+          return sum + (columnWidths.value.get(col.id) ?? 0);
+        }, 0);
+        const count = virtualItemCount.value;
+        const bodyHeight =
+          count * layoutOpts.rowHeight + Math.max(0, count - 1) * layoutOpts.gap;
+        contentChildren = h(
+          "div",
+          {
+            role: "presentation",
+            "data-slot": "table-virtual-content",
+            style: {
+              position: "relative",
+              width: totalWidth > 0 ? `${totalWidth}px` : "100%",
+              height: `${layoutOpts.headingHeight + bodyHeight}px`,
+            },
+          },
+          children as any,
+        );
+      }
+      return h(
         BehaviorElement,
         {
           ...omitClass(attrs as Record<string, unknown>),
@@ -764,8 +820,9 @@ export const TableContent = defineComponent({
                 : ((node as HTMLElement | null) ?? null);
           },
         },
-        () => slots.default?.(),
+        () => contentChildren,
       );
+    };
   },
 });
 
@@ -779,6 +836,7 @@ export const TableHeader = defineComponent({
   setup(props, { slots }) {
     const attrs = useAttrs();
     const root = useRootSlots();
+    const content = useContent();
     const virtualizer = inject(tableVirtualizerContextKey, null);
     const isVirtualized = computed(() => virtualizer?.isVirtualized.value ?? false);
     const tag = computed(() => props.as ?? virtualTag(isVirtualized.value, "thead"));
@@ -800,12 +858,22 @@ export const TableHeader = defineComponent({
         { role: rowTag === "tr" ? undefined : "row" },
         children,
       );
-      const headingHeight = isVirtualized.value
-        ? resolveTableLayoutOptions(virtualizer?.layoutOptions.value).headingHeight
-        : undefined;
+      const layoutOpts = resolveTableLayoutOptions(virtualizer?.layoutOptions.value);
+      const headingHeight = isVirtualized.value ? layoutOpts.headingHeight : undefined;
+      const totalWidth = (content?.columns.value ?? []).reduce((sum, col) => {
+        return sum + (content?.columnWidths.value.get(col.id) ?? 0);
+      }, 0);
       const style: StyleValue = {
         ...((typeof attrs.style === "object" && attrs.style) || {}),
         ...(headingHeight != null ? { height: `${headingHeight}px` } : {}),
+        ...(isVirtualized.value
+          ? {
+              position: "sticky",
+              top: 0,
+              zIndex: 1,
+              width: totalWidth > 0 ? `${totalWidth}px` : "100%",
+            }
+          : {}),
       };
       return h(
         BehaviorElement,
@@ -945,9 +1013,46 @@ export const TableColumn = defineComponent({
         },
         () => slots.default?.(renderProps) ?? slots.default?.(),
       );
-      if (isVirtualized.value) return h("div", { role: "presentation" }, node);
+      if (isVirtualized.value) {
+        const cols = content?.columns.value ?? [];
+        const idx = cols.findIndex((c) => c.id === columnId.value);
+        let left = 0;
+        for (let i = 0; i < idx && i >= 0; i += 1) {
+          left += content?.columnWidths.value.get(cols[i]!.id) ?? 0;
+        }
+        const w = content?.columnWidths.value.get(columnId.value);
+        const headingHeight = resolveTableLayoutOptions(virtualizer?.layoutOptions.value).headingHeight;
+        return h(
+          "div",
+          {
+            role: "presentation",
+            style: {
+              position: "absolute",
+              top: 0,
+              left: `${left}px`,
+              width: w != null ? `${w}px` : undefined,
+              height: `${headingHeight}px`,
+              overflow: "hidden",
+            },
+          },
+          [node],
+        );
+      }
       return node;
     };
+  },
+});
+
+const VirtualRowProvider = defineComponent({
+  name: "HeroTableVirtualRowProvider",
+  props: {
+    index: { type: Number, required: true },
+  },
+  setup(props, { slots }) {
+    provide(tableVirtualRowContextKey, {
+      index: computed(() => props.index),
+    });
+    return () => slots.default?.();
   },
 });
 
@@ -974,26 +1079,16 @@ export const TableBody = defineComponent({
     function renderItem(item: unknown, index: number) {
       return slots.default?.({ ...itemRecord(item), index, id: itemKey(item, index) });
     }
-    function spacer(height: number) {
-      if (height <= 0) return null;
-      const colSpan = Math.max(content?.columns.value.length ?? 0, 1);
-      if (tag.value === "tbody") {
-        return h("tr", { "aria-hidden": "true", style: { height: `${height}px` } }, [
-          h("td", {
-            colspan: colSpan,
-            style: { height: `${height}px`, padding: 0, border: "none" },
-          }),
-        ]);
-      }
-      return h("div", {
-        role: "presentation",
-        "aria-hidden": "true",
-        style: { height: `${height}px` },
-      });
-    }
+
     return () => {
       let children: unknown;
+      const layoutOpts = resolveTableLayoutOptions(virtualizer?.layoutOptions.value ?? content?.layoutOptions.value);
+      const totalWidth = (content?.columns.value ?? []).reduce((sum, col) => {
+        return sum + (content?.columnWidths.value.get(col.id) ?? 0);
+      }, 0);
+
       if (props.items != null && isVirtualized.value && virtualizer?.isTableLayout.value) {
+        content?.setVirtualItemCount(props.items.length);
         const target = content?.drag?.dropTarget.value ?? null;
         let dropIndicator: { gap: number; thickness: number } | null = null;
         if (target && target.dropPosition !== "on") {
@@ -1003,8 +1098,7 @@ export const TableBody = defineComponent({
           if (index >= 0) {
             dropIndicator = {
               gap: target.dropPosition === "before" ? index : index + 1,
-              thickness: resolveTableLayoutOptions(virtualizer.layoutOptions.value)
-                .dropIndicatorThickness,
+              thickness: layoutOpts.dropIndicatorThickness,
             };
           }
         }
@@ -1015,18 +1109,18 @@ export const TableBody = defineComponent({
           options: virtualizer.layoutOptions.value,
           dropIndicator,
         });
-        children = [
-          spacer(windowed.top),
-          ...props.items.slice(windowed.start, windowed.end).map((item, offset) =>
-            renderItem(item, windowed.start + offset),
-          ),
-          spacer(windowed.bottom),
-        ];
+        children = props.items.slice(windowed.start, windowed.end).map((item, offset) => {
+          const index = windowed.start + offset;
+          return h(VirtualRowProvider, { index }, { default: () => renderItem(item, index) });
+        });
       } else if (props.items != null) {
+        content?.setVirtualItemCount(0);
         children = props.items.map((item, index) => renderItem(item, index));
       } else {
+        content?.setVirtualItemCount(0);
         children = slots.default?.();
       }
+
       const isEmpty =
         (props.items != null && props.items.length === 0) ||
         (props.items == null &&
@@ -1045,6 +1139,24 @@ export const TableBody = defineComponent({
               h(tag.value === "tbody" ? "td" : "div", { class: (content?.slots.value ?? tableVariants()).cell(), colspan: colSpan, role: tag.value === "tbody" ? undefined : "cell" }, empty),
             ])
           : undefined;
+
+      const virtualizedBody = isVirtualized.value && virtualizer?.isTableLayout.value && props.items != null;
+      const bodyHeight = virtualizedBody
+        ? props.items.length * layoutOpts.rowHeight + Math.max(0, props.items.length - 1) * layoutOpts.gap
+        : undefined;
+      const style: StyleValue = {
+        ...((typeof attrs.style === "object" && attrs.style) || {}),
+        ...(virtualizedBody
+          ? {
+              position: "absolute",
+              top: `${layoutOpts.headingHeight}px`,
+              left: 0,
+              width: totalWidth > 0 ? `${totalWidth}px` : "100%",
+              height: `${bodyHeight}px`,
+            }
+          : {}),
+      };
+
       return h(
         BehaviorElement,
         {
@@ -1052,6 +1164,7 @@ export const TableBody = defineComponent({
           as: tag.value,
           role: tag.value === "tbody" ? undefined : "rowgroup",
           class: className.value,
+          style,
           "data-slot": "table-body",
         },
         () => emptyRow ?? children,
@@ -1075,6 +1188,7 @@ export const TableRow = defineComponent({
     const content = useContent();
     const parentRow = inject(tableRowContextKey, null);
     const virtualizer = inject(tableVirtualizerContextKey, null);
+    const virtualRow = inject(tableVirtualRowContextKey, null);
     const isVirtualized = computed(() => virtualizer?.isVirtualized.value ?? false);
     const tag = computed(() => props.as ?? virtualTag(isVirtualized.value, "tr"));
     const generatedId = useId();
@@ -1198,7 +1312,14 @@ export const TableRow = defineComponent({
     return () => {
       const raw = slots.default?.();
       const split = splitRowChildren(raw);
-      hasChildItems.value = split.rows.length > 0;
+      hasChildItems.value = split.rows.some((vnode) => {
+        if (isNamedVNode(vnode, ["HeroTableRow", "HeroTableLoadMore"])) return true;
+        if (isNamedVNode(vnode, ["HeroTableCollection"])) {
+          const items = (vnode.props as Record<string, unknown> | null)?.items;
+          return Array.isArray(items) && items.length > 0;
+        }
+        return false;
+      });
       syncRegistration();
       cellCursor = 0;
       const drag = content?.drag;
@@ -1227,18 +1348,25 @@ export const TableRow = defineComponent({
           "aria-expanded": hasChildItems.value ? (isExpanded.value ? "true" : "false") : undefined,
           ...(dragging ? { "data-dragging": "true" } : {}),
           ...(dropOn ? { "data-drop-target": "true" } : {}),
-          style: {
-            ...((typeof attrs.style === "object" && attrs.style) || {}),
-            "--table-row-level": level.value,
-            ...(isVirtualized.value
-              ? {
-                  height: `${resolveTableLayoutOptions(virtualizer?.layoutOptions.value).rowHeight}px`,
-                  marginBottom: resolveTableLayoutOptions(virtualizer?.layoutOptions.value).gap
-                    ? `${resolveTableLayoutOptions(virtualizer?.layoutOptions.value).gap}px`
-                    : undefined,
-                }
-              : {}),
-          },
+          style: (() => {
+            const base: Record<string, unknown> = {
+              ...((typeof attrs.style === "object" && attrs.style) || {}),
+              "--table-row-level": level.value,
+            };
+            if (isVirtualized.value) {
+              const layoutOpts = resolveTableLayoutOptions(virtualizer?.layoutOptions.value);
+              const index = virtualRow?.index.value ?? 0;
+              const totalWidth = (content?.columns.value ?? []).reduce((sum, col) => {
+                return sum + (content?.columnWidths.value.get(col.id) ?? 0);
+              }, 0);
+              base.position = "absolute";
+              base.top = `${index * (layoutOpts.rowHeight + layoutOpts.gap)}px`;
+              base.left = 0;
+              base.width = totalWidth > 0 ? `${totalWidth}px` : "100%";
+              base.height = `${layoutOpts.rowHeight}px`;
+            }
+            return base as StyleValue;
+          })(),
           onClick,
           onKeydown,
           ...dataAttrs.value,
@@ -1318,7 +1446,32 @@ export const TableCell = defineComponent({
         },
         () => slots.default?.(renderProps) ?? slots.default?.(),
       );
-      if (isVirtualized.value) return h("div", { role: "presentation" }, node);
+      if (isVirtualized.value) {
+        const cols = content?.columns.value ?? [];
+        let left = 0;
+        for (let i = 0; i < cellIndex.value && i < cols.length; i += 1) {
+          const col = cols[i];
+          if (col) left += content?.columnWidths.value.get(col.id) ?? 0;
+        }
+        const colId = cols[cellIndex.value]?.id;
+        const w = colId != null ? content?.columnWidths.value.get(colId) : undefined;
+        const rowHeight = resolveTableLayoutOptions(virtualizer?.layoutOptions.value).rowHeight;
+        return h(
+          "div",
+          {
+            role: "presentation",
+            style: {
+              position: "absolute",
+              top: 0,
+              left: `${left}px`,
+              width: w != null ? `${w}px` : undefined,
+              height: `${rowHeight}px`,
+              overflow: "hidden",
+            },
+          },
+          [node],
+        );
+      }
       return node;
     };
   },

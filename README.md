@@ -1,8 +1,11 @@
 # Hero UI Vue
 
+[![@hero-ui-vue/vue](https://img.shields.io/npm/v/@hero-ui-vue/vue)](https://www.npmjs.com/package/@hero-ui-vue/vue)
+[![@hero-ui-vue/behavior](https://img.shields.io/npm/v/@hero-ui-vue/behavior)](https://www.npmjs.com/package/@hero-ui-vue/behavior)
+
 Vue 3 + TypeScript 移植 Hero UI 的 **MVP**。样式只用官方 [`@heroui/styles`](https://www.npmjs.com/package/@heroui/styles)（BEM 类与 `buttonVariants` 等 variant 函数），行为层当前由 [Reka UI](https://reka-ui.com/) 作为**内部实现**驱动，并预留日后替换为 [`vue-aria`](https://github.com/wzc520pyfm/vue-aria) 的接口。
 
-> 本仓库保持 **private**。不要发布 npm，也不要改仓库可见性。
+> 本仓库保持 **private**。不要改仓库可见性。
 
 ## 本轮范围
 

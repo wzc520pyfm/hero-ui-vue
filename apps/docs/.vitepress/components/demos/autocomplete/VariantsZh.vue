@@ -106,11 +106,11 @@ function onRemove(which: 1 | 2, keys: Set<string | number>) {
         <Label>主色（primary）变体</Label>
         <Autocomplete.Trigger>
           <Autocomplete.Value>
-            <template #default="{ defaultChildren, isPlaceholder, selectedItems }">
-              <template v-if="isPlaceholder || selectedItems.length === 0">{{ defaultChildren }}</template>
+            <template #default="{ defaultChildren, isPlaceholder, state }">
+              <template v-if="isPlaceholder || state.selectedItems.length === 0">{{ defaultChildren }}</template>
               <TagGroup v-else size="sm" @remove="onRemove(1, $event)">
                 <TagGroup.List>
-                  <Tag v-for="item in selectedItems" :id="item.key" :key="String(item.key)">
+                  <Tag v-for="item in state.selectedItems" :id="item.key" :key="String(item.key)">
                     {{ item.textValue }}
                   </Tag>
                 </TagGroup.List>
@@ -151,11 +151,11 @@ function onRemove(which: 1 | 2, keys: Set<string | number>) {
         <Label>次色（secondary）变体</Label>
         <Autocomplete.Trigger>
           <Autocomplete.Value>
-            <template #default="{ defaultChildren, isPlaceholder, selectedItems }">
-              <template v-if="isPlaceholder || selectedItems.length === 0">{{ defaultChildren }}</template>
+            <template #default="{ defaultChildren, isPlaceholder, state }">
+              <template v-if="isPlaceholder || state.selectedItems.length === 0">{{ defaultChildren }}</template>
               <TagGroup v-else size="sm" variant="surface" @remove="onRemove(2, $event)">
                 <TagGroup.List>
-                  <Tag v-for="item in selectedItems" :id="item.key" :key="String(item.key)">
+                  <Tag v-for="item in state.selectedItems" :id="item.key" :key="String(item.key)">
                     {{ item.textValue }}
                   </Tag>
                 </TagGroup.List>

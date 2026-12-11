@@ -1,4 +1,12 @@
-import { computed, defineComponent, h, inject, useAttrs, type PropType } from "vue";
+import {
+  computed,
+  defineComponent,
+  h,
+  inject,
+  useAttrs,
+  type PropType,
+  type VNode,
+} from "vue";
 import { useOverlayClose } from "../overlay/context";
 import { tagRemoveContextKey } from "../tag-group/context";
 import {
@@ -12,8 +20,16 @@ import {
 import { closeButtonVariants, type CloseButtonVariants } from "@heroui/styles";
 import { CloseIcon } from "../icons";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { flattenVNodes } from "../utils/vnode";
 
 export type CloseButtonVariant = NonNullable<CloseButtonVariants["variant"]>;
+
+function hasRenderableContent(result: unknown): boolean {
+  if (result == null) return false;
+  if (typeof result === "string") return result.length > 0;
+  const nodes: VNode[] = Array.isArray(result) ? (result as VNode[]) : [result as VNode];
+  return flattenVNodes(nodes).length > 0;
+}
 
 export type CloseButtonSlotState = {
   isPressed: boolean;
@@ -116,10 +132,13 @@ export const CloseButton = defineComponent({
           "aria-disabled": props.isDisabled ? "true" : undefined,
           "aria-label": ariaLabel,
         },
-        () =>
-          slots.default?.(state) ??
-          slots.default?.() ??
-          CloseIcon({ "data-slot": "close-button-icon" }),
+        () => {
+          const result = slots.default?.(state) ?? slots.default?.();
+          if (!hasRenderableContent(result)) {
+            return CloseIcon({ "data-slot": "close-button-icon" });
+          }
+          return result;
+        },
       );
     };
   },

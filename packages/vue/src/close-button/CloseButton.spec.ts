@@ -1,7 +1,10 @@
 import { mount } from "@vue/test-utils";
-import { nextTick } from "vue";
+import { defineComponent, h, nextTick } from "vue";
 import { describe, expect, it } from "vitest";
 import { CloseButton } from "./CloseButton";
+import { Tag } from "../tag";
+import { TagGroup } from "../tag-group";
+import { SearchField } from "../search-field";
 
 const pointerOpts = {
   bubbles: true,
@@ -24,6 +27,14 @@ function pointerClick(el: Element) {
   pointerDown(el);
   pointerUp(el);
 }
+
+// Forwards the parent default slot to CloseButton, mimicking TagRemoveButton etc.
+const ForwardingCloseButtonWrapper = defineComponent({
+  name: "ForwardingCloseButtonWrapper",
+  setup(_props, { slots }) {
+    return () => h(CloseButton, {}, () => slots.default?.());
+  },
+});
 
 describe("CloseButton", () => {
   it("renders the official close icon, BEM classes, and default aria-label", () => {
@@ -135,5 +146,57 @@ describe("CloseButton", () => {
     pointerDown(wrapper.get("button").element);
     await nextTick();
     expect(wrapper.get("button").text()).toBe("pressed");
+  });
+
+  it("renders the default close icon when no slot content is provided", () => {
+    const wrapper = mount(ForwardingCloseButtonWrapper);
+    expect(wrapper.get("button").find("svg").exists()).toBe(true);
+    expect(wrapper.get("button").find('[data-slot="close-button-icon"]').exists()).toBe(true);
+  });
+
+  it("renders forwarded slot content and no default icon when content is provided", () => {
+    const wrapper = mount(ForwardingCloseButtonWrapper, {
+      slots: { default: "<b data-test='custom'>c</b>" },
+    });
+    expect(wrapper.get("[data-test='custom']").text()).toBe("c");
+    expect(wrapper.find("svg").exists()).toBe(false);
+    expect(wrapper.find('[data-slot="close-button-icon"]').exists()).toBe(false);
+  });
+
+  it("renders the default close icon in the auto-created Tag remove button", () => {
+    const wrapper = mount(
+      h(
+        TagGroup,
+        { onRemove: () => {} },
+        () => h(TagGroup.List, () => [h(Tag, { id: "news" }, () => "News")]),
+      ),
+    );
+    const button = wrapper.get("[data-slot='tag-remove-button']");
+    expect(button.find("svg").exists()).toBe(true);
+    expect(button.find('[data-slot="close-button-icon"]').exists()).toBe(true);
+  });
+
+  it("renders the default close icon in the SearchField clear button when no slot content is provided", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              SearchField,
+              { modelValue: "query" },
+              () => [
+                h(SearchField.Group, () => [
+                  h(SearchField.SearchIcon),
+                  h(SearchField.Input, { placeholder: "Search" }),
+                  h(SearchField.ClearButton),
+                ]),
+              ],
+            );
+        },
+      }),
+    );
+    const button = wrapper.get("[data-slot='search-field-clear-button']");
+    expect(button.find("svg").exists()).toBe(true);
+    expect(button.find('[data-slot="close-button-icon"]').exists()).toBe(true);
   });
 });

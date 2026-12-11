@@ -26,13 +26,13 @@ function onRemove(keys: Set<string | number>) {
     <Label>States</Label>
     <Autocomplete.Trigger>
       <Autocomplete.Value>
-        <template #default="{ defaultChildren, isPlaceholder, selectedItems }">
-          <template v-if="isPlaceholder || selectedItems.length === 0">
+        <template #default="{ defaultChildren, isPlaceholder, state }">
+          <template v-if="isPlaceholder || state.selectedItems.length === 0">
             {{ defaultChildren }}
           </template>
           <TagGroup v-else size="sm" @remove="onRemove">
             <TagGroup.List>
-              <Tag v-for="item in selectedItems" :id="item.key" :key="String(item.key)">
+              <Tag v-for="item in state.selectedItems" :id="item.key" :key="String(item.key)">
                 {{ item.textValue }}
               </Tag>
             </TagGroup.List>

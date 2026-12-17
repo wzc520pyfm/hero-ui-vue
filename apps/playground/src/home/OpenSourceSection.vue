@@ -119,11 +119,20 @@ const themeBuilderHref = computed(() => {
     { "–": "none", XS: "extra-small", S: "small", M: "medium", L: "large" } as Record<string, string>
   )[radius.value] ?? "medium";
   const baseParam = base.value === 0 ? "0" : String(Number((base.value / 100).toFixed(3)));
+  const formRadius = (
+    {
+      "extra-small": "small",
+      large: "extra-large",
+      medium: "large",
+      none: "none",
+      small: "medium",
+    } as Record<string, string>
+  )[radiusSlug] ?? "large";
   const params = new URLSearchParams({
     base: baseParam,
     chroma: "0.195",
     fontFamily: fontSlug,
-    formRadius: "large",
+    formRadius,
     hue: hue.value.toFixed(2),
     lightness: "0.6204",
     radius: radiusSlug,

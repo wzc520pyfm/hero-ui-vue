@@ -23,7 +23,7 @@ const localeLabel = computed(() => (isZh.value ? "ZH" : "EN"));
 
 <template>
   <header v-if="variant === 'mobile'" class="doc-mobile-bar">
-    <a class="brand" :href="homeHref" aria-label="HeroUI home">
+    <a class="brand" :href="homeHref" target="_self" aria-label="HeroUI home">
       <HeroLogo :height="20" />
     </a>
     <div class="doc-mobile-bar__actions">

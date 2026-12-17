@@ -67,12 +67,16 @@ describe("DocHeader home brand", () => {
   it("points the mobile brand to the marketing homepage for en-US", () => {
     useRouteData("/docs/vue/components/button", "en-US");
     const wrapper = mount(DocHeader, { props: { lang: "en-US", variant: "mobile" } });
-    expect(wrapper.get("a.brand").attributes("href")).toBe("/");
+    const brand = wrapper.get("a.brand");
+    expect(brand.attributes("href")).toBe("/");
+    expect(brand.attributes("target")).toBe("_self");
   });
 
   it("points the mobile brand to the marketing homepage for zh-CN", () => {
     useRouteData("/docs/zh/vue/components/button", "zh-CN");
     const wrapper = mount(DocHeader, { props: { lang: "zh-CN", variant: "mobile" } });
-    expect(wrapper.get("a.brand").attributes("href")).toBe("/");
+    const brand = wrapper.get("a.brand");
+    expect(brand.attributes("href")).toBe("/");
+    expect(brand.attributes("target")).toBe("_self");
   });
 });

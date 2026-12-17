@@ -35,6 +35,17 @@ describe("DocSidebar mobile drawer", () => {
   });
 });
 
+describe("DocSidebar logo bypass", () => {
+  it("renders the logo as an in-page target so the VitePress router does not intercept a plain click", () => {
+    const wrapper = mount(DocSidebar, {
+      props: { items: [], open: true, homeHref: "/" },
+    });
+    const logo = wrapper.get("a.doc-sidebar__logo");
+    expect(logo.attributes("href")).toBe("/");
+    expect(logo.attributes("target")).toBe("_self");
+  });
+});
+
 describe("docs shell fidelity contract", () => {
   it("matches the measured official title, prose scale, code size, and end-side drawer", () => {
     expect(css).toMatch(/\.doc-page-head h1 \{[^}]*font-size:\s*30px;\s*line-height:\s*36px/s);

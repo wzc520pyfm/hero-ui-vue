@@ -11,7 +11,7 @@ defineEmits<{ "toggle-sidebar": []; "toggle-search": [] }>();
 const route = useRoute();
 
 const isZh = computed(() => route.path.includes("/zh/") || props.lang.startsWith("zh"));
-const homeHref = computed(() => withBase(isZh.value ? "/zh/vue/" : "/vue/"));
+const homeHref = computed(() => "/");
 const altLocale = computed(() => {
   // route.path includes the site base (`/docs/vue/...` or `/docs/zh/vue/...`).
   const bare = route.path.replace(/^\/docs(?=\/)/, "") || "/";

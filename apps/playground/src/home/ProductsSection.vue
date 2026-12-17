@@ -61,8 +61,8 @@ const products: Product[] = [
     cta: "Explore HeroSpace",
     href: officialLinks.heroSpace,
     external: true,
-    textureLight: "https://heroui.com/img/textures/herospace-3840.webp",
-    textureDark: "https://heroui.com/img/textures/herospace-night-3840.webp",
+    textureLight: "/images/textures/herospace-3840.webp",
+    textureDark: "/images/textures/herospace-night-3840.webp",
   },
 ];
 
@@ -206,8 +206,8 @@ const activeId = computed(() => products[active.value]?.id ?? "open-source");
                     <template v-else>
                       <span class="m-scene-herospace">
                         <span class="m-scene-hs-wide">
-                          <img class="m-show-light" src="https://heroui.com/img/scenes/herospace-up-next-3840.webp" alt="" loading="lazy" />
-                          <img class="m-show-dark" src="https://heroui.com/img/scenes/herospace-up-next-dark-3840.webp" alt="" loading="lazy" />
+                          <img class="m-show-light" src="/images/scenes/herospace-up-next-3840.webp" alt="" loading="lazy" />
+                          <img class="m-show-dark" src="/images/scenes/herospace-up-next-dark-3840.webp" alt="" loading="lazy" />
                         </span>
                       </span>
                     </template>
@@ -263,8 +263,8 @@ const activeId = computed(() => products[active.value]?.id ?? "open-source");
 
                     <template v-else>
                       <span class="m-scene-hs-corner">
-                        <img class="m-show-light" src="https://heroui.com/img/scenes/herospace-up-next-corner-3840.webp" alt="" loading="lazy" />
-                        <img class="m-show-dark" src="https://heroui.com/img/scenes/herospace-up-next-corner-dark-3840.webp" alt="" loading="lazy" />
+                        <img class="m-show-light" src="/images/scenes/herospace-up-next-corner-3840.webp" alt="" loading="lazy" />
+                        <img class="m-show-dark" src="/images/scenes/herospace-up-next-corner-dark-3840.webp" alt="" loading="lazy" />
                       </span>
                     </template>
                   </span>

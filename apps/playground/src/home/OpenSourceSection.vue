@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { Avatar, Button, Chip, Separator } from "@hero-ui-vue/vue";
 import { officialLinks, siteRoutes, vueCopyPrompt } from "../site-routes";
 import CtaLink from "./CtaLink.vue";
+import { DEFAULT_RADIUS, RADIUS_VALUES, generateTheme } from "./theme";
 
 const copied = ref(false);
 const ACCENT_LIGHTNESS = 0.6204;
@@ -80,24 +81,58 @@ const fontValue = computed(() => {
   if (font.value === "Geist") return "Geist, sans-serif";
   return "Inter, sans-serif";
 });
-const radiusValue = computed(() => {
-  if (radius.value === "–") return "0.5rem";
-  if (radius.value === "XS") return "0.35rem";
-  if (radius.value === "S") return "0.7rem";
-  if (radius.value === "L") return "1.5rem";
-  return "1rem";
+const radiusVar = computed(() => RADIUS_VALUES[radius.value] ?? DEFAULT_RADIUS);
+
+// Whether the site is in dark mode. The preview follows the site theme
+// (html.dark / data-theme) and has no separate preview toggle, so the light
+// or dark neutral table is picked accordingly and recomputed when it toggles.
+const isDark = ref(document.documentElement.classList.contains("dark"));
+
+let themeObserver: MutationObserver | null = null;
+onMounted(() => {
+  themeObserver = new MutationObserver(() => {
+    isDark.value = document.documentElement.classList.contains("dark");
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 });
+onBeforeUnmount(() => {
+  themeObserver?.disconnect();
+  themeObserver = null;
+});
+
+// Full official theme variable set, applied to the whole display area
+// (desktop mail window + phone preview) so both follow Accent / Base / Radius.
+const themeStyle = computed(() => ({
+  "--os-font": fontValue.value,
+  ...generateTheme({
+    hue: hue.value,
+    chroma: ACCENT_CHROMA,
+    lightness: ACCENT_LIGHTNESS,
+    base: baseChroma.value,
+    radius: radiusVar.value,
+    dark: isDark.value,
+  }),
+}));
 const themeBuilderHref = computed(() => {
   const fontSlug = font.value.toLowerCase().replace(/ /g, "-");
   const radiusSlug = (
-    { XS: "extra-small", S: "small", M: "medium", L: "large" } as Record<string, string>
+    { "–": "none", XS: "extra-small", S: "small", M: "medium", L: "large" } as Record<string, string>
   )[radius.value] ?? "medium";
   const baseParam = base.value === 0 ? "0" : String(Number((base.value / 100).toFixed(3)));
+  const formRadius = (
+    {
+      "extra-small": "small",
+      large: "extra-large",
+      medium: "large",
+      none: "none",
+      small: "medium",
+    } as Record<string, string>
+  )[radiusSlug] ?? "large";
   const params = new URLSearchParams({
     base: baseParam,
     chroma: "0.195",
     fontFamily: fontSlug,
-    formRadius: "large",
+    formRadius,
     hue: hue.value.toFixed(2),
     lightness: "0.6204",
     radius: radiusSlug,
@@ -147,15 +182,8 @@ async function copyPrompt() {
       <img class="m-os-texture m-show-dark" src="https://heroui.com/img/textures/lavender-night-3840.webp" alt="" loading="lazy" />
       <div class="m-os-glyphs" aria-hidden="true">{{ glyphText }}</div>
 
-      <div class="m-os-stage">
-        <div
-          class="m-os-desktop"
-          :style="{
-            '--os-font': fontValue,
-            '--os-radius': radiusValue,
-            '--accent': accentColor,
-          }"
-        >
+      <div class="m-os-stage" :style="themeStyle">
+        <div class="m-os-desktop">
           <div class="m-os-window">
             <div class="m-os-window-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="m-os-window-body">
@@ -214,7 +242,7 @@ async function copyPrompt() {
                 </p>
                 <p v-for="(line, i) in openMail.body.split('\n\n')" :key="i" class="m-os-detail-body">{{ line }}</p>
                 <div class="m-os-detail-actions">
-                  <Button size="sm" variant="secondary">Reply</Button>
+                  <Button size="sm" variant="primary">Reply</Button>
                 </div>
               </article>
             </div>

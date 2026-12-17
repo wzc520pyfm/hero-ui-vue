@@ -8,6 +8,7 @@ import {
   useAttrs,
   type CSSProperties,
   type PropType,
+  type StyleValue,
 } from "vue";
 import {
   BehaviorElement,
@@ -268,21 +269,29 @@ export const ColorSwatchPickerSwatch = defineComponent({
         class: normalizeClass(attrs.class),
       }),
     );
-    return () =>
-      h(
+    return () => {
+      const rest = omitClass(attrs as Record<string, unknown>);
+      delete rest.style;
+      const colorCss = item?.color.value.toString("css");
+      return h(
         BehaviorElement,
         {
-          ...omitClass(attrs as Record<string, unknown>),
+          ...rest,
           as: props.as,
           class: className.value,
           "data-slot": "color-swatch-picker-swatch",
-          style: {
-            ...(attrs.style as CSSProperties | undefined),
-            ["--color-swatch-current" as string]: item?.color.value.toString("css"),
-          },
+          style: [
+            {
+              backgroundColor: colorCss,
+              forcedColorAdjust: "none",
+              ["--color-swatch-current" as string]: colorCss,
+            },
+            attrs.style as StyleValue,
+          ],
         },
         () => slots.default?.(),
       );
+    };
   },
 });
 

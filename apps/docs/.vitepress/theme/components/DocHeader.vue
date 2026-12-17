@@ -11,7 +11,7 @@ defineEmits<{ "toggle-sidebar": []; "toggle-search": [] }>();
 const route = useRoute();
 
 const isZh = computed(() => route.path.includes("/zh/") || props.lang.startsWith("zh"));
-const homeHref = computed(() => withBase(isZh.value ? "/zh/vue/" : "/vue/"));
+const homeHref = computed(() => "/");
 const altLocale = computed(() => {
   // route.path includes the site base (`/docs/vue/...` or `/docs/zh/vue/...`).
   const bare = route.path.replace(/^\/docs(?=\/)/, "") || "/";
@@ -23,7 +23,7 @@ const localeLabel = computed(() => (isZh.value ? "ZH" : "EN"));
 
 <template>
   <header v-if="variant === 'mobile'" class="doc-mobile-bar">
-    <a class="brand" :href="homeHref" aria-label="HeroUI home">
+    <a class="brand" :href="homeHref" target="_self" aria-label="HeroUI home">
       <HeroLogo :height="20" />
     </a>
     <div class="doc-mobile-bar__actions">

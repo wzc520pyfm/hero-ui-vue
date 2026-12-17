@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { officialLinks, siteRoutes } from "../site-routes";
-import CtaLink from "./CtaLink.vue";
 
 type ProductId = "open-source" | "pro" | "agents" | "herospace";
 
@@ -292,17 +291,17 @@ const activeId = computed(() => products[active.value]?.id ?? "open-source");
             class="m-product-action"
             :data-visible="active === index ? 'true' : 'false'"
           >
-            <CtaLink
+            <a
               :href="product.href"
-              :external="product.external"
-              variant="tertiary"
+              :target="product.external ? '_blank' : undefined"
+              :rel="product.external ? 'noreferrer noopener' : undefined"
               class="m-product-cta"
             >
               {{ product.cta }}
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
                 <path fill="currentColor" fill-rule="evenodd" d="M1.25 8A.75.75 0 0 1 2 7.25h10.19L9.47 4.53a.75.75 0 0 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.72-2.72H2A.75.75 0 0 1 1.25 8" clip-rule="evenodd" />
               </svg>
-            </CtaLink>
+            </a>
           </div>
         </li>
       </ul>

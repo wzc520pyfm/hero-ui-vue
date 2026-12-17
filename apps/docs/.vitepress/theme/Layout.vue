@@ -9,7 +9,6 @@ import DocPageNav from "./components/DocPageNav.vue";
 import SearchModal from "./components/SearchModal.vue";
 import PageActions from "./components/PageActions.vue";
 import ResourceLinks from "./components/ResourceLinks.vue";
-import { withBase } from "vitepress";
 import { chromeCopy } from "./chrome/chrome-copy";
 import { sidebarStatus } from "./chrome/sidebar-meta";
 
@@ -25,7 +24,7 @@ const searchOpen = ref(false);
 
 const sidebar = computed(() => (theme.value.sidebar as any) || []);
 const isZh = computed(() => route.path.includes("/zh/") || lang.value.startsWith("zh"));
-const homeHref = computed(() => withBase(isZh.value ? "/zh/vue/" : "/vue/"));
+const homeHref = computed(() => "/");
 const copy = computed(() => chromeCopy(isZh.value));
 const pageStatus = computed(() => sidebarStatus(route.path));
 

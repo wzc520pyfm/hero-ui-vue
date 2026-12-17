@@ -2,13 +2,27 @@ import { mount } from "@vue/test-utils";
 import { ref } from "vue";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+const { mockUseRoute, mockUseData } = vi.hoisted(() => ({
+  mockUseRoute: vi.fn(() => ({ path: "/docs/vue/components/button" })),
+  mockUseData: vi.fn(),
+}));
+
 vi.mock("vitepress", () => ({
-  useRoute: () => ({ path: "/docs/vue/components/button" }),
-  useData: () => ({ lang: ref("en-US"), page: ref({ title: "Button" }), localeIndex: ref("root") }),
+  useRoute: mockUseRoute,
+  useData: mockUseData,
   withBase: (path: string) => `/docs${path.startsWith("/") ? path : `/${path}`}`,
 }));
 
 import DocHeader from "./DocHeader.vue";
+
+function useRouteData(path: string, lang: string) {
+  mockUseRoute.mockReturnValue({ path });
+  mockUseData.mockReturnValue({
+    lang: ref(lang),
+    page: ref({ title: "Button" }),
+    localeIndex: ref("root"),
+  });
+}
 
 describe("DocHeader mobile controls", () => {
   beforeEach(() => {
@@ -16,6 +30,7 @@ describe("DocHeader mobile controls", () => {
     document.documentElement.removeAttribute("data-theme");
     localStorage.clear();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
+    useRouteData("/docs/vue/components/button", "en-US");
   });
 
   it("keeps search and ask AI on the mobile bar, and leaves locale and theme for the drawer", () => {
@@ -45,5 +60,23 @@ describe("DocHeader mobile controls", () => {
     await theme.trigger("click");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+  });
+});
+
+describe("DocHeader home brand", () => {
+  it("points the mobile brand to the marketing homepage for en-US", () => {
+    useRouteData("/docs/vue/components/button", "en-US");
+    const wrapper = mount(DocHeader, { props: { lang: "en-US", variant: "mobile" } });
+    const brand = wrapper.get("a.brand");
+    expect(brand.attributes("href")).toBe("/");
+    expect(brand.attributes("target")).toBe("_self");
+  });
+
+  it("points the mobile brand to the marketing homepage for zh-CN", () => {
+    useRouteData("/docs/zh/vue/components/button", "zh-CN");
+    const wrapper = mount(DocHeader, { props: { lang: "zh-CN", variant: "mobile" } });
+    const brand = wrapper.get("a.brand");
+    expect(brand.attributes("href")).toBe("/");
+    expect(brand.attributes("target")).toBe("_self");
   });
 });

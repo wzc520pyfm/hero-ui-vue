@@ -152,4 +152,46 @@ describe("ColorSwatchPicker", () => {
     expect(items[1].attributes("data-selected")).toBe("true");
     wrapper.unmount();
   });
+
+  it("sets inline background-color and forced-color-adjust on each swatch", () => {
+    const wrapper = mountPicker();
+    const swatches = wrapper.findAll('[data-slot="color-swatch-picker-swatch"]');
+    const expected = ["rgb(244, 63, 94)", "rgb(217, 70, 239)", "rgb(139, 92, 246)"];
+    swatches.forEach((swatch, i) => {
+      const style = (swatch.element as HTMLElement).style;
+      // jsdom may normalize rgb() to rgba()
+      expect(style.backgroundColor.replace(/rgba\((\d+),\s*(\d+),\s*(\d+),\s*1\)/, "rgb($1, $2, $3)")).toBe(
+        expected[i],
+      );
+      const fca = style.getPropertyValue("forced-color-adjust") || (style as any).forcedColorAdjust;
+      expect(fca).toBe("none");
+      expect(style.getPropertyValue("--color-swatch-current")).toBeTruthy();
+    });
+    wrapper.unmount();
+  });
+
+  it("allows caller style to override the default swatch background", () => {
+    const Dummy = defineComponent({
+      components: {
+        ColorSwatchPicker,
+        Item: ColorSwatchPicker.Item,
+        Swatch: ColorSwatchPicker.Swatch,
+      },
+      template: `
+        <ColorSwatchPicker>
+          <Item color="#F43F5E"><Swatch style="background-color: purple" /></Item>
+          <Item color="#D946EF"><Swatch :style="{ backgroundColor: 'blue' }" /></Item>
+        </ColorSwatchPicker>
+      `,
+    });
+    const wrapper = mount(Dummy, { attachTo: document.body });
+    const swatches = wrapper.findAll('[data-slot="color-swatch-picker-swatch"]');
+    expect((swatches[0].element as HTMLElement).style.backgroundColor).toBe("purple");
+    expect((swatches[1].element as HTMLElement).style.backgroundColor).toBe("blue");
+    // forced-color-adjust default should still be present when not overridden
+    const style0 = (swatches[0].element as HTMLElement).style;
+    const fca = style0.getPropertyValue("forced-color-adjust") || (style0 as any).forcedColorAdjust;
+    expect(fca).toBe("none");
+    wrapper.unmount();
+  });
 });

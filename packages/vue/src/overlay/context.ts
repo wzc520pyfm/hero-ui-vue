@@ -12,6 +12,8 @@ import {
 import { useControllableValue } from "../field/use-controllable";
 import type { UseOverlayStateReturn } from "./use-overlay-state";
 
+export type OverlayKind = "overlay" | "tooltip";
+
 export type OverlayController = {
   isOpen: ComputedRef<boolean>;
   setOpen: (isOpen: boolean) => void;
@@ -19,6 +21,7 @@ export type OverlayController = {
   close: () => void;
   toggle: () => void;
   triggerEl: Ref<HTMLElement | null>;
+  kind?: OverlayKind;
 };
 
 export const overlayRootContextKey = Symbol("hero-ui-vue-overlay-root") as InjectionKey<OverlayController>;
@@ -58,6 +61,8 @@ export function createOverlayController(options: {
   defaultOpen?: MaybeRefOrGetter<boolean | undefined>;
   state?: MaybeRefOrGetter<UseOverlayStateReturn | undefined>;
   onChange: (isOpen: boolean) => void;
+  /** Marks which overlay family owns this controller (Tooltip omits aria-expanded on Buttons). */
+  kind?: OverlayKind;
   /**
    * Optional gate before the overlay may open. Returns false to keep the overlay
    * closed (e.g. an Autocomplete / ComboBox with an empty filtered collection).
@@ -114,6 +119,7 @@ export function createOverlayController(options: {
       setOpen(!isOpen.value);
     },
     triggerEl,
+    kind: options.kind ?? "overlay",
   };
 }
 
@@ -161,6 +167,7 @@ export function useBackdropController(options: {
       else parent.toggle();
     },
     triggerEl: parent.triggerEl,
+    kind: hasOwn.value ? local.kind : parent.kind,
   };
 }
 

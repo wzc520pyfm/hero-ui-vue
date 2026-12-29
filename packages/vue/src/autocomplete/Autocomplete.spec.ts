@@ -4,6 +4,7 @@ import { defineComponent, h, nextTick, ref } from "vue";
 import { describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "../i18n";
 import { Input } from "../input";
+import { Label } from "../label";
 import { ListBox } from "../list-box";
 import { SearchField } from "../search-field";
 import { Tag } from "../tag";
@@ -116,6 +117,313 @@ describe("Autocomplete", () => {
     await flushPromises();
     expect(document.querySelector("[data-slot='autocomplete-popover']")).not.toBeNull();
     expect(button.attributes("aria-expanded")).toBe("true");
+    wrapper.unmount();
+  });
+
+  it("renders the trigger as a non-tabbable group and the indicator button as the single tab stop", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultAutocomplete();
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const trigger = wrapper.get("[data-slot='autocomplete-trigger']");
+    const button = wrapper.get("[data-slot='autocomplete-indicator-button']");
+    expect(trigger.attributes("role")).toBe("group");
+    expect(trigger.attributes("tabindex")).toBeUndefined();
+    expect((trigger.element as HTMLElement).tabIndex).toBe(-1);
+    expect(button.element.tagName).toBe("BUTTON");
+    expect(button.attributes("tabindex")).toBeUndefined();
+    expect((button.element as HTMLButtonElement).tabIndex).toBe(0);
+    const clear = wrapper.get("[data-slot='autocomplete-clear-button']");
+    expect((clear.element as HTMLButtonElement).tabIndex).toBe(-1);
+    const tabbables = [
+      ...wrapper.element.querySelectorAll<HTMLElement>(
+        "button, [href], input, select, textarea, [tabindex]",
+      ),
+    ].filter((el) => !el.hasAttribute("disabled") && el.tabIndex >= 0);
+    expect(tabbables).toEqual([button.element]);
+    button.element.focus();
+    expect(document.activeElement).toBe(button.element);
+    wrapper.unmount();
+  });
+
+  it("gives each Autocomplete instance exactly one Tab stop", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => h("div", [DefaultAutocomplete(), DefaultAutocomplete()]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    expect(wrapper.findAll("[data-slot='autocomplete-trigger']")).toHaveLength(2);
+    const buttons = wrapper.findAll("[data-slot='autocomplete-indicator-button']");
+    expect(buttons).toHaveLength(2);
+    expect(
+      [...wrapper.element.querySelectorAll<HTMLElement>("[data-slot='autocomplete-trigger']")].every(
+        (trigger) => trigger.getAttribute("tabindex") === null,
+      ),
+    ).toBe(true);
+    const tabbables = [
+      ...wrapper.element.querySelectorAll<HTMLElement>(
+        "button, [href], input, select, textarea, [tabindex]",
+      ),
+    ].filter((el) => !el.hasAttribute("disabled") && el.tabIndex >= 0);
+    expect(tabbables).toEqual(buttons.map((button) => button.element));
+    wrapper.unmount();
+  });
+
+  it("associates Label with the focusable indicator button", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, () => [
+              h(Label, { id: "animals-label" }, () => "Animals"),
+              h(Autocomplete.Trigger, () => [h(Autocomplete.Value), h(Autocomplete.Indicator)]),
+              h(Autocomplete.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [
+                  h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    const label = wrapper.get("label[for]");
+    const button = wrapper.get("[data-slot='autocomplete-indicator-button']");
+    expect(label.attributes("for")).toBe(button.attributes("id"));
+    expect(button.attributes("aria-labelledby")).toBe("animals-label");
+    expect(button.attributes("aria-label")).toBeUndefined();
+    expect(wrapper.get("[data-slot='autocomplete-trigger']").attributes("id")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("does not copy dangling field aria-labelledby ids onto the indicator button", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultValue: "cat", placeholder: "Pick an animal" }, () => [
+              h(Label, () => "Animals"),
+              h(Autocomplete.Trigger, () => [h(Autocomplete.Value), h(Autocomplete.Indicator)]),
+              h(Autocomplete.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [
+                  h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                  h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => [
+                    h(Label, () => "Dog label"),
+                    h("span", () => "Dog"),
+                  ]),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    await nextTick();
+    await flushPromises();
+    await nextTick();
+    const button = wrapper.get("[data-slot='autocomplete-indicator-button']");
+    const labelledBy = button.attributes("aria-labelledby");
+    if (labelledBy) {
+      for (const id of labelledBy.split(/\s+/)) {
+        expect(document.getElementById(id)).not.toBeNull();
+      }
+    }
+    expect(labelledBy).toBeUndefined();
+    expect(button.attributes("aria-label")).toBe("Cat");
+    wrapper.unmount();
+  });
+
+  it("toggles the popover with Enter and Space on the focused indicator button", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultAutocomplete();
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const root = wrapper.get("[data-slot='autocomplete']");
+    const button = wrapper.get("[data-slot='autocomplete-indicator-button']").element;
+    button.focus();
+    const press = (key: string) => {
+      button.dispatchEvent(
+        new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+      );
+    };
+    press("Enter");
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBe("true");
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    press("Enter");
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBeUndefined();
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    press(" ");
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBe("true");
+    press(" ");
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBeUndefined();
+    wrapper.unmount();
+  });
+
+  it("keeps ArrowDown, ArrowUp, Escape, Backspace, and Delete behavior on the indicator button", async () => {
+    const value = ref<string | null>("dog");
+    const cleared = vi.fn();
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(
+              Autocomplete,
+              {
+                modelValue: value.value,
+                "onUpdate:modelValue": (next: string | null) => {
+                  value.value = next;
+                },
+                onClear: cleared,
+              },
+              () => [
+                h(Autocomplete.Trigger, () => [
+                  h(Autocomplete.Value),
+                  h(Autocomplete.ClearButton),
+                  h(Autocomplete.Indicator),
+                ]),
+                h(Autocomplete.Popover, () =>
+                  h(ListBox, { "aria-label": "Animals" }, () => [
+                    h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                    h(ListBox.Item, { id: "dog", textValue: "Dog" }, () => "Dog"),
+                  ]),
+                ),
+              ],
+            );
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const root = wrapper.get("[data-slot='autocomplete']");
+    const button = wrapper.get("[data-slot='autocomplete-indicator-button']").element;
+    button.focus();
+    const press = (key: string) => {
+      button.dispatchEvent(
+        new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+      );
+    };
+    press("Backspace");
+    await nextTick();
+    expect(value.value).toBeNull();
+    expect(cleared).toHaveBeenCalledTimes(1);
+    expect(root.attributes("data-open")).toBeUndefined();
+
+    value.value = "dog";
+    await nextTick();
+    press("Delete");
+    await nextTick();
+    expect(value.value).toBeNull();
+    expect(cleared).toHaveBeenCalledTimes(2);
+
+    press("ArrowDown");
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBe("true");
+    press("Escape");
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBeUndefined();
+    press("ArrowUp");
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBe("true");
+    wrapper.unmount();
+  });
+
+  it("makes the disabled indicator button non-focusable", async () => {
+    const hostDisabled = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultAutocomplete({ isDisabled: true });
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const hostButton = hostDisabled.get("[data-slot='autocomplete-indicator-button']");
+    expect((hostButton.element as HTMLButtonElement).disabled).toBe(true);
+    hostButton.element.focus();
+    expect(document.activeElement).not.toBe(hostButton.element);
+    hostDisabled.unmount();
+
+    const triggerDisabled = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, () => [
+              h(Autocomplete.Trigger, { isDisabled: true }, () => [
+                h(Autocomplete.Value),
+                h(Autocomplete.Indicator),
+              ]),
+              h(Autocomplete.Popover, () =>
+                h(ListBox, { "aria-label": "Animals" }, () => [
+                  h(ListBox.Item, { id: "cat", textValue: "Cat" }, () => "Cat"),
+                ]),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const triggerButton = triggerDisabled.get("[data-slot='autocomplete-indicator-button']");
+    expect((triggerButton.element as HTMLButtonElement).disabled).toBe(true);
+    triggerButton.element.focus();
+    expect(document.activeElement).not.toBe(triggerButton.element);
+    triggerDisabled.unmount();
+  });
+
+  it("toggles exactly once for pointer clicks on the trigger and indicator button", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultAutocomplete();
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const root = wrapper.get("[data-slot='autocomplete']");
+    const trigger = wrapper.get("[data-slot='autocomplete-trigger']").element;
+    const button = wrapper.get("[data-slot='autocomplete-indicator-button']");
+    const clickSequence = (el: Element) => {
+      pointerClick(el);
+      el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }));
+    };
+    clickSequence(trigger);
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBe("true");
+    clickSequence(button.element);
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBeUndefined();
+    clickSequence(button.element);
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBe("true");
+    clickSequence(trigger);
+    await nextTick();
+    await flushPromises();
+    expect(root.attributes("data-open")).toBeUndefined();
     wrapper.unmount();
   });
 

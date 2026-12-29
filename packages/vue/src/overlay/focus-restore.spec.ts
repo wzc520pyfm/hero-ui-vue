@@ -407,20 +407,21 @@ describe("overlay focusSafely restore", () => {
     wrapper.unmount();
   });
 
-  it("restores Autocomplete trigger focus on Escape through focusSafely after unmount", async () => {
+  it("restores Autocomplete indicator button focus on Escape through focusSafely after unmount", async () => {
     const wrapper = await openAutocomplete();
     await flushOpenFocus();
-    const trigger = wrapper.get("[data-slot='autocomplete-trigger']").element as HTMLElement;
-    const focus = vi.spyOn(trigger, "focus");
+    const indicator = wrapper.get("[data-slot='autocomplete-indicator-button']")
+      .element as HTMLButtonElement;
+    const focus = vi.spyOn(indicator, "focus");
 
     escape();
 
     expect(focus).not.toHaveBeenCalled();
-    expect(document.activeElement).not.toBe(trigger);
+    expect(document.activeElement).not.toBe(indicator);
     await finishExit("autocomplete-popover");
     expect(focus).toHaveBeenCalledTimes(1);
     expect(focus).toHaveBeenCalledWith({ preventScroll: true });
-    expect(document.activeElement).toBe(trigger);
+    expect(document.activeElement).toBe(indicator);
     wrapper.unmount();
   });
 

@@ -18,6 +18,7 @@ export {
   useOverlayPressClose,
   useOverlayRoot,
   type OverlayController,
+  type OverlayKind,
 } from "./context";
 export { useExitHold } from "./use-exit-hold";
 export { lockBodyScroll } from "./scroll-lock";

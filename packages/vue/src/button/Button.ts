@@ -242,7 +242,7 @@ export const Button = defineComponent({
                   "aria-controls": disclosure?.panelId.value,
                   id: disclosure?.triggerId.value,
                 }
-              : isOverlayTrigger.value && overlayRoot
+              : isOverlayTrigger.value && overlayRoot && overlayRoot.kind !== "tooltip"
                 ? { "aria-expanded": overlayRoot.isOpen.value ? "true" : "false" }
                 : {}),
           ref: (el: unknown) => {

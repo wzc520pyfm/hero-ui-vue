@@ -1,4 +1,4 @@
-import type { ComputedRef, InjectionKey } from "vue";
+import type { ComputedRef, InjectionKey, Ref } from "vue";
 import type { autocompleteVariants } from "@heroui/styles";
 import type { CollectionItemChildren } from "../selection/host";
 import type { Key, Selection, SelectionMode } from "../selection/keys";
@@ -30,6 +30,10 @@ export type AutocompleteHostContext = {
   listId: string;
   triggerDisabled: ComputedRef<boolean>;
   setTriggerDisabled: (value: boolean) => void;
+  /** Focusable trigger control (the indicator button), used for focus restore and validation. */
+  focusEl: Ref<HTMLElement | null>;
+  /** Id of the trigger control; label[for] targets this focusable element. */
+  triggerId: Ref<string | undefined>;
 };
 
 export const autocompleteHostContextKey: InjectionKey<AutocompleteHostContext> = Symbol(

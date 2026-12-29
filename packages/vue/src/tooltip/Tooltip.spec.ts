@@ -50,6 +50,29 @@ describe("Tooltip", () => {
     wrapper.unmount();
   });
 
+  it("does not add aria-expanded to a Button trigger when closed or open", async () => {
+    const Host = defineComponent({
+      setup() {
+        return () =>
+          padded(
+            h(Tooltip, { delay: 0, closeDelay: 0 }, () => [
+              h(Button, null, () => "Hover me"),
+              h(Tooltip.Content, () => h("p", () => "Tooltip")),
+            ]),
+          );
+      },
+    });
+    const wrapper = mount(Host, { attachTo: document.body });
+    const button = wrapper.get("button");
+    expect(button.attributes("aria-expanded")).toBeUndefined();
+    button.element.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true }));
+    await nextTick();
+    await flushPromises();
+    expect(query("tooltip")).not.toBeNull();
+    expect(button.attributes("aria-expanded")).toBeUndefined();
+    wrapper.unmount();
+  });
+
   it("supports Tooltip.Trigger and placement left", async () => {
     const Host = defineComponent({
       setup() {

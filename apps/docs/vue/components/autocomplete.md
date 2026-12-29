@@ -217,6 +217,7 @@ The Autocomplete component uses these CSS classes ([View source styles](https://
 - `.autocomplete__value` - The displayed value or placeholder
 - `.autocomplete__clear-button` - The clear button that removes the selected value
 - `.autocomplete__indicator` - The dropdown indicator icon
+- `.autocomplete__indicator-button` - The indicator's button hit area and keyboard trigger
 - `.autocomplete__popover` - The popover container
 - `.autocomplete__filter` - The filter wrapper
 

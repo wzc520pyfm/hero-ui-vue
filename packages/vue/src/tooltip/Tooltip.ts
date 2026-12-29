@@ -78,6 +78,7 @@ export const TooltipRoot = defineComponent({
       defaultOpen: () => props.defaultOpen,
       state: () => props.state,
       onChange: (value) => emitOpen(emit, value),
+      kind: "tooltip",
     });
     provideOverlayRoot(controller);
 

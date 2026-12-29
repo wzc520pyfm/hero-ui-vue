@@ -13,7 +13,7 @@ const installedStyles = readFileSync(
   "utf8",
 );
 
-/** Rules taken from the installed @heroui/styles 3.2.8 bundle, not a local rewrite. */
+/** Rules taken from the installed @heroui/styles 3.2.9 bundle, not a local rewrite. */
 function officialSheetStackCss() {
   const overlayAt = installedStyles.indexOf(".sheet__overlay{z-index:var(--z-index-overlay)}");
   const contentAt = installedStyles.indexOf(".sheet__content{", overlayAt);
@@ -87,6 +87,7 @@ describe("Sheet", () => {
     expect((overlay as HTMLElement).style.position).toBe("fixed");
     expect(overlay.hasAttribute("hidden")).toBe(false);
     expect(overlay.hasAttribute("inert")).toBe(false);
+    expect(wrapper.get("button").attributes("aria-expanded")).toBe("true");
     const backdrop = query("sheet-backdrop")!;
     expect(backdrop.classList.contains("sheet__backdrop")).toBe(true);
     expect(backdrop.getAttribute("data-position")).toBe("bottom");
@@ -101,6 +102,70 @@ describe("Sheet", () => {
     expect(query("sheet-handle")!.getAttribute("aria-hidden")).toBe("true");
     expect(query("sheet-handle-bar")).not.toBeNull();
     wrapper.unmount();
+  });
+
+  it("sets visual viewport and Sheet keyboard spacer variables and tracks viewport changes", async () => {
+    const original = Object.getOwnPropertyDescriptor(window, "visualViewport");
+    const listeners = new Map<string, Set<EventListener>>();
+    const viewport = {
+      width: 390,
+      height: 520,
+      addEventListener(type: string, listener: EventListener) {
+        if (!listeners.has(type)) listeners.set(type, new Set());
+        listeners.get(type)!.add(listener);
+      },
+      removeEventListener(type: string, listener: EventListener) {
+        listeners.get(type)?.delete(listener);
+      },
+      dispatchEvent(type: string) {
+        listeners.get(type)?.forEach((listener) => listener(new Event(type)));
+      },
+    };
+    Object.defineProperty(window, "visualViewport", {
+      value: viewport,
+      configurable: true,
+    });
+    try {
+      const wrapper = mount(
+        defineComponent({
+          setup() {
+            return () =>
+              h(Sheet, { defaultOpen: true }, () => [
+                h(Sheet.Backdrop, () =>
+                  h(Sheet.Content, () =>
+                    h(Sheet.Dialog, () => [h(Sheet.Body, () => "Body")]),
+                  ),
+                ),
+              ]);
+          },
+        }),
+        { attachTo: document.body },
+      );
+      await nextTick();
+      const overlay = query("sheet-overlay") as HTMLElement;
+      expect(overlay.style.getPropertyValue("--visual-viewport-width")).toBe("390px");
+      expect(overlay.style.getPropertyValue("--visual-viewport-height")).toBe("520px");
+      expect(overlay.style.getPropertyValue("--page-width")).not.toBe("");
+      expect(overlay.style.getPropertyValue("--page-height")).not.toBe("");
+      expect(overlay.style.getPropertyValue("--sheet-scroll-padding-x")).toBe(
+        "calc(100vw - var(--visual-viewport-width))",
+      );
+      expect(overlay.style.getPropertyValue("--sheet-scroll-padding-y")).toBe(
+        "calc(100dvh - var(--visual-viewport-height))",
+      );
+      expect(installedStyles).toContain(
+        ".sheet__dialog:after{height:var(--sheet-scroll-padding-y,0px)",
+      );
+      viewport.height = 340;
+      viewport.dispatchEvent("resize");
+      await nextTick();
+      expect(overlay.style.getPropertyValue("--visual-viewport-height")).toBe("340px");
+      wrapper.unmount();
+      expect(listeners.get("resize")?.size ?? 0).toBe(0);
+    } finally {
+      if (original) Object.defineProperty(window, "visualViewport", original);
+      else delete (window as { visualViewport?: unknown }).visualViewport;
+    }
   });
 
   it("closes via Sheet.Close and CloseTrigger", async () => {

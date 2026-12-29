@@ -1,4 +1,4 @@
-import { onBeforeUnmount, watch, type Ref } from "vue";
+import { onBeforeUnmount, toValue, watch, type MaybeRefOrGetter, type Ref } from "vue";
 import { restoreFocusToElement } from "./focus-trap";
 
 /**
@@ -18,7 +18,7 @@ import { restoreFocusToElement } from "./focus-trap";
  * This helper is internal. It is not exported from `overlay/index.ts`.
  */
 export function usePopoverFocusRestore(
-  trigger: Ref<HTMLElement | null>,
+  trigger: MaybeRefOrGetter<HTMLElement | null>,
   present: Ref<boolean>,
 ): void {
   if (typeof document === "undefined") return;
@@ -32,10 +32,11 @@ export function usePopoverFocusRestore(
     present,
     (isPresent) => {
       if (!isPresent) return;
-      const ownerDocument = trigger.value?.ownerDocument ?? document;
+      const triggerEl = toValue(trigger);
+      const ownerDocument = triggerEl?.ownerDocument ?? document;
       const active = ownerDocument.activeElement;
       nodeToRestore =
-        active instanceof HTMLElement && active !== ownerDocument.body ? active : trigger.value;
+        active instanceof HTMLElement && active !== ownerDocument.body ? active : triggerEl;
     },
     { flush: "sync", immediate: true },
   );
@@ -48,7 +49,7 @@ export function usePopoverFocusRestore(
     (isPresent, _previous, onCleanup) => {
       if (!isPresent) return;
       onCleanup(() => {
-        const target = nodeToRestore ?? trigger.value;
+        const target = nodeToRestore ?? toValue(trigger);
         if (!target?.isConnected) return;
         const ownerDocument = target.ownerDocument;
         const active = ownerDocument.activeElement;

@@ -50,7 +50,8 @@
   --docs-border: color-mix(in oklab, var(--foreground, #111) 12%, transparent);
   --docs-item-hover: color-mix(in oklab, var(--foreground, #111) 3%, var(--background, #fff));
   --docs-item-active: color-mix(in oklab, var(--foreground, #111) 5%, var(--background, #fff));
-  --docs-code-inline: color-mix(in oklab, var(--foreground, #111) 7%, var(--background, #fff));
+  /* Translucent so inline code keeps the same step on the page and inside callouts. */
+  --docs-code-inline: color-mix(in oklab, var(--foreground, #111) 5%, transparent);
   --docs-card: color-mix(in oklab, var(--foreground, #111) 3%, var(--background, #fff));
   --docs-promo: var(--docs-card);
   --docs-demo: var(--docs-card);
@@ -419,40 +420,79 @@ html:not(.dark) .moon { display: none; }
   line-height: 1.5;
 }
 .vp-doc > :is(h2, h3, h4):first-child { margin-top: 0; }
-.vp-doc :where(p, li, blockquote, td):not(:where(.not-prose, .not-prose *)) { color: var(--docs-fg-muted); }
+.vp-doc :where(p, li, td):not(:where(.not-prose, .not-prose *)) { color: var(--docs-fg); }
+.vp-doc :where(blockquote):not(:where(.not-prose, .not-prose *)) { color: var(--docs-fg-muted); }
 .vp-doc :where(p):not(:where(.doc-page-head *, .not-prose, .not-prose *, .custom-block, .custom-block *, .docs-callout, .docs-callout *, blockquote, blockquote *)) {
   margin: 0 0 1.25em;
 }
 .vp-doc :where(strong, b):not(:where(.not-prose, .not-prose *)) {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--docs-fg);
 }
 .vp-doc blockquote :where(strong, b) { color: inherit; }
-.vp-doc :where(a:not([data-card])):not(:where(.not-prose, .not-prose *)) { color: var(--foreground, var(--docs-fg)); font-weight: 500; text-decoration: none; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: none; }
+.vp-doc :where(a:not([data-card])):not(:where(.not-prose, .not-prose *)) {
+  color: inherit;
+  font-weight: 500;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: none;
+}
 .vp-doc :where(a:not([data-card])):not(:where(.not-prose, .not-prose *)):hover,
-.vp-doc :where(a:not([data-card])):not(:where(.not-prose, .not-prose *)):focus-visible { text-decoration: underline; }
+.vp-doc :where(a:not([data-card])):not(:where(.not-prose, .not-prose *)):focus-visible {
+  opacity: 1;
+  text-decoration-color: currentColor;
+}
 .vp-doc :where(:not(pre) > code):not(:where(.not-prose *)) {
+  padding: 0.125em 0.3em;
+  border: none;
+  border-radius: 0.35em;
+  background: var(--docs-code-inline);
+  color: inherit;
   font-family: var(--docs-mono);
   font-size: 0.85em;
-  background: var(--docs-code-inline);
-  color: var(--docs-fg);
-  padding: 1px 5px;
-  border-radius: 6px;
-  border: 0;
+}
+.vp-doc :where(:is(h2, h3, h4) code):not(:where(.not-prose *)) {
+  font-size: 0.9em;
+}
+@property --code-fade-start {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --code-fade-end {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes code-fade-start {
+  from { --code-fade-start: 0; }
+  to { --code-fade-start: 1; }
+}
+@keyframes code-fade-end {
+  from { --code-fade-end: 1; }
+  to { --code-fade-end: 0; }
 }
 .vp-doc pre, .vp-doc div[class*="language-"] {
   direction: ltr;
   font-family: var(--docs-mono);
   background: var(--docs-demo);
   color: var(--docs-tok-base);
-  padding: 14px 0;
+  padding: 14px 0 calc(14px - var(--code-scrollbar-reserve, 0px));
   border-radius: 16px;
   overflow: auto;
   font-size: 14px;
   line-height: 1.75;
   border: 0;
+  box-shadow: none;
 }
 .vp-doc div[class*="language-"] { position: relative; margin: 1rem 0; }
+.vp-doc div[class*="language-"] > div:has(> figcaption) { border-bottom: none; }
+.vp-doc div[class*="language-"] > div:has(> figcaption) + pre { padding-top: 2px; }
+.vp-doc div[class*="language-"] .line { padding-inline: 16px; }
+.vp-doc div[class*="language-"]:not(:has(> div > figcaption)) { --code-fade-clear: 40px; }
+.vp-doc div[class*="language-"]:not(:has(> div > figcaption)) .line { padding-inline-end: 48px; }
 .vp-doc div[class*="language-"] > .lang { display: none; }
 .vp-doc div[class*="language-"] > button.copy {
   position: absolute;
@@ -480,18 +520,67 @@ html:not(.dark) .moon { display: none; }
 .vp-doc div[class*="language-"] > button.copy:hover { color: var(--docs-fg); background: var(--docs-control); }
 .vp-doc div[class*="language-"] > pre {
   margin: 0;
-  padding: 0 16px;
+  padding: 0;
   border-radius: 0;
   background: transparent;
+  box-shadow: none;
 }
+.vp-doc .shiki { box-shadow: none; }
 .vp-doc .shiki,
 .vp-doc .shiki span { background: transparent; }
 html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
 .dark .vp-code span { color: var(--shiki-dark, inherit); }
 .vp-doc pre code { font-family: var(--docs-mono); background: transparent; padding: 0; color: inherit; font-size: 14px; line-height: 1.75; }
+/* Code block scrollbars (VitePress pre, analogous to fumadocs `.fd-scroll-container`):
+   hidden until the block is hovered or keyboard-focused. */
+.vp-doc pre, .vp-doc .shiki {
+  --code-scrollbar-thumb: transparent;
+  --code-scrollbar-reserve: 0px;
+}
+.vp-doc div[class*="language-"]:is(:hover, :focus-within) > pre,
+.vp-doc pre:is(:hover, :focus-visible, :focus-within) {
+  --code-scrollbar-thumb: var(--scrollbar);
+}
+.vp-doc pre::-webkit-scrollbar-thumb { background: var(--code-scrollbar-thumb); }
+@supports not selector(::-webkit-scrollbar) {
+  .vp-doc pre {
+    scrollbar-width: thin;
+    scrollbar-color: var(--code-scrollbar-thumb) transparent;
+  }
+}
+@supports selector(::-webkit-scrollbar) {
+  .vp-doc div[class*="language-"], .vp-doc .shiki { --code-scrollbar-reserve: 5px; }
+  .vp-doc div[class*="language-"] > pre { overflow-x: scroll; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .vp-doc div[class*="language-"] > pre {
+      --code-fade-size: 32px;
+      mask-image:
+        linear-gradient(
+          to right,
+          transparent 0,
+          #000 calc(var(--code-fade-start) * var(--code-fade-size))
+        ),
+        linear-gradient(
+          to left,
+          transparent calc(var(--code-fade-end) * var(--code-fade-clear, 0px)),
+          #000 calc(var(--code-fade-end) * (var(--code-fade-clear, 0px) + var(--code-fade-size)))
+        );
+      mask-composite: intersect;
+      animation:
+        code-fade-start linear both,
+        code-fade-end linear both;
+      animation-timeline: scroll(self inline), scroll(self inline);
+      animation-range:
+        0 48px,
+        calc(100% - 48px) 100%;
+    }
+  }
+}
 .doc-table-scroll { max-width: 100%; overflow-x: auto; margin: 1.5rem 0; }
 .vp-doc .doc-table-scroll :where(table) { margin: 0; }
-.vp-doc :where(table):not(:where(.not-prose, .not-prose *)) { width: 100%; border-collapse: collapse; margin: 0; font-size: 14px; line-height: 24px; display: table; background: transparent; }
+.vp-doc :where(table):not(:where(.not-prose, .not-prose *)) { width: 100%; border-collapse: collapse; margin: 0; font-size: 1em; line-height: 1.5; display: table; background: transparent; }
 .vp-doc :where(th, td):not(:where(.not-prose, .not-prose *)) {
   border: 0;
   border-bottom: 1px solid color-mix(in oklab, var(--foreground) 6%, transparent);
@@ -663,7 +752,8 @@ html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  max-width: 48%;
+  min-width: 0;
+  max-width: min(50% - 0.5rem, 18rem);
   height: 36px;
   padding-inline: 12px 16px;
   border-radius: 999px;
@@ -672,8 +762,18 @@ html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
   font-size: 14px;
   font-weight: 500;
 }
+.doc-footer__link > svg { flex-shrink: 0; }
 .doc-footer__link.is-next { margin-inline-start: auto; flex-direction: row; padding-inline: 16px 12px; }
-.doc-footer__link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-footer__label { display: flex; min-width: 0; gap: 4px; }
+.doc-footer__section {
+  min-width: 0;
+  flex-shrink: 10000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--docs-fg-muted);
+}
+.doc-footer__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .doc-footer__link:hover { background: var(--docs-control-hover); }
 
 .docs-overlay { display: none; }
@@ -730,7 +830,7 @@ html:not(.dark) .vp-code span { color: var(--shiki-light, inherit); }
 .dark {
   --docs-item-hover: color-mix(in oklab, var(--foreground) 6%, var(--background));
   --docs-item-active: color-mix(in oklab, var(--foreground) 11%, var(--background));
-  --docs-code-inline: color-mix(in oklab, var(--foreground) 11%, var(--background));
+  --docs-code-inline: color-mix(in oklab, var(--foreground) 9%, transparent);
   --docs-card: color-mix(in oklab, var(--foreground) 6.5%, var(--background));
   --docs-promo: color-mix(in oklab, var(--foreground) 10%, var(--background));
   /* Live heroui.com dark frames are 10% foreground. The styles pin

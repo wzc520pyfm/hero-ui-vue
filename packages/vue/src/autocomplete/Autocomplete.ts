@@ -6,6 +6,7 @@ import {
   inject,
   nextTick,
   onBeforeUnmount,
+  onMounted,
   provide,
   ref,
   Teleport,
@@ -47,6 +48,7 @@ import {
 import { useFilter } from "../selection/use-filter";
 import { surfaceContextKey, type SurfaceContext } from "../surface";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { useFrameDeferred } from "../utils/use-frame-deferred";
 import {
   autocompleteHostContextKey,
   type AutocompleteHostContext,
@@ -133,6 +135,8 @@ export const AutocompleteRoot = defineComponent({
     const itemChildren = new Map<Key, CollectionItemChildren | undefined>();
     const itemTextVersion = ref(0);
     const triggerDisabled = ref(false);
+    const focusEl = ref<HTMLElement | null>(null);
+    const triggerId = ref<string | undefined>(undefined);
     let clearButtonCount = 0;
     const listId = `autocomplete-list-${Math.random().toString(36).slice(2, 9)}`;
 
@@ -169,7 +173,7 @@ export const AutocompleteRoot = defineComponent({
       isInvalid: computed(() => props.isInvalid),
       isEmpty,
       getValue: () => current.value,
-      focus: () => controller.triggerEl.value?.focus(),
+      focus: () => (focusEl.value ?? controller.triggerEl.value)?.focus(),
     });
 
     function setSelectedKeys(selection: Selection) {
@@ -232,6 +236,8 @@ export const AutocompleteRoot = defineComponent({
       setTriggerDisabled: (value) => {
         triggerDisabled.value = value;
       },
+      focusEl,
+      triggerId,
       onClear: () => {
         // `onClear` is both the official prop and the Vue listener for `clear`.
         emit("clear");
@@ -296,6 +302,17 @@ export const AutocompleteTrigger = defineComponent({
     host.setTriggerDisabled(isDisabled.value);
     watch(isDisabled, (value) => host.setTriggerDisabled(value));
 
+    const triggerId = computed(
+      () => (attrs.id as string | undefined) ?? field?.inputId,
+    );
+    watch(
+      triggerId,
+      (id) => {
+        host.triggerId.value = id;
+      },
+      { immediate: true },
+    );
+
     const { isPressed, pressProps } = usePress({
       isDisabled,
       onPress: () => {
@@ -317,25 +334,6 @@ export const AutocompleteTrigger = defineComponent({
     const { isHovered, hoverProps } = useHover({ isDisabled });
     const { isFocused, isFocusVisible, focusProps } = useFocusVisible({ isDisabled });
 
-    function onKeydown(event: KeyboardEvent) {
-      if (isDisabled.value) return;
-      const isClearKey = event.key === "Backspace" || event.key === "Delete";
-      const empty = selectedEmpty(host.selectedKeys.value);
-      if (isClearKey && host.hasClearButton() && !empty && !host.isOpen.value) {
-        event.preventDefault();
-        host.setSelectedKeys(new Set());
-        host.onClear?.();
-        return;
-      }
-      if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Enter") {
-        event.preventDefault();
-        if (!host.isOpen.value) root?.open();
-      } else if (event.key === "Escape" && host.isOpen.value) {
-        event.preventDefault();
-        root?.close();
-      }
-    }
-
     return () => {
       const renderProps = {
         isOpen: host.isOpen.value,
@@ -347,20 +345,28 @@ export const AutocompleteTrigger = defineComponent({
         isInvalid: host.isInvalid.value,
         isRequired: host.isRequired.value,
       };
+      const triggerAttrs = omitClass(attrs as Record<string, unknown>);
+      delete triggerAttrs.id;
       return h(
         BehaviorElement,
         {
-          ...omitClass(attrs as Record<string, unknown>),
+          ...triggerAttrs,
           ...pressProps,
           onPointerdown,
           ...hoverProps,
           ...focusProps,
+          onFocusin: (event: FocusEvent) => {
+            focusProps.onFocus(event);
+          },
+          onFocusout: (event: FocusEvent) => {
+            const next = event.relatedTarget as Node | null;
+            const current = event.currentTarget as Node | null;
+            if (next && current?.contains(next)) return;
+            focusProps.onBlur(event);
+          },
           as: "div",
-          role: "button",
-          tabindex: isDisabled.value ? -1 : 0,
-          id: (attrs.id as string | undefined) ?? field?.inputId,
+          role: "group",
           class: host.slots.value.trigger({ class: normalizeClass(attrs.class) }),
-          disabled: isDisabled.value || undefined,
           "aria-haspopup": "listbox",
           "aria-expanded": host.isOpen.value,
           "aria-controls": host.listId,
@@ -386,7 +392,6 @@ export const AutocompleteTrigger = defineComponent({
                 : (node as HTMLElement | null);
             if (dom instanceof HTMLElement && root) root.triggerEl.value = dom;
           },
-          onKeydown,
         },
         () => slots.default?.(renderProps) ?? slots.default?.(),
       );
@@ -503,28 +508,129 @@ export const AutocompleteIndicator = defineComponent({
   setup(_props, { slots }) {
     const attrs = useAttrs();
     const host = useAutocompleteHost();
+    const field = useOptionalField();
+    const root = useOverlayRoot();
+    const deferredOpen = useFrameDeferred(() => host.isOpen.value);
+    const isDisabled = computed(() => host.isDisabled.value || host.triggerDisabled.value);
+    // Keep SSR deterministic with the field ids, then drop references that do
+    // not resolve to an element in the document (e.g. a Label inside a hidden
+    // collection item). Fall back to a value/placeholder accessible name so
+    // the button is never named only by dangling ids.
+    const labelledBy = ref<string | undefined>(field?.labelledBy.value);
+    const describedBy = ref<string | undefined>(field?.describedBy.value);
+
+    function existingIds(value: string | undefined): string | undefined {
+      if (!value || typeof document === "undefined") return value;
+      const ids = value.split(/\s+/).filter((id) => id && document.getElementById(id));
+      return ids.length ? ids.join(" ") : undefined;
+    }
+
+    function syncFieldIds() {
+      labelledBy.value = existingIds(field?.labelledBy.value);
+      describedBy.value = existingIds(field?.describedBy.value);
+    }
+
+    if (field) {
+      watch([field.labelledBy, field.describedBy], () => {
+        void nextTick(syncFieldIds);
+      });
+    }
+    onMounted(() => {
+      void nextTick(syncFieldIds);
+    });
+
+    const fallbackLabel = computed(() => {
+      const text = host.selectedItems.value
+        .map((item) => item.textValue)
+        .filter((value) => value.length > 0)
+        .join(", ");
+      return text || host.placeholder.value || "Select an item";
+    });
+
+    function onKeydown(event: KeyboardEvent) {
+      if (isDisabled.value) return;
+      if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+        event.preventDefault();
+        event.stopPropagation();
+        root?.toggle();
+        return;
+      }
+      const isClearKey = event.key === "Backspace" || event.key === "Delete";
+      const empty = selectedEmpty(host.selectedKeys.value);
+      if (isClearKey && host.hasClearButton() && !empty && !host.isOpen.value) {
+        event.preventDefault();
+        event.stopPropagation();
+        host.setSelectedKeys(new Set());
+        host.onClear?.();
+        return;
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!host.isOpen.value) root?.open();
+        return;
+      }
+      if (event.key === "Escape" && host.isOpen.value) {
+        event.preventDefault();
+        event.stopPropagation();
+        root?.close();
+      }
+    }
+
+    function onClick(event: MouseEvent) {
+      if (isDisabled.value) return;
+      // Pointer presses are handled by the trigger's press interaction. This
+      // catches keyboard and programmatic activation of the native button.
+      if (event.detail === 0) root?.toggle();
+    }
+
     return () => {
       const custom = slots.default?.();
       const className = host.slots.value.indicator({ class: normalizeClass(attrs.class) });
-      const open = host.isOpen.value ? "true" : undefined;
-      if (custom && custom.length) {
-        return h(
-          "span",
-          {
-            ...omitClass(attrs as Record<string, unknown>),
-            class: className,
-            "data-slot": "autocomplete-indicator",
-            "data-open": open,
+      const open = deferredOpen.value ? "true" : undefined;
+      const rest = omitClass(attrs as Record<string, unknown>);
+      const indicator =
+        custom && custom.length
+          ? h(
+              "span",
+              {
+                ...rest,
+                class: className,
+                "data-slot": "autocomplete-indicator",
+                "data-open": open,
+              },
+              custom,
+            )
+          : ChevronDownIcon({
+              ...rest,
+              class: className,
+              "data-slot": "autocomplete-default-indicator",
+              "data-open": open,
+            } as never);
+      return h(
+        "button",
+        {
+          type: "button",
+          id: host.triggerId.value ?? field?.inputId,
+          class: host.slots.value.indicatorButton(),
+          "data-slot": "autocomplete-indicator-button",
+          disabled: isDisabled.value || undefined,
+          "aria-haspopup": "listbox",
+          "aria-expanded": host.isOpen.value,
+          "aria-controls": host.listId,
+          "aria-invalid": host.isInvalid.value || undefined,
+          "aria-required": host.isRequired.value || undefined,
+          "aria-labelledby": labelledBy.value,
+          "aria-label": labelledBy.value ? undefined : fallbackLabel.value,
+          "aria-describedby": describedBy.value,
+          onKeydown,
+          onClick,
+          ref: (el: unknown) => {
+            host.focusEl.value = el instanceof HTMLElement ? el : null;
           },
-          custom,
-        );
-      }
-      return ChevronDownIcon({
-        ...omitClass(attrs as Record<string, unknown>),
-        class: className,
-        "data-slot": "autocomplete-default-indicator",
-        "data-open": open,
-      } as never);
+        },
+        indicator,
+      );
     };
   },
 });
@@ -602,7 +708,22 @@ export const AutocompletePopover = defineComponent({
     provideOverlayContent();
     const floating = ref<HTMLElement | null>(null);
     const { present, phase, bind } = useExitHold(controller.isOpen);
-    usePopoverFocusRestore(controller.triggerEl, present);
+    const focusableDescendant = [
+      "a[href]",
+      "button:not([disabled]):not([tabindex='-1'])",
+      "input:not([disabled])",
+      "select:not([disabled])",
+      "textarea:not([disabled])",
+      "[tabindex]:not([tabindex='-1'])",
+    ].join(",");
+    const focusTarget = computed<HTMLElement | null>(() => {
+      if (host.focusEl.value) return host.focusEl.value;
+      const trigger = controller.triggerEl.value;
+      if (!trigger) return null;
+      if (trigger.matches(focusableDescendant)) return trigger;
+      return trigger.querySelector<HTMLElement>(focusableDescendant) ?? trigger;
+    });
+    usePopoverFocusRestore(focusTarget, present);
     watch(
       () => floating.value,
       (el) => bind(el),

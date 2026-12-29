@@ -148,6 +148,7 @@ export const ModalTrigger = defineComponent({
           role: "button",
           tabindex: 0,
           class: ctx?.slots.value.trigger({ class: normalizeClass(attrs.class) }),
+          "aria-expanded": root?.isOpen.value ? "true" : "false",
           ...toHeroDataAttrs({
             slot: "modal-trigger",
             pressed: isPressed.value,

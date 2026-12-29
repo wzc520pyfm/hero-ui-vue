@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { withBase } from "vitepress";
-import { useDocNav } from "../useDocNav";
+import { docNavLabel, useDocNav } from "../useDocNav";
 
 const { prev, next, isZh, labels } = useDocNav();
 </script>
@@ -12,19 +12,25 @@ const { prev, next, isZh, labels } = useDocNav();
       class="doc-footer__link"
       :href="withBase(prev.link)"
       rel="prev"
-      :aria-label="`${labels.prev}: ${prev.text}`"
+      :aria-label="docNavLabel(labels.prev, prev)"
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
-      <span>{{ prev.text }}</span>
+      <span class="doc-footer__label">
+        <span v-if="prev.section" class="doc-footer__section">{{ prev.section }}:</span>
+        <span class="doc-footer__name">{{ prev.text }}</span>
+      </span>
     </a>
     <a
       v-if="next"
       class="doc-footer__link is-next"
       :href="withBase(next.link)"
       rel="next"
-      :aria-label="`${labels.next}: ${next.text}`"
+      :aria-label="docNavLabel(labels.next, next)"
     >
-      <span>{{ next.text }}</span>
+      <span class="doc-footer__label">
+        <span v-if="next.section" class="doc-footer__section">{{ next.section }}:</span>
+        <span class="doc-footer__name">{{ next.text }}</span>
+      </span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
     </a>
   </nav>

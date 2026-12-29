@@ -72,6 +72,43 @@ describe("Modal", () => {
     document.body.innerHTML = "";
   });
 
+  it("sets visual viewport custom properties on the backdrop and syncs trigger aria-expanded", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Modal, () => [
+              h(Modal.Trigger, () => "Open"),
+              h(Button, null, () => "Open Modal"),
+              h(Modal.Backdrop, () =>
+                h(Modal.Container, () =>
+                  h(Modal.Dialog, () => h(Modal.Body, () => "Body")),
+                ),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    expect(wrapper.get("button").attributes("aria-expanded")).toBe("false");
+    expect(wrapper.get("[data-slot='modal-trigger']").attributes("aria-expanded")).toBe("false");
+    pointerClick(wrapper.get("button").element);
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("button").attributes("aria-expanded")).toBe("true");
+    expect(wrapper.get("[data-slot='modal-trigger']").attributes("aria-expanded")).toBe("true");
+    const backdrop = query("modal-backdrop") as HTMLElement;
+    expect(backdrop.style.getPropertyValue("--visual-viewport-width")).toBe(
+      `${window.innerWidth}px`,
+    );
+    expect(backdrop.style.getPropertyValue("--visual-viewport-height")).toBe(
+      `${window.innerHeight}px`,
+    );
+    expect(backdrop.style.getPropertyValue("--page-width")).not.toBe("");
+    expect(backdrop.style.getPropertyValue("--page-height")).not.toBe("");
+    wrapper.unmount();
+  });
+
   it("opens from an implicit Button trigger and applies official classes and data-slots", async () => {
     const wrapper = mount(Sample, { attachTo: document.body });
     expect(query("modal-backdrop")).toBeNull();

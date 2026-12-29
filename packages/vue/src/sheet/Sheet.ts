@@ -26,6 +26,7 @@ import {
   useOverlayClose,
   useOverlayDialogRef,
   useOverlayRoot,
+  useOverlayViewportStyle,
   lockBodyScroll,
   type UseOverlayStateReturn,
 } from "../overlay";
@@ -260,6 +261,7 @@ export const SheetBackdrop = defineComponent({
     const overlayRef = ref<HTMLElement | null>(null);
     const dialogRef = ref<HTMLElement | null>(null);
     provide(overlayDialogRefKey, dialogRef);
+    const viewportStyle = useOverlayViewportStyle({ sheet: true });
     const { present, phase, bind } = useExitHold(controller.isOpen);
     // React Aria registers the overlay while its DOM is mounted, including the
     // exit hold, and numbers that list from the bottom. @heroui/styles 3.2.8
@@ -327,7 +329,7 @@ export const SheetBackdrop = defineComponent({
       const hasSnaps = !!ctx?.snapPoints.value?.length;
       const horizontal = placement === "left" || placement === "right";
       const backdropStyle: Record<string, string> = {};
-      const overlayStyle: Record<string, string> = {};
+      const overlayStyle: Record<string, string> = { ...viewportStyle.value };
       // Both snap and plain sheets sit in a viewport flex stage. A static overlay
       // grows with the body, so max-height never becomes a scrollport.
       overlayStyle.position = "fixed";

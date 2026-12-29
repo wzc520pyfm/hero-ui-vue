@@ -87,10 +87,12 @@ function autocompleteHarness() {
 async function openAutocomplete() {
   const wrapper = mount(autocompleteHarness(), { attachTo: document.body });
   const trigger = wrapper.get("[data-slot='autocomplete-trigger']").element as HTMLElement;
+  const indicator = wrapper.get("[data-slot='autocomplete-indicator-button']")
+    .element as HTMLButtonElement;
   pointerClick(trigger);
   await settleOpen();
   expect(document.querySelector("[data-slot='autocomplete-popover']")).not.toBeNull();
-  return { wrapper, trigger };
+  return { wrapper, trigger, indicator };
 }
 
 describe("Autocomplete close focus", () => {
@@ -98,9 +100,9 @@ describe("Autocomplete close focus", () => {
     document.body.replaceChildren();
   });
 
-  it("does not focus the trigger on Escape until the popover unmounts", async () => {
-    const { wrapper, trigger } = await openAutocomplete();
-    const focus = vi.spyOn(trigger, "focus");
+  it("does not focus the indicator button on Escape until the popover unmounts", async () => {
+    const { wrapper, trigger, indicator } = await openAutocomplete();
+    const focus = vi.spyOn(indicator, "focus");
 
     keydown(document, "Escape");
     await nextTick();
@@ -117,15 +119,15 @@ describe("Autocomplete close focus", () => {
 
     expect(document.querySelector("[data-slot='autocomplete-popover']")).toBeNull();
     expect(document.querySelector("[data-slot='search-field-input'], input")).toBeNull();
-    expect(document.activeElement).toBe(trigger);
+    expect(document.activeElement).toBe(indicator);
     expect(trigger.getAttribute("data-focus-visible")).toBe("true");
     expect(focus.mock.calls).toEqual([[{ preventScroll: true }]]);
     wrapper.unmount();
   });
 
-  it("restores the trigger after a pointer option click once the input unmounts", async () => {
-    const { wrapper, trigger } = await openAutocomplete();
-    const focus = vi.spyOn(trigger, "focus");
+  it("restores the indicator button after a pointer option click once the input unmounts", async () => {
+    const { wrapper, trigger, indicator } = await openAutocomplete();
+    const focus = vi.spyOn(indicator, "focus");
     const option = document.querySelector("[data-slot='list-box-item']") as HTMLElement;
 
     pointerClick(option);
@@ -143,14 +145,14 @@ describe("Autocomplete close focus", () => {
     await nextTick();
 
     expect(document.querySelector("[data-slot='autocomplete-popover']")).toBeNull();
-    expect(document.activeElement).toBe(trigger);
+    expect(document.activeElement).toBe(indicator);
     expect(trigger.hasAttribute("data-focus-visible")).toBe(false);
     expect(focus.mock.calls).toEqual([[{ preventScroll: true }]]);
     wrapper.unmount();
   });
 
-  it("restores the trigger after an outside click that leaves focus on body", async () => {
-    const { wrapper, trigger } = await openAutocomplete();
+  it("restores the indicator button after an outside click that leaves focus on body", async () => {
+    const { wrapper, trigger, indicator } = await openAutocomplete();
     const outside = document.createElement("div");
     document.body.append(outside);
 
@@ -162,7 +164,7 @@ describe("Autocomplete close focus", () => {
     await nextFrame();
     await nextTick();
 
-    expect(document.activeElement).toBe(trigger);
+    expect(document.activeElement).toBe(indicator);
     expect(trigger.hasAttribute("data-focus-visible")).toBe(false);
     wrapper.unmount();
     outside.remove();

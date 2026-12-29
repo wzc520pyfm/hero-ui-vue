@@ -1,9 +1,15 @@
 <script setup lang="ts">
-import { Button, Input, Label, Modal, Surface, TextField } from "@hero-ui-vue/vue";
+import { Button, Form, Input, Label, Modal, Surface, TextField, useOverlayState } from "@hero-ui-vue/vue";
 import { EnvelopeIcon } from "../gravity-icons";
+
+const state = useOverlayState();
+function handleSubmit(event: Event) {
+  event.preventDefault();
+  state.close();
+}
 </script>
 <template>
-  <Modal>
+  <Modal :state="state">
     <Button variant="secondary">Open Contact Form</Button>
     <Modal.Backdrop>
       <Modal.Container placement="auto">
@@ -18,7 +24,7 @@ import { EnvelopeIcon } from "../gravity-icons";
           </Modal.Header>
           <Modal.Body class="p-6">
             <Surface variant="default">
-              <form class="flex flex-col gap-4">
+              <Form class="flex flex-col gap-4" id="contact-form" @submit="handleSubmit">
                 <TextField class="w-full" name="name" type="text" variant="secondary">
                   <Label>Name</Label>
                   <Input placeholder="Enter your name" />
@@ -39,12 +45,12 @@ import { EnvelopeIcon } from "../gravity-icons";
                   <Label>Message</Label>
                   <Input placeholder="Enter your message" />
                 </TextField>
-              </form>
+              </Form>
             </Surface>
           </Modal.Body>
           <Modal.Footer>
             <Button slot="close" variant="secondary">Cancel</Button>
-            <Button slot="close">Send Message</Button>
+            <Button form="contact-form" type="submit">Send Message</Button>
           </Modal.Footer>
         </Modal.Dialog>
       </Modal.Container>

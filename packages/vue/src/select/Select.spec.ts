@@ -1,6 +1,6 @@
 import { mount, flushPromises } from "@vue/test-utils";
 import { defineComponent, h, nextTick, ref } from "vue";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { FieldError } from "../field-error";
 import { Form } from "../form";
 import { I18nProvider } from "../i18n";
@@ -196,6 +196,82 @@ describe("Select", () => {
     expect(indicator.attributes("data-open")).toBeUndefined();
     expect(indicator.find("[data-testid='chevron']").exists()).toBe(true);
     expect(wrapper.find("[data-slot='select-default-indicator']").exists()).toBe(false);
+    wrapper.unmount();
+  });
+
+  it("defers the indicator data-open attribute by two animation frames", async () => {
+    const frames: FrameRequestCallback[] = [];
+    let nextHandle = 0;
+    const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      nextHandle += 1;
+      frames.push(callback);
+      return nextHandle;
+    });
+    const caf = vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => undefined);
+    const flushFrame = () => {
+      const batch = frames.splice(0);
+      batch.forEach((callback) => callback(performance.now()));
+    };
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Select, {}, () => [
+              h(Select.Trigger, () => [h(Select.Value), h(Select.Indicator)]),
+              h(Select.Popover, () =>
+                h(ListBox, {}, () => h(ListBox.Item, { id: "cat" }, () => "Cat")),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const trigger = wrapper.get("[data-slot='select-trigger']").element;
+    const indicator = wrapper.get("[data-slot='select-default-indicator']");
+    expect(indicator.attributes("data-open")).toBeUndefined();
+    pointerClick(trigger);
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='select']").attributes("data-open")).toBe("true");
+    expect(indicator.attributes("data-open")).toBeUndefined();
+    flushFrame();
+    await nextTick();
+    expect(indicator.attributes("data-open")).toBeUndefined();
+    flushFrame();
+    await nextTick();
+    expect(indicator.attributes("data-open")).toBe("true");
+    pointerClick(trigger);
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='select']").attributes("data-open")).toBeUndefined();
+    expect(indicator.attributes("data-open")).toBe("true");
+    flushFrame();
+    flushFrame();
+    await nextTick();
+    expect(indicator.attributes("data-open")).toBeUndefined();
+    raf.mockRestore();
+    caf.mockRestore();
+    wrapper.unmount();
+  });
+
+  it("keeps defaultOpen indicator data-open on first paint", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Select, { defaultOpen: true }, () => [
+              h(Select.Trigger, () => [h(Select.Value), h(Select.Indicator)]),
+              h(Select.Popover, () =>
+                h(ListBox, {}, () => h(ListBox.Item, { id: "cat" }, () => "Cat")),
+              ),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    expect(wrapper.get("[data-slot='select-default-indicator']").attributes("data-open")).toBe(
+      "true",
+    );
     wrapper.unmount();
   });
 

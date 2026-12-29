@@ -42,6 +42,7 @@ import {
 import { type Key, type Selection, type SelectionMode, toKeySet } from "../selection/keys";
 import { surfaceContextKey, type SurfaceContext } from "../surface";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { useFrameDeferred } from "../utils/use-frame-deferred";
 import {
   selectHostContextKey,
   type SelectHostContext,
@@ -483,10 +484,11 @@ export const SelectIndicator = defineComponent({
   setup(_props, { slots }) {
     const attrs = useAttrs();
     const host = useSelectHost();
+    const deferredOpen = useFrameDeferred(() => host.isOpen.value);
     return () => {
       const custom = slots.default?.();
       const className = host.slots.value.indicator({ class: normalizeClass(attrs.class) });
-      const open = host.isOpen.value ? "true" : undefined;
+      const open = deferredOpen.value ? "true" : undefined;
       if (custom && custom.length) {
         return h(
           "span",

@@ -47,6 +47,7 @@ import {
 import { useFilter } from "../selection/use-filter";
 import { surfaceContextKey, type SurfaceContext } from "../surface";
 import { normalizeClass, omitClass } from "../utils/class-name";
+import { useFrameDeferred } from "../utils/use-frame-deferred";
 import {
   autocompleteHostContextKey,
   type AutocompleteHostContext,
@@ -503,28 +504,69 @@ export const AutocompleteIndicator = defineComponent({
   setup(_props, { slots }) {
     const attrs = useAttrs();
     const host = useAutocompleteHost();
+    const field = useOptionalField();
+    const root = useOverlayRoot();
+    const deferredOpen = useFrameDeferred(() => host.isOpen.value);
+    const isDisabled = computed(() => host.isDisabled.value || host.triggerDisabled.value);
+
+    function onKeydown(event: KeyboardEvent) {
+      if (isDisabled.value) return;
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        event.stopPropagation();
+        root?.toggle();
+      }
+    }
+
+    function onClick(event: MouseEvent) {
+      if (isDisabled.value) return;
+      // Pointer presses are handled by the trigger's press interaction. This
+      // catches keyboard and programmatic activation of the native button.
+      if (event.detail === 0) root?.toggle();
+    }
+
     return () => {
       const custom = slots.default?.();
       const className = host.slots.value.indicator({ class: normalizeClass(attrs.class) });
-      const open = host.isOpen.value ? "true" : undefined;
-      if (custom && custom.length) {
-        return h(
-          "span",
-          {
-            ...omitClass(attrs as Record<string, unknown>),
-            class: className,
-            "data-slot": "autocomplete-indicator",
-            "data-open": open,
-          },
-          custom,
-        );
-      }
-      return ChevronDownIcon({
-        ...omitClass(attrs as Record<string, unknown>),
-        class: className,
-        "data-slot": "autocomplete-default-indicator",
-        "data-open": open,
-      } as never);
+      const open = deferredOpen.value ? "true" : undefined;
+      const rest = omitClass(attrs as Record<string, unknown>);
+      const indicator =
+        custom && custom.length
+          ? h(
+              "span",
+              {
+                ...rest,
+                class: className,
+                "data-slot": "autocomplete-indicator",
+                "data-open": open,
+              },
+              custom,
+            )
+          : ChevronDownIcon({
+              ...rest,
+              class: className,
+              "data-slot": "autocomplete-default-indicator",
+              "data-open": open,
+            } as never);
+      return h(
+        "button",
+        {
+          type: "button",
+          class: host.slots.value.indicatorButton(),
+          "data-slot": "autocomplete-indicator-button",
+          disabled: isDisabled.value || undefined,
+          "aria-haspopup": "listbox",
+          "aria-expanded": host.isOpen.value,
+          "aria-controls": host.listId,
+          "aria-invalid": host.isInvalid.value || undefined,
+          "aria-required": host.isRequired.value || undefined,
+          "aria-labelledby": field?.labelledBy.value,
+          "aria-describedby": field?.describedBy.value,
+          onKeydown,
+          onClick,
+        },
+        indicator,
+      );
     };
   },
 });

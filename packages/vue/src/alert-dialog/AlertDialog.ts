@@ -152,6 +152,7 @@ export const AlertDialogTrigger = defineComponent({
           role: "button",
           tabindex: 0,
           class: ctx?.slots.value.trigger({ class: normalizeClass(attrs.class) }),
+          "aria-expanded": root?.isOpen.value ? "true" : "false",
           ...toHeroDataAttrs({
             slot: "alert-dialog-trigger",
             pressed: isPressed.value,

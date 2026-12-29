@@ -14,6 +14,7 @@ import { overlayDialogRefKey, provideOverlayContent, provideOverlayRoot, type Ov
 import { useFocusTrap } from "./focus-trap";
 import { lockBodyScroll } from "./scroll-lock";
 import { useExitHold } from "./use-exit-hold";
+import { useOverlayViewportStyle } from "./use-overlay-viewport";
 
 export const OverlayFrame = defineComponent({
   name: "HeroOverlayFrame",
@@ -50,6 +51,7 @@ export const OverlayFrame = defineComponent({
     provideOverlayRoot(props.controller);
     provideOverlayContent();
     provide(overlayDialogRefKey, dialogRef);
+    const viewportStyle = useOverlayViewportStyle();
     const { present, phase, bind } = useExitHold(props.controller.isOpen);
 
     watch(
@@ -103,6 +105,10 @@ export const OverlayFrame = defineComponent({
         "div",
         {
           ...attrs,
+          style: {
+            ...viewportStyle.value,
+            ...((attrs.style as Record<string, string> | undefined) ?? {}),
+          },
           ref: backdropRef,
           class: props.backdropClass,
           "data-slot": props.backdropSlot,

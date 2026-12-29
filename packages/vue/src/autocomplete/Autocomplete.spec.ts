@@ -1,7 +1,7 @@
 import { mount, flushPromises } from "@vue/test-utils";
 import { setInteractionModality } from "@hero-ui-vue/behavior";
 import { defineComponent, h, nextTick, ref } from "vue";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { I18nProvider } from "../i18n";
 import { Input } from "../input";
 import { ListBox } from "../list-box";
@@ -91,6 +91,102 @@ describe("Autocomplete", () => {
     await flushPromises();
     expect(value.value).toBe("dog");
     expect(wrapper.get("[data-slot='autocomplete-value']").text()).toBe("Dog");
+    wrapper.unmount();
+  });
+
+  it("wraps the indicator in the indicator button hit area", async () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultAutocomplete();
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const button = wrapper.get("[data-slot='autocomplete-indicator-button']");
+    expect(button.element.tagName).toBe("BUTTON");
+    expect(button.attributes("type")).toBe("button");
+    expect(button.classes()).toContain("autocomplete__indicator-button");
+    expect(button.find("[data-slot='autocomplete-default-indicator']").exists()).toBe(true);
+    expect(button.attributes("data-open")).toBeUndefined();
+    expect(button.attributes("aria-haspopup")).toBe("listbox");
+    expect(button.attributes("aria-expanded")).toBe("false");
+    pointerClick(button.element);
+    await nextTick();
+    await flushPromises();
+    expect(document.querySelector("[data-slot='autocomplete-popover']")).not.toBeNull();
+    expect(button.attributes("aria-expanded")).toBe("true");
+    wrapper.unmount();
+  });
+
+  it("keeps custom indicator classes and data attributes on the wrapped indicator", () => {
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () =>
+            h(Autocomplete, { defaultOpen: true }, () => [
+              h(Autocomplete.Trigger, () => [
+                h(Autocomplete.Value),
+                h(
+                  Autocomplete.Indicator,
+                  { class: "custom-indicator", "data-custom": "yes" },
+                  () => h("span", { "data-testid": "mark" }, "v"),
+                ),
+              ]),
+              h(Autocomplete.Popover, () => h(Autocomplete.Filter, () => [])),
+            ]);
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const button = wrapper.get("[data-slot='autocomplete-indicator-button']");
+    expect(button.classes()).not.toContain("custom-indicator");
+    expect(button.attributes("data-custom")).toBeUndefined();
+    const indicator = wrapper.get("[data-slot='autocomplete-indicator']");
+    expect(indicator.classes()).toContain("autocomplete__indicator");
+    expect(indicator.classes()).toContain("custom-indicator");
+    expect(indicator.attributes("data-custom")).toBe("yes");
+    expect(indicator.attributes("data-open")).toBe("true");
+    expect(button.element.contains(indicator.element)).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("defers the indicator data-open attribute by two animation frames", async () => {
+    const frames: FrameRequestCallback[] = [];
+    let nextHandle = 0;
+    const raf = vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      nextHandle += 1;
+      frames.push(callback);
+      return nextHandle;
+    });
+    const caf = vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => undefined);
+    const flushFrame = () => {
+      const batch = frames.splice(0);
+      batch.forEach((callback) => callback(performance.now()));
+    };
+    const wrapper = mount(
+      defineComponent({
+        setup() {
+          return () => DefaultAutocomplete();
+        },
+      }),
+      { attachTo: document.body },
+    );
+    const indicator = wrapper.get("[data-slot='autocomplete-default-indicator']");
+    expect(indicator.attributes("data-open")).toBeUndefined();
+    pointerClick(wrapper.get("[data-slot='autocomplete-trigger']").element);
+    await nextTick();
+    await flushPromises();
+    expect(wrapper.get("[data-slot='autocomplete']").attributes("data-open")).toBe("true");
+    expect(indicator.attributes("data-open")).toBeUndefined();
+    flushFrame();
+    await nextTick();
+    expect(indicator.attributes("data-open")).toBeUndefined();
+    flushFrame();
+    await nextTick();
+    expect(indicator.attributes("data-open")).toBe("true");
+    raf.mockRestore();
+    caf.mockRestore();
     wrapper.unmount();
   });
 

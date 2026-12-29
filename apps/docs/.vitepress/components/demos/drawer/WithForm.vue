@@ -1,8 +1,14 @@
 <script setup lang="ts">
-import { Button, Drawer, Input, Label, TextField } from "@hero-ui-vue/vue";
+import { Button, Drawer, Form, Input, Label, TextField, useOverlayState } from "@hero-ui-vue/vue";
+
+const state = useOverlayState();
+function handleSubmit(event: Event) {
+  event.preventDefault();
+  state.close();
+}
 </script>
 <template>
-  <Drawer>
+  <Drawer :state="state">
     <Button variant="secondary">Edit Profile</Button>
     <Drawer.Backdrop>
       <Drawer.Content placement="right">
@@ -12,7 +18,7 @@ import { Button, Drawer, Input, Label, TextField } from "@hero-ui-vue/vue";
             <Drawer.Heading>Edit Profile</Drawer.Heading>
           </Drawer.Header>
           <Drawer.Body>
-            <form class="flex flex-col gap-4">
+            <Form class="flex flex-col gap-4" id="profile-form" @submit="handleSubmit">
               <TextField class="w-full" name="name" type="text">
                 <Label>Name</Label>
                 <Input placeholder="Enter your name" variant="secondary" />
@@ -25,11 +31,11 @@ import { Button, Drawer, Input, Label, TextField } from "@hero-ui-vue/vue";
                 <Label>Bio</Label>
                 <Input placeholder="Tell us about yourself" variant="secondary" />
               </TextField>
-            </form>
+            </Form>
           </Drawer.Body>
           <Drawer.Footer>
             <Button slot="close" variant="secondary">Cancel</Button>
-            <Button slot="close">Save Changes</Button>
+            <Button form="profile-form" type="submit">Save Changes</Button>
           </Drawer.Footer>
         </Drawer.Dialog>
       </Drawer.Content>
